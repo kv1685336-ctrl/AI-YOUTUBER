@@ -1620,22 +1620,184 @@ body.light-theme .theme-text {
   padding: 11px 13px;
 }
 
-/* Wallet */
+/* MAKORA CREDITS WALLET */
 
-#settingsPage-credits .credit-wallet {
+#settingsPage-credits.makora-wallet-page {
   width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+.wallet-heading {
+  margin: 28px 0 22px;
+}
+
+.wallet-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff4657;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.wallet-brand svg {
+  width: 34px;
+  height: 34px;
+}
+
+.wallet-heading h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.wallet-heading p,
+.wallet-info-card p,
+.wallet-history-heading p {
+  opacity: 0.7;
+  margin: 0;
+}
+
+.wallet-balance-card {
+  background: linear-gradient(135deg, #241116, #111116);
+  border: 1px solid #71303c;
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+.wallet-eyebrow {
+  color: #ff9aa5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
 #settingsPage-credits #creditBalance {
-  color: #ff6877;
-  font-size: 32px;
-  margin: 18px 0;
+  color: #ffffff;
+  font-size: clamp(34px, 7vw, 48px);
+  font-weight: 800;
+  margin: 15px 0 4px;
+  overflow-wrap: anywhere;
 }
 
-#settingsPage-credits button {
+.wallet-balance-caption {
+  color: #d6aeb4;
+  font-size: 13px;
+}
+
+.wallet-refresh {
+  display: block;
+  margin-top: 22px;
+  background: #ff303f;
+  color: white;
+  border: none;
   border-radius: 10px;
   padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
 }
+
+.wallet-info-card,
+.wallet-history-card {
+  border: 1px solid var(--border-color, #444);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  background: var(--card-bg, transparent);
+}
+
+.wallet-info-card h3,
+.wallet-history-heading h3 {
+  margin: 0 0 9px;
+}
+
+.wallet-tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.wallet-tool-list div {
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(255, 48, 63, 0.08);
+  font-size: 13px;
+}
+
+.wallet-history-heading {
+  margin-bottom: 18px;
+}
+
+#creditTransactions {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.wallet-transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color, #444);
+}
+
+.wallet-transaction:last-child {
+  border-bottom: none;
+}
+
+.wallet-transaction-description {
+  font-weight: 650;
+}
+
+.wallet-transaction-date {
+  display: block;
+  opacity: 0.6;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.wallet-transaction-amount {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wallet-credit-added {
+  color: #25b982;
+}
+
+.wallet-credit-used {
+  color: #ff6877;
+}
+
+#creditWalletStatus {
+  color: #ff6877;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .wallet-balance-card,
+  .wallet-info-card,
+  .wallet-history-card {
+    padding: 18px;
+  }
+
+  .wallet-tool-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-transaction {
+    align-items: flex-start;
+  }
+}
+
 
 /* Animation */
 
@@ -4148,22 +4310,68 @@ body.light-theme [id^="settingsPage-"] select {
 </div>
 
 
-  <!-- MAKORA CREDITS -->
-  <div id="settingsPage-credits" class="hidden">
-    <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
-    <h1>Makora Credits & Wallet</h1>
-    <div class="settings-section">
-      <div class="credit-wallet">
-        <h3>Makora Credits</h3>
-        <p>Your universal AI credit balance.</p>
-        <h2 id="creditBalance">Loading...</h2>
-        <button type="button" onclick="loadCreditWallet()">Refresh Balance</button>
-        <h3 style="margin-top:24px;">Transaction History</h3>
-        <div id="creditTransactions">Loading transactions...</div>
-        <p id="creditWalletStatus"></p>
-      </div>
+  
+<!-- MAKORA CREDITS -->
+<div id="settingsPage-credits" class="hidden makora-wallet-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <div class="wallet-heading">
+    <div class="wallet-brand">
+      <svg viewBox="0 0 40 40" aria-label="Makora Hex">
+        <path d="M20 2.5 L35 11.25 L35 28.75 L20 37.5 L5 28.75 L5 11.25 Z"
+          fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M11 27 V14 L20 22 L29 14 V27"
+          fill="none" stroke="currentColor" stroke-width="3.5"/>
+      </svg>
+      <span>MAKORA CREDITS</span>
+    </div>
+    <h1>Your Credits</h1>
+    <p>Your universal balance for Makora AI tools.</p>
+  </div>
+
+  <div class="wallet-balance-card">
+    <span class="wallet-eyebrow">AVAILABLE BALANCE</span>
+    <h2 id="creditBalance">Loading...</h2>
+    <span class="wallet-balance-caption">Makora Credits</span>
+
+    <button type="button" class="wallet-refresh"
+      onclick="loadCreditWallet()">
+      ↻ Refresh Balance
+    </button>
+  </div>
+
+  <div class="wallet-info-card">
+    <h3>How Makora Credits work</h3>
+    <p>Credits are used when you access supported AI tools across Makora.</p>
+    <div class="wallet-tool-list">
+      <div>✦ AI Chat</div>
+      <div>✦ AI Video Generation</div>
+      <div>✦ AI Audio Generation</div>
+      <div>✦ AI Editing Tools</div>
     </div>
   </div>
+
+  <div class="wallet-history-card">
+    <div class="wallet-history-heading">
+      <div>
+        <h3>Transaction History</h3>
+        <p>Track credits added and used.</p>
+      </div>
+    </div>
+
+    <div id="creditTransactions">
+      Loading transactions...
+    </div>
+
+    <p id="creditWalletStatus"></p>
+  </div>
+
+</div>
+<!-- END MAKORA CREDITS -->
+
   <!-- SUBSCRIPTION & BILLING -->
 
 <div id="settingsPage-billing" class="hidden billing-page">
@@ -5575,28 +5783,40 @@ async function loadCreditWallet() {
       return;
     }
 
-    history.transactions.forEach(transaction => {
-      const row = document.createElement("div");
-      row.style.padding = "12px 0";
-      row.style.borderBottom = "1px solid #444";
+    
+history.transactions.forEach(transaction => {
+  const row = document.createElement("div");
+  row.className = "wallet-transaction";
 
-      const description = document.createElement("div");
-      description.textContent =
-        transaction.description || transaction.transaction_type;
+  const details = document.createElement("div");
 
-      const amount = document.createElement("strong");
-      const value = Number(transaction.amount);
+  const description = document.createElement("div");
+  description.className = "wallet-transaction-description";
+  description.textContent =
+    transaction.description || transaction.transaction_type;
 
-      amount.textContent =
-        (value > 0 ? "+" : "") + value.toLocaleString() + " credits";
+  const date = document.createElement("small");
+  date.className = "wallet-transaction-date";
+  date.textContent =
+    new Date(transaction.created_at).toLocaleString();
 
-      const date = document.createElement("small");
-      date.textContent =
-        new Date(transaction.created_at).toLocaleString();
+  details.append(description, date);
 
-      row.append(description, amount, date);
-      historyElement.appendChild(row);
-    });
+  const amount = document.createElement("strong");
+  const value = Number(transaction.amount);
+
+  amount.className =
+    "wallet-transaction-amount " +
+    (value > 0 ? "wallet-credit-added" : "wallet-credit-used");
+
+  amount.textContent =
+    (value > 0 ? "+" : "") +
+    value.toLocaleString() + " credits";
+
+  row.append(details, amount);
+  historyElement.appendChild(row);
+});
+
 
   } catch (error) {
     balanceElement.textContent = "Unavailable";

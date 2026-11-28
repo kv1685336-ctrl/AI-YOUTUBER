@@ -3325,6 +3325,41 @@ body.light-theme #settingsPage-security > .settings-section:last-of-type h3 {
   }
  
 }
+/* FIX ALL PASSWORD SHOW / HIDE BUTTONS */
+
+.password-field-wrapper {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.password-field-wrapper input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 85px !important;
+}
+
+.password-field-wrapper .password-toggle-btn,
+.password-field-wrapper .password-toggle-btn:hover,
+.password-field-wrapper .password-toggle-btn:active,
+.password-field-wrapper .password-toggle-btn:focus {
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  transform: translateY(-50%) !important;
+
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+
+  white-space: nowrap !important;
+  z-index: 10;
+}
 
 
 

@@ -3324,6 +3324,20 @@ body.light-theme #settingsPage-security > .settings-section:last-of-type h3 {
   #settingsPage-security button {
     width: 100%;
   }
+  /* Keep Show option separated from password input */
+#settingsPage-security input[type="password"],
+#settingsPage-security input[type="text"] {
+  padding-right: 78px !important;
+}
+
+#settingsPage-security input[type="checkbox"] {
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+#settingsPage-security label {
+  gap: 10px;
+}
 }
 
 

@@ -1920,21 +1920,24 @@ body.light-theme [id^="settingsPage-"] select {
 
 /* SHOW / HIDE PASSWORD */
 
+/* SHOW / HIDE PASSWORD */
+
 .password-field-wrapper {
   position: relative;
   width: 100%;
-  display: flex;
-  align-items: center;
 }
 
 .password-field-wrapper input {
   width: 100%;
-  padding-right: 65px !important;
+  box-sizing: border-box;
+  padding-right: 100px !important;
 }
 
 .password-toggle-btn {
   position: absolute;
-  right: 10px;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   background: transparent;
   border: none;
   color: #ff3030;
@@ -1942,10 +1945,8 @@ body.light-theme [id^="settingsPage-"] select {
   font-size: 13px;
   font-weight: 600;
   padding: 8px;
-}
-
-.password-toggle-btn:hover {
-  opacity: 0.75;
+  z-index: 2;
+  white-space: nowrap;
 }
 /* MAKORA PROFILE HEADER */
 

@@ -3592,6 +3592,130 @@ body.light-theme #creditPurchasePanel .secondary {
   }
 }
 
+/* PREMIUM BUY CREDITS CARD */
+
+.wallet-buy-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 23px;
+  margin: 20px 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 48, 65, 0.16),
+      transparent 55%
+    ),
+    linear-gradient(135deg, #19151b, #111116);
+  border: 1px solid rgba(255, 70, 87, 0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.wallet-buy-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff4657,
+    transparent
+  );
+}
+
+.wallet-buy-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(255, 48, 65, 0.13);
+  border: 1px solid rgba(255, 70, 87, 0.3);
+  color: #ff5969;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.wallet-buy-content h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 7px;
+}
+
+.wallet-buy-content p {
+  color: #aaa4b0;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.wallet-buy-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px;
+  border-radius: 12px;
+  border: 1px solid #ff5364;
+  background: linear-gradient(110deg, #ff3045, #d91f3c);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(255,48,69,0.17);
+  transition: 0.2s ease;
+}
+
+.wallet-buy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255,48,69,0.28);
+}
+
+.wallet-buy-arrow {
+  font-size: 21px;
+  transition: transform 0.2s ease;
+}
+
+.wallet-buy-button:hover .wallet-buy-arrow {
+  transform: translateX(4px);
+}
+
+/* LIGHT THEME */
+
+body.light-theme .wallet-buy-card {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 48, 65, 0.08),
+      transparent 55%
+    ),
+    #ffffff;
+  border-color: #f0cbd0;
+  box-shadow: 0 10px 28px rgba(30,20,30,0.06);
+}
+
+body.light-theme .wallet-buy-content h3 {
+  color: #19151b;
+}
+
+body.light-theme .wallet-buy-content p {
+  color: #77717d;
+}
+
+@media (max-width: 480px) {
+  .wallet-buy-card {
+    padding: 19px;
+    border-radius: 16px;
+  }
+}
+
 
 
 </style>
@@ -4828,14 +4952,25 @@ body.light-theme #creditPurchasePanel .secondary {
     </button>
   </div>
 
-  <div class="wallet-info-card">
-  <h3>Need more credits?</h3>
-  <p>Choose how many Makora Credits you want.</p>
+  <div class="wallet-buy-card">
+  <div class="wallet-buy-icon">+</div>
 
-  <button type="button" onclick="showCreditPurchase()">
-    + Buy More Credits
+  <div class="wallet-buy-content">
+    <h3>Need more credits?</h3>
+    <p>Top up your balance and keep creating with Makora.</p>
+  </div>
+
+  <button
+    type="button"
+    class="wallet-buy-button"
+    onclick="showCreditPurchase()"
+  >
+    <span>Buy More Credits</span>
+    <span class="wallet-buy-arrow">→</span>
   </button>
 </div>
+
+
 
 <div id="creditPurchasePanel" class="wallet-info-card hidden">
   <h3>Choose Your Credits</h3>

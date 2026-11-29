@@ -10026,32 +10026,7 @@ body.light-theme .mv-enhance-button {
     + Upload reference image
   </button>
 
-  <div id="mvReferencePreview" class="mv-reference-preview">
 
-    <img id="mvReferenceImagePreview" alt="Uploaded reference image">
-
-    <button
-      type="button"
-      class="mv-remove-image"
-      onclick="removeMakoraReferenceImage()">
-      Remove image
-    </button>
-
-  </div>
-
-  <label class="mv-label" for="mvImageInstruction">
-    Instructions for the image (Optional)
-  </label>
-
-  <textarea
-    id="mvImageInstruction"
-    class="mv-prompt"
-    style="min-height:85px;"
-    maxlength="500"
-    placeholder="Example: Use the same character and colors, but create a cinematic walking scene..."
-  ></textarea>
-
-</div>
           <div class="mv-two-col">
           
 
@@ -10131,6 +10106,32 @@ body.light-theme .mv-enhance-button {
   </label>
 
 </div>
+        <div id="mvReferencePreview" class="mv-reference-preview">
+
+    <img id="mvReferenceImagePreview" alt="Uploaded reference image">
+
+    <button
+      type="button"
+      class="mv-remove-image"
+      onclick="removeMakoraReferenceImage()">
+      Remove image
+    </button>
+
+  </div>
+
+  <label class="mv-label" for="mvImageInstruction">
+    Instructions for the image (Optional)
+  </label>
+
+  <textarea
+    id="mvImageInstruction"
+    class="mv-prompt"
+    style="min-height:85px;"
+    maxlength="500"
+    placeholder="Example: Use the same character and colors, but create a cinematic walking scene..."
+  ></textarea>
+
+</div>
           <button
             class="mv-generate"
             type="button"
@@ -10200,14 +10201,7 @@ if (referenceInput) {
   referenceInput.addEventListener("change", function() {
 
     const file = this.files?.[0];
-
     if (!file) return;
-
-    const preview =
-      document.getElementById("mvReferenceImagePreview");
-
-    const previewBox =
-      document.getElementById("mvReferencePreview");
 
     if (!file.type.startsWith("image/")) {
       this.value = "";
@@ -10221,6 +10215,17 @@ if (referenceInput) {
       return;
     }
 
+    // Clear the selected visual style.
+    document.querySelectorAll('input[name="mvStyle"]').forEach(input => {
+      input.checked = false;
+    });
+
+    const preview =
+      document.getElementById("mvReferenceImagePreview");
+
+    const previewBox =
+      document.getElementById("mvReferencePreview");
+
     if (preview.dataset.objectUrl) {
       URL.revokeObjectURL(preview.dataset.objectUrl);
     }
@@ -10233,6 +10238,15 @@ if (referenceInput) {
     previewBox.style.display = "block";
   });
 }
+
+// Selecting a style removes the reference image.
+document.querySelectorAll('input[name="mvStyle"]').forEach(input => {
+  input.addEventListener("change", function() {
+    if (this.checked) {
+      clearMakoraReferenceImage();
+    }
+  });
+});
 
 showChatInput(false);
 }
@@ -10250,21 +10264,23 @@ function updateMakoraVideoCredits() {
   }
 }
 function prepareMakoraVideoGeneration() {
-  const prompt = document.getElementById("videoPrompt");
-  const notice = document.getElementById("mvGenerationNotice");
+
+  const prompt =
+    document.getElementById("videoPrompt");
+
+  const notice =
+    document.getElementById("mvGenerationNotice");
+
+  const referenceInput =
+    document.getElementById("mvReferenceImage");
 
   if (!prompt || !notice) return;
 
-  if (!prompt.value.trim()) {
-    notice.textContent =
-      "Add a description of the video you want to create first.";
-    notice.style.display = "block";
-    return;
-  }
+  const referenceImage = referenceInput?.files?.[0];
 
-  const style =
-    document.querySelector('input[name="mvStyle"]:checked')?.value ||
-    "cinematic";
+  const selectedStyle = document.querySelector(
+    'input[name="mvStyle"]:checked'
+  );
 
   const aspect =
     document.getElementById("mvAspect")?.value || "16:9";
@@ -10272,8 +10288,37 @@ function prepareMakoraVideoGeneration() {
   const duration =
     document.getElementById("mvDuration")?.value || "5";
 
+  // IMAGE MODE
+  if (referenceImage) {
+
+    notice.textContent =
+      `Your reference image is ready. Format: ${aspect}. Duration: ${duration} seconds. No additional description is required. The video provider is not connected yet.`;
+
+    notice.style.display = "block";
+    return;
+  }
+
+  // STYLE MODE
+  if (!selectedStyle) {
+
+    notice.textContent =
+      "Please select a visual style or upload a reference image.";
+
+    notice.style.display = "block";
+    return;
+  }
+
+  if (!prompt.value.trim()) {
+
+    notice.textContent =
+      "Please describe the video you want to create.";
+
+    notice.style.display = "block";
+    return;
+  }
+
   notice.textContent =
-    `Your settings are ready: ${style} style, ${aspect} format, ${duration} seconds. The AI video provider is not connected yet, so no video has been generated.`;
+    `Your settings are ready: ${selectedStyle.value} style, ${aspect} format, ${duration} seconds. The AI video provider is not connected yet.`;
 
   notice.style.display = "block";
 }
@@ -10296,7 +10341,7 @@ async function enhanceMakoraVideoPrompt() {
 
   status.style.color = "var(--mv-muted)";
 }
-function removeMakoraReferenceImage() {
+function clearMakoraReferenceImage() {
 
   const input =
     document.getElementById("mvReferenceImage");
@@ -10322,6 +10367,20 @@ function removeMakoraReferenceImage() {
 
   if (previewBox) {
     previewBox.style.display = "none";
+  }
+}
+
+function removeMakoraReferenceImage() {
+
+  clearMakoraReferenceImage();
+
+  // Return to the default style mode.
+  const defaultStyle = document.querySelector(
+    'input[name="mvStyle"][value="cinematic"]'
+  );
+
+  if (defaultStyle) {
+    defaultStyle.checked = true;
   }
 }
 function showMakoraPlatformDemo() {

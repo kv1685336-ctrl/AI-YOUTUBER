@@ -9540,31 +9540,475 @@ await loadCreditWallet();
     return;
 }
 }
+
 function showVideoGenerator() {
   const chatMessages = document.getElementById("chatMessages");
+  if (!chatMessages) return;
 
   chatMessages.innerHTML = `
-    <div class="tool-screen">
-      <h2>Video Generator</h2>
-      <p>Create videos with Makora AI.</p>
-      <textarea
-        id="videoPrompt"
-        placeholder="Describe the video you want to create..."
-        style="width:min(100%,650px);min-height:180px;
-        padding:15px;background:#151515;color:white;
-        border:1px solid #444;border-radius:8px;font:inherit;">
-    </textarea>
-        
-      </textarea>
-      <button onclick="alert('Video generation will be added next!')">
-        Generate Video
-      </button>
-    </div>
+    <style>
+      .makora-video-studio {
+        --mv-bg: #101014;
+        --mv-card: #19191f;
+        --mv-card2: #22222a;
+        --mv-border: #34343e;
+        --mv-text: #f5f5f7;
+        --mv-muted: #a1a1ad;
+        --mv-red: #e43d45;
+        width: min(100%, 1050px);
+        margin: 22px auto 40px;
+        padding: clamp(14px, 2.5vw, 26px);
+        color: var(--mv-text);
+        background: var(--mv-bg);
+        border: 1px solid var(--mv-border);
+        border-radius: 20px;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        box-sizing: border-box;
+      }
+
+      .makora-video-studio * { box-sizing: border-box; }
+
+      .mv-header {
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:16px;
+        flex-wrap:wrap;
+        margin-bottom:22px;
+      }
+
+      .mv-eyebrow {
+        color:#f16b70;
+        font-size:11px;
+        font-weight:800;
+        letter-spacing:.16em;
+        text-transform:uppercase;
+        margin-bottom:8px;
+      }
+
+      .mv-title {
+        margin:0;
+        color:var(--mv-text);
+        font-size:clamp(23px,4vw,32px);
+        font-weight:800;
+        letter-spacing:-.04em;
+      }
+
+      .mv-subtitle {
+        margin:8px 0 0;
+        color:var(--mv-muted);
+        font-size:13px;
+        line-height:1.6;
+      }
+
+      .mv-status-pill {
+        display:inline-flex;
+        align-items:center;
+        gap:7px;
+        padding:8px 11px;
+        border:1px solid var(--mv-border);
+        border-radius:999px;
+        color:var(--mv-muted);
+        background:var(--mv-card);
+        font-size:11px;
+        font-weight:700;
+      }
+
+      .mv-status-dot {
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#e4a33d;
+      }
+
+      .mv-layout {
+        display:grid;
+        grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);
+        gap:16px;
+        align-items:start;
+      }
+
+      .mv-card {
+        min-width:0;
+        padding:17px;
+        background:var(--mv-card);
+        border:1px solid var(--mv-border);
+        border-radius:15px;
+      }
+
+      .mv-card-title {
+        margin:0 0 14px;
+        color:var(--mv-text);
+        font-size:14px;
+        font-weight:750;
+      }
+
+      .mv-label {
+        display:block;
+        margin:15px 0 7px;
+        color:var(--mv-text);
+        font-size:12px;
+        font-weight:700;
+      }
+
+      .mv-hint {
+        color:var(--mv-muted);
+        font-size:11px;
+        line-height:1.5;
+      }
+
+      .mv-prompt {
+        width:100%;
+        min-height:155px;
+        resize:vertical;
+        padding:13px;
+        color:var(--mv-text);
+        background:var(--mv-card2);
+        border:1px solid var(--mv-border);
+        border-radius:11px;
+        outline:none;
+        font:inherit;
+        font-size:13px;
+        line-height:1.6;
+      }
+
+      .mv-prompt:focus,
+      .mv-select:focus {
+        border-color:var(--mv-red);
+        box-shadow:0 0 0 3px #e43d451c;
+      }
+
+      .mv-select {
+        width:100%;
+        min-height:43px;
+        padding:10px 12px;
+        color:var(--mv-text);
+        background:var(--mv-card2);
+        border:1px solid var(--mv-border);
+        border-radius:10px;
+        font:inherit;
+        font-size:12px;
+      }
+
+      .mv-two-col {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:11px;
+      }
+
+      .mv-style-grid {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:9px;
+      }
+
+      .mv-style-option {
+        display:flex;
+        align-items:center;
+        gap:8px;
+        min-height:42px;
+        padding:9px 10px;
+        color:var(--mv-text);
+        background:var(--mv-card2);
+        border:1px solid var(--mv-border);
+        border-radius:10px;
+        font-size:11px;
+        cursor:pointer;
+      }
+
+      .mv-style-option input {
+        accent-color:var(--mv-red);
+      }
+
+      .mv-preview {
+        min-height:215px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+        text-align:center;
+        background:radial-gradient(ellipse at 50% 40%, #2a171b 0%, #111115 62%);
+        border:1px dashed #55505b;
+        border-radius:12px;
+      }
+
+      .mv-preview-icon {
+        width:48px;
+        height:48px;
+        display:grid;
+        place-items:center;
+        margin-bottom:12px;
+        color:#ff777d;
+        background:#e43d4520;
+        border:1px solid #e43d4540;
+        border-radius:15px;
+        font-size:22px;
+      }
+
+      .mv-preview strong {
+        color:var(--mv-text);
+        font-size:13px;
+      }
+
+      .mv-preview span {
+        max-width:230px;
+        margin-top:7px;
+        color:var(--mv-muted);
+        font-size:11px;
+        line-height:1.5;
+      }
+
+      .mv-generate {
+        width:100%;
+        min-height:47px;
+        margin-top:15px;
+        padding:12px 16px;
+        color:white;
+        background:linear-gradient(135deg,#ef4b52,#b9222b);
+        border:1px solid #f05a60;
+        border-radius:11px;
+        font-size:13px;
+        font-weight:800;
+        cursor:pointer;
+      }
+
+      .mv-notice {
+        display:none;
+        margin-top:12px;
+        padding:11px 12px;
+        color:#f2d8a5;
+        background:#6b4b191f;
+        border:1px solid #8e682d66;
+        border-radius:10px;
+        font-size:11px;
+        line-height:1.55;
+      }
+
+      .mv-footer {
+        margin-top:15px;
+        color:var(--mv-muted);
+        font-size:10px;
+        line-height:1.5;
+        text-align:center;
+      }
+
+      body.light-theme .makora-video-studio {
+        --mv-bg:#f6f6f8;
+        --mv-card:#fff;
+        --mv-card2:#f1f1f4;
+        --mv-border:#dedee5;
+        --mv-text:#202027;
+        --mv-muted:#666674;
+      }
+
+      body.light-theme .mv-title,
+      body.light-theme .mv-card-title,
+      body.light-theme .mv-label,
+      body.light-theme .mv-preview strong {
+        color:#202027;
+      }
+
+      body.light-theme .mv-preview {
+        background:radial-gradient(ellipse at 50% 40%,#f5dfe1 0%,#f6f6f8 68%);
+      }
+
+      @media(max-width:720px) {
+        .mv-layout { grid-template-columns:1fr; }
+        .mv-preview { min-height:175px; }
+      }
+
+      @media(max-width:420px) {
+        .mv-two-col { grid-template-columns:1fr; }
+        .mv-card { padding:13px; }
+      }
+    </style>
+
+    <section class="makora-video-studio">
+
+      <header class="mv-header">
+        <div>
+          <div class="mv-eyebrow">MAKORA CREATIVE STUDIO</div>
+          <h1 class="mv-title">AI Video Generator</h1>
+          <p class="mv-subtitle">
+            Turn your ideas into videos with a prompt, a style, and a format.
+          </p>
+        </div>
+
+        <div class="mv-status-pill">
+          <span class="mv-status-dot"></span>
+          Provider connection needed
+        </div>
+      </header>
+
+      <div class="mv-layout">
+
+        <div class="mv-card">
+
+          <h2 class="mv-card-title">Describe your video</h2>
+
+          <label class="mv-label" for="videoPrompt">
+            Your prompt
+          </label>
+
+          <textarea
+            id="videoPrompt"
+            class="mv-prompt"
+            maxlength="2000"
+            placeholder="Example: A cinematic aerial view of a peaceful coastal town at sunrise, gentle ocean waves, warm golden light, realistic details..."
+          ></textarea>
+
+          <div class="mv-hint"
+            style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;">
+            <span>Be clear about the subject, movement, setting, and mood.</span>
+            <span id="mvPromptCount">0 / 2000</span>
+          </div>
+
+          <div class="mv-two-col">
+
+            <div>
+              <label class="mv-label" for="mvAspect">
+                Video format
+              </label>
+
+              <select id="mvAspect" class="mv-select">
+                <option value="16:9">Landscape · 16:9</option>
+                <option value="9:16">Portrait · 9:16</option>
+                <option value="1:1">Square · 1:1</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mv-label" for="mvDuration">
+                Duration
+              </label>
+
+              <select id="mvDuration" class="mv-select">
+                <option value="5">5 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="15">15 seconds</option>
+              </select>
+            </div>
+
+          </div>
+
+          <label class="mv-label">Visual style</label>
+
+          <div class="mv-style-grid">
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="cinematic" checked>
+              Cinematic
+            </label>
+
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="realistic">
+              Realistic
+            </label>
+
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="animation">
+              Animation
+            </label>
+
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="3d">
+              3D style
+            </label>
+
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="documentary">
+              Documentary
+            </label>
+
+            <label class="mv-style-option">
+              <input type="radio" name="mvStyle" value="artistic">
+              Artistic
+            </label>
+          </div>
+
+          <button
+            class="mv-generate"
+            type="button"
+            onclick="prepareMakoraVideoGeneration()">
+            Prepare video generation
+          </button>
+
+          <div id="mvGenerationNotice" class="mv-notice" role="status"></div>
+
+        </div>
+
+        <aside class="mv-card">
+
+          <h2 class="mv-card-title">Preview</h2>
+
+          <div class="mv-preview">
+            <div class="mv-preview-icon">▶</div>
+            <strong>Your video will appear here</strong>
+            <span>
+              After an AI video provider is connected, generated videos can be previewed here.
+            </span>
+          </div>
+
+          <div style="margin-top:15px;padding:12px;background:var(--mv-card2);border:1px solid var(--mv-border);border-radius:11px;">
+            <div style="font-size:11px;font-weight:750;margin-bottom:6px;">
+              Generation settings
+            </div>
+
+            <div class="mv-hint">
+              Format, duration, and visual style will be sent with your prompt when generation is connected.
+            </div>
+          </div>
+
+          <div class="mv-footer">
+            No video will be generated or charged during this interface setup.
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
   `;
+
+  const prompt = document.getElementById("videoPrompt");
+  const count = document.getElementById("mvPromptCount");
+
+  if (prompt && count) {
+    prompt.addEventListener("input", () => {
+      count.textContent = `${prompt.value.length} / 2000`;
+    });
+  }
 
   showChatInput(false);
 }
 
+function prepareMakoraVideoGeneration() {
+  const prompt = document.getElementById("videoPrompt");
+  const notice = document.getElementById("mvGenerationNotice");
+
+  if (!prompt || !notice) return;
+
+  if (!prompt.value.trim()) {
+    notice.textContent =
+      "Add a description of the video you want to create first.";
+    notice.style.display = "block";
+    return;
+  }
+
+  const style =
+    document.querySelector('input[name="mvStyle"]:checked')?.value ||
+    "cinematic";
+
+  const aspect =
+    document.getElementById("mvAspect")?.value || "16:9";
+
+  const duration =
+    document.getElementById("mvDuration")?.value || "5";
+
+  notice.textContent =
+    `Your settings are ready: ${style} style, ${aspect} format, ${duration} seconds. The AI video provider is not connected yet, so no video has been generated.`;
+
+  notice.style.display = "block";
+}
 
 function showMakoraPlatformDemo() {
   

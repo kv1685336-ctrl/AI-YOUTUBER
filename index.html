@@ -9948,6 +9948,9 @@ body.light-theme .mv-enhance-button {
   font-size:19px;
   font-weight:800;
 }
+body.light-theme #videohis {
+  color: #FFFFFF
+  }
     </style>
 
     <section class="makora-video-studio">
@@ -10174,7 +10177,7 @@ body.light-theme .mv-enhance-button {
         </aside>
 
       </div>
-      <button
+      <button id="videohis" 
   type="button"
   onclick="showMakoraVideoHistory()"
   style="
@@ -10276,9 +10279,11 @@ async function showMakoraVideoHistory() {
 
   chatMessages.innerHTML = `
     <div id="mv-history" style="
-      max-width:1000px;
-      margin:25px auto;
-      padding:18px;
+      width:100%;
+      max-width:none;
+      margin:0;
+      padding:20px;
+      box-sizing:border-box;
       color:var(--text-color,white);
       font-family:Arial,sans-serif;
     ">

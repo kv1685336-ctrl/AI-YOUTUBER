@@ -9733,7 +9733,41 @@ function showVideoGenerator() {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+      .mv-enhance-row {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
 
+.mv-enhance-button {
+  min-height:36px;
+  padding:8px 13px;
+  color:#fff;
+  background:#29202a;
+  border:1px solid #a34c69;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.mv-enhance-button:hover {
+  border-color:var(--mv-red);
+  background:#38232b;
+}
+
+.mv-enhance-button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+body.light-theme .mv-enhance-button {
+  color:#9d2636;
+  background:#fff0f1;
+  border-color:#e7b5bb;
+}
       .mv-preview {
         min-height:215px;
         display:flex;
@@ -9891,11 +9925,22 @@ function showVideoGenerator() {
           ></textarea>
 
           <div class="mv-hint"
-            style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;">
-            <span>Be clear about the subject, movement, setting, and mood.</span>
-            <span id="mvPromptCount">0 / 2000</span>
-          </div>
+  style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;">
+  <span>Be clear about the subject, movement, setting, and mood.</span>
+  <span id="mvPromptCount">0 / 2000</span>
+</div>
 
+<div class="mv-enhance-row">
+  <button
+    type="button"
+    class="mv-enhance-button"
+    onclick="enhanceMakoraVideoPrompt()">
+    ✨ Enhance prompt
+  </button>
+  <span class="mv-hint">Turn simple ideas into detailed prompts.</span>
+</div>
+
+<div id="mvEnhancedStatus" class="mv-hint" style="margin-top:8px;"></div>
           <div class="mv-two-col">
 
             <div>
@@ -10072,7 +10117,25 @@ function prepareMakoraVideoGeneration() {
 
   notice.style.display = "block";
 }
+async function enhanceMakoraVideoPrompt() {
+  const prompt = document.getElementById("videoPrompt");
+  const status = document.getElementById("mvEnhancedStatus");
+  const button = document.querySelector(".mv-enhance-button");
 
+  if (!prompt || !status || !button) return;
+
+  const originalPrompt = prompt.value.trim();
+
+  if (!originalPrompt) {
+    status.textContent = "Enter your video idea first.";
+    return;
+  }
+
+  status.textContent =
+    "AI prompt enhancement will be available after connecting the secure AI endpoint.";
+
+  status.style.color = "var(--mv-muted)";
+}
 function showMakoraPlatformDemo() {
   
   const chatMessages = document.getElementById("chatMessages");

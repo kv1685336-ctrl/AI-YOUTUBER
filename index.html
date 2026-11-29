@@ -3716,7 +3716,170 @@ body.light-theme .wallet-buy-content p {
   }
 }
 
+/* PREMIUM TRANSACTION HISTORY */
 
+.wallet-history-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  margin: 20px 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 48, 65, 0.15),
+      transparent 55%
+    ),
+    linear-gradient(135deg, #19151b, #111116);
+  border: 1px solid rgba(255, 70, 87, 0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.wallet-history-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff4657,
+    transparent
+  );
+}
+
+.wallet-history-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wallet-history-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(255, 48, 65, 0.13);
+  border: 1px solid rgba(255, 70, 87, 0.3);
+  color: #ff5969;
+  font-size: 25px;
+}
+
+.wallet-history-top h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.wallet-history-top p {
+  color: #aaa4b0;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.wallet-history-divider {
+  height: 1px;
+  margin: 21px 0;
+  background: rgba(255,255,255,0.09);
+}
+
+.wallet-history-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #aaa4b0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.wallet-history-live {
+  color: #ff6877;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+/* TRANSACTION ROWS */
+
+#creditTransactions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#creditTransactions > div {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #ffffff;
+  transition: 0.2s ease;
+}
+
+#creditTransactions > div:hover {
+  background: rgba(255,255,255,0.065);
+  border-color: rgba(255,70,87,0.25);
+}
+
+#creditWalletStatus {
+  color: #aaa4b0;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .wallet-history-card {
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 48, 65, 0.08),
+      transparent 55%
+    ),
+    #ffffff;
+  border-color: #f0cbd0;
+  box-shadow: 0 10px 28px rgba(30,20,30,0.06);
+}
+
+body.light-theme .wallet-history-top h3 {
+  color: #19151b;
+}
+
+body.light-theme .wallet-history-top p,
+body.light-theme .wallet-history-summary,
+body.light-theme #creditWalletStatus {
+  color: #77717d;
+}
+
+body.light-theme .wallet-history-divider {
+  background: rgba(0,0,0,0.09);
+}
+
+body.light-theme #creditTransactions > div {
+  background: #faf7f8;
+  border-color: #eee5e7;
+  color: #19151b;
+}
+
+body.light-theme #creditTransactions > div:hover {
+  background: #fff1f3;
+  border-color: #f0cbd0;
+}
+
+@media (max-width: 480px) {
+  .wallet-history-card {
+    padding: 19px;
+    border-radius: 16px;
+  }
+}
 
 </style>
 </head>
@@ -5019,7 +5182,7 @@ body.light-theme .wallet-buy-content p {
     </div>
   </div>
 
-  <div class="wallet-history-card">
+    <div class="wallet-history-card">
     <div class="wallet-history-heading">
       <div>
         <h3>Transaction History</h3>
@@ -5033,6 +5196,8 @@ body.light-theme .wallet-buy-content p {
 
     <p id="creditWalletStatus"></p>
   </div>
+
+
 
 </div>
 <!-- END MAKORA CREDITS -->

@@ -4087,6 +4087,157 @@ body.light-theme .privacy-card .privacy-secondary-action {
     padding: 15px;
   }
 }
+
+/* =================================
+   ABOUT MAKORA - UPGRADE
+================================= */
+
+.about-page {
+  width: 100%;
+  padding-bottom: 35px;
+}
+
+.about-intro {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.about-eyebrow {
+  display: block;
+  color: #ff5555;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.about-tagline {
+  font-size: 14px;
+  letter-spacing: 0 !important;
+}
+
+.about-vision-card {
+  border-color: #713030;
+  background: linear-gradient(145deg, #1b1111, #111);
+}
+
+.about-feature {
+  align-items: flex-start;
+}
+
+.about-feature-status {
+  display: inline-block;
+  margin-top: 8px;
+  color: #ff8888;
+  background: #291717;
+  border: 1px solid #492626;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.about-development-notice {
+  background: #251919;
+  border: 1px solid #573030;
+  border-radius: 9px;
+  padding: 13px;
+  color: #ffaaaa;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.about-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #292929;
+  font-size: 13px;
+}
+
+.about-info-row span {
+  color: #999;
+}
+
+.about-info-row strong {
+  color: #fff;
+  text-align: right;
+}
+
+.about-legal-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  margin-top: 12px;
+  border-radius: 9px;
+}
+
+.about-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.about-footer small {
+  color: #666;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* LIGHT MODE */
+
+body.light-mode .about-brand-card,
+body.light-mode .about-card {
+  background: #fff;
+  border-color: #e5e5e5;
+}
+
+body.light-mode .about-brand-card h2,
+body.light-mode .about-card h3,
+body.light-mode .about-feature strong,
+body.light-mode .about-info-row strong {
+  color: #171717;
+}
+
+body.light-mode .about-card > p,
+body.light-mode .about-feature p,
+body.light-mode .about-intro,
+body.light-mode .about-brand-card p {
+  color: #666;
+}
+
+body.light-mode .about-vision-card {
+  background: #fff7f7;
+  border-color: #edcccc;
+}
+
+body.light-mode .about-development-notice {
+  background: #fff3f3;
+  border-color: #edcccc;
+  color: #a52a2a;
+}
+
+body.light-mode .about-feature-status {
+  background: #fff0f0;
+  border-color: #f0cccc;
+  color: #a52a2a;
+}
+
+body.light-mode .about-info-row {
+  border-color: #e8e8e8;
+}
+
+body.light-mode .about-info-row span {
+  color: #666;
+}
+
 </style>
 </head>
 <body>
@@ -6555,100 +6706,276 @@ body.light-theme .privacy-card .privacy-secondary-action {
   </p>
 </div>
 
+
+ 
 <!-- ABOUT MAKORA -->
-<div id="settingsPage-about" class="hidden">
-  <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
+<div id="settingsPage-about" class="hidden about-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
 
   <h1>About Makora</h1>
 
-  <!-- BRAND -->
+  <p class="about-intro">
+    Discover the platform, the purpose, and the vision behind Makora.
+  </p>
+
+  <!-- BRAND HERO -->
   <div class="about-brand-card">
+
     <div class="about-logo">M</div>
+
     <h2>MAKORA</h2>
-    <p>AI Social Media Manager</p>
-    <span class="about-version">Version 1.0.0 · Under Development</span>
+
+    <p class="about-tagline">
+      Your creative studio, powered by AI.
+    </p>
+
+    <span class="about-version">
+      Version 1.0.0 · Under Development
+    </span>
+
   </div>
 
-  <!-- DESCRIPTION -->
+  <!-- OUR STORY -->
   <div class="about-card">
-    <h3>About the Platform</h3>
+
+    <span class="about-eyebrow">THE STORY</span>
+
+    <h3>Why Makora?</h3>
+
     <p>
-      Makora is an AI-powered social media management platform
-      designed to simplify the way creators manage their online presence.
+      Managing social media involves more than publishing posts.
+      Creators have to plan content, develop ideas, create videos,
+      edit media, and understand their audience.
     </p>
+
     <p>
-      Our goal is to bring content creation, social media planning,
-      publishing workflows, and performance insights together in one place.
+      Makora is being developed to bring these activities together
+      in one AI-powered workspace, helping creators simplify
+      their social media workflow.
     </p>
+
   </div>
 
-  <!-- FEATURES -->
+  <!-- MISSION -->
   <div class="about-card">
-    <h3>What Makora Aims to Offer</h3>
+
+    <span class="about-eyebrow">OUR MISSION</span>
+
+    <h3>Make social media management simpler.</h3>
+
+    <p>
+      Our mission is to make useful AI-powered creative and
+      management tools accessible to creators, reducing the
+      complexity of managing their online presence.
+    </p>
+
+  </div>
+
+  <!-- VISION -->
+  <div class="about-card about-vision-card">
+
+    <span class="about-eyebrow">OUR VISION</span>
+
+    <h3>One workspace. More creative possibilities.</h3>
+
+    <p>
+      We envision a platform where creators can plan, create,
+      manage, and understand their social media activities
+      through one connected workspace.
+    </p>
+
+  </div>
+
+  <!-- PLATFORM CAPABILITIES -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">THE PLATFORM</span>
+
+    <h3>What Makora is building</h3>
 
     <div class="about-feature">
+
       <span>✦</span>
+
       <div>
         <strong>AI Content Creation</strong>
-        <p>Assist with ideas, captions, and social media content.</p>
+        <p>
+          AI assistance for content ideas, captions, descriptions,
+          and creative workflows.
+        </p>
+        <small class="about-feature-status">In development</small>
       </div>
+
     </div>
 
     <div class="about-feature">
+
+      <span>▣</span>
+
+      <div>
+        <strong>AI Editing & Creation Tools</strong>
+        <p>
+          Tools designed to help creators produce and edit
+          social media content.
+        </p>
+        <small class="about-feature-status">In development</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
       <span>◷</span>
+
       <div>
         <strong>Content Planning</strong>
-        <p>Organize and plan your social media activities.</p>
+        <p>
+          Organize ideas and plan social media activities
+          from one workspace.
+        </p>
+        <small class="about-feature-status">Planned capabilities</small>
       </div>
+
     </div>
 
     <div class="about-feature">
+
       <span>↗</span>
+
       <div>
         <strong>Social Media Management</strong>
-        <p>Manage your social media workflow from one platform.</p>
+        <p>
+          Bring multiple social media workflows together
+          in one platform.
+        </p>
+        <small class="about-feature-status">In development</small>
       </div>
+
     </div>
 
     <div class="about-feature">
+
       <span>▥</span>
+
       <div>
         <strong>Performance Insights</strong>
-        <p>Understand content performance and improve your strategy.</p>
+        <p>
+          Help creators understand content performance
+          and make informed decisions.
+        </p>
+        <small class="about-feature-status">Planned capabilities</small>
       </div>
+
     </div>
+
+    <div class="about-feature">
+
+      <span>⚡</span>
+
+      <div>
+        <strong>Autonomous Workflows</strong>
+        <p>
+          Workflows intended to automate selected social media
+          tasks with creator control.
+        </p>
+        <small class="about-feature-status">Future vision</small>
+      </div>
+
+    </div>
+
   </div>
 
   <!-- DEVELOPMENT -->
   <div class="about-card">
-    <h3>Development Status</h3>
+
+    <span class="about-eyebrow">CURRENT STATUS</span>
+
+    <h3>Building Makora</h3>
+
     <p>
-      Makora is currently under development. Features and integrations
-      are being built and tested.
+      Makora is currently under active development.
+      Features, integrations, and workflows are being
+      developed and tested.
     </p>
-    <p class="about-status">Some features may not be available yet.</p>
+
+    <div class="about-development-notice">
+      Some features described on this page are planned
+      and may not be available in the current version.
+    </div>
+
+  </div>
+
+  <!-- COMPANY INFORMATION -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">PLATFORM INFORMATION</span>
+
+    <h3>Makora at a glance</h3>
+
+    <div class="about-info-row">
+      <span>Product name</span>
+      <strong>Makora</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Category</span>
+      <strong>AI Social Media Manager</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Version</span>
+      <strong>1.0.0</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Platform status</span>
+      <strong>Under Development</strong>
+    </div>
+
   </div>
 
   <!-- LEGAL -->
   <div class="about-card">
-    <h3>Legal & Privacy</h3>
-    <p>Read the policies and terms related to using Makora.</p>
 
-    <button class="about-legal-button" onclick="openLegal()">
-      Legal & Privacy →
+    <span class="about-eyebrow">IMPORTANT INFORMATION</span>
+
+    <h3>Legal & Privacy</h3>
+
+    <p>
+      Learn about the terms, policies, and information
+      related to using Makora.
+    </p>
+
+    <button
+      class="about-legal-button"
+      onclick="openLegal()">
+      Terms & Legal Information →
     </button>
+
+    <button
+      class="about-legal-button"
+      onclick="openSettingsSection('privacy')">
+      Privacy & Data →
+    </button>
+
   </div>
 
   <!-- FOOTER -->
   <div class="about-footer">
+
     <p>MAKORA</p>
-    <span>Built to simplify social media management.</span>
+
+    <span>Your creative studio, powered by AI.</span>
+
+    <small>© 2026 Makora. All rights reserved.</small>
+
   </div>
+
 </div>
-
-
-</section>
-  
+ 
 
 <!-- FOOTER -->
 

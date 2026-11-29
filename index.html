@@ -9698,39 +9698,99 @@ function showVideoGenerator() {
 
       .mv-style-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
 
 .mv-style-option {
+  position:relative;
   display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  gap:5px;
+  flex-direction:column;
+  gap:7px;
   min-width:0;
-  min-height:36px;
-  padding:7px 6px;
+  padding:7px;
   color:var(--mv-text);
   background:var(--mv-card2);
-  border:1px solid var(--mv-border);
-  border-radius:8px;
-  font-size:10px;
-  line-height:1.2;
-  white-space:nowrap;
+  border:2px solid var(--mv-border);
+  border-radius:11px;
+  font-size:12px;
+  font-weight:750;
   cursor:pointer;
+  overflow:hidden;
+}
+
+.mv-style-option:has(input:checked) {
+  border-color:var(--mv-red);
+  background:#e43d4512;
 }
 
 .mv-style-option input {
-  flex:0 0 auto;
-  width:12px;
-  height:12px;
-  margin:0;
-  accent-color:var(--mv-red);
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
 }
 
-@media(max-width:380px) {
+.mv-style-image {
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+  border-radius:7px;
+}
+
+.mv-style-name {
+  padding:2px 3px 3px;
+}
+
+.mv-reference-box {
+  margin-top:17px;
+  padding:13px;
+  background:var(--mv-card2);
+  border:1px solid var(--mv-border);
+  border-radius:11px;
+}
+
+.mv-upload-button {
+  width:100%;
+  min-height:42px;
+  margin-top:10px;
+  color:var(--mv-text);
+  background:var(--mv-card);
+  border:1px dashed var(--mv-red);
+  border-radius:9px;
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.mv-reference-preview {
+  display:none;
+  margin-top:12px;
+}
+
+.mv-reference-preview img {
+  display:block;
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  background:var(--mv-bg);
+  border-radius:9px;
+}
+
+.mv-remove-image {
+  margin-top:8px;
+  padding:7px 12px;
+  color:#ef646a;
+  background:transparent;
+  border:1px solid var(--mv-border);
+  border-radius:8px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+@media(max-width:350px) {
   .mv-style-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:1fr;
   }
 }
       .mv-enhance-row {
@@ -9941,7 +10001,59 @@ body.light-theme .mv-enhance-button {
 </div>
 
 <div id="mvEnhancedStatus" class="mv-hint" style="margin-top:8px;"></div>
+          <div class="mv-reference-box">
+
+  <label class="mv-label" style="margin-top:0;">
+    Reference image
+    <span class="mv-hint">(Optional)</span>
+  </label>
+
+  <div class="mv-hint">
+    Upload an image to guide the appearance of your video.
+  </div>
+
+  <input
+    type="file"
+    id="mvReferenceImage"
+    accept="image/*"
+    hidden
+  >
+
+  <button
+    type="button"
+    class="mv-upload-button"
+    onclick="document.getElementById('mvReferenceImage').click()">
+    + Upload reference image
+  </button>
+
+  <div id="mvReferencePreview" class="mv-reference-preview">
+
+    <img id="mvReferenceImagePreview" alt="Uploaded reference image">
+
+    <button
+      type="button"
+      class="mv-remove-image"
+      onclick="removeMakoraReferenceImage()">
+      Remove image
+    </button>
+
+  </div>
+
+  <label class="mv-label" for="mvImageInstruction">
+    Instructions for the image (Optional)
+  </label>
+
+  <textarea
+    id="mvImageInstruction"
+    class="mv-prompt"
+    style="min-height:85px;"
+    maxlength="500"
+    placeholder="Example: Use the same character and colors, but create a cinematic walking scene..."
+  ></textarea>
+
+</div>
           <div class="mv-two-col">
+          
 
             <div>
               <label class="mv-label" for="mvAspect">
@@ -9981,37 +10093,44 @@ body.light-theme .mv-enhance-button {
           <label class="mv-label">Visual style</label>
 
           <div class="mv-style-grid">
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="cinematic" checked>
-              Cinematic
-            </label>
 
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="realistic">
-              Realistic
-            </label>
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="cinematic" checked>
+    <img class="mv-style-image" src="cinematic.jpg" alt="Cinematic style example">
+    <span class="mv-style-name">Cinematic</span>
+  </label>
 
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="animation">
-              Animation
-            </label>
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="realistic">
+    <img class="mv-style-image" src="realistic.jpg" alt="Realistic style example">
+    <span class="mv-style-name">Realistic</span>
+  </label>
 
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="3d">
-              3D style
-            </label>
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="animation">
+    <img class="mv-style-image" src="animation.jpg" alt="Animation style example">
+    <span class="mv-style-name">Animation</span>
+  </label>
 
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="documentary">
-              Documentary
-            </label>
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="3d">
+    <img class="mv-style-image" src="3d-style.jpg" alt="3D style example">
+    <span class="mv-style-name">3D style</span>
+  </label>
 
-            <label class="mv-style-option">
-              <input type="radio" name="mvStyle" value="artistic">
-              Artistic
-            </label>
-          </div>
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="documentary">
+    <img class="mv-style-image" src="documentary.jpg" alt="Documentary style example">
+    <span class="mv-style-name">Documentary</span>
+  </label>
 
+  <label class="mv-style-option">
+    <input type="radio" name="mvStyle" value="artistic">
+    <img class="mv-style-image" src="artistic.jpg" alt="Artistic style example">
+    <span class="mv-style-name">Artistic</span>
+  </label>
+
+</div>
           <button
             class="mv-generate"
             type="button"
@@ -10074,8 +10193,48 @@ if (durationSelect) {
 
 updateMakoraVideoCredits();
 
-  showChatInput(false);
+const referenceInput =
+  document.getElementById("mvReferenceImage");
+
+if (referenceInput) {
+  referenceInput.addEventListener("change", function() {
+
+    const file = this.files?.[0];
+
+    if (!file) return;
+
+    const preview =
+      document.getElementById("mvReferenceImagePreview");
+
+    const previewBox =
+      document.getElementById("mvReferencePreview");
+
+    if (!file.type.startsWith("image/")) {
+      this.value = "";
+      alert("Please select an image file.");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      this.value = "";
+      alert("Please select an image smaller than 10 MB.");
+      return;
+    }
+
+    if (preview.dataset.objectUrl) {
+      URL.revokeObjectURL(preview.dataset.objectUrl);
+    }
+
+    const imageUrl = URL.createObjectURL(file);
+
+    preview.src = imageUrl;
+    preview.dataset.objectUrl = imageUrl;
+
+    previewBox.style.display = "block";
+  });
 }
+
+showChatInput(false);
 function updateMakoraVideoCredits() {
   const duration = Number(
     document.getElementById("mvDuration")?.value || 5
@@ -10135,6 +10294,34 @@ async function enhanceMakoraVideoPrompt() {
     "AI prompt enhancement will be available after connecting the secure AI endpoint.";
 
   status.style.color = "var(--mv-muted)";
+}
+function removeMakoraReferenceImage() {
+
+  const input =
+    document.getElementById("mvReferenceImage");
+
+  const preview =
+    document.getElementById("mvReferenceImagePreview");
+
+  const previewBox =
+    document.getElementById("mvReferencePreview");
+
+  if (preview?.dataset.objectUrl) {
+    URL.revokeObjectURL(preview.dataset.objectUrl);
+    delete preview.dataset.objectUrl;
+  }
+
+  if (preview) {
+    preview.src = "";
+  }
+
+  if (input) {
+    input.value = "";
+  }
+
+  if (previewBox) {
+    previewBox.style.display = "none";
+  }
 }
 function showMakoraPlatformDemo() {
   
@@ -11327,7 +11514,7 @@ function stopAudio() {
   if (status) {
     status.textContent = "Audio stopped.";
   }
-  showchatinput(false)
+  showChatInput(false);
 }
 
 async function sendMessage() {

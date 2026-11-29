@@ -6090,7 +6090,7 @@ async function loadCreditWallet() {
       historyElement.textContent = "No transactions yet.";
       return;
     }
-const MAKORA_CREDIT_PRICE = 0.60;
+        const MAKORA_CREDIT_PRICE = 0.60;
 
 function showCreditPurchase() {
   document
@@ -6130,6 +6130,7 @@ function updateCreditPurchaseTotal() {
     "Total: ₹" + total.toFixed(2);
 }
     
+
 history.transactions.forEach(transaction => {
   const row = document.createElement("div");
   row.className = "wallet-transaction";

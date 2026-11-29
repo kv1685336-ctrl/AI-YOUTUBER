@@ -4599,6 +4599,51 @@ body.light-theme #settingsPage-security > .settings-section:last-of-type h3 {
   </div>
 
   <div class="wallet-info-card">
+  <h3>Need more credits?</h3>
+  <p>Choose how many Makora Credits you want.</p>
+
+  <button type="button" onclick="showCreditPurchase()">
+    + Buy More Credits
+  </button>
+</div>
+
+<div id="creditPurchasePanel" class="wallet-info-card hidden">
+  <h3>Choose Your Credits</h3>
+
+  <label for="creditPurchaseAmount">
+    Number of credits
+  </label>
+
+  <input
+    type="number"
+    id="creditPurchaseAmount"
+    min="1"
+    max="100000"
+    step="1"
+    value="100"
+    oninput="updateCreditPurchaseTotal()"
+  >
+
+  <p>Price per credit: ₹0.60</p>
+
+  <h3 id="creditPurchaseTotal">Total: ₹60.00</h3>
+
+  <p>
+    Payment features are not active yet.
+    This is a purchase preview only.
+  </p>
+
+  <button type="button" disabled>
+    Continue to Payment
+  </button>
+
+  <button type="button" class="secondary"
+    onclick="hideCreditPurchase()">
+    Cancel
+  </button>
+</div>
+
+  <div class="wallet-info-card">
     <h3>How Makora Credits work</h3>
     <p>Credits are used when you access supported AI tools across Makora.</p>
     <div class="wallet-tool-list">
@@ -6045,7 +6090,45 @@ async function loadCreditWallet() {
       historyElement.textContent = "No transactions yet.";
       return;
     }
+const MAKORA_CREDIT_PRICE = 0.60;
 
+function showCreditPurchase() {
+  document
+    .getElementById("creditPurchasePanel")
+    .classList.remove("hidden");
+
+  updateCreditPurchaseTotal();
+}
+
+function hideCreditPurchase() {
+  document
+    .getElementById("creditPurchasePanel")
+    .classList.add("hidden");
+}
+
+function updateCreditPurchaseTotal() {
+  const amount = Number(
+    document.getElementById("creditPurchaseAmount").value
+  );
+
+  const totalElement =
+    document.getElementById("creditPurchaseTotal");
+
+  if (
+    !Number.isInteger(amount) ||
+    amount < 1 ||
+    amount > 100000
+  ) {
+    totalElement.textContent =
+      "Enter between 1 and 100,000 credits.";
+    return;
+  }
+
+  const total = amount * MAKORA_CREDIT_PRICE;
+
+  totalElement.textContent =
+    "Total: ₹" + total.toFixed(2);
+}
     
 history.transactions.forEach(transaction => {
   const row = document.createElement("div");

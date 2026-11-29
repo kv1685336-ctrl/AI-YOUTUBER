@@ -3360,109 +3360,238 @@ body.light-theme #settingsPage-security > .settings-section:last-of-type h3 {
   white-space: nowrap !important;
   z-index: 10;
 }
+  
 
-/* BUY MORE CREDITS */
+
+/* =================================
+   MAKORA — PREMIUM CREDIT PURCHASE
+================================= */
 
 #creditPurchasePanel {
-  background: linear-gradient(145deg, #17171d, #101014);
-  border: 1px solid #38303a;
-  border-radius: 18px;
-  padding: 22px;
-  margin: 18px 0;
-  animation: settingsFade 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(255, 48, 65, 0.13),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #19151b, #101014 75%);
+  border: 1px solid rgba(255, 70, 87, 0.28);
+  border-radius: 20px;
+  padding: 26px;
+  margin: 22px 0;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+  animation: settingsFade 0.25s ease;
 }
 
-#creditPurchasePanel h3 {
-  color: #ffffff;
-  font-size: 19px;
-  margin: 0 0 10px;
+/* Top accent line */
+
+#creditPurchasePanel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff4657,
+    transparent
+  );
 }
+
+/* Heading */
+
+#creditPurchasePanel h3:first-child {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin: 0 0 9px;
+}
+
+/* Description */
+
+#creditPurchasePanel p {
+  color: #a5a1ad;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+/* Input label */
 
 #creditPurchasePanel label {
   display: block;
-  color: #c5c5ce;
-  font-size: 13px;
-  margin: 20px 0 9px;
+  color: #e0dce5;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  margin: 24px 0 10px;
 }
+
+/* Credit amount input */
 
 #creditPurchaseAmount {
   width: 100%;
   box-sizing: border-box;
-  background: #0d0d12;
+  background: rgba(8, 8, 12, 0.85);
   color: #ffffff;
-  border: 1px solid #45404a;
-  border-radius: 11px;
-  padding: 14px;
-  font-size: 17px;
+  border: 1px solid #39333f;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 19px;
+  font-weight: 650;
+  transition: 0.2s ease;
   outline: none;
+}
+
+#creditPurchaseAmount:hover {
+  border-color: #79505a;
 }
 
 #creditPurchaseAmount:focus {
   border-color: #ff4657;
-  box-shadow: 0 0 0 3px rgba(255, 70, 87, 0.12);
+  box-shadow: 0 0 0 4px rgba(255, 70, 87, 0.12);
 }
 
-#creditPurchasePanel p {
-  color: #a5a5af;
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 13px 0;
-}
+/* Price preview */
 
 #creditPurchaseTotal {
-  background: rgba(255, 48, 65, 0.09);
-  border: 1px solid rgba(255, 70, 87, 0.25);
-  border-radius: 12px;
-  color: #ff6472;
-  padding: 15px;
-  font-size: 21px;
-  margin: 18px 0;
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 48, 65, 0.15),
+    rgba(255, 48, 65, 0.045)
+  );
+  border: 1px solid rgba(255, 70, 87, 0.3);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 22px 0;
+  color: #ff6675;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  box-shadow: inset 0 1px rgba(255,255,255,0.035);
 }
+
+/* All purchase buttons */
 
 #creditPurchasePanel button {
   width: 100%;
-  padding: 13px;
-  border-radius: 10px;
-  margin-top: 10px;
-  font-weight: 600;
+  min-height: 48px;
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-top: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 
+/* Primary payment button */
+
+#creditPurchasePanel button:not(.secondary):not(:disabled) {
+  background: linear-gradient(110deg, #ff3045, #d91f3c);
+  color: white;
+  border: 1px solid #ff5364;
+  box-shadow: 0 7px 20px rgba(255, 48, 69, 0.18);
+}
+
+#creditPurchasePanel button:not(.secondary):not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 48, 69, 0.28);
+}
+
+/* Disabled payment button */
+
 #creditPurchasePanel button:disabled {
-  opacity: 0.45;
+  background: #29232a;
+  color: #817780;
+  border: 1px solid #40343e;
+  opacity: 0.7;
   cursor: not-allowed;
 }
 
+/* Cancel button */
+
 #creditPurchasePanel .secondary {
-  background: transparent;
-  color: #c5c5ce;
-  border: 1px solid #45404a;
+  background: rgba(255,255,255,0.025);
+  color: #c7c2cd;
+  border: 1px solid #39333f;
 }
 
-/* LIGHT THEME */
+#creditPurchasePanel .secondary:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: #77707c;
+}
+
+/* Light theme */
 
 body.light-theme #creditPurchasePanel {
-  background: #ffffff;
-  border-color: #e5e5eb;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(255, 48, 65, 0.08),
+      transparent 55%
+    ),
+    #ffffff;
+  border-color: #f0cbd0;
+  box-shadow: 0 12px 35px rgba(30, 20, 30, 0.07);
 }
 
-body.light-theme #creditPurchasePanel h3 {
-  color: #17171d;
+body.light-theme #creditPurchasePanel h3:first-child {
+  color: #19151b;
 }
 
 body.light-theme #creditPurchasePanel label {
-  color: #555560;
+  color: #39333f;
+}
+
+body.light-theme #creditPurchasePanel p {
+  color: #77717d;
 }
 
 body.light-theme #creditPurchaseAmount {
-  background: #f7f7fa;
-  color: #17171d;
-  border-color: #d7d7df;
+  background: #f8f8fa;
+  color: #19151b;
+  border-color: #dedbe2;
+}
+
+body.light-theme #creditPurchaseTotal {
+  background: #fff1f3;
+  color: #d91f3c;
+  border-color: #f2c5cc;
 }
 
 body.light-theme #creditPurchasePanel .secondary {
-  color: #33333d;
-  border-color: #d7d7df;
+  color: #39333f;
+  border-color: #dedbe2;
+  background: #f8f8fa;
 }
+
+/* Mobile spacing */
+
+@media (max-width: 480px) {
+  #creditPurchasePanel {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  #creditPurchasePanel h3:first-child {
+    font-size: 19px;
+  }
+
+  #creditPurchaseTotal {
+    font-size: 21px;
+    padding: 17px;
+  }
+}
+
 
 
 </style>

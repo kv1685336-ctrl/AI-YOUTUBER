@@ -4289,6 +4289,13 @@ body.light-theme #attact {
 }
 body.light-theme #notificationst {
   color: #000000
+}
+body.light-theme #vidhis {
+  color: #FFFFFF
+}
+body.light-theme #vidhished {
+  color: #000000
+}
 </style>
 </head>
 <body>
@@ -10175,7 +10182,7 @@ body.light-theme .mv-enhance-button {
         </aside>
 
       </div>
-      <button  
+      <button id="vidhis" 
   type="button"
   onclick="showMakoraVideoHistory()"
   style="
@@ -10294,7 +10301,7 @@ async function showMakoraVideoHistory() {
         margin-bottom:22px;
       ">
         <div>
-          <h2 style="margin:0 0 7px;">Generation History</h2>
+          <h2 id="vidhished" style="margin:0 0 7px;">Generation History</h2>
           <p style="margin:0;color:#999;font-size:13px;">
             Your previously generated videos.
           </p>

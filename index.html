@@ -10174,6 +10174,21 @@ body.light-theme .mv-enhance-button {
         </aside>
 
       </div>
+      <button
+  type="button"
+  onclick="showMakoraVideoHistory()"
+  style="
+    padding:10px 15px;
+    background:#24242c;
+    color:white;
+    border:1px solid #454550;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+  ">
+  ◷ Generation History
+</button>
     </section>
   `;
 
@@ -10252,6 +10267,321 @@ document.querySelectorAll('input[name="mvStyle"]').forEach(input => {
 
 showChatInput(false);
 }
+
+async function showMakoraVideoHistory() {
+  const chatMessages = document.getElementById("chatMessages");
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div id="mv-history" style="
+      max-width:1000px;
+      margin:25px auto;
+      padding:18px;
+      color:var(--text-color,white);
+      font-family:Arial,sans-serif;
+    ">
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:12px;
+        margin-bottom:22px;
+      ">
+        <div>
+          <h2 style="margin:0 0 7px;">Generation History</h2>
+          <p style="margin:0;color:#999;font-size:13px;">
+            Your previously generated videos.
+          </p>
+        </div>
+
+        <button id="mv-history-back" style="
+          padding:10px 14px;
+          background:#29232a;
+          color:white;
+          border:1px solid #555;
+          border-radius:9px;
+          cursor:pointer;
+        ">
+          ← Back to Generator
+        </button>
+      </div>
+
+      <div id="mv-history-filters" style="
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        margin-bottom:20px;
+      ">
+        ${["all","pending","processing","completed","failed"].map(status => `
+          <button
+            type="button"
+            data-status="${status}"
+            style="
+              padding:9px 13px;
+              border:1px solid #444;
+              border-radius:20px;
+              background:${status === "all" ? "#c52d38" : "#24242c"};
+              color:white;
+              cursor:pointer;
+              text-transform:capitalize;
+            ">
+            ${status === "all" ? "All videos" : status}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="mv-history-list">
+        <p style="color:#999;">Loading your history...</p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("mv-history-back").onclick =
+    showVideoGenerator;
+
+  let historyRecords = [];
+  let activeFilter = "all";
+
+  const list = document.getElementById("mv-history-list");
+
+  try {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session) {
+      list.textContent = "Please log in to view your video history.";
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("video_generation_history")
+      .select(`
+        id,
+        prompt,
+        input_type,
+        style,
+        aspect_ratio,
+        duration_seconds,
+        status,
+        video_url,
+        thumbnail_url,
+        error_message,
+        created_at
+      `)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    historyRecords = data || [];
+
+    renderMakoraVideoHistory();
+
+  } catch (error) {
+    list.textContent =
+      "Could not load video history: " + error.message;
+  }
+
+  function renderMakoraVideoHistory() {
+    list.innerHTML = "";
+
+    const filtered = historyRecords.filter(video =>
+      activeFilter === "all" ||
+      video.status === activeFilter
+    );
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+
+      empty.style.cssText = `
+        padding:45px 15px;
+        text-align:center;
+        background:#19191f;
+        border:1px dashed #454550;
+        border-radius:14px;
+      `;
+
+      const title = document.createElement("h3");
+      title.textContent = "No videos found";
+
+      const message = document.createElement("p");
+      message.textContent =
+        activeFilter === "all"
+          ? "Your generated videos will appear here."
+          : "There are no videos with this status.";
+
+      message.style.color = "#999";
+
+      empty.append(title, message);
+      list.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(video => {
+      const card = document.createElement("div");
+
+      card.style.cssText = `
+        display:flex;
+        gap:15px;
+        align-items:flex-start;
+        flex-wrap:wrap;
+        margin-bottom:13px;
+        padding:15px;
+        background:#19191f;
+        border:1px solid #363640;
+        border-radius:13px;
+      `;
+
+      const thumbnail = document.createElement("div");
+
+      thumbnail.style.cssText = `
+        width:130px;
+        min-height:85px;
+        background:#29232b;
+        border-radius:9px;
+        overflow:hidden;
+        display:grid;
+        place-items:center;
+        color:#aaa;
+        font-size:25px;
+      `;
+
+      if (video.thumbnail_url) {
+        const image = document.createElement("img");
+        image.src = video.thumbnail_url;
+        image.alt = "Video thumbnail";
+        image.style.cssText =
+          "width:100%;height:100%;object-fit:cover;";
+        thumbnail.appendChild(image);
+      } else {
+        thumbnail.textContent = "▶";
+      }
+
+      const details = document.createElement("div");
+      details.style.cssText =
+        "flex:1;min-width:180px;";
+
+      const title = document.createElement("h3");
+      title.textContent =
+        video.prompt || "Reference-image video";
+
+      title.style.cssText =
+        "margin:0 0 9px;font-size:14px;";
+
+      const status = document.createElement("span");
+      status.textContent = video.status;
+      status.style.cssText = `
+        display:inline-block;
+        padding:5px 9px;
+        margin-bottom:9px;
+        background:#33252a;
+        color:#ff9298;
+        border-radius:20px;
+        font-size:10px;
+        text-transform:capitalize;
+      `;
+
+      const metadata = document.createElement("p");
+      metadata.style.cssText =
+        "margin:0;color:#aaa;font-size:11px;line-height:1.8;";
+
+      const date = new Date(video.created_at);
+
+      metadata.textContent =
+        `${video.style || "Reference image"} · ` +
+        `${video.aspect_ratio} · ` +
+        `${video.duration_seconds}s · ` +
+        date.toLocaleString();
+
+      details.append(title, status, metadata);
+
+      if (video.error_message) {
+        const errorText = document.createElement("p");
+        errorText.textContent = video.error_message;
+        errorText.style.color = "#ff7777";
+        errorText.style.fontSize = "11px";
+        details.appendChild(errorText);
+      }
+
+      if (video.status === "completed" && video.video_url) {
+        const openLink = document.createElement("a");
+        openLink.href = video.video_url;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = "Open video";
+        openLink.style.cssText = `
+          display:inline-block;
+          margin-top:10px;
+          color:#ff7379;
+          font-size:12px;
+        `;
+        details.appendChild(openLink);
+      }
+
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "Delete";
+      deleteButton.style.cssText = `
+        padding:8px 12px;
+        background:transparent;
+        color:#ff7777;
+        border:1px solid #664044;
+        border-radius:8px;
+        cursor:pointer;
+      `;
+
+      deleteButton.onclick = async () => {
+        if (!confirm("Delete this history record?")) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "Deleting...";
+
+        const { error } = await supabaseClient
+          .from("video_generation_history")
+          .delete()
+          .eq("id", video.id);
+
+        if (error) {
+          alert("Could not delete: " + error.message);
+          deleteButton.disabled = false;
+          deleteButton.textContent = "Delete";
+          return;
+        }
+
+        historyRecords = historyRecords.filter(
+          item => item.id !== video.id
+        );
+
+        renderMakoraVideoHistory();
+      };
+
+      card.append(thumbnail, details, deleteButton);
+      list.appendChild(card);
+    });
+  }
+
+  document
+    .getElementById("mv-history-filters")
+    .addEventListener("click", event => {
+      const button = event.target.closest("[data-status]");
+      if (!button) return;
+
+      activeFilter = button.dataset.status;
+
+      document
+        .querySelectorAll("#mv-history-filters button")
+        .forEach(item => {
+          item.style.background =
+            item === button ? "#c52d38" : "#24242c";
+        });
+
+      renderMakoraVideoHistory();
+    });
+}
+
 function updateMakoraVideoCredits() {
   const duration = Number(
     document.getElementById("mvDuration")?.value || 5

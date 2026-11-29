@@ -9697,28 +9697,42 @@ function showVideoGenerator() {
       }
 
       .mv-style-grid {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:9px;
-      }
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
 
-      .mv-style-option {
-        display:flex;
-        align-items:center;
-        gap:8px;
-        min-height:42px;
-        padding:9px 10px;
-        color:var(--mv-text);
-        background:var(--mv-card2);
-        border:1px solid var(--mv-border);
-        border-radius:10px;
-        font-size:11px;
-        cursor:pointer;
-      }
+.mv-style-option {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px;
+  min-width:0;
+  min-height:36px;
+  padding:7px 6px;
+  color:var(--mv-text);
+  background:var(--mv-card2);
+  border:1px solid var(--mv-border);
+  border-radius:8px;
+  font-size:10px;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+}
 
-      .mv-style-option input {
-        accent-color:var(--mv-red);
-      }
+.mv-style-option input {
+  flex:0 0 auto;
+  width:12px;
+  height:12px;
+  margin:0;
+  accent-color:var(--mv-red);
+}
+
+@media(max-width:380px) {
+  .mv-style-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 
       .mv-preview {
         min-height:215px;

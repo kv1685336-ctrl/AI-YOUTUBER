@@ -3361,7 +3361,108 @@ body.light-theme #settingsPage-security > .settings-section:last-of-type h3 {
   z-index: 10;
 }
 
+/* BUY MORE CREDITS */
 
+#creditPurchasePanel {
+  background: linear-gradient(145deg, #17171d, #101014);
+  border: 1px solid #38303a;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  animation: settingsFade 0.2s ease;
+}
+
+#creditPurchasePanel h3 {
+  color: #ffffff;
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+#creditPurchasePanel label {
+  display: block;
+  color: #c5c5ce;
+  font-size: 13px;
+  margin: 20px 0 9px;
+}
+
+#creditPurchaseAmount {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0d0d12;
+  color: #ffffff;
+  border: 1px solid #45404a;
+  border-radius: 11px;
+  padding: 14px;
+  font-size: 17px;
+  outline: none;
+}
+
+#creditPurchaseAmount:focus {
+  border-color: #ff4657;
+  box-shadow: 0 0 0 3px rgba(255, 70, 87, 0.12);
+}
+
+#creditPurchasePanel p {
+  color: #a5a5af;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 13px 0;
+}
+
+#creditPurchaseTotal {
+  background: rgba(255, 48, 65, 0.09);
+  border: 1px solid rgba(255, 70, 87, 0.25);
+  border-radius: 12px;
+  color: #ff6472;
+  padding: 15px;
+  font-size: 21px;
+  margin: 18px 0;
+}
+
+#creditPurchasePanel button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+#creditPurchasePanel button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#creditPurchasePanel .secondary {
+  background: transparent;
+  color: #c5c5ce;
+  border: 1px solid #45404a;
+}
+
+/* LIGHT THEME */
+
+body.light-theme #creditPurchasePanel {
+  background: #ffffff;
+  border-color: #e5e5eb;
+}
+
+body.light-theme #creditPurchasePanel h3 {
+  color: #17171d;
+}
+
+body.light-theme #creditPurchasePanel label {
+  color: #555560;
+}
+
+body.light-theme #creditPurchaseAmount {
+  background: #f7f7fa;
+  color: #17171d;
+  border-color: #d7d7df;
+}
+
+body.light-theme #creditPurchasePanel .secondary {
+  color: #33333d;
+  border-color: #d7d7df;
+}
 
 
 </style>

@@ -3881,388 +3881,212 @@ body.light-theme #creditTransactions > div:hover {
   }
 }
 
-/* =================================
-   MAKORA PREMIUM PRIVACY CENTER
-================================= */
-
-.privacy-page {
-  max-width: 850px;
-  width: 100%;
-  padding-bottom: 35px;
+/* MAKORA PRIVACY & DATA */
+.privacy-page-intro {
+  max-width: 820px;
+  line-height: 1.65;
+  color: var(--text-secondary, #aaa);
 }
 
-.privacy-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 27px;
-  margin: 24px 0;
-  border-radius: 20px;
-  border: 1px solid rgba(255,70,87,.28);
-  background:
-    radial-gradient(circle at 95% 5%,
-      rgba(255,48,65,.22), transparent 45%),
-    linear-gradient(135deg,#211117,#111116);
+.privacy-notice {
+  border: 1px solid rgba(255,70,70,.38);
+  background: rgba(190,35,35,.09);
+  border-radius: 12px;
+  padding: 15px 16px;
+  margin: 16px 0;
+  line-height: 1.6;
 }
 
-.privacy-hero-icon {
-  width: 54px;
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  background: rgba(255,48,65,.13);
-  border: 1px solid rgba(255,70,87,.3);
-  font-size: 27px;
-  margin-bottom: 20px;
+.privacy-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-primary, #fff);
 }
 
-.privacy-eyebrow {
-  color: #ff6877;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.privacy-card {
+  background: var(--card-bg, #151515);
+  border: 1px solid var(--border-color, #333);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  color: var(--text-primary, #f5f5f5);
 }
 
-.privacy-hero h1 {
-  color: #fff;
-  font-size: clamp(27px,5vw,36px);
-  margin: 10px 0;
-}
-
-.privacy-hero > p {
-  color: #b6adb4;
-  font-size: 14px;
-  line-height: 1.7;
-  max-width: 480px;
-}
-
-.privacy-prototype-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 20px;
-  padding: 9px 12px;
-  border-radius: 30px;
-  background: rgba(255,255,255,.06);
-  color: #e7c2c7;
-  font-size: 11px;
-}
-
-.privacy-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff5969;
-  box-shadow: 0 0 10px #ff5969;
-}
-
-/* MAIN CARDS */
-
-.privacy-v2-card {
-  position: relative;
-  overflow: hidden;
-  padding: 23px;
-  margin: 18px 0;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 100% 0%,
-      rgba(255,48,65,.09), transparent 45%),
-    linear-gradient(145deg,#19191f,#111116);
-  border: 1px solid #303039;
-  box-shadow: 0 12px 35px rgba(0,0,0,.16);
-}
-
-.privacy-v2-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 20px;
-}
-
-.privacy-v2-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 13px;
-  background: rgba(255,48,65,.12);
-  border: 1px solid rgba(255,70,87,.22);
-  font-size: 21px;
-}
-
-.privacy-v2-heading h3 {
-  color: #fff;
-  font-size: 16px;
-  margin: 0 0 5px;
-}
-
-.privacy-v2-heading p {
-  color: #9999a5;
-  font-size: 12px;
-  margin: 0;
-  line-height: 1.5;
-}
-
-/* DATA ITEMS */
-
-.privacy-data-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 16px 0;
-  border-top: 1px solid #303039;
-}
-
-.privacy-data-icon {
-  width: 37px;
-  height: 37px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  background: rgba(255,255,255,.045);
+.privacy-card h3 {
+  margin: 0 0 12px;
   font-size: 17px;
 }
 
-.privacy-data-item > div {
-  flex: 1;
-  min-width: 0;
+.privacy-card h4 {
+  margin: 16px 0 6px;
+  font-size: 14px;
 }
 
-.privacy-data-item strong,
-.privacy-control-content strong,
-.privacy-security-item strong {
-  display: block;
-  color: #f4f4f6;
-  font-size: 13px;
-  margin-bottom: 5px;
+.privacy-card p,
+.privacy-card li {
+  color: var(--text-secondary, #aaa);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-.privacy-data-item p,
-.privacy-control-content p,
-.privacy-security-item p {
-  color: #9999a5;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0;
+.privacy-card ul {
+  padding-left: 20px;
+  margin: 8px 0;
 }
 
-.privacy-data-arrow {
-  color: #777782;
-  font-size: 23px;
+.privacy-card li {
+  margin: 5px 0;
 }
 
-/* DATA CONTROLS */
-
-.privacy-control-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 17px 0;
-  border-top: 1px solid #303039;
+.privacy-card a {
+  color: #ff6868;
+  text-decoration: underline;
 }
 
-.privacy-control-icon {
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  background: rgba(255,48,65,.1);
-  color: #ff6575;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.privacy-control-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.privacy-coming-soon {
-  flex-shrink: 0;
-  color: #ff9ba5;
-  background: rgba(255,48,65,.1);
-  border: 1px solid rgba(255,70,87,.2);
-  padding: 7px 9px;
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.privacy-info-notice {
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 12px;
-  background: rgba(255,176,60,.07);
-  border: 1px solid rgba(255,176,60,.2);
-}
-
-.privacy-info-notice strong {
-  display: block;
-  color: #ffc16b;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-
-.privacy-info-notice p {
-  color: #b9a993;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-/* SECURITY */
-
-.privacy-security-item {
-  display: flex;
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  padding: 15px 0;
-  border-top: 1px solid #303039;
 }
 
-.privacy-security-item > span {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: #55d6a3;
-  background: rgba(37,185,130,.12);
-  font-size: 12px;
-  font-weight: 800;
+.privacy-data-item {
+  border: 1px solid var(--border-color, #333);
+  border-radius: 10px;
+  padding: 13px;
+  min-width: 0;
 }
 
-.privacy-security-item > div {
-  flex: 1;
+.privacy-data-item strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
 }
 
-/* POLICY */
-
-.privacy-policy-description {
-  color: #a5a5b0;
+.privacy-data-item p {
+  margin: 0;
   font-size: 13px;
-  line-height: 1.7;
 }
 
-.privacy-policy-button {
+.privacy-pill {
+  display: inline-block;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  color: var(--text-secondary, #aaa);
+  margin: 3px 5px 3px 0;
+}
+
+.privacy-action-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin-top: 18px;
-  padding: 14px 16px;
-  border-radius: 11px;
-  background: linear-gradient(110deg,#ff354d,#d91e35);
-  border: 1px solid #ff5969;
-  color: #fff;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-color, #333);
+}
+
+.privacy-action-row:first-of-type {
+  border-top: 0;
+}
+
+.privacy-action-copy {
+  min-width: 0;
+}
+
+.privacy-action-copy strong {
+  display: block;
+  font-size: 14px;
+}
+
+.privacy-action-copy p {
+  margin: 5px 0 0;
+}
+
+.privacy-status {
   font-size: 13px;
-  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-secondary, #aaa);
+  margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
-/* LIGHT THEME */
-
-body.light-theme .privacy-hero {
-  background:
-    radial-gradient(circle at 95% 5%,
-      rgba(255,48,65,.10), transparent 45%),
-    #fff;
-  border-color: #f0cbd0;
+.privacy-small {
+  font-size: 12px !important;
 }
 
-body.light-theme .privacy-hero h1 {
-  color: #19151b;
+.privacy-card .privacy-primary-action {
+  background: #c92b2b;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-body.light-theme .privacy-hero > p {
-  color: #716a74;
+.privacy-card .privacy-secondary-action {
+  background: transparent;
+  color: var(--text-primary, #fff);
+  border: 1px solid var(--border-color, #555);
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
 }
 
-body.light-theme .privacy-prototype-status {
-  background: #fff0f2;
-  color: #a52c40;
+.privacy-card button:disabled {
+  opacity: .55;
+  cursor: wait;
 }
 
-body.light-theme .privacy-v2-card {
-  background:
-    radial-gradient(circle at 100% 0%,
-      rgba(255,48,65,.045), transparent 45%),
-    #fff;
-  border-color: #e7e1e5;
-  box-shadow: 0 10px 28px rgba(30,20,30,.05);
+body.light-theme .privacy-card {
+  background: #fff;
+  border-color: #e3e3e3;
+  color: #181818;
 }
 
-body.light-theme .privacy-v2-heading h3,
-body.light-theme .privacy-data-item strong,
-body.light-theme .privacy-control-content strong,
-body.light-theme .privacy-security-item strong {
-  color: #19151b;
+body.light-theme .privacy-card p,
+body.light-theme .privacy-card li,
+body.light-theme .privacy-page-intro,
+body.light-theme .privacy-status {
+  color: #555;
 }
 
-body.light-theme .privacy-v2-heading p,
-body.light-theme .privacy-data-item p,
-body.light-theme .privacy-control-content p,
-body.light-theme .privacy-security-item p,
-body.light-theme .privacy-policy-description {
-  color: #77717d;
+body.light-theme .privacy-notice {
+  background: #fff5f5;
 }
 
-body.light-theme .privacy-data-item,
-body.light-theme .privacy-control-item,
-body.light-theme .privacy-security-item {
-  border-color: #eee5e8;
+body.light-theme .privacy-notice strong {
+  color: #222;
 }
 
-body.light-theme .privacy-data-icon {
-  background: #f6f3f5;
+body.light-theme .privacy-data-item {
+  border-color: #e5e5e5;
 }
 
-body.light-theme .privacy-info-notice {
-  background: #fff9ef;
-  border-color: #f1dfc2;
+body.light-theme .privacy-action-row {
+  border-color: #e5e5e5;
 }
 
-body.light-theme .privacy-info-notice p {
-  color: #75634a;
+body.light-theme .privacy-card .privacy-secondary-action {
+  color: #222;
+  border-color: #ccc;
 }
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .privacy-hero {
-    padding: 21px;
-    border-radius: 16px;
+@media(max-width:600px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
   }
 
-  .privacy-v2-card {
-    padding: 18px;
-    border-radius: 16px;
+  .privacy-action-row {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .privacy-control-item {
-    flex-wrap: wrap;
-  }
-
-  .privacy-control-content {
-    flex-basis: calc(100% - 60px);
-  }
-
-  .privacy-coming-soon {
-    margin-left: 52px;
-  }
-
-  .privacy-data-item {
-    gap: 10px;
+  .privacy-card {
+    padding: 15px;
   }
 }
-
 </style>
 </head>
 <body>
@@ -6091,176 +5915,348 @@ body.light-theme .privacy-info-notice p {
 
 </div>
 
-
-  
-
 <!-- PRIVACY & DATA -->
-<div id="settingsPage-privacy" class="hidden privacy-page">
+<div id="settingsPage-privacy" class="hidden">
 
   <button class="secondary" onclick="showSettingsHome()">
     ← Back to Settings
   </button>
 
-  <div class="privacy-hero">
-    <div class="privacy-hero-icon">🛡️</div>
-    <span class="privacy-eyebrow">MAKORA · PRIVACY CENTER</span>
-    <h1>Privacy & Data</h1>
+  <h1>Privacy &amp; Data</h1>
+
+  <p class="privacy-page-intro">
+    Understand what information Makora handles, how it is used,
+    which service providers process it, and the privacy controls
+    currently available in your account.
+  </p>
+
+  <div class="privacy-notice">
+    <strong>Important AI privacy notice</strong>
+    Makora currently uses the Google Gemini API Free Tier for
+    some AI features. Google states that content submitted through
+    the Free Tier may be used to improve its products.
+
+    Do not submit passwords, payment details, confidential business
+    information, or sensitive personal information to those AI features.
+
+    <p class="privacy-small">
+      <a href="https://ai.google.dev/gemini-api/docs/pricing"
+         target="_blank" rel="noopener noreferrer">
+        Google Gemini API data-use information
+      </a>
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>At a glance</h3>
+
     <p>
-      Understand your information and manage your privacy
-      as Makora continues to develop.
-    </p>
-    <div class="privacy-prototype-status">
-      <span class="privacy-status-dot"></span>
-      Prototype privacy controls
-    </div>
-  </div>
-
-  <!-- INFORMATION OVERVIEW -->
-  <div class="privacy-v2-card">
-    <div class="privacy-v2-heading">
-      <span class="privacy-v2-icon">📁</span>
-      <div>
-        <h3>Your Information</h3>
-        <p>Types of information associated with Makora</p>
-      </div>
-    </div>
-
-    <div class="privacy-data-item">
-      <span class="privacy-data-icon">👤</span>
-      <div>
-        <strong>Account Information</strong>
-        <p>Email address and authentication information used for account access.</p>
-      </div>
-      <span class="privacy-data-arrow">›</span>
-    </div>
-
-    <div class="privacy-data-item">
-      <span class="privacy-data-icon">💬</span>
-      <div>
-        <strong>Chat History</strong>
-        <p>Conversations and AI interaction history, where stored.</p>
-      </div>
-      <span class="privacy-data-arrow">›</span>
-    </div>
-
-    <div class="privacy-data-item">
-      <span class="privacy-data-icon">⚙️</span>
-      <div>
-        <strong>Content & Preferences</strong>
-        <p>Saved settings, language preferences and content preferences.</p>
-      </div>
-      <span class="privacy-data-arrow">›</span>
-    </div>
-
-    <div class="privacy-data-item">
-      <span class="privacy-data-icon">🔗</span>
-      <div>
-        <strong>Connected Accounts</strong>
-        <p>Information required for authorized social media connections, when available.</p>
-      </div>
-      <span class="privacy-data-arrow">›</span>
-    </div>
-  </div>
-
-  <!-- DATA MANAGEMENT -->
-  <div class="privacy-v2-card">
-    <div class="privacy-v2-heading">
-      <span class="privacy-v2-icon">🗂️</span>
-      <div>
-        <h3>Manage Your Data</h3>
-        <p>Data-management features and their availability</p>
-      </div>
-    </div>
-
-    <div class="privacy-control-item">
-      <div class="privacy-control-icon">↓</div>
-      <div class="privacy-control-content">
-        <strong>Download My Data</strong>
-        <p>Get a copy of your account information and available data.</p>
-      </div>
-      <span class="privacy-coming-soon">Coming soon</span>
-    </div>
-
-    <div class="privacy-control-item">
-      <div class="privacy-control-icon">💬</div>
-      <div class="privacy-control-content">
-        <strong>Chat History Management</strong>
-        <p>Review and manage your saved conversations.</p>
-      </div>
-      <span class="privacy-coming-soon">Coming soon</span>
-    </div>
-
-   
-
-    <div class="privacy-info-notice">
-      <strong>Important</strong>
-      <p>
-        These data-management actions are not yet available in this
-        prototype. Do not assume that deleting the app or signing out
-        deletes information stored on the server.
-      </p>
-    </div>
-  </div>
-
-  <!-- SECURITY -->
-  <div class="privacy-v2-card">
-    <div class="privacy-v2-heading">
-      <span class="privacy-v2-icon">🔐</span>
-      <div>
-        <h3>Account Security</h3>
-        <p>Security principles for protecting your account</p>
-      </div>
-    </div>
-
-    <div class="privacy-security-item">
-      <span>✓</span>
-      <div>
-        <strong>Authentication</strong>
-        <p>Makora uses Supabase authentication for account access.</p>
-      </div>
-    </div>
-
-    <div class="privacy-security-item">
-      <span>✓</span>
-      <div>
-        <strong>Protected Credentials</strong>
-        <p>Private API keys and social account tokens should be handled securely on the server.</p>
-      </div>
-    </div>
-
-    <div class="privacy-security-item">
-      <span>✓</span>
-      <div>
-        <strong>Data Access Protection</strong>
-        <p>Database access should enforce authentication and user-specific permissions.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- PRIVACY POLICY -->
-  <div class="privacy-v2-card privacy-policy-card">
-    <div class="privacy-v2-heading">
-      <span class="privacy-v2-icon">📜</span>
-      <div>
-        <h3>Privacy Policy</h3>
-        <p>Understand how information is handled</p>
-      </div>
-    </div>
-
-    <p class="privacy-policy-description">
-      Review Makora's current prototype privacy information.
-      A complete, reviewed Privacy Policy must be published
-      before public launch.
+      Makora processes information to sign you in, provide AI features,
+      save conversations, maintain account and credit records, and
+      protect the service.
     </p>
 
-    <button class="privacy-policy-button" onclick="openLegal()">
-      Read Privacy Information
-      <span>→</span>
-    </button>
+    <span class="privacy-pill">Account information</span>
+    <span class="privacy-pill">Chat history</span>
+    <span class="privacy-pill">Activity records</span>
+    <span class="privacy-pill">Credit transactions</span>
+    <span class="privacy-pill">Browser preferences</span>
   </div>
 
-</div>
-<!-- END PRIVACY & DATA -->
+  <div class="privacy-card">
+    <h3>1. Information Makora handles</h3>
+
+    <div class="privacy-grid">
+
+      <div class="privacy-data-item">
+        <strong>Account information</strong>
+        <p>
+          Your account identifier, email address, authentication
+          and session information, and account metadata needed
+          to sign in. Authentication is provided through Supabase.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Chat and prompts</strong>
+        <p>
+          Messages you send, AI replies, chat titles, and timestamps.
+          The current app saves conversations in its Supabase
+          chat_history table.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Activity records</strong>
+        <p>
+          Logged app actions may include action, category, platform,
+          status, description, error message, and timestamp.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Credits and transactions</strong>
+        <p>
+          Your wallet balance and credit transaction history are
+          requested from Makora's authenticated backend.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Preferences</strong>
+        <p>
+          Interface preferences, such as theme and language,
+          may be stored in your browser.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Submitted content</strong>
+        <p>
+          Text, images, audio, or other files you provide to an
+          enabled feature may be processed to complete your request.
+        </p>
+      </div>
+
+    </div>
+
+    <h4>Social media accounts</h4>
+    <p>
+      Social-platform connections and publishing integrations should
+      only be described as active when they are actually enabled.
+      If these features are introduced, this notice must be updated
+      to explain the information and permissions involved.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>2. How information is used</h3>
+
+    <ul>
+      <li>To create and authenticate your account.</li>
+      <li>To process prompts and return AI-generated responses.</li>
+      <li>To save, display, rename, and delete chat history.</li>
+      <li>To show wallet balances and credit transactions.</li>
+      <li>To record app activity and diagnose errors.</li>
+      <li>To help protect and maintain the service.</li>
+      <li>To remember preferences stored in your browser.</li>
+    </ul>
+  </div>
+
+  <div class="privacy-card">
+    <h3>3. AI providers and third-party services</h3>
+
+    <h4>Google Gemini API — Free Tier</h4>
+    <p>
+      When a Makora feature routes a request to Gemini, the prompt
+      and included content are sent to Google to generate a response.
+      Google's published Gemini API information says Free Tier
+      content may be used to improve Google products.
+    </p>
+
+    <p>
+      <a href="https://ai.google.dev/gemini-api/docs/pricing"
+         target="_blank" rel="noopener noreferrer">
+        Gemini API tier and data-use information
+      </a>
+      ·
+      <a href="https://ai.google.dev/gemini-api/terms"
+         target="_blank" rel="noopener noreferrer">
+        Gemini API terms
+      </a>
+    </p>
+
+    <h4>Cloudflare Workers AI</h4>
+    <p>
+      When a Makora feature routes a request to Workers AI,
+      Cloudflare processes the input and generated output.
+      Cloudflare says it does not use Workers AI Customer Content
+      to train AI models. Standard stateless inference requests
+      have zero data retention after processing, subject to
+      stated exceptions.
+    </p>
+
+    <p>
+      This provider-level policy does not remove information
+      that Makora separately saves in its own database or logs.
+    </p>
+
+    <p>
+      <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+         target="_blank" rel="noopener noreferrer">
+        Cloudflare Workers AI data usage
+      </a>
+    </p>
+
+    <h4>Supabase</h4>
+    <p>
+      Supabase provides authentication and database services
+      used by the current app, including chat history and
+      activity records.
+    </p>
+
+    <p>
+      <a href="https://supabase.com/privacy"
+         target="_blank" rel="noopener noreferrer">
+        Supabase Privacy Policy
+      </a>
+    </p>
+
+    <h4>Provider routing</h4>
+    <p>
+      Different Makora features may use different providers.
+      This does not mean every request is sent to every provider.
+      The provider used depends on the live backend configuration.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>4. Storage and retention</h3>
+
+    <p>
+      Makora currently stores chat history and activity records
+      in its Supabase project. Wallet and transaction information
+      is handled by Makora's backend. Interface preferences may
+      remain in your browser storage.
+    </p>
+
+    <p>
+      Makora has not yet established a verified retention period
+      for every data category. Information may remain while your
+      account or the relevant feature is active and may persist
+      for a period in backups or operational records.
+    </p>
+
+    <p>
+      Third-party providers may process information under their
+      own retention, security, and legal requirements.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>5. Your privacy controls</h3>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Download available account data</strong>
+        <p>
+          Download a JSON copy of the account, chat, activity,
+          wallet, transaction, and browser preference data
+          this version of Makora can retrieve.
+        </p>
+      </div>
+
+      <button id="privacyExportButton"
+              class="privacy-primary-action"
+              onclick="downloadMakoraPrivacyData()">
+        Download data
+      </button>
+    </div>
+
+    <p id="privacyExportStatus"
+       class="privacy-status"
+       role="status"
+       aria-live="polite"></p>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Manage chat history</strong>
+        <p>
+          Open Chat History to review, rename, or delete
+          individual saved conversations.
+        </p>
+      </div>
+
+      <button class="privacy-secondary-action"
+              onclick="openPrivacyChatHistory()">
+        Open Chat History
+      </button>
+    </div>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Account deletion</strong>
+        <p>
+          Account deletion controls are located in Security.
+          Review the confirmation and status messages there.
+        </p>
+      </div>
+
+      <button class="privacy-secondary-action"
+              onclick="openPrivacySecurity()">
+        Open Security
+      </button>
+    </div>
+
+    <p class="privacy-small">
+      The export includes only records the current app can retrieve.
+      It may not include provider-side data, backups, or records
+      unavailable through the current backend.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>6. Security</h3>
+
+    <p>
+      Makora uses authenticated account sessions and sends
+      the signed-in session token to its backend when requesting
+      wallet information. Database access should be restricted
+      to the correct account through verified authorization
+      and database policies.
+    </p>
+
+    <p>
+      No website, database, or internet transmission can be
+      guaranteed completely secure. Keep your password private,
+      sign out on shared devices, and avoid entering confidential
+      information into AI prompts.
+    </p>
+
+    <p>
+      Provider secrets must remain on the server and must never
+      be placed in public frontend code.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>7. Your choices and requests</h3>
+
+    <ul>
+      <li>You can delete individual saved conversations.</li>
+      <li>You can download available account data.</li>
+      <li>You can use account controls in Security.</li>
+      <li>You can change browser preferences through Settings.</li>
+    </ul>
+
+    <p>
+      For a privacy question, access request, correction request,
+      or deletion request that the available controls do not
+      complete, contact Makora using the privacy contact below.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>8. Contact and policy updates</h3>
+
+    <p>
+      <strong>Privacy contact:</strong>
+      REPLACE_WITH_YOUR_PRIVACY_EMAIL
+    </p>
+
+    <p>
+      Update this notice whenever data collection, providers,
+      storage, integrations, or retention practices change.
+      Replace the contact placeholder with a monitored email
+      address before public launch.
+    </p>
+
+    <p class="privacy-small">
+      Last updated: 29 November 2026
+    </p>
+  </div>
+
+</div> 
 
 
   <!-- SECURITY -->
@@ -7131,7 +7127,292 @@ function updateCreditPurchaseTotal() {
     "Total: ₹" + total.toFixed(2);
 }
     
+// =====================================
+// MAKORA PRIVACY DATA EXPORT
+// =====================================
 
+async function downloadMakoraPrivacyData() {
+  const button = document.getElementById("privacyExportButton");
+  const status = document.getElementById("privacyExportStatus");
+
+  if (!button || !status) return;
+
+  button.disabled = true;
+  button.textContent = "Preparing...";
+  status.textContent =
+    "Collecting the account records available to Makora...";
+
+  const exportData = {
+    product: "Makora",
+    exported_at: new Date().toISOString(),
+
+    scope_note:
+      "This export includes only records the current app can retrieve. It does not include provider-side data, backups, or records unavailable through the current backend.",
+
+    account: null,
+    chats: [],
+    activity_logs: [],
+    wallet: null,
+    credit_transactions: [],
+    browser_preferences: {},
+    export_warnings: []
+  };
+
+  try {
+    const {
+      data: userData,
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+    if (userError || !userData?.user) {
+      throw new Error(
+        "Please sign in again before downloading your data."
+      );
+    }
+
+    const user = userData.user;
+
+    exportData.account = {
+      id: user.id,
+      email: user.email || null,
+      created_at: user.created_at || null,
+      last_sign_in_at: user.last_sign_in_at || null,
+      user_metadata: user.user_metadata || {}
+    };
+
+    // GET CHAT AND ACTIVITY RECORDS
+
+    const [chatResult, activityResult] =
+      await Promise.allSettled([
+
+        supabaseClient
+          .from("chat_history")
+          .select("id,title,messages,updated_at")
+          .eq("user_id", user.id)
+          .order("updated_at", {
+            ascending: false
+          }),
+
+        supabaseClient
+          .from("activity_logs")
+          .select(
+            "id,action,category,platform,status,description,error_message,created_at"
+          )
+          .eq("user_id", user.id)
+          .order("created_at", {
+            ascending: false
+          })
+          .limit(5000)
+
+      ]);
+
+    if (
+      chatResult.status === "fulfilled" &&
+      !chatResult.value.error
+    ) {
+      exportData.chats =
+        chatResult.value.data || [];
+    } else {
+      exportData.export_warnings.push(
+        "Chat history could not be fully exported."
+      );
+    }
+
+    if (
+      activityResult.status === "fulfilled" &&
+      !activityResult.value.error
+    ) {
+      exportData.activity_logs =
+        activityResult.value.data || [];
+    } else {
+      exportData.export_warnings.push(
+        "Activity records could not be fully exported."
+      );
+    }
+
+    // GET BROWSER PREFERENCES
+
+    const settingsKey =
+      "aiYoutuberSettings_" + user.id;
+
+    try {
+      exportData.browser_preferences.account_settings =
+        JSON.parse(
+          localStorage.getItem(settingsKey) || "null"
+        );
+    } catch (error) {
+      exportData.browser_preferences.account_settings =
+        "Could not read saved settings.";
+    }
+
+    exportData.browser_preferences.interface_language =
+      localStorage.getItem("activeInterfaceLanguage");
+
+    // GET WALLET AND TRANSACTIONS
+
+    try {
+      const sessionResult =
+        await supabaseClient.auth.getSession();
+
+      const session =
+        sessionResult?.data?.session;
+
+      if (session) {
+        const headers = {
+          "Authorization":
+            `Bearer ${session.access_token}`
+        };
+
+        const [
+          walletResponse,
+          transactionsResponse
+        ] = await Promise.all([
+
+          fetch(`${MAKORA_WORKER_URL}/wallet`, {
+            headers,
+            cache: "no-store"
+          }),
+
+          fetch(`${MAKORA_WORKER_URL}/transactions`, {
+            headers,
+            cache: "no-store"
+          })
+
+        ]);
+
+        if (walletResponse.ok) {
+          exportData.wallet =
+            await walletResponse.json();
+        } else {
+          exportData.export_warnings.push(
+            "Wallet information could not be retrieved."
+          );
+        }
+
+        if (transactionsResponse.ok) {
+          const transactionData =
+            await transactionsResponse.json();
+
+          exportData.credit_transactions =
+            transactionData.transactions || [];
+        } else {
+          exportData.export_warnings.push(
+            "Credit transaction history could not be retrieved."
+          );
+        }
+
+      } else {
+        exportData.export_warnings.push(
+          "Wallet data was not included because the session expired."
+        );
+      }
+
+    } catch (error) {
+      exportData.export_warnings.push(
+        "Wallet export failed: " + error.message
+      );
+    }
+
+    // CREATE JSON DOWNLOAD
+
+    const blob = new Blob(
+      [JSON.stringify(exportData, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+      "makora-my-data-" +
+      new Date().toISOString().slice(0, 10) +
+      ".json";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    status.textContent =
+      exportData.export_warnings.length
+        ? "Your available data was downloaded, but some records may be missing. Check export_warnings in the file."
+        : "Your available account data has been downloaded.";
+
+  } catch (error) {
+
+    status.textContent =
+      "Could not create your data export: " +
+      error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Download data";
+
+  }
+}
+
+
+// =====================================
+// OPEN CHAT HISTORY FROM PRIVACY PAGE
+// =====================================
+
+function openPrivacyChatHistory() {
+
+  const historyButton =
+    [...document.querySelectorAll(".menu-item")].find(item =>
+      item.textContent
+        .trim()
+        .toLowerCase()
+        .includes("chat history")
+    );
+
+  if (historyButton) {
+
+    selectTool("Chat History", historyButton);
+
+  } else {
+
+    alert(
+      "Open Chat History from the Makora side menu."
+    );
+
+  }
+}
+
+
+// =====================================
+// OPEN SECURITY FROM PRIVACY PAGE
+// =====================================
+
+function openPrivacySecurity() {
+
+  const settingsButton =
+    [...document.querySelectorAll(".menu-item")].find(item =>
+      item.textContent
+        .trim()
+        .toLowerCase()
+        .includes("settings")
+    );
+
+  if (settingsButton) {
+
+    selectTool("Settings", settingsButton).then(() => {
+      openSettingsSection("security");
+    });
+
+  } else {
+
+    alert("Open Settings, then choose Security.");
+
+  }
+}
 const interfaceTranslations = {
   English: {
     // Navigation

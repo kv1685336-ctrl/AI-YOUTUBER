@@ -6090,46 +6090,7 @@ async function loadCreditWallet() {
       historyElement.textContent = "No transactions yet.";
       return;
     }
-        const MAKORA_CREDIT_PRICE = 0.60;
-
-function showCreditPurchase() {
-  document
-    .getElementById("creditPurchasePanel")
-    .classList.remove("hidden");
-
-  updateCreditPurchaseTotal();
-}
-
-function hideCreditPurchase() {
-  document
-    .getElementById("creditPurchasePanel")
-    .classList.add("hidden");
-}
-
-function updateCreditPurchaseTotal() {
-  const amount = Number(
-    document.getElementById("creditPurchaseAmount").value
-  );
-
-  const totalElement =
-    document.getElementById("creditPurchaseTotal");
-
-  if (
-    !Number.isInteger(amount) ||
-    amount < 1 ||
-    amount > 100000
-  ) {
-    totalElement.textContent =
-      "Enter between 1 and 100,000 credits.";
-    return;
-  }
-
-  const total = amount * MAKORA_CREDIT_PRICE;
-
-  totalElement.textContent =
-    "Total: ₹" + total.toFixed(2);
-}
-    
+        
 
 history.transactions.forEach(transaction => {
   const row = document.createElement("div");
@@ -6175,8 +6136,48 @@ history.transactions.forEach(transaction => {
   }
     
 }
+  
 
+const MAKORA_CREDIT_PRICE = 0.60;
 
+function showCreditPurchase() {
+  document
+    .getElementById("creditPurchasePanel")
+    .classList.remove("hidden");
+
+  updateCreditPurchaseTotal();
+}
+
+function hideCreditPurchase() {
+  document
+    .getElementById("creditPurchasePanel")
+    .classList.add("hidden");
+}
+
+function updateCreditPurchaseTotal() {
+  const amount = Number(
+    document.getElementById("creditPurchaseAmount").value
+  );
+
+  const totalElement =
+    document.getElementById("creditPurchaseTotal");
+
+  if (
+    !Number.isInteger(amount) ||
+    amount < 1 ||
+    amount > 100000
+  ) {
+    totalElement.textContent =
+      "Enter between 1 and 100,000 credits.";
+    return;
+  }
+
+  const total = amount * MAKORA_CREDIT_PRICE;
+
+  totalElement.textContent =
+    "Total: ₹" + total.toFixed(2);
+}
+    
 
 const interfaceTranslations = {
   English: {

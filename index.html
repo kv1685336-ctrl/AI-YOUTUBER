@@ -9836,6 +9836,24 @@ function showVideoGenerator() {
         .mv-two-col { grid-template-columns:1fr; }
         .mv-card { padding:13px; }
       }
+      .mv-credit-display {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:14px;
+  padding:13px;
+  background:var(--mv-card2);
+  border:1px solid var(--mv-border);
+  border-radius:10px;
+  color:var(--mv-text);
+  font-size:13px;
+}
+
+.mv-credit-display strong {
+  color:#ef4b52;
+  font-size:19px;
+  font-weight:800;
+}
     </style>
 
     <section class="makora-video-studio">
@@ -9901,10 +9919,19 @@ function showVideoGenerator() {
                 <option value="5">5 seconds</option>
                 <option value="10">10 seconds</option>
                 <option value="15">15 seconds</option>
+                <option value="20">20 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="45">45 seconds</option>
+                <option value="60">60 seconds</option>
+              
               </select>
             </div>
 
-          </div>
+            </div>
+            <div class="mv-credit-display">
+            <span>Credits required</span>
+            <strong id="mvRequiredCredits">15</strong>
+            </div>
 
           <label class="mv-label">Visual style</label>
 
@@ -9991,10 +10018,32 @@ function showVideoGenerator() {
       count.textContent = `${prompt.value.length} / 2000`;
     });
   }
+  const durationSelect = document.getElementById("mvDuration");
+
+if (durationSelect) {
+  durationSelect.addEventListener(
+    "change",
+    updateMakoraVideoCredits
+  );
+}
+
+updateMakoraVideoCredits();
 
   showChatInput(false);
 }
+function updateMakoraVideoCredits() {
+  const duration = Number(
+    document.getElementById("mvDuration")?.value || 5
+  );
 
+  const credits = Math.ceil(duration * 169 / 60);
+
+  const display = document.getElementById("mvRequiredCredits");
+
+  if (display) {
+    display.textContent = credits;
+  }
+}
 function prepareMakoraVideoGeneration() {
   const prompt = document.getElementById("videoPrompt");
   const notice = document.getElementById("mvGenerationNotice");

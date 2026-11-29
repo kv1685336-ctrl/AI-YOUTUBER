@@ -3881,6 +3881,388 @@ body.light-theme #creditTransactions > div:hover {
   }
 }
 
+/* =================================
+   MAKORA PREMIUM PRIVACY CENTER
+================================= */
+
+.privacy-page {
+  max-width: 850px;
+  width: 100%;
+  padding-bottom: 35px;
+}
+
+.privacy-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  margin: 24px 0;
+  border-radius: 20px;
+  border: 1px solid rgba(255,70,87,.28);
+  background:
+    radial-gradient(circle at 95% 5%,
+      rgba(255,48,65,.22), transparent 45%),
+    linear-gradient(135deg,#211117,#111116);
+}
+
+.privacy-hero-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255,48,65,.13);
+  border: 1px solid rgba(255,70,87,.3);
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.privacy-eyebrow {
+  color: #ff6877;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.privacy-hero h1 {
+  color: #fff;
+  font-size: clamp(27px,5vw,36px);
+  margin: 10px 0;
+}
+
+.privacy-hero > p {
+  color: #b6adb4;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.privacy-prototype-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 9px 12px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.06);
+  color: #e7c2c7;
+  font-size: 11px;
+}
+
+.privacy-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5969;
+  box-shadow: 0 0 10px #ff5969;
+}
+
+/* MAIN CARDS */
+
+.privacy-v2-card {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  margin: 18px 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%,
+      rgba(255,48,65,.09), transparent 45%),
+    linear-gradient(145deg,#19191f,#111116);
+  border: 1px solid #303039;
+  box-shadow: 0 12px 35px rgba(0,0,0,.16);
+}
+
+.privacy-v2-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.privacy-v2-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(255,48,65,.12);
+  border: 1px solid rgba(255,70,87,.22);
+  font-size: 21px;
+}
+
+.privacy-v2-heading h3 {
+  color: #fff;
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.privacy-v2-heading p {
+  color: #9999a5;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* DATA ITEMS */
+
+.privacy-data-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 0;
+  border-top: 1px solid #303039;
+}
+
+.privacy-data-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgba(255,255,255,.045);
+  font-size: 17px;
+}
+
+.privacy-data-item > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.privacy-data-item strong,
+.privacy-control-content strong,
+.privacy-security-item strong {
+  display: block;
+  color: #f4f4f6;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.privacy-data-item p,
+.privacy-control-content p,
+.privacy-security-item p {
+  color: #9999a5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.privacy-data-arrow {
+  color: #777782;
+  font-size: 23px;
+}
+
+/* DATA CONTROLS */
+
+.privacy-control-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 0;
+  border-top: 1px solid #303039;
+}
+
+.privacy-control-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgba(255,48,65,.1);
+  color: #ff6575;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.privacy-control-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.privacy-coming-soon {
+  flex-shrink: 0;
+  color: #ff9ba5;
+  background: rgba(255,48,65,.1);
+  border: 1px solid rgba(255,70,87,.2);
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.privacy-info-notice {
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: rgba(255,176,60,.07);
+  border: 1px solid rgba(255,176,60,.2);
+}
+
+.privacy-info-notice strong {
+  display: block;
+  color: #ffc16b;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.privacy-info-notice p {
+  color: #b9a993;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* SECURITY */
+
+.privacy-security-item {
+  display: flex;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #303039;
+}
+
+.privacy-security-item > span {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #55d6a3;
+  background: rgba(37,185,130,.12);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.privacy-security-item > div {
+  flex: 1;
+}
+
+/* POLICY */
+
+.privacy-policy-description {
+  color: #a5a5b0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.privacy-policy-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: linear-gradient(110deg,#ff354d,#d91e35);
+  border: 1px solid #ff5969;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .privacy-hero {
+  background:
+    radial-gradient(circle at 95% 5%,
+      rgba(255,48,65,.10), transparent 45%),
+    #fff;
+  border-color: #f0cbd0;
+}
+
+body.light-theme .privacy-hero h1 {
+  color: #19151b;
+}
+
+body.light-theme .privacy-hero > p {
+  color: #716a74;
+}
+
+body.light-theme .privacy-prototype-status {
+  background: #fff0f2;
+  color: #a52c40;
+}
+
+body.light-theme .privacy-v2-card {
+  background:
+    radial-gradient(circle at 100% 0%,
+      rgba(255,48,65,.045), transparent 45%),
+    #fff;
+  border-color: #e7e1e5;
+  box-shadow: 0 10px 28px rgba(30,20,30,.05);
+}
+
+body.light-theme .privacy-v2-heading h3,
+body.light-theme .privacy-data-item strong,
+body.light-theme .privacy-control-content strong,
+body.light-theme .privacy-security-item strong {
+  color: #19151b;
+}
+
+body.light-theme .privacy-v2-heading p,
+body.light-theme .privacy-data-item p,
+body.light-theme .privacy-control-content p,
+body.light-theme .privacy-security-item p,
+body.light-theme .privacy-policy-description {
+  color: #77717d;
+}
+
+body.light-theme .privacy-data-item,
+body.light-theme .privacy-control-item,
+body.light-theme .privacy-security-item {
+  border-color: #eee5e8;
+}
+
+body.light-theme .privacy-data-icon {
+  background: #f6f3f5;
+}
+
+body.light-theme .privacy-info-notice {
+  background: #fff9ef;
+  border-color: #f1dfc2;
+}
+
+body.light-theme .privacy-info-notice p {
+  color: #75634a;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .privacy-hero {
+    padding: 21px;
+    border-radius: 16px;
+  }
+
+  .privacy-v2-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .privacy-control-item {
+    flex-wrap: wrap;
+  }
+
+  .privacy-control-content {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .privacy-coming-soon {
+    margin-left: 52px;
+  }
+
+  .privacy-data-item {
+    gap: 10px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5711,133 +6093,174 @@ body.light-theme #creditTransactions > div:hover {
 
 
   
+
 <!-- PRIVACY & DATA -->
-<div id="settingsPage-privacy" class="hidden">
+<div id="settingsPage-privacy" class="hidden privacy-page">
 
   <button class="secondary" onclick="showSettingsHome()">
     ← Back to Settings
   </button>
 
-  <h1>Privacy & Data</h1>
-
-  <p class="settings-description">
-    Understand how Makora handles your information and manage your privacy.
-  </p>
-
-  <!-- PRIVACY OVERVIEW -->
-  <div class="privacy-card">
-
-    <div class="privacy-card-heading">
-      <span class="privacy-icon">🛡️</span>
-      <h3>Your Privacy Matters</h3>
-    </div>
-
+  <div class="privacy-hero">
+    <div class="privacy-hero-icon">🛡️</div>
+    <span class="privacy-eyebrow">MAKORA · PRIVACY CENTER</span>
+    <h1>Privacy & Data</h1>
     <p>
-      Makora aims to protect your personal information and give
-      you control over your data.
+      Understand your information and manage your privacy
+      as Makora continues to develop.
     </p>
-
+    <div class="privacy-prototype-status">
+      <span class="privacy-status-dot"></span>
+      Prototype privacy controls
+    </div>
   </div>
 
-  <!-- DATA INFORMATION -->
-  <div class="privacy-card">
+  <!-- INFORMATION OVERVIEW -->
+  <div class="privacy-v2-card">
+    <div class="privacy-v2-heading">
+      <span class="privacy-v2-icon">📁</span>
+      <div>
+        <h3>Your Information</h3>
+        <p>Types of information associated with Makora</p>
+      </div>
+    </div>
 
-    <h3>Information & Data</h3>
-
-    <div class="privacy-option">
+    <div class="privacy-data-item">
+      <span class="privacy-data-icon">👤</span>
       <div>
         <strong>Account Information</strong>
-        <p>Your account details and authentication information.</p>
+        <p>Email address and authentication information used for account access.</p>
       </div>
+      <span class="privacy-data-arrow">›</span>
     </div>
 
-    <div class="privacy-option">
+    <div class="privacy-data-item">
+      <span class="privacy-data-icon">💬</span>
       <div>
         <strong>Chat History</strong>
-        <p>Your conversations and AI interaction history, where stored.</p>
+        <p>Conversations and AI interaction history, where stored.</p>
       </div>
+      <span class="privacy-data-arrow">›</span>
     </div>
 
-    <div class="privacy-option">
+    <div class="privacy-data-item">
+      <span class="privacy-data-icon">⚙️</span>
       <div>
         <strong>Content & Preferences</strong>
-        <p>Your saved settings and content preferences.</p>
+        <p>Saved settings, language preferences and content preferences.</p>
       </div>
+      <span class="privacy-data-arrow">›</span>
     </div>
 
-    <div class="privacy-option">
+    <div class="privacy-data-item">
+      <span class="privacy-data-icon">🔗</span>
       <div>
         <strong>Connected Accounts</strong>
-        <p>Information needed to manage authorized social media connections.</p>
+        <p>Information required for authorized social media connections, when available.</p>
       </div>
+      <span class="privacy-data-arrow">›</span>
     </div>
-
   </div>
 
-  <!-- DATA CONTROLS -->
-  <div class="privacy-card">
-
-    <h3>Your Data Controls</h3>
-
-    <div class="privacy-action">
+  <!-- DATA MANAGEMENT -->
+  <div class="privacy-v2-card">
+    <div class="privacy-v2-heading">
+      <span class="privacy-v2-icon">🗂️</span>
       <div>
+        <h3>Manage Your Data</h3>
+        <p>Data-management features and their availability</p>
+      </div>
+    </div>
+
+    <div class="privacy-control-item">
+      <div class="privacy-control-icon">↓</div>
+      <div class="privacy-control-content">
         <strong>Download My Data</strong>
-        <p>Request a copy of your Makora account information.</p>
+        <p>Get a copy of your account information and available data.</p>
       </div>
       <span class="privacy-coming-soon">Coming soon</span>
     </div>
 
-    <div class="privacy-action">
-      <div>
+    <div class="privacy-control-item">
+      <div class="privacy-control-icon">💬</div>
+      <div class="privacy-control-content">
         <strong>Chat History Management</strong>
-        <p>Manage or delete saved conversations.</p>
+        <p>Review and manage your saved conversations.</p>
       </div>
       <span class="privacy-coming-soon">Coming soon</span>
     </div>
 
-    <div class="privacy-action">
-      <div>
-        <strong>Delete My Account</strong>
-        <p>Request permanent deletion of your account and associated data.</p>
-      </div>
-      <span class="privacy-coming-soon">Coming soon</span>
-    </div>
+   
 
+    <div class="privacy-info-notice">
+      <strong>Important</strong>
+      <p>
+        These data-management actions are not yet available in this
+        prototype. Do not assume that deleting the app or signing out
+        deletes information stored on the server.
+      </p>
+    </div>
   </div>
 
   <!-- SECURITY -->
-  <div class="privacy-card">
+  <div class="privacy-v2-card">
+    <div class="privacy-v2-heading">
+      <span class="privacy-v2-icon">🔐</span>
+      <div>
+        <h3>Account Security</h3>
+        <p>Security principles for protecting your account</p>
+      </div>
+    </div>
 
-    <h3>Security</h3>
+    <div class="privacy-security-item">
+      <span>✓</span>
+      <div>
+        <strong>Authentication</strong>
+        <p>Makora uses Supabase authentication for account access.</p>
+      </div>
+    </div>
 
-    <p>
-      Makora should use secure authentication, protected database
-      access and server-side handling of sensitive credentials.
-    </p>
+    <div class="privacy-security-item">
+      <span>✓</span>
+      <div>
+        <strong>Protected Credentials</strong>
+        <p>Private API keys and social account tokens should be handled securely on the server.</p>
+      </div>
+    </div>
 
-    <p>
-      Social media access tokens must never be exposed in frontend code.
-    </p>
-
+    <div class="privacy-security-item">
+      <span>✓</span>
+      <div>
+        <strong>Data Access Protection</strong>
+        <p>Database access should enforce authentication and user-specific permissions.</p>
+      </div>
+    </div>
   </div>
 
   <!-- PRIVACY POLICY -->
-  <div class="privacy-card">
+  <div class="privacy-v2-card privacy-policy-card">
+    <div class="privacy-v2-heading">
+      <span class="privacy-v2-icon">📜</span>
+      <div>
+        <h3>Privacy Policy</h3>
+        <p>Understand how information is handled</p>
+      </div>
+    </div>
 
-    <h3>Privacy Policy</h3>
-
-    <p>
-      Read how Makora collects, uses, stores and protects information.
-    </p>
-
-    <p class="settings-description">
-      The final Privacy Policy must be published and linked here
+    <p class="privacy-policy-description">
+      Review Makora's current prototype privacy information.
+      A complete, reviewed Privacy Policy must be published
       before public launch.
     </p>
 
+    <button class="privacy-policy-button" onclick="openLegal()">
+      Read Privacy Information
+      <span>→</span>
+    </button>
   </div>
 
 </div>
+<!-- END PRIVACY & DATA -->
 
 
   <!-- SECURITY -->

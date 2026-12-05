@@ -10316,7 +10316,7 @@ async function showMakoraVideoHistory() {
       margin:0;
       padding:20px;
       box-sizing:border-box;
-      color:var(--text-color,white);
+      color:${document.body.classList.contains("light-theme") ? "#202027" : "#ffffff"};
       font-family:Arial,sans-serif;
     ">
       <div style="
@@ -10330,7 +10330,7 @@ async function showMakoraVideoHistory() {
         <div>
           <h2 id="vidhished" style="
             margin:0 0 7px;
-            color:var(--text-color);
+            color:${document.body.classList.contains("light-theme") ? "#202027" : "#ffffff"};
           ">Generation History</h2>
 
           <p style="
@@ -10468,7 +10468,10 @@ async function showMakoraVideoHistory() {
 
       const title = document.createElement("h3");
       title.textContent = "No videos found";
-      title.style.color = "var(--text-color)";
+      title.style.color = isLightTheme ? "#202027" : "#ffffff";
+        
+
+      
 
       const message = document.createElement("p");
       message.textContent =
@@ -10496,7 +10499,7 @@ async function showMakoraVideoHistory() {
         background:${cardBackground};
         border:1px solid ${cardBorder};
         border-radius:13px;
-        color:var(--text-color);
+        color:${isLightTheme ? "#202027" : "#ffffff"};
       `;
 
       const thumbnail = document.createElement("div");

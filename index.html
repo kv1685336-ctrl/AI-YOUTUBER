@@ -9673,28 +9673,190 @@ await loadCreditWallet();
     return;
 }
 }
+
 function showScriptGenerator() {
   const chatMessages = document.getElementById("chatMessages");
-
   if (!chatMessages) return;
 
   showChatInput(false);
 
   chatMessages.innerHTML = `
-    <div style="padding:25px;max-width:850px;margin:auto;">
-      <h1>AI Script Generator</h1>
+    <div class="makora-script-studio">
 
-      <p style="color:var(--text-color,#aaa);margin-top:10px;">
-        Turn your video ideas into complete,
-        timestamp-by-timestamp scripts.
-      </p>
-
-      <div style="margin-top:25px;">
-        Script Generator workspace coming soon.
+      <div class="ms-header">
+        <div class="ms-eyebrow">MAKORA CREATIVE STUDIO</div>
+        <h1>Script Generator</h1>
+        <p>Turn your ideas into complete production-ready scripts.</p>
       </div>
+
+      <div class="ms-section">
+        <h3>What do you have?</h3>
+
+        <div class="ms-mode-grid">
+
+          <button type="button"
+            class="ms-mode-card active"
+            id="ms-complete"
+            onclick="selectScriptMode('complete')">
+
+            <span class="ms-mode-icon">📖</span>
+            <strong>I have a complete story</strong>
+            <span>Transform my existing story into a professional script without changing the storyline.</span>
+            <span class="ms-mode-check">✓ Selected</span>
+          </button>
+
+          <button type="button"
+            class="ms-mode-card"
+            id="ms-ai-story"
+            onclick="selectScriptMode('ai-story')">
+
+            <span class="ms-mode-icon">✨</span>
+            <strong>I have only an idea</strong>
+            <span>Create an original story from my idea and transform it into a complete script.</span>
+            <span class="ms-mode-check">Select</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="ms-section">
+        <label for="ms-idea">Your story or idea</label>
+
+        <textarea
+          id="ms-idea"
+          maxlength="10000"
+          placeholder="Example: A quiet supernatural school boy is constantly bullied by a school bully..."
+          oninput="updateScriptIdeaCount()"
+        ></textarea>
+
+        <div class="ms-character-count" id="ms-idea-count">
+          0 / 10000
+        </div>
+      </div>
+
+      <div class="ms-section">
+        <h3>Video duration</h3>
+
+        <select id="ms-duration" onchange="updateScriptCreditEstimate()">
+          <option value="1">1 minute</option>
+          <option value="3">3 minutes</option>
+          <option value="5" selected>5 minutes</option>
+          <option value="10">10 minutes</option>
+          <option value="15">15 minutes</option>
+          <option value="20">20 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">60 minutes</option>
+        </select>
+      </div>
+
+      <div class="ms-section">
+        <h3>Select the mood</h3>
+
+        <div class="ms-mood-grid">
+          <button type="button" class="ms-mood active"
+            onclick="selectScriptMood('Supernatural', this)">🌌 Supernatural</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Horror', this)">👻 Horror</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Thriller', this)">🔍 Thriller</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Mystery', this)">🕵️ Mystery</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Comedy', this)">😂 Comedy</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Emotional', this)">❤️ Emotional</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Action', this)">⚡ Action</button>
+
+          <button type="button" class="ms-mood"
+            onclick="selectScriptMood('Inspirational', this)">🌟 Inspirational</button>
+        </div>
+      </div>
+
+      <div class="ms-credit-box">
+        <div>
+          <span>Credits required</span>
+          <small id="ms-credit-note">Estimate will appear when pricing is configured.</small>
+        </div>
+        <strong id="ms-credit-value">--</strong>
+      </div>
+
+      <button type="button"
+        class="ms-generate-btn"
+        onclick="generateMakoraScript()">
+        ✨ Generate Complete Script
+      </button>
+
+      <div id="ms-status" class="ms-status"></div>
+
     </div>
   `;
+
+  window.makoraScriptMode = "complete";
+  window.makoraScriptMood = "Supernatural";
 }
+
+function selectScriptMode(mode) {
+  window.makoraScriptMode = mode;
+
+  document.getElementById("ms-complete")
+    ?.classList.toggle("active", mode === "complete");
+
+  document.getElementById("ms-ai-story")
+    ?.classList.toggle("active", mode === "ai-story");
+
+  document.querySelectorAll(".ms-mode-card").forEach(card => {
+    const selected = card.classList.contains("active");
+    const check = card.querySelector(".ms-mode-check");
+    if (check) check.textContent = selected ? "✓ Selected" : "Select";
+  });
+}
+
+function selectScriptMood(mood, button) {
+  window.makoraScriptMood = mood;
+
+  document.querySelectorAll(".ms-mood").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+function updateScriptIdeaCount() {
+  const idea = document.getElementById("ms-idea");
+  const counter = document.getElementById("ms-idea-count");
+
+  if (idea && counter) {
+    counter.textContent = idea.value.length + " / 10000";
+  }
+}
+
+function updateScriptCreditEstimate() {
+  // Credit calculation will be connected to Makora's pricing system.
+  const display = document.getElementById("ms-credit-value");
+  if (display) display.textContent = "--";
+}
+
+function generateMakoraScript() {
+  const idea = document.getElementById("ms-idea")?.value.trim();
+  const status = document.getElementById("ms-status");
+
+  if (!idea) {
+    status.textContent = "Please enter your story or idea first.";
+    return;
+  }
+
+  status.textContent =
+    "Your selections are ready. AI script generation will be connected next.";
+}
+
 function showVideoGenerator() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;

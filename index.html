@@ -11062,6 +11062,7 @@ document.querySelectorAll('input[name="mvStyle"]').forEach(input => {
 showChatInput(false);
 }
 
+
 function applyMakoraVideoHistoryTheme() {
   const root = document.getElementById("mv-history");
   if (!root) return;
@@ -11085,105 +11086,94 @@ function applyMakoraVideoHistoryTheme() {
   const back = root.querySelector("#mv-history-back");
 
   if (back) {
-    back.style.setProperty(
-      "background",
-      light ? "#ffffff" : "#29232a",
-      "important"
-    );
+    back.style.setProperty("background", light ? "#ffffff" : "#29232a", "important");
     back.style.setProperty("color", text, "important");
-    back.style.setProperty(
-      "border-color",
-      light ? "#dddddd" : "#555555",
-      "important"
-    );
+    back.style.setProperty("border-color", light ? "#dddddd" : "#555555", "important");
   }
 
   // Sort dropdown
   const sortSelect = root.querySelector("#mv-history-sort");
 
   if (sortSelect) {
-    sortSelect.style.setProperty(
-      "background",
-      light ? "#ffffff" : "#24242c",
-      "important"
-    );
+    sortSelect.style.setProperty("background", light ? "#ffffff" : "#24242c", "important");
     sortSelect.style.setProperty("color", text, "important");
-    sortSelect.style.setProperty(
-      "border-color",
-      light ? "#dddddd" : "#444444",
-      "important"
-    );
+    sortSelect.style.setProperty("border-color", light ? "#dddddd" : "#444444", "important");
   }
 
-  // Filter buttons AND Select button
-  root.querySelectorAll(
-    "#mv-history-filters button, #mv-history button"
-  ).forEach(button => {
+  // Filter buttons
+  root.querySelectorAll("#mv-history-filters button").forEach(button => {
+    const active = button.dataset.active === "true";
 
-    const isFilter = button.closest("#mv-history-filters");
+    button.style.setProperty(
+      "background",
+      active ? "#c52d38" : light ? "#f2f2f5" : "#24242c",
+      "important"
+    );
 
-    if (isFilter) {
-      const active = button.dataset.active === "true";
+    button.style.setProperty(
+      "color",
+      active ? "#ffffff" : text,
+      "important"
+    );
 
-      button.style.setProperty(
-        "background",
-        active ? "#c52d38" : light ? "#f2f2f5" : "#24242c",
-        "important"
-      );
-
-      button.style.setProperty(
-        "color",
-        active ? "#ffffff" : text,
-        "important"
-      );
-
-      button.style.setProperty(
-        "border-color",
-        active ? "#c52d38" : light ? "#dddddd" : "#444444",
-        "important"
-      );
-    }
+    button.style.setProperty(
+      "border-color",
+      active ? "#c52d38" : light ? "#dddddd" : "#444444",
+      "important"
+    );
   });
+
+  // Select button
+  const selectButton = root.querySelector("#mv-history-select");
+
+  if (selectButton) {
+    selectButton.style.setProperty("background", light ? "#ffffff" : "#29232a", "important");
+    selectButton.style.setProperty("color", text, "important");
+    selectButton.style.setProperty("border-color", light ? "#dddddd" : "#555555", "important");
+  }
+
+  // Delete selected button
+  const deleteSelected = root.querySelector("#mv-history-delete-selected");
+
+  if (deleteSelected) {
+    deleteSelected.style.setProperty("background", "#c52d38", "important");
+    deleteSelected.style.setProperty("color", "#ffffff", "important");
+    deleteSelected.style.setProperty("border-color", "#c52d38", "important");
+  }
+
+  // Delete All button
+  const deleteAll = root.querySelector("#mv-history-delete-all");
+
+  if (deleteAll) {
+    deleteAll.style.setProperty("background", "transparent", "important");
+    deleteAll.style.setProperty("color", light ? "#c62828" : "#ff7777", "important");
+    deleteAll.style.setProperty("border-color", light ? "#e5bfc2" : "#664044", "important");
+  }
 
   // History cards
   const list = root.querySelector("#mv-history-list");
   if (!list) return;
 
   list.querySelectorAll(":scope > div").forEach(card => {
-
     card.style.setProperty("background", cardBg, "important");
     card.style.setProperty("border-color", cardBorder, "important");
     card.style.setProperty("color", text, "important");
 
-    // Video title
-    card.querySelectorAll("h3").forEach(title => {
-      title.style.setProperty("color", text, "important");
+    // Video titles and other headings
+    card.querySelectorAll("h3, h4, strong").forEach(element => {
+      element.style.setProperty("color", text, "important");
     });
 
     // Metadata
-    card.querySelectorAll("p").forEach(metadata => {
-      metadata.style.setProperty("color", muted, "important");
+    card.querySelectorAll("p, small").forEach(element => {
+      element.style.setProperty("color", muted, "important");
     });
 
-    // Delete button
+    // Individual Delete buttons
     card.querySelectorAll("button").forEach(button => {
-      button.style.setProperty(
-        "background",
-        "transparent",
-        "important"
-      );
-
-      button.style.setProperty(
-        "color",
-        light ? "#c62828" : "#ff7777",
-        "important"
-      );
-
-      button.style.setProperty(
-        "border-color",
-        light ? "#e5bfc2" : "#664044",
-        "important"
-      );
+      button.style.setProperty("background", "transparent", "important");
+      button.style.setProperty("color", light ? "#c62828" : "#ff7777", "important");
+      button.style.setProperty("border-color", light ? "#e5bfc2" : "#664044", "important");
     });
   });
 }

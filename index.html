@@ -4772,6 +4772,15 @@ body.light-theme .ms-wheel-column select {
 .ms-duration-picker > strong {
   font-size: 26px;
 }
+.mv-duration-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  background: rgba(128,128,128,0.08);
+  border-radius: 14px;
+}
 
 </style>
 </head>
@@ -10791,17 +10800,33 @@ body.light-theme .mv-enhance-button {
               <label class="mv-label" for="mvDuration">
                 Duration
               </label>
+              <div class="mv-duration-picker">
 
-              <select id="mvDuration" class="mv-select">
-                <option value="5">5 seconds</option>
-                <option value="10">10 seconds</option>
-                <option value="15">15 seconds</option>
-                <option value="20">20 seconds</option>
-                <option value="30">30 seconds</option>
-                <option value="45">45 seconds</option>
-                <option value="60">60 seconds</option>
-              
-              </select>
+  <div class="mv-wheel-column">
+    <label>Minutes</label>
+    <select id="mv-minutes" size="5"
+      onchange="updateMakoraVideoCredits()">
+      ${Array.from({length: 121}, (_, i) =>
+        `<option value="${i}" ${i === 0 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+      ).join("")}
+    </select>
+  </div>
+
+  <strong>:</strong>
+
+  <div class="mv-wheel-column">
+    <label>Seconds</label>
+    <select id="mv-seconds" size="5"
+      onchange="updateMakoraVideoCredits()">
+      ${Array.from({length: 60}, (_, i) =>
+        `<option value="${i}" ${i === 10 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+      ).join("")}
+    </select>
+  </div>
+
+</div>
+
+             
             </div>
 
             </div>
@@ -11829,17 +11854,26 @@ if (!window.makoraHistoryThemeObserver) {
   });
 }
 function updateMakoraVideoCredits() {
-  const duration = Number(
-    document.getElementById("mvDuration")?.value || 5
+  const minutes = Number(
+    document.getElementById("mv-minutes")?.value || 0
   );
 
-  const credits = Math.ceil(duration * 169 / 60);
+  const seconds = Number(
+    document.getElementById("mv-seconds")?.value || 0
+  );
+
+  const totalSeconds = minutes * 60 + seconds;
+
+  const credits = Math.ceil(totalSeconds * 169 / 60);
 
   const display = document.getElementById("mvRequiredCredits");
 
   if (display) {
     display.textContent = credits;
   }
+
+  window.makoraVideoDurationSeconds = totalSeconds;
+  window.makoraVideoRequiredCredits = credits;
 }
 
 async function prepareMakoraVideoGeneration() {

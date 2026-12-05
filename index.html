@@ -10113,6 +10113,7 @@ function showScriptGenerator() {
   window.makoraScriptMode = "complete";
   window.makoraScriptMood = "Supernatural";
 }
+updateScriptCreditEstimate();
 
 function selectScriptMode(mode) {
   window.makoraScriptMode = mode;
@@ -10139,6 +10140,7 @@ function selectScriptMood(mood, button) {
 
   button.classList.add("active");
 }
+updateScriptCreditEstimate();
 
 function updateScriptIdeaCount() {
   const idea = document.getElementById("ms-idea");
@@ -10150,11 +10152,31 @@ function updateScriptIdeaCount() {
 }
 
 function updateScriptCreditEstimate() {
-  // Credit calculation will be connected to Makora's pricing system.
-  const display = document.getElementById("ms-credit-value");
-  if (display) display.textContent = "--";
-}
+  const duration = Number(
+    document.getElementById("ms-duration")?.value || 5
+  );
 
+  const mode = window.makoraScriptMode || "complete";
+
+  const creditsPerMinute = mode === "complete" ? 1 : 2;
+
+  const requiredCredits = duration * creditsPerMinute;
+
+  const display = document.getElementById("ms-credit-value");
+  const note = document.getElementById("ms-credit-note");
+
+  if (display) {
+    display.textContent = requiredCredits.toFixed(2)
+      .replace(/\.00$/, "");
+  }
+
+  if (note) {
+    note.textContent =
+      `${creditsPerMinute} credit${creditsPerMinute === 1 ? "" : "s"} per minute`;
+  }
+
+  window.makoraScriptRequiredCredits = requiredCredits;
+}
 function generateMakoraScript() {
   const idea = document.getElementById("ms-idea")?.value.trim();
   const status = document.getElementById("ms-status");

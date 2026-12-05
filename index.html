@@ -10874,22 +10874,75 @@ filtered.sort((a, b) => {
       }
 
       if (video.status === "completed" && video.video_url) {
-        const openLink = document.createElement("a");
+  let safeVideoUrl;
 
-        openLink.href = video.video_url;
-        openLink.target = "_blank";
-        openLink.rel = "noopener noreferrer";
-        openLink.textContent = "Open video";
+  try {
+    safeVideoUrl = new URL(video.video_url);
 
-        openLink.style.cssText = `
-          display:inline-block;
-          margin-top:10px;
-          color:#e04450;
-          font-size:12px;
-        `;
+    if (!["https:", "http:"].includes(safeVideoUrl.protocol)) {
+      throw new Error("Invalid video URL");
+    }
+  } catch (error) {
+    console.error("Invalid Makora video URL:", error);
+  }
 
-        details.appendChild(openLink);
-      }
+  if (safeVideoUrl) {
+    // Video preview player
+    const player = document.createElement("video");
+
+    player.src = safeVideoUrl.href;
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+
+    player.style.cssText = `
+      display:block;
+      width:100%;
+      max-width:420px;
+      max-height:240px;
+      margin-top:12px;
+      background:#000000;
+      border-radius:10px;
+    `;
+
+    // Download button
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = safeVideoUrl.href;
+    downloadLink.download = "makora-video.mp4";
+    downloadLink.textContent = "↓ Download video";
+
+    downloadLink.style.cssText = `
+      display:inline-block;
+      margin-top:12px;
+      margin-right:15px;
+      color:#e04450;
+      font-size:12px;
+      font-weight:600;
+      text-decoration:none;
+    `;
+
+    // Open video separately
+    const openLink = document.createElement("a");
+
+    openLink.href = safeVideoUrl.href;
+    openLink.target = "_blank";
+    openLink.rel = "noopener noreferrer";
+    openLink.textContent = "Open video";
+
+    openLink.style.cssText = `
+      display:inline-block;
+      margin-top:12px;
+      color:#e04450;
+      font-size:12px;
+      text-decoration:none;
+    `;
+
+    details.append(player, downloadLink, openLink);
+  }
+}
+
+      
 
       const deleteButton = document.createElement("button");
 

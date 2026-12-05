@@ -10112,8 +10112,9 @@ function showScriptGenerator() {
 
   window.makoraScriptMode = "complete";
   window.makoraScriptMood = "Supernatural";
+  updateScriptCreditEstimate();
 }
-updateScriptCreditEstimate();
+
 
 function selectScriptMode(mode) {
   window.makoraScriptMode = mode;
@@ -10139,8 +10140,9 @@ function selectScriptMood(mood, button) {
   });
 
   button.classList.add("active");
+  updateScriptCreditEstimate();
 }
-updateScriptCreditEstimate();
+
 
 function updateScriptIdeaCount() {
   const idea = document.getElementById("ms-idea");

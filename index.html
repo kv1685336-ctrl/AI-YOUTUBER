@@ -10302,7 +10302,61 @@ document.querySelectorAll('input[name="mvStyle"]').forEach(input => {
 
 showChatInput(false);
 }
+function applyMakoraVideoHistoryTheme() {
+  const root = document.getElementById("mv-history");
+  if (!root) return;
 
+  const light = document.body.classList.contains("light-theme");
+
+  const text = light ? "#202027" : "#ffffff";
+  const muted = light ? "#666666" : "#aaaaaa";
+  const cardBg = light ? "#ffffff" : "#19191f";
+  const cardBorder = light ? "#dddddd" : "#363640";
+
+  root.style.color = text;
+
+  const heading = root.querySelector("#vidhished");
+  if (heading) heading.style.color = text;
+
+  const back = root.querySelector("#mv-history-back");
+  if (back) {
+    back.style.background = light ? "#ffffff" : "#29232a";
+    back.style.color = text;
+    back.style.borderColor = light ? "#dddddd" : "#555555";
+  }
+
+  root.querySelectorAll("#mv-history-filters button").forEach(button => {
+    const active = button.dataset.active === "true";
+
+    button.style.background = active
+      ? "#c52d38"
+      : light ? "#f2f2f5" : "#24242c";
+
+    button.style.color = active ? "#ffffff" : text;
+    button.style.borderColor = light ? "#dddddd" : "#444444";
+  });
+
+  const list = root.querySelector("#mv-history-list");
+  if (!list) return;
+
+  list.querySelectorAll(":scope > div").forEach(card => {
+    card.style.background = cardBg;
+    card.style.borderColor = cardBorder;
+
+    const title = card.querySelector("h3");
+    if (title) title.style.color = text;
+
+    const metadata = card.querySelector("p");
+    if (metadata) metadata.style.color = muted;
+
+    const deleteButton = card.querySelector("button");
+    if (deleteButton) {
+      deleteButton.style.background = "transparent";
+      deleteButton.style.color = "#ff7777";
+      deleteButton.style.borderColor = light ? "#e5bfc2" : "#664044";
+    }
+  });
+}
 async function showMakoraVideoHistory() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;
@@ -10364,6 +10418,7 @@ async function showMakoraVideoHistory() {
           <button
             type="button"
             data-status="${status}"
+            data-active="${status === "all" ? "true" : "false"}"
             style="
               padding:9px 13px;
               border:1px solid var(--border-color,#444);
@@ -10483,6 +10538,7 @@ async function showMakoraVideoHistory() {
 
       empty.append(title, message);
       list.appendChild(empty);
+      applyMakoraVideoHistoryTheme();
       return;
     }
 
@@ -10672,6 +10728,8 @@ async function showMakoraVideoHistory() {
 
       card.append(thumbnail, details, deleteButton);
       list.appendChild(card);
+      applyMakoraVideoHistoryTheme();
+      
     });
   }
 
@@ -10686,22 +10744,22 @@ async function showMakoraVideoHistory() {
       document
         .querySelectorAll("#mv-history-filters button")
         .forEach(item => {
-          const active = item === button;
-
-          item.style.background = active
-            ? "#c52d38"
-            : "var(--card-bg,#24242c)";
-
-          item.style.color = active
-            ? "white"
-            : "var(--text-color,white)";
-        });
-
+  item.dataset.active = item === button ? "true" : "false";
+});
       renderMakoraVideoHistory();
     });
 }
 
+if (!window.makoraHistoryThemeObserver) {
+  window.makoraHistoryThemeObserver = new MutationObserver(() => {
+    applyMakoraVideoHistoryTheme();
+  });
 
+  window.makoraHistoryThemeObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+}
 function updateMakoraVideoCredits() {
   const duration = Number(
     document.getElementById("mvDuration")?.value || 5

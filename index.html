@@ -4412,6 +4412,317 @@ body.light-theme #mv-history-filters button:first-child {
   gap: 8px;
 }
 
+/* =================================
+   MAKORA SCRIPT GENERATOR
+================================= */
+
+.makora-script-studio {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 28px 22px 50px;
+  color: var(--text-color, #ffffff);
+  box-sizing: border-box;
+}
+
+.ms-header {
+  margin-bottom: 35px;
+}
+
+.ms-eyebrow {
+  color: #e04450;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.ms-header h1 {
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+}
+
+.ms-header p {
+  color: var(--muted-text, #999);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ms-section {
+  margin-bottom: 30px;
+}
+
+.ms-section h3 {
+  font-size: 16px;
+  font-weight: 750;
+  margin: 0 0 14px;
+}
+
+.ms-section > label {
+  display: block;
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 13px;
+}
+
+/* MODE CARDS */
+
+.ms-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ms-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 11px;
+  padding: 20px;
+  min-height: 190px;
+  border: 1px solid var(--border-color, #333);
+  border-radius: 15px;
+  background: var(--card-bg, #19191f);
+  color: var(--text-color, #fff);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ms-mode-card.active {
+  border: 1.5px solid #e04450;
+  background: rgba(224, 68, 80, 0.09);
+  box-shadow: 0 0 0 1px rgba(224, 68, 80, 0.12);
+}
+
+.ms-mode-icon {
+  font-size: 26px;
+}
+
+.ms-mode-card strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ms-mode-card > span:nth-of-type(2) {
+  color: var(--muted-text, #aaa);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ms-mode-check {
+  color: #e04450;
+  font-size: 11px;
+  font-weight: 750;
+  margin-top: auto;
+}
+
+/* STORY INPUT */
+
+#ms-idea {
+  width: 100%;
+  min-height: 155px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 17px;
+  border: 1px solid var(--border-color, #38383f);
+  border-radius: 13px;
+  background: var(--card-bg, #19191f);
+  color: var(--text-color, #fff);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  outline: none;
+}
+
+#ms-idea:focus {
+  border-color: #e04450;
+  box-shadow: 0 0 0 3px rgba(224, 68, 80, 0.10);
+}
+
+#ms-idea::placeholder {
+  color: var(--muted-text, #888);
+}
+
+.ms-character-count {
+  text-align: right;
+  color: var(--muted-text, #999);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* DURATION */
+
+#ms-duration {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 14px;
+  border: 1px solid var(--border-color, #38383f);
+  border-radius: 11px;
+  background: var(--card-bg, #19191f);
+  color: var(--text-color, #fff);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#ms-duration:focus {
+  border-color: #e04450;
+}
+
+/* MOOD SELECTOR */
+
+.ms-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ms-mood {
+  min-height: 46px;
+  padding: 10px 8px;
+  border: 1px solid var(--border-color, #38383f);
+  border-radius: 10px;
+  background: var(--card-bg, #19191f);
+  color: var(--text-color, #ddd);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ms-mood.active {
+  border-color: #e04450;
+  background: rgba(224, 68, 80, 0.12);
+  color: #f06b75;
+}
+
+/* CREDIT DISPLAY */
+
+.ms-credit-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px;
+  margin: 28px 0 18px;
+  border: 1px solid var(--border-color, #38383f);
+  border-radius: 13px;
+  background: var(--card-bg, #19191f);
+}
+
+.ms-credit-box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ms-credit-box span {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ms-credit-box small {
+  color: var(--muted-text, #999);
+  font-size: 11px;
+}
+
+.ms-credit-box strong {
+  color: #e04450;
+  font-size: 26px;
+  font-weight: 850;
+}
+
+/* GENERATE BUTTON */
+
+.ms-generate-btn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #c92e3b, #ed4b57);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ms-generate-btn:active {
+  transform: scale(0.985);
+}
+
+.ms-status {
+  color: var(--muted-text, #aaa);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .makora-script-studio {
+  color: #202027;
+}
+
+body.light-theme .ms-header p,
+body.light-theme .ms-mode-card > span:nth-of-type(2),
+body.light-theme .ms-character-count,
+body.light-theme .ms-credit-box small {
+  color: #686873;
+}
+
+body.light-theme .ms-mode-card,
+body.light-theme #ms-idea,
+body.light-theme #ms-duration,
+body.light-theme .ms-mood,
+body.light-theme .ms-credit-box {
+  background: #ffffff;
+  color: #202027;
+  border-color: #dedee4;
+}
+
+body.light-theme .ms-mode-card.active,
+body.light-theme .ms-mood.active {
+  background: #fff0f1;
+  border-color: #e04450;
+}
+
+body.light-theme #ms-idea::placeholder {
+  color: #92929a;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .makora-script-studio {
+    padding: 22px 14px 40px;
+  }
+
+  .ms-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-mode-card {
+    min-height: 160px;
+  }
+
+  .ms-mood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ms-header {
+    margin-bottom: 27px;
+  }
+}
+
 </style>
 </head>
 <body>

@@ -4319,6 +4319,65 @@ body.light-theme #mv-history-filters button {
 body.light-theme #mv-history-filters button:first-child {
   color: #ffffff;
 }
+
+.mv-format-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mv-format-option {
+  background: var(--card-bg, #19191f);
+  color: var(--text-color, #fff);
+  border: 1px solid var(--border-color, #363640);
+  border-radius: 12px;
+  padding: 12px 7px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.mv-format-option.active {
+  border: 2px solid #e53945;
+  background: rgba(229, 57, 69, 0.10);
+}
+
+.mv-format-preview {
+  background: #303039;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: white;
+}
+
+.mv-format-preview.landscape {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.mv-format-preview.portrait {
+  width: 48%;
+  aspect-ratio: 9 / 16;
+}
+
+.mv-format-preview.square {
+  width: 72%;
+  aspect-ratio: 1 / 1;
+}
+
+.mv-format-option strong {
+  font-size: 12px;
+}
+
+.mv-format-option small {
+  font-size: 10px;
+  color: #999;
+  text-align: center;
+}
+
 </style>
 </head>
 <body>
@@ -10045,12 +10104,50 @@ body.light-theme .mv-enhance-button {
               <label class="mv-label" for="mvAspect">
                 Video format
               </label>
+              
+<div class="mv-format-grid">
 
-              <select id="mvAspect" class="mv-select">
-                <option value="16:9">Landscape · 16:9</option>
-                <option value="9:16">Portrait · 9:16</option>
-                <option value="1:1">Square · 1:1</option>
-              </select>
+  <button type="button"
+    class="mv-format-option active"
+    data-format="16:9"
+    onclick="selectMakoraVideoFormat('16:9')">
+
+    <div class="mv-format-preview landscape">
+      <span>▶</span>
+    </div>
+    <strong>Landscape</strong>
+    <small>16:9 · YouTube</small>
+  </button>
+
+  <button type="button"
+    class="mv-format-option"
+    data-format="9:16"
+    onclick="selectMakoraVideoFormat('9:16')">
+
+    <div class="mv-format-preview portrait">
+      <span>▶</span>
+    </div>
+    <strong>Portrait</strong>
+    <small>9:16 · Shorts / Reels</small>
+  </button>
+
+  <button type="button"
+    class="mv-format-option"
+    data-format="1:1"
+    onclick="selectMakoraVideoFormat('1:1')">
+
+    <div class="mv-format-preview square">
+      <span>▶</span>
+    </div>
+    <strong>Square</strong>
+    <small>1:1 · Social posts</small>
+  </button>
+
+</div>
+
+<input type="hidden" id="mvAspect" value="16:9">
+
+
             </div>
 
             <div>
@@ -11023,6 +11120,22 @@ function removeMakoraReferenceImage() {
     defaultStyle.checked = true;
   }
 }
+
+function selectMakoraVideoFormat(format) {
+  const aspectInput = document.getElementById("mvAspect");
+
+  if (!aspectInput) return;
+
+  aspectInput.value = format;
+
+  document.querySelectorAll(".mv-format-option").forEach(card => {
+    card.classList.toggle(
+      "active",
+      card.dataset.format === format
+    );
+  });
+}
+
 function showMakoraPlatformDemo() {
   
   const chatMessages = document.getElementById("chatMessages");

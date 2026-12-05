@@ -11891,9 +11891,15 @@ async function prepareMakoraVideoGeneration() {
   const aspect =
     document.getElementById("mvAspect")?.value || "16:9";
 
-  const duration = Number(
-    document.getElementById("mvDuration")?.value || 5
-  );
+  const minutes = Number(
+  document.getElementById("mv-minutes")?.value || 0
+);
+
+const seconds = Number(
+  document.getElementById("mv-seconds")?.value || 0
+);
+
+const duration = minutes * 60 + seconds;
 
   const isImageMode = Boolean(referenceImage);
   const videoPrompt = prompt.value.trim();

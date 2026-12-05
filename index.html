@@ -10324,6 +10324,13 @@ function applyMakoraVideoHistoryTheme() {
     back.style.color = text;
     back.style.borderColor = light ? "#dddddd" : "#555555";
   }
+  const sortSelect = root.querySelector("#mv-history-sort");
+
+if (sortSelect) {
+  sortSelect.style.background = light ? "#ffffff" : "#24242c";
+  sortSelect.style.color = text;
+  sortSelect.style.borderColor = light ? "#dddddd" : "#444444";
+}
 
   root.querySelectorAll("#mv-history-filters button").forEach(button => {
     const active = button.dataset.active === "true";
@@ -10417,6 +10424,26 @@ async function showMakoraVideoHistory() {
         </button>
       </div>
       <div style="margin-bottom:15px;">
+  <select
+    id="mv-history-sort"
+    style="
+      width:100%;
+      box-sizing:border-box;
+      padding:12px 14px;
+      border:1px solid #444;
+      border-radius:10px;
+      background:#24242c;
+      color:white;
+      font-size:13px;
+      outline:none;
+    "
+  >
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="longest">Longest duration</option>
+    <option value="shortest">Shortest duration</option>
+  </select>
+</div>
   <input
     id="mv-history-search"
     type="search"
@@ -10477,6 +10504,7 @@ async function showMakoraVideoHistory() {
 
   let historyRecords = [];
   let activeFilter = "all";
+  let activeSort = "newest";
 
   const list = document.getElementById("mv-history-list");
   const searchInput =
@@ -10484,6 +10512,15 @@ async function showMakoraVideoHistory() {
 
 if (searchInput) {
   searchInput.addEventListener("input", () => {
+    renderMakoraVideoHistory();
+  });
+}
+const sortSelect =
+  document.getElementById("mv-history-sort");
+
+if (sortSelect) {
+  sortSelect.addEventListener("change", () => {
+    activeSort = sortSelect.value;
     renderMakoraVideoHistory();
   });
 }
@@ -10546,7 +10583,12 @@ if (searchInput) {
     .trim()
     .toLowerCase() || "";
 
-const filtered = historyRecords.filter(video => {
+const searchText =
+  document.getElementById("mv-history-search")?.value
+    .trim()
+    .toLowerCase() || "";
+
+let filtered = historyRecords.filter(video => {
   const matchesStatus =
     activeFilter === "all" ||
     video.status === activeFilter;
@@ -10559,6 +10601,25 @@ const filtered = historyRecords.filter(video => {
   return matchesStatus && matchesSearch;
 });
 
+filtered.sort((a, b) => {
+  if (activeSort === "newest") {
+    return new Date(b.created_at) - new Date(a.created_at);
+  }
+
+  if (activeSort === "oldest") {
+    return new Date(a.created_at) - new Date(b.created_at);
+  }
+
+  if (activeSort === "longest") {
+    return b.duration_seconds - a.duration_seconds;
+  }
+
+  if (activeSort === "shortest") {
+    return a.duration_seconds - b.duration_seconds;
+  }
+
+  return 0;
+});
     if (filtered.length === 0) {
       const empty = document.createElement("div");
 

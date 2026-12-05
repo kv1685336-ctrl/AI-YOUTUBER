@@ -10560,31 +10560,68 @@ async function showMakoraVideoHistory() {
   >
 </div>
 
-      <div id="mv-history-filters" style="
-        display:flex;
-        gap:8px;
-        flex-wrap:wrap;
-        margin-bottom:20px;
-      ">
-        ${["all","pending","processing","completed","failed"].map(status => `
-          <button
-            type="button"
-            data-status="${status}"
-            data-active="${status === "all" ? "true" : "false"}"
-            style="
-              padding:9px 13px;
-              border:1px solid var(--border-color,#444);
-              border-radius:20px;
-              background:${status === "all" ? "#c52d38" : "var(--card-bg,#24242c)"};
-              color:${status === "all" ? "white" : "var(--text-color,white)"};
-              cursor:pointer;
-              text-transform:capitalize;
-            ">
-            ${status === "all" ? "All videos" : status}
-          </button>
-        `).join("")}
-      </div>
+      <div id="mv-history-toolbar" style="
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+">
+  <div id="mv-history-filters" style="
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    flex:1;
+  ">
+    ${["all","pending","processing","completed","failed"].map(status => `
+      <button
+        type="button"
+        data-status="${status}"
+        data-active="${status === "all" ? "true" : "false"}"
+        style="
+          padding:9px 13px;
+          border:1px solid var(--border-color,#444);
+          border-radius:20px;
+          background:${status === "all" ? "#c52d38" : "var(--card-bg,#24242c)"};
+          color:${status === "all" ? "white" : "var(--text-color,white)"};
+          cursor:pointer;
+          text-transform:capitalize;
+        ">
+        ${status === "all" ? "All videos" : status}
+      </button>
+    `).join("")}
+  </div>
 
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="mv-history-select" type="button" style="
+      padding:9px 13px;
+      background:#29232a;
+      color:white;
+      border:1px solid #555;
+      border-radius:9px;
+      cursor:pointer;
+    ">Select</button>
+
+    <button id="mv-history-delete-selected" type="button" hidden style="
+      padding:9px 13px;
+      background:#c52d38;
+      color:white;
+      border:0;
+      border-radius:9px;
+      cursor:pointer;
+    ">Delete</button>
+
+    <button id="mv-history-delete-all" type="button" style="
+      padding:9px 13px;
+      background:transparent;
+      color:#e04450;
+      border:1px solid #c75b64;
+      border-radius:9px;
+      cursor:pointer;
+    ">Delete All</button>
+  </div>
+</div>
       <div id="mv-history-list">
         <p>Loading your history...</p>
       </div>
@@ -10602,6 +10639,9 @@ async function showMakoraVideoHistory() {
   let historyRecords = [];
   let activeFilter = "all";
   let activeSort = "newest";
+  let selectionMode = false;
+  let selectedVideoIds = new Set();
+  let currentHistoryUserId = null;
 
   const list = document.getElementById("mv-history-list");
   const searchInput =
@@ -10621,7 +10661,99 @@ if (sortSelect) {
     renderMakoraVideoHistory();
   });
 }
+const selectButton =
+  document.getElementById("mv-history-select");
 
+const deleteSelectedButton =
+  document.getElementById("mv-history-delete-selected");
+
+const deleteAllButton =
+  document.getElementById("mv-history-delete-all");
+
+// Enter or exit selection mode
+selectButton.onclick = () => {
+  selectionMode = !selectionMode;
+  selectedVideoIds.clear();
+
+  selectButton.textContent = selectionMode ? "Cancel" : "Select";
+
+  deleteSelectedButton.hidden = true;
+
+  renderMakoraVideoHistory();
+};
+
+// Delete selected records
+deleteSelectedButton.onclick = async () => {
+  const ids = [...selectedVideoIds];
+
+  if (!ids.length) return;
+
+  if (!confirm(`Delete ${ids.length} selected videos?`)) return;
+
+  deleteSelectedButton.disabled = true;
+  deleteSelectedButton.textContent = "Deleting...";
+
+  const { error } = await supabaseClient
+    .from("video_generation_history")
+    .delete()
+    .eq("user_id", currentHistoryUserId)
+    .in("id", ids);
+
+  if (error) {
+    alert("Could not delete selected videos: " + error.message);
+    deleteSelectedButton.disabled = false;
+    deleteSelectedButton.textContent = "Delete";
+    return;
+  }
+
+  historyRecords = historyRecords.filter(
+    video => !selectedVideoIds.has(video.id)
+  );
+
+  selectedVideoIds.clear();
+  selectionMode = false;
+  selectButton.textContent = "Select";
+
+  renderMakoraVideoHistory();
+};
+
+// Delete every history record
+deleteAllButton.onclick = async () => {
+  if (!historyRecords.length) {
+    alert("There are no videos to delete.");
+    return;
+  }
+
+  if (!confirm("Delete ALL your video history? This cannot be undone.")) {
+    return;
+  }
+
+  deleteAllButton.disabled = true;
+  deleteAllButton.textContent = "Deleting...";
+
+  const { error } = await supabaseClient
+    .from("video_generation_history")
+    .delete()
+    .eq("user_id", currentHistoryUserId);
+
+  if (error) {
+    alert("Could not delete history: " + error.message);
+    deleteAllButton.disabled = false;
+    deleteAllButton.textContent = "Delete All";
+    return;
+  }
+
+  historyRecords = [];
+  selectedVideoIds.clear();
+  selectionMode = false;
+
+  selectButton.textContent = "Select";
+  deleteSelectedButton.hidden = true;
+  deleteAllButton.disabled = false;
+  deleteAllButton.textContent = "Delete All";
+
+  renderMakoraVideoHistory();
+};
   const isLightTheme =
     document.body.classList.contains("light-theme");
 
@@ -10642,6 +10774,7 @@ if (sortSelect) {
         "Please log in to view your video history.";
       return;
     }
+    currentHistoryUserId = session.user.id;
 
     const { data, error } = await supabaseClient
       .from("video_generation_history")
@@ -10747,6 +10880,37 @@ filtered.sort((a, b) => {
 
     filtered.forEach(video => {
       const card = document.createElement("div");
+      if (selectionMode) {
+  const checkbox = document.createElement("input");
+
+  checkbox.type = "checkbox";
+  checkbox.checked = selectedVideoIds.has(video.id);
+
+  checkbox.style.cssText = `
+    width:20px;
+    height:20px;
+    margin:5px;
+    accent-color:#c52d38;
+    cursor:pointer;
+    flex-shrink:0;
+  `;
+
+  checkbox.addEventListener("change", () => {
+    if (checkbox.checked) {
+      selectedVideoIds.add(video.id);
+    } else {
+      selectedVideoIds.delete(video.id);
+    }
+
+    const count = selectedVideoIds.size;
+
+    deleteSelectedButton.hidden = count === 0;
+    deleteSelectedButton.textContent =
+      count > 0 ? `Delete (${count})` : "Delete";
+  });
+
+  card.appendChild(checkbox);
+}
 
       card.style.cssText = `
         display:flex;

@@ -10033,6 +10033,36 @@ function showScriptGenerator() {
       <div class="ms-section">
         <label for="ms-idea">Your story or idea</label>
 
+      <div class="ms-section">
+  <h3>Video duration</h3>
+
+  <div class="ms-duration-picker">
+
+    <div class="ms-wheel-column">
+      <label>Minutes</label>
+      <select id="ms-minutes" size="5"
+        onchange="updateScriptCreditEstimate()">
+        ${Array.from({length: 121}, (_, i) =>
+          `<option value="${i}" ${i === 5 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+        ).join("")}
+      </select>
+    </div>
+
+    <strong>:</strong>
+
+    <div class="ms-wheel-column">
+      <label>Seconds</label>
+      <select id="ms-seconds" size="5"
+        onchange="updateScriptCreditEstimate()">
+        ${Array.from({length: 60}, (_, i) =>
+          `<option value="${i}" ${i === 0 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+        ).join("")}
+      </select>
+    </div>
+
+  </div>
+</div>
+
         <textarea
           id="ms-idea"
           maxlength="10000"
@@ -10045,21 +10075,7 @@ function showScriptGenerator() {
         </div>
       </div>
 
-      <div class="ms-section">
-        <h3>Video duration</h3>
-
-        <select id="ms-duration" onchange="updateScriptCreditEstimate()">
-          <option value="1">1 minute</option>
-          <option value="3">3 minutes</option>
-          <option value="5" selected>5 minutes</option>
-          <option value="10">10 minutes</option>
-          <option value="15">15 minutes</option>
-          <option value="20">20 minutes</option>
-          <option value="30">30 minutes</option>
-          <option value="45">45 minutes</option>
-          <option value="60">60 minutes</option>
-        </select>
-      </div>
+      
 
       <div class="ms-section">
         <h3>Select the mood</h3>
@@ -10156,22 +10172,28 @@ function updateScriptIdeaCount() {
 }
 
 function updateScriptCreditEstimate() {
-  const duration = Number(
-    document.getElementById("ms-duration")?.value || 5
+  const minutes = Number(
+    document.getElementById("ms-minutes")?.value || 0
   );
+
+  const seconds = Number(
+    document.getElementById("ms-seconds")?.value || 0
+  );
+
+  const totalSeconds = minutes * 60 + seconds;
 
   const mode = window.makoraScriptMode || "complete";
 
   const creditsPerMinute = mode === "complete" ? 1 : 2;
 
-  const requiredCredits = duration * creditsPerMinute;
+  const requiredCredits =
+    (totalSeconds / 60) * creditsPerMinute;
 
   const display = document.getElementById("ms-credit-value");
   const note = document.getElementById("ms-credit-note");
 
   if (display) {
-    display.textContent = requiredCredits.toFixed(2)
-      .replace(/\.00$/, "");
+    display.textContent = requiredCredits.toFixed(2);
   }
 
   if (note) {
@@ -10180,6 +10202,7 @@ function updateScriptCreditEstimate() {
   }
 
   window.makoraScriptRequiredCredits = requiredCredits;
+  window.makoraScriptDurationSeconds = totalSeconds;
 }
 function generateMakoraScript() {
   const idea = document.getElementById("ms-idea")?.value.trim();

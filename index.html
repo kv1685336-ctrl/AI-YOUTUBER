@@ -4795,6 +4795,11 @@ body.light-theme #mv-history-filters button:first-child {
         <i data-lucide="scissors"></i>
         <span data-i18n="editor">Editor</span>
       </button>
+      <button class="menu-item"
+        onclick="selectTool('Script Generator', this)">
+        <i data-lucide="scroll-text"></i>
+        <span>Script Generator</span>
+      </button>
 
       <button class="menu-item"
         onclick="selectTool('Video Generator', this)">
@@ -4808,6 +4813,7 @@ body.light-theme #mv-history-filters button:first-child {
         <i data-lucide="audio-waveform"></i>
         <span data-i18n="audioGenerator">Audio Generator</span>
       </button>
+      
 
       <button class="menu-item"
         
@@ -9650,6 +9656,10 @@ await loadCreditWallet();
     await showChatHistory();
     return;
   }
+  if (tool === "Script Generator") {
+    showScriptGenerator();
+    return;
+  }
   if (tool === "Editor") {
     showEditor();
     return;
@@ -9663,7 +9673,28 @@ await loadCreditWallet();
     return;
 }
 }
+function showScriptGenerator() {
+  const chatMessages = document.getElementById("chatMessages");
 
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div style="padding:25px;max-width:850px;margin:auto;">
+      <h1>AI Script Generator</h1>
+
+      <p style="color:var(--text-color,#aaa);margin-top:10px;">
+        Turn your video ideas into complete,
+        timestamp-by-timestamp scripts.
+      </p>
+
+      <div style="margin-top:25px;">
+        Script Generator workspace coming soon.
+      </div>
+    </div>
+  `;
+}
 function showVideoGenerator() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;

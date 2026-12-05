@@ -4377,6 +4377,40 @@ body.light-theme #mv-history-filters button:first-child {
   color: #999;
   text-align: center;
 }
+/* Generation History toolbar */
+#mv-history-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Keep all status filters in one horizontal row */
+#mv-history-filters {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+#mv-history-filters button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-width: max-content;
+}
+
+/* Keep selection and delete actions aligned */
+#mv-history-toolbar > div:last-child {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 
 </style>
 </head>
@@ -10430,15 +10464,26 @@ if (sortSelect) {
 }
 
   root.querySelectorAll("#mv-history-filters button").forEach(button => {
-    const active = button.dataset.active === "true";
+  const active = button.dataset.active === "true";
 
-    button.style.background = active
-      ? "#c52d38"
-      : light ? "#f2f2f5" : "#24242c";
+  button.style.setProperty(
+    "background",
+    active ? "#c52d38" : light ? "#f2f2f5" : "#24242c",
+    "important"
+  );
 
-    button.style.color = active ? "#ffffff" : text;
-    button.style.borderColor = light ? "#dddddd" : "#444444";
-  });
+  button.style.setProperty(
+    "color",
+    active ? "#ffffff" : text,
+    "important"
+  );
+
+  button.style.setProperty(
+    "border-color",
+    active ? "#c52d38" : light ? "#dddddd" : "#444444",
+    "important"
+  );
+});
 
   const list = root.querySelector("#mv-history-list");
   if (!list) return;

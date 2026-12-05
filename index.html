@@ -10616,21 +10616,15 @@ function updateMakoraVideoCredits() {
     display.textContent = credits;
   }
 }
-function prepareMakoraVideoGeneration() {
 
-  const prompt =
-    document.getElementById("videoPrompt");
-
-  const notice =
-    document.getElementById("mvGenerationNotice");
-
-  const referenceInput =
-    document.getElementById("mvReferenceImage");
+async function prepareMakoraVideoGeneration() {
+  const prompt = document.getElementById("videoPrompt");
+  const notice = document.getElementById("mvGenerationNotice");
+  const referenceInput = document.getElementById("mvReferenceImage");
 
   if (!prompt || !notice) return;
 
   const referenceImage = referenceInput?.files?.[0];
-
   const selectedStyle = document.querySelector(
     'input[name="mvStyle"]:checked'
   );
@@ -10638,43 +10632,73 @@ function prepareMakoraVideoGeneration() {
   const aspect =
     document.getElementById("mvAspect")?.value || "16:9";
 
-  const duration =
-    document.getElementById("mvDuration")?.value || "5";
+  const duration = Number(
+    document.getElementById("mvDuration")?.value || 5
+  );
 
-  // IMAGE MODE
-  if (referenceImage) {
+  const isImageMode = Boolean(referenceImage);
+  const videoPrompt = prompt.value.trim();
 
-    notice.textContent =
-      `Your reference image is ready. Format: ${aspect}. Duration: ${duration} seconds. No additional description is required. The video provider is not connected yet.`;
-
-    notice.style.display = "block";
-    return;
-  }
-
-  // STYLE MODE
-  if (!selectedStyle) {
-
+  // Preserve image-mode validation
+  if (!isImageMode && !selectedStyle) {
     notice.textContent =
       "Please select a visual style or upload a reference image.";
-
     notice.style.display = "block";
     return;
   }
 
-  if (!prompt.value.trim()) {
-
+  // Preserve text-mode validation
+  if (!isImageMode && !videoPrompt) {
     notice.textContent =
       "Please describe the video you want to create.";
-
     notice.style.display = "block";
     return;
   }
 
-  notice.textContent =
-    `Your settings are ready: ${selectedStyle.value} style, ${aspect} format, ${duration} seconds. The AI video provider is not connected yet.`;
-
+  notice.textContent = "Saving generation history...";
   notice.style.display = "block";
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData?.session?.user;
+
+    if (!user) {
+      notice.textContent =
+        "Please log in before saving generation history.";
+      return;
+    }
+
+    const historyRecord = {
+      user_id: user.id,
+      prompt: isImageMode ? "" : videoPrompt,
+      input_type: isImageMode ? "image" : "text",
+      style: isImageMode ? null : selectedStyle.value,
+      aspect_ratio: aspect,
+      duration_seconds: duration,
+      status: "pending"
+    };
+
+    const { error: insertError } = await supabaseClient
+      .from("video_generation_history")
+      .insert(historyRecord);
+
+    if (insertError) throw insertError;
+
+    notice.textContent =
+      "Settings saved to Generation History. Video generation is not connected yet, so no video has been created.";
+      
+  } catch (error) {
+    console.error("Makora history save error:", error);
+
+    notice.textContent =
+      "Could not save generation history. Please try again.";
+  }
 }
+
 async function enhanceMakoraVideoPrompt() {
   const prompt = document.getElementById("videoPrompt");
   const status = document.getElementById("mvEnhancedStatus");

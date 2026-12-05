@@ -4722,6 +4722,56 @@ body.light-theme #ms-idea::placeholder {
     margin-bottom: 27px;
   }
 }
+.ms-duration-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  background: rgba(128,128,128,0.08);
+  border-radius: 14px;
+}
+
+.ms-wheel-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ms-wheel-column label {
+  font-size: 13px;
+  color: #999;
+}
+
+.ms-wheel-column select {
+  width: 90px;
+  height: 145px;
+  overflow-y: auto;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 12px;
+  background: #202027;
+  color: white;
+  border: 1px solid #444;
+  scroll-snap-type: y mandatory;
+}
+
+.ms-wheel-column option {
+  padding: 9px;
+  scroll-snap-align: center;
+}
+
+body.light-theme .ms-wheel-column select {
+  background: white;
+  color: #222;
+  border-color: #ddd;
+}
+
+.ms-duration-picker > strong {
+  font-size: 26px;
+}
 
 </style>
 </head>

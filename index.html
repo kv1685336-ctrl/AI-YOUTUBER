@@ -10129,7 +10129,9 @@ function selectScriptMode(mode) {
     const selected = card.classList.contains("active");
     const check = card.querySelector(".ms-mode-check");
     if (check) check.textContent = selected ? "✓ Selected" : "Select";
+  
   });
+  updateScriptCreditEstimate();
 }
 
 function selectScriptMood(mood, button) {
@@ -10140,7 +10142,7 @@ function selectScriptMood(mood, button) {
   });
 
   button.classList.add("active");
-  updateScriptCreditEstimate();
+  
 }
 
 

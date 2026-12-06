@@ -10297,6 +10297,42 @@ function showScriptGenerator() {
             <span>Transform my existing story into a professional script without changing the storyline.</span>
             <span class="ms-mode-check">✓ Selected</span>
           </button>
+           <div class="ms-section" id="ms-creative-control-section">
+        <h3>How should Makora transform your story?</h3>
+        <p>Choose how much creative freedom Makora has.</p>
+
+        <div class="ms-mode-grid">
+
+          <button type="button"
+            class="ms-mode-card"
+            id="ms-strict"
+            onclick="selectScriptCreativeControl('strict')">
+
+            <span class="ms-mode-icon">🎯</span>
+            <strong>Strict Preservation</strong>
+            <span>
+              Preserve my original plot, characters and ending.
+              Improve only the script presentation and dialogue.
+            </span>
+            <span class="ms-mode-check">Select</span>
+          </button>
+
+          <button type="button"
+            class="ms-mode-card"
+            id="ms-creative"
+            onclick="selectScriptCreativeControl('creative')">
+
+            <span class="ms-mode-icon">✨</span>
+            <strong>Creative Enhancement</strong>
+            <span>
+              Add emotional moments, supporting details and
+              better dialogue while preserving my main story.
+            </span>
+            <span class="ms-mode-check">Select</span>
+          </button>
+
+        </div>
+      </div>
 
           <button type="button"
             class="ms-mode-card"
@@ -10445,42 +10481,7 @@ function showScriptGenerator() {
 </div>
 
     </div>
-          <div class="ms-section" id="ms-creative-control-section">
-        <h3>How should Makora transform your story?</h3>
-        <p>Choose how much creative freedom Makora has.</p>
-
-        <div class="ms-mode-grid">
-
-          <button type="button"
-            class="ms-mode-card"
-            id="ms-strict"
-            onclick="selectScriptCreativeControl('strict')">
-
-            <span class="ms-mode-icon">🎯</span>
-            <strong>Strict Preservation</strong>
-            <span>
-              Preserve my original plot, characters and ending.
-              Improve only the script presentation and dialogue.
-            </span>
-            <span class="ms-mode-check">Select</span>
-          </button>
-
-          <button type="button"
-            class="ms-mode-card"
-            id="ms-creative"
-            onclick="selectScriptCreativeControl('creative')">
-
-            <span class="ms-mode-icon">✨</span>
-            <strong>Creative Enhancement</strong>
-            <span>
-              Add emotional moments, supporting details and
-              better dialogue while preserving my main story.
-            </span>
-            <span class="ms-mode-check">Select</span>
-          </button>
-
-        </div>
-      </div>
+         
   `;
 
   window.makoraScriptMode = "complete";

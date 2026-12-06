@@ -10342,14 +10342,74 @@ function showScriptGenerator() {
 </div>
 
     </div>
+          <div class="ms-section" id="ms-creative-control-section">
+        <h3>How should Makora transform your story?</h3>
+        <p>Choose how much creative freedom Makora has.</p>
+
+        <div class="ms-mode-grid">
+
+          <button type="button"
+            class="ms-mode-card"
+            id="ms-strict"
+            onclick="selectScriptCreativeControl('strict')">
+
+            <span class="ms-mode-icon">🎯</span>
+            <strong>Strict Preservation</strong>
+            <span>
+              Preserve my original plot, characters and ending.
+              Improve only the script presentation and dialogue.
+            </span>
+            <span class="ms-mode-check">Select</span>
+          </button>
+
+          <button type="button"
+            class="ms-mode-card"
+            id="ms-creative"
+            onclick="selectScriptCreativeControl('creative')">
+
+            <span class="ms-mode-icon">✨</span>
+            <strong>Creative Enhancement</strong>
+            <span>
+              Add emotional moments, supporting details and
+              better dialogue while preserving my main story.
+            </span>
+            <span class="ms-mode-check">Select</span>
+          </button>
+
+        </div>
+      </div>
   `;
 
   window.makoraScriptMode = "complete";
   window.makoraScriptMood = "Supernatural";
+  window.makoraScriptCreativeControl = null;
   updateScriptCreditEstimate();
 }
 
+function selectScriptCreativeControl(control) {
+  if (!["strict", "creative"].includes(control)) {
+    return;
+  }
 
+  window.makoraScriptCreativeControl = control;
+
+  document.getElementById("ms-strict")
+    ?.classList.toggle("active", control === "strict");
+
+  document.getElementById("ms-creative")
+    ?.classList.toggle("active", control === "creative");
+
+  document.querySelectorAll(
+    "#ms-strict, #ms-creative"
+  ).forEach(card => {
+    const selected = card.classList.contains("active");
+    const check = card.querySelector(".ms-mode-check");
+
+    if (check) {
+      check.textContent = selected ? "✓ Selected" : "Select";
+    }
+  });
+}
 function selectScriptMode(mode) {
   window.makoraScriptMode = mode;
 
@@ -10365,6 +10425,14 @@ function selectScriptMode(mode) {
     if (check) check.textContent = selected ? "✓ Selected" : "Select";
   
   });
+    const creativeSection = document.getElementById(
+    "ms-creative-control-section"
+  );
+
+  if (creativeSection) {
+    creativeSection.hidden = mode !== "complete";
+  }
+
   updateScriptCreditEstimate();
 }
 
@@ -10448,6 +10516,19 @@ async function generateMakoraScript() {
     status.textContent = "Please select your script settings.";
     return;
   }
+    if (
+    window.makoraScriptMode === "complete" &&
+    !["strict", "creative"].includes(
+      window.makoraScriptCreativeControl
+    )
+  ) {
+    status.textContent =
+      "Please choose how Makora should transform your story.";
+    return;
+  }
+  
+
+
 
   const originalButtonText = button?.textContent;
 
@@ -10490,7 +10571,11 @@ async function generateMakoraScript() {
         mode: window.makoraScriptMode,
         idea: idea,
         durationSeconds: durationSeconds,
-        mood: window.makoraScriptMood
+        mood: window.makoraScriptMood,
+        creativeControl:
+          window.makoraScriptMode === "complete"
+            ? window.makoraScriptCreativeControl
+            : null
       })
     });
 

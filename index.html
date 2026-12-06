@@ -10803,6 +10803,7 @@ async function analyseMakoraScript() {
       originalButtonText || "Analyse Script";
   }
 }
+
 async function generateMakoraScript() {
   const idea = document.getElementById("ms-idea")?.value.trim();
   const status = document.getElementById("ms-status");
@@ -10828,7 +10829,8 @@ async function generateMakoraScript() {
     status.textContent = "Please select your script settings.";
     return;
   }
-    if (
+
+  if (
     window.makoraScriptMode === "complete" &&
     !["strict", "creative"].includes(
       window.makoraScriptCreativeControl
@@ -10838,9 +10840,6 @@ async function generateMakoraScript() {
       "Please choose how Makora should transform your story.";
     return;
   }
-  
-
-
 
   const originalButtonText = button?.textContent;
 
@@ -10853,7 +10852,6 @@ async function generateMakoraScript() {
     resultBox.hidden = true;
     status.textContent = "Connecting to Makora AI...";
 
-    // Get the logged-in user's session
     const { data, error } =
       await supabaseClient.auth.getSession();
 
@@ -10861,24 +10859,22 @@ async function generateMakoraScript() {
       throw new Error("Please log in again.");
     }
 
-    const accessToken = data.session.access_token;
+    const session = data.session;
+    const accessToken = session.access_token;
 
     status.textContent =
-      "Creating your production-ready script. This may take a little time...";
+      "Creating your production-ready script. Please wait...";
 
-    // Send the request to Cloudflare Worker
     const workerUrl =
       MAKORA_WORKER_URL.replace(/\/+$/, "") +
       "/script-generator";
 
     const response = await fetch(workerUrl, {
       method: "POST",
-
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${accessToken}`
       },
-
       body: JSON.stringify({
         mode: window.makoraScriptMode,
         idea: idea,
@@ -10906,7 +10902,7 @@ async function generateMakoraScript() {
       throw new Error("Makora received an empty script.");
     }
 
-    // Display the generated script safely
+    // Display generated script
     scriptOutput.textContent = result.script;
 
     providerOutput.textContent =
@@ -10914,8 +10910,44 @@ async function generateMakoraScript() {
 
     resultBox.hidden = false;
 
-    status.textContent =
-      "Your script has been generated successfully!";
+    // Create a title from the generated script
+    const titleMatch = result.script.match(
+      /^#\s+(?:PRODUCTION SCRIPT:\s*)?(.+)$/m
+    );
+
+    const scriptTitle = titleMatch
+      ? titleMatch[1].trim()
+      : "Untitled Script";
+
+    // Save script to Supabase history
+    status.textContent = "Saving your script to history...";
+
+    const { error: saveError } = await supabaseClient
+      .from("script_history")
+      .insert({
+        user_id: session.user.id,
+        title: scriptTitle,
+        original_idea: idea,
+        generated_script: result.script,
+        mode: window.makoraScriptMode,
+        duration_seconds: durationSeconds,
+        mood: window.makoraScriptMood,
+        creative_control:
+          window.makoraScriptMode === "complete"
+            ? window.makoraScriptCreativeControl
+            : null,
+        provider: result.provider || "Unknown"
+      });
+
+    if (saveError) {
+      console.error("Script History Save Error:", saveError);
+
+      status.textContent =
+        "Script generated successfully, but could not be saved to history.";
+    } else {
+      status.textContent =
+        "Script generated and saved to your history successfully!";
+    }
 
     resultBox.scrollIntoView({
       behavior: "smooth",

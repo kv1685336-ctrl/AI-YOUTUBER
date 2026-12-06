@@ -10267,6 +10267,7 @@ await loadCreditWallet();
 }
 }
 
+
 function showScriptGenerator() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;
@@ -10291,54 +10292,45 @@ function showScriptGenerator() {
             class="ms-mode-card active"
             id="ms-complete"
             onclick="selectScriptMode('complete')">
-
             <span class="ms-mode-icon">📖</span>
             <strong>I have a complete story</strong>
             <span>Transform my existing story into a professional script without changing the storyline.</span>
             <span class="ms-mode-check">✓ Selected</span>
           </button>
-           <div class="ms-section" id="ms-creative-control-section">
-        <h3>How should Makora transform your story?</h3>
-        <p>Choose how much creative freedom Makora has.</p>
 
-        <div class="ms-mode-grid">
+          <div class="ms-section" id="ms-creative-control-section">
+            <h3>How should Makora transform your story?</h3>
+            <p>Choose how much creative freedom Makora has.</p>
 
-          <button type="button"
-            class="ms-mode-card"
-            id="ms-strict"
-            onclick="selectScriptCreativeControl('strict')">
+            <div class="ms-mode-grid">
 
-            <span class="ms-mode-icon">🎯</span>
-            <strong>Strict Preservation</strong>
-            <span>
-              Preserve my original plot, characters and ending.
-              Improve only the script presentation and dialogue.
-            </span>
-            <span class="ms-mode-check">Select</span>
-          </button>
+              <button type="button"
+                class="ms-mode-card"
+                id="ms-strict"
+                onclick="selectScriptCreativeControl('strict')">
+                <span class="ms-mode-icon">🎯</span>
+                <strong>Strict Preservation</strong>
+                <span>Preserve my original plot, characters and ending. Improve only the script presentation and dialogue.</span>
+                <span class="ms-mode-check">Select</span>
+              </button>
 
-          <button type="button"
-            class="ms-mode-card"
-            id="ms-creative"
-            onclick="selectScriptCreativeControl('creative')">
+              <button type="button"
+                class="ms-mode-card"
+                id="ms-creative"
+                onclick="selectScriptCreativeControl('creative')">
+                <span class="ms-mode-icon">✨</span>
+                <strong>Creative Enhancement</strong>
+                <span>Add emotional moments, supporting details and better dialogue while preserving my main story.</span>
+                <span class="ms-mode-check">Select</span>
+              </button>
 
-            <span class="ms-mode-icon">✨</span>
-            <strong>Creative Enhancement</strong>
-            <span>
-              Add emotional moments, supporting details and
-              better dialogue while preserving my main story.
-            </span>
-            <span class="ms-mode-check">Select</span>
-          </button>
-
-        </div>
-      </div>
+            </div>
+          </div>
 
           <button type="button"
             class="ms-mode-card"
             id="ms-ai-story"
             onclick="selectScriptMode('ai-story')">
-
             <span class="ms-mode-icon">✨</span>
             <strong>I have only an idea</strong>
             <span>Create an original story from my idea and transform it into a complete script.</span>
@@ -10351,40 +10343,38 @@ function showScriptGenerator() {
       <div class="ms-section">
         <label for="ms-idea">Your story or idea</label>
 
-      <div class="ms-section">
-  <h3>Video duration</h3>
+        <div class="ms-section">
+          <h3>Video duration</h3>
 
-  <div class="ms-duration-picker">
+          <div class="ms-duration-picker">
+            <div class="ms-wheel-column">
+              <label>Minutes</label>
+              <select id="ms-minutes" size="5"
+                onchange="updateScriptCreditEstimate()">
+                ${Array.from({length: 121}, (_, i) =>
+                  `<option value="${i}" ${i === 5 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+                ).join("")}
+              </select>
+            </div>
 
-    <div class="ms-wheel-column">
-      <label>Minutes</label>
-      <select id="ms-minutes" size="5"
-        onchange="updateScriptCreditEstimate()">
-        ${Array.from({length: 121}, (_, i) =>
-          `<option value="${i}" ${i === 5 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
-        ).join("")}
-      </select>
-    </div>
+            <strong>:</strong>
 
-    <strong>:</strong>
-
-    <div class="ms-wheel-column">
-      <label>Seconds</label>
-      <select id="ms-seconds" size="5"
-        onchange="updateScriptCreditEstimate()">
-        ${Array.from({length: 60}, (_, i) =>
-          `<option value="${i}" ${i === 0 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
-        ).join("")}
-      </select>
-    </div>
-
-  </div>
-</div>
+            <div class="ms-wheel-column">
+              <label>Seconds</label>
+              <select id="ms-seconds" size="5"
+                onchange="updateScriptCreditEstimate()">
+                ${Array.from({length: 60}, (_, i) =>
+                  `<option value="${i}" ${i === 0 ? "selected" : ""}>${String(i).padStart(2,"0")}</option>`
+                ).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
 
         <textarea
           id="ms-idea"
           maxlength="10000"
-          placeholder="Example: A quiet supernatural school boy is constantly bullied by a school bully..."
+          placeholder="Enter your story or video idea..."
           oninput="updateScriptIdeaCount()"
         ></textarea>
 
@@ -10393,33 +10383,24 @@ function showScriptGenerator() {
         </div>
       </div>
 
-      
-
       <div class="ms-section">
         <h3>Select the mood</h3>
 
         <div class="ms-mood-grid">
           <button type="button" class="ms-mood active"
             onclick="selectScriptMood('Supernatural', this)">🌌 Supernatural</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Horror', this)">👻 Horror</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Thriller', this)">🔍 Thriller</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Mystery', this)">🕵️ Mystery</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Comedy', this)">😂 Comedy</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Emotional', this)">❤️ Emotional</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Action', this)">⚡ Action</button>
-
           <button type="button" class="ms-mood"
             onclick="selectScriptMood('Inspirational', this)">🌟 Inspirational</button>
         </div>
@@ -10442,53 +10423,70 @@ function showScriptGenerator() {
       <div id="ms-status" class="ms-status"></div>
 
       <div id="ms-result" class="ms-result" hidden>
-  <h2>Your Generated Script</h2>
-  <p id="ms-provider"></p>
+        <h2>Your Generated Script</h2>
+        <p id="ms-provider"></p>
+        <pre id="ms-script-output"></pre>
 
-  <pre id="ms-script-output"></pre>
+        <button type="button"
+          class="ms-generate-btn"
+          id="ms-quality-check-btn"
+          onclick="analyseMakoraScript()">
+          Analyse Script
+        </button>
 
-  <button
-    type="button"
-    class="ms-generate-btn"
-    id="ms-quality-check-btn"
-    onclick="analyseMakoraScript()"
-  >
-    Analyse Script
-  </button>
-  <p class="ms-quality-disclaimer">
-  Makora can make mistakes. Please review the generated script,
-  check for errors, and edit any minor details before using it.
-</p>
+        <p class="ms-quality-disclaimer">
+          Makora can make mistakes. Please review the generated script,
+          check for errors, and edit any minor details before using it.
+        </p>
 
-  <p id="ms-quality-status" class="ms-status"></p>
+        <p id="ms-quality-status" class="ms-status"></p>
 
-  <div id="ms-quality-report" hidden>
-    <h2>Script Quality Report</h2>
-    <p id="ms-quality-provider"></p>
+        <div id="ms-quality-report" hidden>
+          <h2>Script Quality Report</h2>
+          <p id="ms-quality-provider"></p>
+          <div id="ms-quality-summary"></div>
+          <div id="ms-quality-categories"></div>
+          <h3>Critical Issues</h3>
+          <ul id="ms-quality-critical"></ul>
+          <h3>Minor Issues</h3>
+          <ul id="ms-quality-minor"></ul>
+          <h3>Suggestions</h3>
+          <ul id="ms-quality-suggestions"></ul>
+        </div>
+      </div>
 
-    <div id="ms-quality-summary"></div>
-    <div id="ms-quality-categories"></div>
+      <!-- SCRIPT HISTORY -->
+      <div class="ms-section ms-history-section">
 
-    <h3>Critical Issues</h3>
-    <ul id="ms-quality-critical"></ul>
+        <h2>Script History</h2>
+        <p>Your previously generated scripts, saved to your account.</p>
 
-    <h3>Minor Issues</h3>
-    <ul id="ms-quality-minor"></ul>
+        <input
+          type="search"
+          id="ms-history-search"
+          placeholder="Search your saved scripts..."
+          oninput="filterMakoraScriptHistory()"
+        >
 
-    <h3>Suggestions</h3>
-    <ul id="ms-quality-suggestions"></ul>
-  </div>
-</div>
+        <div id="ms-history-status" class="ms-status">
+          Loading your scripts...
+        </div>
+
+        <div id="ms-history-list"></div>
+
+      </div>
 
     </div>
-         
   `;
 
   window.makoraScriptMode = "complete";
   window.makoraScriptMood = "Supernatural";
   window.makoraScriptCreativeControl = null;
+
   updateScriptCreditEstimate();
+  loadMakoraScriptHistory();
 }
+
 
 function selectScriptCreativeControl(control) {
   if (!["strict", "creative"].includes(control)) {
@@ -10966,6 +10964,158 @@ async function generateMakoraScript() {
       button.textContent =
         originalButtonText || "✨ Generate Complete Script";
     }
+  }
+}
+
+async function loadMakoraScriptHistory() {
+  const list = document.getElementById("ms-history-list");
+  const status = document.getElementById("ms-history-status");
+
+  if (!list || !status) return;
+
+  status.textContent = "Loading your scripts...";
+  list.replaceChildren();
+
+  try {
+    const { data, error } =
+      await supabaseClient
+        .from("script_history")
+        .select("id, title, original_idea, generated_script, mode, duration_seconds, mood, provider, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    window.makoraScriptHistoryItems = data || [];
+
+    status.textContent = data.length
+      ? `${data.length} saved script(s)`
+      : "No scripts saved yet. Generate your first script!";
+
+    renderMakoraScriptHistory(
+      window.makoraScriptHistoryItems
+    );
+
+  } catch (error) {
+    console.error("Script History:", error);
+    status.textContent = "Could not load script history. Please try again.";
+  }
+}
+
+
+function renderMakoraScriptHistory(scripts) {
+  const list = document.getElementById("ms-history-list");
+  if (!list) return;
+
+  list.replaceChildren();
+
+  if (!scripts.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "No matching scripts found.";
+    list.appendChild(empty);
+    return;
+  }
+
+  scripts.forEach(script => {
+    const card = document.createElement("div");
+    card.className = "ms-history-card";
+
+    const title = document.createElement("h3");
+    title.textContent = script.title || "Untitled Script";
+
+    const details = document.createElement("p");
+
+    const duration = Number(script.duration_seconds || 0);
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+
+    const date = script.created_at
+      ? new Date(script.created_at).toLocaleDateString()
+      : "Date unavailable";
+
+    details.textContent =
+      `${date} · ${script.mode || "Script"} · ${script.mood || "No mood"} · ${minutes}:${String(seconds).padStart(2, "0")}`;
+
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.textContent = "Open Script";
+    openButton.onclick = () => openMakoraHistoryScript(script.id);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.onclick = () => deleteMakoraHistoryScript(script.id);
+
+    card.append(title, details, openButton, deleteButton);
+    list.appendChild(card);
+  });
+}
+
+
+function filterMakoraScriptHistory() {
+  const search = document.getElementById("ms-history-search");
+  const query = search?.value.trim().toLowerCase() || "";
+
+  const scripts = window.makoraScriptHistoryItems || [];
+
+  const filtered = scripts.filter(script =>
+    (script.title || "").toLowerCase().includes(query) ||
+    (script.original_idea || "").toLowerCase().includes(query)
+  );
+
+  renderMakoraScriptHistory(filtered);
+}
+
+
+function openMakoraHistoryScript(id) {
+  const scripts = window.makoraScriptHistoryItems || [];
+  const script = scripts.find(item => item.id === id);
+
+  if (!script) return;
+
+  const resultBox = document.getElementById("ms-result");
+  const scriptOutput = document.getElementById("ms-script-output");
+  const providerOutput = document.getElementById("ms-provider");
+  const qualityReport = document.getElementById("ms-quality-report");
+
+  if (!resultBox || !scriptOutput || !providerOutput) return;
+
+  scriptOutput.textContent = script.generated_script;
+  providerOutput.textContent =
+    "Previously generated using: " + (script.provider || "Unknown");
+
+  if (qualityReport) {
+    qualityReport.hidden = true;
+  }
+
+  resultBox.hidden = false;
+
+  resultBox.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+async function deleteMakoraHistoryScript(id) {
+  const confirmed = confirm(
+    "Are you sure you want to delete this script from your history?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { error } = await supabaseClient
+      .from("script_history")
+      .delete()
+      .eq("id", id);
+
+    if (error) throw error;
+
+    await loadMakoraScriptHistory();
+
+  } catch (error) {
+    console.error("Script History Delete:", error);
+    alert("Could not delete this script. Please try again.");
   }
 }
 

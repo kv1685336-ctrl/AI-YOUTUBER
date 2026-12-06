@@ -11321,6 +11321,9 @@ function getCurrentMakoraScript() {
 // 1. SPEAK ALOUD
 function speakMakoraScript() {
   const script = getCurrentMakoraScript();
+  const button = document.querySelector(
+    '.ms-script-actions button[title="Speak aloud"]'
+  );
 
   if (!script.trim()) return;
 
@@ -11329,15 +11332,49 @@ function speakMakoraScript() {
     return;
   }
 
-  window.speechSynthesis.cancel();
+  // If already speaking, stop it
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+
+    if (button) {
+      button.innerHTML = '<i data-lucide="volume-2"></i>';
+      button.title = "Speak aloud";
+    }
+
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
 
   const speech = new SpeechSynthesisUtterance(script);
+
   speech.lang = "en-US";
   speech.rate = 1;
 
-  window.speechSynthesis.speak(speech);
-}
+  speech.onend = function () {
+    if (button) {
+      button.innerHTML = '<i data-lucide="volume-2"></i>';
+      button.title = "Speak aloud";
+    }
+    if (window.lucide) lucide.createIcons();
+  };
 
+  speech.onerror = function () {
+    if (button) {
+      button.innerHTML = '<i data-lucide="volume-2"></i>';
+      button.title = "Speak aloud";
+    }
+    if (window.lucide) lucide.createIcons();
+  };
+
+  window.speechSynthesis.speak(speech);
+
+  if (button) {
+    button.innerHTML = '<i data-lucide="volume-x"></i>';
+    button.title = "Stop speaking";
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
 // 2. COPY
 async function copyMakoraScript() {
   const script = getCurrentMakoraScript();
@@ -11358,6 +11395,7 @@ async function copyMakoraScript() {
 
     alert(copied ? "Script copied!" : "Could not copy script.");
   }
+  if (window.lucide) lucide.createIcons();
 }
 
 // 3. DOWNLOAD
@@ -11380,6 +11418,7 @@ function downloadMakoraScript() {
   link.remove();
 
   URL.revokeObjectURL(url);
+  if (window.lucide) lucide.createIcons();
 }
 
 // 4. EDIT
@@ -11433,6 +11472,7 @@ async function editMakoraScript() {
   } else if (status) {
     status.textContent = "Your script has been edited on screen.";
   }
+  if (window.lucide) lucide.createIcons();
 }
 
 // 5. REGENERATE
@@ -11449,6 +11489,7 @@ async function regenerateMakoraScript() {
   }
 
   await generateMakoraScript();
+  if (window.lucide) lucide.createIcons();
 }
 
 async function loadMakoraScriptHistory() {

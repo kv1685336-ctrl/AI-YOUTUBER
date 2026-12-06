@@ -10670,9 +10670,13 @@ async function analyseMakoraScript() {
         mode: window.makoraScriptMode,
         originalIdea: originalIdea,
         creativeControl:
-          window.makoraScriptMode === "complete"
-            ? window.makoraScriptCreativeControl
-            : null,
+  window.makoraScriptMode === "complete"
+    ? (
+        window.makoraScriptCreativeControl === "creative"
+          ? "enhancement"
+          : window.makoraScriptCreativeControl
+      )
+    : null,
         durationSeconds: durationSeconds,
         mood: window.makoraScriptMood
       })
@@ -10686,7 +10690,7 @@ async function analyseMakoraScript() {
       );
     }
 
-    const analysis = result.analysis;
+    const analysis = result.analysis || result;
 
     if (
       !analysis ||

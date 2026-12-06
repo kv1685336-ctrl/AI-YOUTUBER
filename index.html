@@ -10455,12 +10455,58 @@ function showScriptGenerator() {
         </div>
       </div>
 
-      <!-- SCRIPT HISTORY -->
-      <div class="ms-section ms-history-section">
+      
+<div class="ms-history-entry">
+  <button
+    type="button"
+    class="ms-history-open-btn"
+    onclick="showScriptHistory()"
+  >
+    <span>🕘</span>
+    <span>
+      <strong>Script History</strong>
+      <small>View your previously generated scripts</small>
+    </span>
+    <span>→</span>
+  </button>
+</div>
 
-        <h2>Script History</h2>
-        <p>Your previously generated scripts, saved to your account.</p>
 
+
+    </div>
+  `;
+
+  window.makoraScriptMode = "complete";
+  window.makoraScriptMood = "Supernatural";
+  window.makoraScriptCreativeControl = null;
+
+  updateScriptCreditEstimate();
+  
+}
+
+
+async function showScriptHistory() {
+  const chatMessages = document.getElementById("chatMessages");
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div class="makora-script-studio">
+
+      <div class="ms-header">
+        <button type="button"
+          class="ms-history-back-btn"
+          onclick="showScriptGenerator()">
+          ← Back to Script Generator
+        </button>
+
+        <div class="ms-eyebrow">MAKORA CREATIVE STUDIO</div>
+        <h1>Script History</h1>
+        <p>All your previously generated scripts in one place.</p>
+      </div>
+
+      <div class="ms-section">
         <input
           type="search"
           id="ms-history-search"
@@ -10473,20 +10519,13 @@ function showScriptGenerator() {
         </div>
 
         <div id="ms-history-list"></div>
-
       </div>
 
     </div>
   `;
 
-  window.makoraScriptMode = "complete";
-  window.makoraScriptMood = "Supernatural";
-  window.makoraScriptCreativeControl = null;
-
-  updateScriptCreditEstimate();
-  loadMakoraScriptHistory();
+  await loadMakoraScriptHistory();
 }
-
 
 function selectScriptCreativeControl(control) {
   if (!["strict", "creative"].includes(control)) {
@@ -11066,33 +11105,37 @@ function filterMakoraScriptHistory() {
 }
 
 
+
 function openMakoraHistoryScript(id) {
   const scripts = window.makoraScriptHistoryItems || [];
   const script = scripts.find(item => item.id === id);
 
   if (!script) return;
 
-  const resultBox = document.getElementById("ms-result");
-  const scriptOutput = document.getElementById("ms-script-output");
-  const providerOutput = document.getElementById("ms-provider");
-  const qualityReport = document.getElementById("ms-quality-report");
+  showScriptGenerator();
 
-  if (!resultBox || !scriptOutput || !providerOutput) return;
+  setTimeout(() => {
+    const resultBox = document.getElementById("ms-result");
+    const scriptOutput = document.getElementById("ms-script-output");
+    const providerOutput = document.getElementById("ms-provider");
+    const qualityReport = document.getElementById("ms-quality-report");
 
-  scriptOutput.textContent = script.generated_script;
-  providerOutput.textContent =
-    "Previously generated using: " + (script.provider || "Unknown");
+    if (!resultBox || !scriptOutput || !providerOutput) return;
 
-  if (qualityReport) {
-    qualityReport.hidden = true;
-  }
+    scriptOutput.textContent = script.generated_script;
 
-  resultBox.hidden = false;
+    providerOutput.textContent =
+      "Previously generated using: " + (script.provider || "Unknown");
 
-  resultBox.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+    if (qualityReport) qualityReport.hidden = true;
+
+    resultBox.hidden = false;
+
+    resultBox.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
 }
 
 

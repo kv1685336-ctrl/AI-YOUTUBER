@@ -5271,6 +5271,110 @@ body.light-theme .ms-script-actions button svg {
   stroke: #222222 !important;
   color: #222222 !important;
 }
+/* Script Edit Modal */
+.ms-edit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.ms-edit-modal {
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: #1c1c1c;
+  border: 1px solid #444;
+  border-radius: 18px;
+  color: #fff;
+  box-shadow: 0 15px 50px rgba(0,0,0,.4);
+}
+
+.ms-edit-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.ms-edit-textarea {
+  width: 100%;
+  min-height: 45vh;
+  max-height: 60vh;
+  resize: vertical;
+  padding: 15px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #292929;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  outline: none;
+}
+
+.ms-edit-textarea:focus {
+  border-color: #e53945;
+}
+
+.ms-edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ms-edit-buttons button {
+  padding: 11px 20px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.ms-edit-cancel {
+  background: #333;
+  color: white;
+}
+
+.ms-edit-save {
+  background: #e53945;
+  color: white;
+}
+
+body.light-theme .ms-edit-modal {
+  background: #fff;
+  color: #222;
+  border-color: #ddd;
+}
+
+body.light-theme .ms-edit-textarea {
+  background: #f7f7f7;
+  color: #222;
+  border-color: #ddd;
+}
+
+body.light-theme .ms-edit-cancel {
+  background: #eee;
+  color: #222;
+}
+
+@media (max-width: 500px) {
+  .ms-edit-modal {
+    padding: 16px;
+  }
+
+  .ms-edit-textarea {
+    min-height: 50vh;
+    font-size: 14px;
+  }
+}
 </style>
 </head>
 <body>

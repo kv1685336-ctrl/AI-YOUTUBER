@@ -11519,57 +11519,122 @@ function downloadMakoraScript() {
 }
 
 // 4. EDIT
+
 async function editMakoraScript() {
   const scriptOutput = document.getElementById("ms-script-output");
   if (!scriptOutput) return;
 
   const currentScript = scriptOutput.textContent || "";
-
   if (!currentScript.trim()) return;
 
-  const editedScript = prompt(
-    "Edit your generated script:",
-    currentScript
-  );
+  // Create the editor overlay
+  const overlay = document.createElement("div");
+  overlay.className = "ms-edit-overlay";
 
-  if (editedScript === null) return;
+  overlay.innerHTML = `
+    <div class="ms-edit-modal">
+      <div class="ms-edit-title">
+        Edit your generated script
+      </div>
 
-  if (!editedScript.trim()) {
-    alert("Your script cannot be empty.");
-    return;
-  }
+      <textarea
+        class="ms-edit-textarea"
+        placeholder="Edit your script here..."
+        spellcheck="true"
+      ></textarea>
 
-  scriptOutput.textContent = editedScript;
+      <div class="ms-edit-buttons">
+        <button type="button" class="ms-edit-cancel">
+          Cancel
+        </button>
 
-  const status = document.getElementById("ms-status");
-  const historyId = window.currentMakoraScriptHistoryId;
+        <button type="button" class="ms-edit-save">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  `;
 
-  if (historyId) {
+  const textarea = overlay.querySelector(".ms-edit-textarea");
+  const cancelButton = overlay.querySelector(".ms-edit-cancel");
+  const saveButton = overlay.querySelector(".ms-edit-save");
+
+  textarea.value = currentScript;
+
+  document.body.appendChild(overlay);
+  textarea.focus();
+
+  const closeEditor = () => {
+    overlay.remove();
+  };
+
+  cancelButton.addEventListener("click", closeEditor);
+
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+      closeEditor();
+    }
+  });
+
+  overlay.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeEditor();
+    }
+  });
+
+  saveButton.addEventListener("click", async () => {
+    const editedScript = textarea.value.trim();
+
+    if (!editedScript) {
+      alert("Your script cannot be empty.");
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    const status = document.getElementById("ms-status");
+    const historyId = window.currentMakoraScriptHistoryId;
+
     try {
-      const { error } = await supabaseClient
-        .from("script_history")
-        .update({
-          generated_script: editedScript
-        })
-        .eq("id", historyId);
+      // Update the existing history entry
+      if (historyId) {
+        const { error } = await supabaseClient
+          .from("script_history")
+          .update({
+            generated_script: editedScript
+          })
+          .eq("id", historyId);
 
-      if (error) throw error;
+        if (error) throw error;
+      }
+
+      // Update the displayed script
+      scriptOutput.textContent = editedScript;
 
       if (status) {
-        status.textContent = "Your edited script has been saved!";
+        status.textContent = historyId
+          ? "Your edited script has been saved!"
+          : "Your script has been edited on screen.";
       }
+
+      closeEditor();
+
     } catch (error) {
       console.error("Script Edit Error:", error);
 
       if (status) {
         status.textContent =
-          "Edited on screen, but could not update saved history.";
+          "Could not save your changes. Please try again.";
       }
+
+      alert("Could not save your script. Please try again.");
+
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Changes";
     }
-  } else if (status) {
-    status.textContent = "Your script has been edited on screen.";
-  }
-  if (window.lucide) lucide.createIcons();
+    
+  });
 }
 
 // 5. REGENERATE

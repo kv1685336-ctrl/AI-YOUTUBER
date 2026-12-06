@@ -10783,6 +10783,49 @@ function showScriptGenerator() {
         </div>
         <strong id="ms-credit-value">--</strong>
       </div>
+              <div class="ms-section" id="ms-revision-section">
+          <h3>Improve your script with AI</h3>
+          <p>Tell Makora what you want changed. Your previous versions will be preserved.</p>
+
+          <textarea
+            id="ms-revision-feedback"
+            maxlength="5000"
+            placeholder="Example: Improve the opening, add more emotional dialogue, make the ending stronger..."
+            rows="4"
+          ></textarea>
+
+          <button
+            type="button"
+            class="ms-generate-btn"
+            id="ms-revise-btn"
+            onclick="reviseMakoraScript()"
+          >
+            ✨ Revise Script with AI
+          </button>
+
+          <p id="ms-revision-status" class="ms-status"></p>
+        </div>
+
+        <div class="ms-section" id="ms-version-section">
+          <h3>Script Versions</h3>
+          <p>View or restore any previous version.</p>
+
+          <select id="ms-version-select">
+            <option value="">Loading versions...</option>
+          </select>
+
+          <div class="ms-script-actions">
+            <button type="button" onclick="loadSelectedMakoraVersion()">
+              View Version
+            </button>
+
+            <button type="button" onclick="restoreMakoraScriptVersion()">
+              Restore Version
+            </button>
+          </div>
+
+          <p id="ms-version-status" class="ms-status"></p>
+        </div>
 
       <button type="button"
         class="ms-generate-btn"
@@ -11408,6 +11451,7 @@ async function generateMakoraScript() {
     } else {
       status.textContent =
         "Script generated and saved to your history successfully!";
+      await loadMakoraScriptVersions();
     }
 
     resultBox.scrollIntoView({
@@ -11546,152 +11590,380 @@ async function editMakoraScript() {
   const currentScript = scriptOutput.textContent || "";
   if (!currentScript.trim()) return;
 
-  // Create the editor overlay
-  const overlay = document.createElement("div");
-  overlay.className = "ms-edit-overlay";
+  const editedScript = prompt(
+    "Edit your generated script:",
+    currentScript
+  );
 
-  overlay.innerHTML = `
-    <div class="ms-edit-modal">
-      <div class="ms-edit-title">
-        Edit your generated script
-      </div>
+  if (editedScript === null) return;
 
-      <textarea
-        class="ms-edit-textarea"
-        placeholder="Edit your script here..."
-        spellcheck="true"
-      ></textarea>
+  if (!editedScript.trim()) {
+    alert("Your script cannot be empty.");
+    return;
+  }
 
-      <div class="ms-edit-buttons">
-        <button type="button" class="ms-edit-cancel">
-          Cancel
-        </button>
+  const status = document.getElementById("ms-status");
+  const historyId = window.currentMakoraScriptHistoryId;
 
-        <button type="button" class="ms-edit-save">
-          Save Changes
-        </button>
-      </div>
-    </div>
-  `;
-
-  const textarea = overlay.querySelector(".ms-edit-textarea");
-  const cancelButton = overlay.querySelector(".ms-edit-cancel");
-  const saveButton = overlay.querySelector(".ms-edit-save");
-
-  textarea.value = currentScript;
-
-  document.body.appendChild(overlay);
-  textarea.focus();
-
-  const closeEditor = () => {
-    overlay.remove();
-  };
-
-  cancelButton.addEventListener("click", closeEditor);
-
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) {
-      closeEditor();
+  try {
+    if (historyId) {
+      await saveMakoraScriptVersion(
+        editedScript,
+        "Manual edit"
+      );
     }
-  });
 
-  overlay.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeEditor();
+    scriptOutput.textContent = editedScript;
+
+    if (status) {
+      status.textContent = historyId
+        ? "Manual edit saved as a new version!"
+        : "Edited on screen. Generate and save the script to keep version history.";
     }
-  });
 
-  saveButton.addEventListener("click", async () => {
-    const editedScript = textarea.value.trim();
+    if (historyId) {
+      await loadMakoraScriptVersions();
+    }
 
-    if (!editedScript) {
-      alert("Your script cannot be empty.");
+  } catch (error) {
+    console.error("Manual Script Edit Error:", error);
+    alert(error.message || "Could not save your edit.");
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
+// =====================================
+// MAKORA SCRIPT VERSION MANAGEMENT
+// =====================================
+
+async function saveMakoraScriptVersion(scriptText, changeNote) {
+  const historyId = window.currentMakoraScriptHistoryId;
+
+  if (!historyId) {
+    throw new Error("Save the script to history first.");
+  }
+
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData?.session?.user) {
+    throw new Error("Please log in again.");
+  }
+
+  const userId = sessionData.session.user.id;
+
+  // Find the latest version number
+  const { data: latestVersion, error: readError } =
+    await supabaseClient
+      .from("script_versions")
+      .select("version_number")
+      .eq("script_id", historyId)
+      .order("version_number", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+  if (readError) throw readError;
+
+  const nextVersion =
+    (latestVersion?.version_number || 0) + 1;
+
+  // Save the new version
+  const { error: insertError } =
+    await supabaseClient
+      .from("script_versions")
+      .insert({
+        script_id: historyId,
+        user_id: userId,
+        version_number: nextVersion,
+        script_text: scriptText,
+        change_note: String(changeNote || "Script edit").slice(0, 200)
+      });
+
+  if (insertError) throw insertError;
+
+  // Update the latest script in history
+  const { error: updateError } =
+    await supabaseClient
+      .from("script_history")
+      .update({
+        generated_script: scriptText
+      })
+      .eq("id", historyId);
+
+  if (updateError) throw updateError;
+
+  return nextVersion;
+}
+
+
+// Load all versions for the current script
+async function loadMakoraScriptVersions() {
+  const select = document.getElementById("ms-version-select");
+  const status = document.getElementById("ms-version-status");
+
+  const historyId = window.currentMakoraScriptHistoryId;
+
+  if (!select || !historyId) return;
+
+  select.innerHTML = '<option value="">Loading versions...</option>';
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("script_versions")
+      .select("id, version_number, change_note, created_at, script_text")
+      .eq("script_id", historyId)
+      .order("version_number", { ascending: false });
+
+    if (error) throw error;
+
+    window.makoraScriptVersions = data || [];
+
+    select.replaceChildren();
+
+    if (!data || data.length === 0) {
+      select.add(new Option("No versions found", ""));
+      if (status) status.textContent = "No saved versions yet.";
       return;
     }
 
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
+    data.forEach(version => {
+      const date = version.created_at
+        ? new Date(version.created_at).toLocaleString()
+        : "";
 
-    const status = document.getElementById("ms-status");
-    const historyId = window.currentMakoraScriptHistoryId;
+      const label =
+        `Version ${version.version_number} — ${version.change_note || "Edit"} — ${date}`;
 
-    try {
-            // Save manual edit as a new version
-      if (historyId) {
-        const { data: sessionData, error: sessionError } =
-          await supabaseClient.auth.getSession();
+      select.add(
+        new Option(label, version.id)
+      );
+    });
 
-        if (sessionError || !sessionData?.session?.user) {
-          throw new Error("Please log in again.");
-        }
-
-        // Find the latest version number
-        const { data: latestVersion, error: versionReadError } =
-          await supabaseClient
-            .from("script_versions")
-            .select("version_number")
-            .eq("script_id", historyId)
-            .order("version_number", { ascending: false })
-            .limit(1)
-            .maybeSingle();
-
-        if (versionReadError) throw versionReadError;
-
-        const nextVersion = (latestVersion?.version_number || 0) + 1;
-
-        // Insert the new version
-        const { error: versionSaveError } =
-          await supabaseClient
-            .from("script_versions")
-            .insert({
-              script_id: historyId,
-              user_id: sessionData.session.user.id,
-              version_number: nextVersion,
-              script_text: editedScript,
-              change_note: "Manual edit"
-            });
-
-        if (versionSaveError) throw versionSaveError;
-
-        // Update the latest script
-        const { error: historyUpdateError } =
-          await supabaseClient
-            .from("script_history")
-            .update({
-              generated_script: editedScript
-            })
-            .eq("id", historyId);
-
-        if (historyUpdateError) throw historyUpdateError;
-      }
-
-      // Update the displayed script
-      scriptOutput.textContent = editedScript;
-      if (status) {
-        status.textContent = historyId
-          ? "Your edited script has been saved!"
-          : "Your script has been edited on screen.";
-      }
-
-      closeEditor();
-
-    } catch (error) {
-      console.error("Script Edit Error:", error);
-
-      if (status) {
-        status.textContent =
-          "Could not save your changes. Please try again.";
-      }
-
-      alert("Could not save your script. Please try again.");
-
-      saveButton.disabled = false;
-      saveButton.textContent = "Save Changes";
+    if (status) {
+      status.textContent = `${data.length} version(s) available.`;
     }
-    
+
+  } catch (error) {
+    console.error("Load Script Versions Error:", error);
+
+    select.innerHTML =
+      '<option value="">Could not load versions</option>';
+
+    if (status) {
+      status.textContent = error.message || "Could not load versions.";
+    }
+  }
+}
+
+
+// Display a selected old version without changing saved history
+function loadSelectedMakoraVersion() {
+  const select = document.getElementById("ms-version-select");
+  const scriptOutput = document.getElementById("ms-script-output");
+  const status = document.getElementById("ms-version-status");
+
+  if (!select || !scriptOutput) return;
+
+  const selected = (window.makoraScriptVersions || [])
+    .find(version => version.id === select.value);
+
+  if (!selected) {
+    if (status) status.textContent = "Please select a version.";
+    return;
+  }
+
+  scriptOutput.textContent = selected.script_text;
+
+  window.makoraSelectedScriptVersionId = selected.id;
+
+  if (status) {
+    status.textContent =
+      `Viewing Version ${selected.version_number}. Your saved latest version has not been changed.`;
+  }
+
+  document.getElementById("ms-result")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
 }
 
+
+// Restore a previous version by creating a NEW version
+async function restoreMakoraScriptVersion() {
+  const select = document.getElementById("ms-version-select");
+  const status = document.getElementById("ms-version-status");
+
+  const selected = (window.makoraScriptVersions || [])
+    .find(version => version.id === select?.value);
+
+  if (!selected) {
+    if (status) status.textContent = "Please select a version.";
+    return;
+  }
+
+  const confirmed = confirm(
+    `Restore Version ${selected.version_number}? This will create a new version and preserve all existing versions.`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    if (status) status.textContent = "Restoring version...";
+
+    const newVersion = await saveMakoraScriptVersion(
+      selected.script_text,
+      `Restored from Version ${selected.version_number}`
+    );
+
+    const scriptOutput = document.getElementById("ms-script-output");
+
+    if (scriptOutput) {
+      scriptOutput.textContent = selected.script_text;
+    }
+
+    if (status) {
+      status.textContent = `Restored successfully as Version ${newVersion}.`;
+    }
+
+    await loadMakoraScriptVersions();
+
+  } catch (error) {
+    console.error("Restore Script Version Error:", error);
+
+    if (status) {
+      status.textContent = error.message || "Could not restore version.";
+    }
+  }
+}
+
+
+// =====================================
+// MAKORA AI SCRIPT REVISION
+// =====================================
+
+async function reviseMakoraScript() {
+  const feedbackInput =
+    document.getElementById("ms-revision-feedback");
+
+  const button =
+    document.getElementById("ms-revise-btn");
+
+  const status =
+    document.getElementById("ms-revision-status");
+
+  const scriptOutput =
+    document.getElementById("ms-script-output");
+
+  const originalIdea =
+    document.getElementById("ms-idea")?.value.trim();
+
+  const currentScript =
+    scriptOutput?.textContent?.trim();
+
+  const feedback = feedbackInput?.value.trim();
+
+  const historyId = window.currentMakoraScriptHistoryId;
+
+  if (!historyId) {
+    status.textContent =
+      "Generate or open a saved script before revising it.";
+    return;
+  }
+
+  if (!currentScript) {
+    status.textContent = "There is no script to revise.";
+    return;
+  }
+
+  if (!feedback) {
+    status.textContent = "Please describe what you want Makora to change.";
+    return;
+  }
+
+  if (!originalIdea) {
+    status.textContent = "The original idea is missing.";
+    return;
+  }
+
+  const originalButtonText = button.textContent;
+
+  try {
+    button.disabled = true;
+    button.textContent = "Revising Script...";
+    status.textContent = "Makora is applying your feedback...";
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error || !data?.session?.access_token) {
+      throw new Error("Please log in again.");
+    }
+
+    const workerUrl =
+      MAKORA_WORKER_URL.replace(/\/+$/, "") +
+      "/script-revise";
+
+    const response = await fetch(workerUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${data.session.access_token}`
+      },
+      body: JSON.stringify({
+        originalIdea: originalIdea,
+        currentScript: currentScript,
+        feedback: feedback,
+        mode: window.makoraScriptMode,
+        mood: window.makoraScriptMood,
+        creativeControl: window.makoraScriptCreativeControl
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "AI script revision failed."
+      );
+    }
+
+    if (
+      typeof result.script !== "string" ||
+      !result.script.trim()
+    ) {
+      throw new Error("Makora received an empty revised script.");
+    }
+
+    // Save revision as a new version
+    const versionNumber = await saveMakoraScriptVersion(
+      result.script,
+      "AI revision: " + feedback
+    );
+
+    // Update screen only after successful save
+    scriptOutput.textContent = result.script;
+
+    document.getElementById("ms-provider").textContent =
+      "Revised using: " + (result.provider || "Makora AI");
+
+    feedbackInput.value = "";
+
+    status.textContent =
+      `Your revised script was saved as Version ${versionNumber}!`;
+
+    await loadMakoraScriptVersions();
+
+  } catch (error) {
+    console.error("Makora AI Revision Error:", error);
+
+    status.textContent =
+      error.message || "Could not revise the script.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = originalButtonText || "✨ Revise Script with AI";
+  }
+}
 // 5. REGENERATE
 async function regenerateMakoraScript() {
   const idea = document.getElementById("ms-idea")?.value.trim();
@@ -11817,30 +12089,63 @@ function openMakoraHistoryScript(id) {
 
   showScriptGenerator();
 
-  setTimeout(() => {
+  setTimeout(async () => {
     const resultBox = document.getElementById("ms-result");
     const scriptOutput = document.getElementById("ms-script-output");
     const providerOutput = document.getElementById("ms-provider");
-    const qualityReport = document.getElementById("ms-quality-report");
 
     if (!resultBox || !scriptOutput || !providerOutput) return;
+
+    window.currentMakoraScriptHistoryId = script.id;
+
+    // Restore original settings
+    document.getElementById("ms-idea").value =
+      script.original_idea || "";
+
+    window.makoraScriptMode = script.mode || "complete";
+    window.makoraScriptMood = script.mood || "Supernatural";
+    window.makoraScriptCreativeControl =
+      script.creative_control || null;
+
+    selectScriptMode(window.makoraScriptMode);
+
+    if (["strict", "creative"].includes(script.creative_control)) {
+      selectScriptCreativeControl(script.creative_control);
+    }
+
+    const duration = Number(script.duration_seconds || 0);
+
+    document.getElementById("ms-minutes").value =
+      Math.floor(duration / 60);
+
+    document.getElementById("ms-seconds").value =
+      duration % 60;
+
+    document.querySelectorAll(".ms-mood").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.textContent.includes(script.mood || "Supernatural")
+      );
+    });
+
+    updateScriptCreditEstimate();
 
     scriptOutput.textContent = script.generated_script;
 
     providerOutput.textContent =
       "Previously generated using: " + (script.provider || "Unknown");
 
-    if (qualityReport) qualityReport.hidden = true;
-
     resultBox.hidden = false;
+
+    await loadMakoraScriptVersions();
 
     resultBox.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
+
   }, 100);
 }
-
 
 async function deleteMakoraHistoryScript(id) {
   const confirmed = confirm(

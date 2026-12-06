@@ -4910,7 +4910,31 @@ body:not(.light-theme) #mv-history-list button {
   color: #ff7777 !important;
   border-color: #664044 !important;
 }
+.ms-result {
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: #17171b;
+  color: white;
+}
 
+.ms-result h2 {
+  margin-bottom: 12px;
+}
+
+#ms-provider {
+  color: #aaa;
+  margin-bottom: 16px;
+}
+
+#ms-script-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  line-height: 1.7;
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
@@ -10311,6 +10335,12 @@ function showScriptGenerator() {
 
       <div id="ms-status" class="ms-status"></div>
 
+<div id="ms-result" class="ms-result" hidden>
+  <h2>Your Generated Script</h2>
+  <p id="ms-provider"></p>
+  <pre id="ms-script-output"></pre>
+</div>
+
     </div>
   `;
 
@@ -10392,18 +10422,124 @@ function updateScriptCreditEstimate() {
   window.makoraScriptRequiredCredits = requiredCredits;
   window.makoraScriptDurationSeconds = totalSeconds;
 }
-function generateMakoraScript() {
+
+async function generateMakoraScript() {
   const idea = document.getElementById("ms-idea")?.value.trim();
   const status = document.getElementById("ms-status");
+  const button = document.querySelector(".ms-generate-btn");
+  const resultBox = document.getElementById("ms-result");
+  const scriptOutput = document.getElementById("ms-script-output");
+  const providerOutput = document.getElementById("ms-provider");
 
   if (!idea) {
     status.textContent = "Please enter your story or idea first.";
     return;
   }
 
-  status.textContent =
-    "Your selections are ready. AI script generation will be connected next.";
+  const durationSeconds =
+    Number(window.makoraScriptDurationSeconds || 0);
+
+  if (!Number.isInteger(durationSeconds) || durationSeconds < 1) {
+    status.textContent = "Please select a valid video duration.";
+    return;
+  }
+
+  if (!window.makoraScriptMode || !window.makoraScriptMood) {
+    status.textContent = "Please select your script settings.";
+    return;
+  }
+
+  const originalButtonText = button?.textContent;
+
+  try {
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Generating your script...";
+    }
+
+    resultBox.hidden = true;
+    status.textContent = "Connecting to Makora AI...";
+
+    // Get the logged-in user's session
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error || !data?.session?.access_token) {
+      throw new Error("Please log in again.");
+    }
+
+    const accessToken = data.session.access_token;
+
+    status.textContent =
+      "Creating your production-ready script. This may take a little time...";
+
+    // Send the request to Cloudflare Worker
+    const workerUrl =
+      MAKORA_WORKER_URL.replace(/\/+$/, "") +
+      "/script-generator";
+
+    const response = await fetch(workerUrl, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${accessToken}`
+      },
+
+      body: JSON.stringify({
+        mode: window.makoraScriptMode,
+        idea: idea,
+        durationSeconds: durationSeconds,
+        mood: window.makoraScriptMood
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Script generation failed."
+      );
+    }
+
+    if (
+      typeof result.script !== "string" ||
+      !result.script.trim()
+    ) {
+      throw new Error("Makora received an empty script.");
+    }
+
+    // Display the generated script safely
+    scriptOutput.textContent = result.script;
+
+    providerOutput.textContent =
+      "Generated using: " + result.provider;
+
+    resultBox.hidden = false;
+
+    status.textContent =
+      "Your script has been generated successfully!";
+
+    resultBox.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    console.error("Makora Script Generator:", error);
+
+    status.textContent =
+      error.message || "Something went wrong. Please try again.";
+
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent =
+        originalButtonText || "✨ Generate Complete Script";
+    }
+  }
 }
+
 
 function showVideoGenerator() {
   const chatMessages = document.getElementById("chatMessages");

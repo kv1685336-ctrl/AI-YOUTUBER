@@ -11616,21 +11616,57 @@ async function editMakoraScript() {
     const historyId = window.currentMakoraScriptHistoryId;
 
     try {
-      // Update the existing history entry
+            // Save manual edit as a new version
       if (historyId) {
-        const { error } = await supabaseClient
-          .from("script_history")
-          .update({
-            generated_script: editedScript
-          })
-          .eq("id", historyId);
+        const { data: sessionData, error: sessionError } =
+          await supabaseClient.auth.getSession();
 
-        if (error) throw error;
+        if (sessionError || !sessionData?.session?.user) {
+          throw new Error("Please log in again.");
+        }
+
+        // Find the latest version number
+        const { data: latestVersion, error: versionReadError } =
+          await supabaseClient
+            .from("script_versions")
+            .select("version_number")
+            .eq("script_id", historyId)
+            .order("version_number", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+        if (versionReadError) throw versionReadError;
+
+        const nextVersion = (latestVersion?.version_number || 0) + 1;
+
+        // Insert the new version
+        const { error: versionSaveError } =
+          await supabaseClient
+            .from("script_versions")
+            .insert({
+              script_id: historyId,
+              user_id: sessionData.session.user.id,
+              version_number: nextVersion,
+              script_text: editedScript,
+              change_note: "Manual edit"
+            });
+
+        if (versionSaveError) throw versionSaveError;
+
+        // Update the latest script
+        const { error: historyUpdateError } =
+          await supabaseClient
+            .from("script_history")
+            .update({
+              generated_script: editedScript
+            })
+            .eq("id", historyId);
+
+        if (historyUpdateError) throw historyUpdateError;
       }
 
       // Update the displayed script
       scriptOutput.textContent = editedScript;
-
       if (status) {
         status.textContent = historyId
           ? "Your edited script has been saved!"

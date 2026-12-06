@@ -5375,6 +5375,261 @@ body.light-theme .ms-edit-cancel {
     font-size: 14px;
   }
 }
+
+/* =========================================
+   MAKORA SCRIPT STUDIO — PREMIUM UI UPGRADE
+========================================= */
+
+/* Generated script card */
+#ms-result {
+  margin-top: 32px;
+  padding: 22px;
+  border: 1px solid rgba(224, 68, 80, 0.28);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #19191f, #111115);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+
+#ms-result > h2 {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+#ms-provider {
+  color: #9999a5;
+  font-size: 12px;
+}
+
+/* Script preview */
+#ms-script-output {
+  display: block;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 20px;
+  margin: 18px 0;
+  border: 1px solid #303039;
+  border-radius: 14px;
+  background: #101014;
+  color: #eeeeF2;
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Script action toolbar */
+.ms-script-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.ms-script-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #363640;
+  border-radius: 11px;
+  background: #222229;
+  color: #eeeeF2;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ms-script-actions button:hover {
+  border-color: #e04450;
+  background: rgba(224, 68, 80, 0.13);
+  transform: translateY(-2px);
+}
+
+/* Revision and version panels */
+#ms-revision-section,
+#ms-version-section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #303039;
+  border-radius: 17px;
+  background: #19191f;
+}
+
+#ms-revision-section h3,
+#ms-version-section h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+#ms-revision-section > p,
+#ms-version-section > p {
+  color: #a1a1ad;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* AI feedback box */
+#ms-revision-feedback {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  margin: 16px 0 12px;
+  padding: 15px;
+  resize: vertical;
+  border: 1px solid #393943;
+  border-radius: 12px;
+  outline: none;
+  background: #101014;
+  color: #f5f5f7;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#ms-revision-feedback:focus {
+  border-color: #e04450;
+  box-shadow: 0 0 0 3px rgba(224, 68, 80, 0.12);
+}
+
+#ms-revision-feedback::placeholder {
+  color: #777783;
+}
+
+/* AI revision button */
+#ms-revise-btn {
+  min-height: 49px;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #c92e3b, #ed4b57);
+  box-shadow: 0 7px 20px rgba(224, 68, 80, 0.17);
+}
+
+#ms-revise-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Version selector */
+#ms-version-select {
+  width: 100%;
+  min-height: 48px;
+  margin: 14px 0;
+  padding: 0 13px;
+  border: 1px solid #393943;
+  border-radius: 11px;
+  background: #101014;
+  color: #f5f5f7;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+#ms-version-select:focus {
+  border-color: #e04450;
+}
+
+/* Version action buttons */
+#ms-version-section .ms-script-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#ms-version-section .ms-script-actions button {
+  width: 100%;
+  min-height: 46px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* Status messages */
+#ms-revision-status,
+#ms-version-status {
+  min-height: 18px;
+  margin-top: 12px;
+  text-align: left;
+  font-size: 12px;
+}
+
+/* Quality report */
+#ms-quality-report {
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 14px;
+  border: 1px solid #353540;
+  background: #121217;
+}
+
+#ms-quality-report h2,
+#ms-quality-report h3 {
+  margin: 14px 0 9px;
+}
+
+/* Light theme */
+body.light-theme #ms-result,
+body.light-theme #ms-revision-section,
+body.light-theme #ms-version-section {
+  background: #ffffff;
+  border-color: #e4e4e9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  color: #202027;
+}
+
+body.light-theme #ms-script-output,
+body.light-theme #ms-revision-feedback,
+body.light-theme #ms-version-select {
+  background: #f7f7f9;
+  border-color: #dedee5;
+  color: #202027;
+}
+
+body.light-theme .ms-script-actions button {
+  background: #f4f4f6;
+  border-color: #dedee5;
+  color: #202027;
+}
+
+body.light-theme #ms-revision-section > p,
+body.light-theme #ms-version-section > p {
+  color: #686873;
+}
+
+body.light-theme #ms-provider {
+  color: #777783;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  #ms-result {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  #ms-script-output {
+    max-height: 430px;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  #ms-revision-section,
+  #ms-version-section {
+    padding: 15px;
+  }
+
+  #ms-version-section .ms-script-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-script-actions button {
+    min-height: 44px;
+  }
+}
+
 </style>
 </head>
 <body>

@@ -11377,9 +11377,28 @@ async function generateMakoraScript() {
     .select("id")
     .single();
 
-if (!saveError) {
+  if (!saveError) {
   window.currentMakoraScriptHistoryId = savedScript.id;
+
+  // Save the original script as Version 1
+  const { error: versionError } = await supabaseClient
+    .from("script_versions")
+    .insert({
+      script_id: savedScript.id,
+      user_id: session.user.id,
+      version_number: 1,
+      script_text: result.script,
+      change_note: "Original version"
+    });
+
+  if (versionError) {
+    console.error("Version 1 Save Error:", versionError);
+    status.textContent =
+      "Script saved, but Version 1 could not be saved.";
+  }
 }
+
+
 
     if (saveError) {
       console.error("Script History Save Error:", saveError);

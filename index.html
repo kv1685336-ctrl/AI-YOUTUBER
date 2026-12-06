@@ -10783,7 +10783,8 @@ function showScriptGenerator() {
         </div>
         <strong id="ms-credit-value">--</strong>
       </div>
-              <div class="ms-section" id="ms-revision-section">
+              <div id="ms-version-tools" hidden>
+  <div class="ms-section" id="ms-revision-section">
           <h3>Improve your script with AI</h3>
           <p>Tell Makora what you want changed. Your previous versions will be preserved.</p>
 
@@ -10825,6 +10826,7 @@ function showScriptGenerator() {
           </div>
 
           <p id="ms-version-status" class="ms-status"></p>
+        </div>
         </div>
 
       <button type="button"
@@ -11387,6 +11389,7 @@ async function generateMakoraScript() {
       "Generated using: " + result.provider;
 
     resultBox.hidden = false;
+    document.getElementById("ms-version-tools").hidden = false;
 
     // Create a title from the generated script
     const titleMatch = result.script.match(
@@ -11440,6 +11443,7 @@ async function generateMakoraScript() {
       "Script saved, but Version 1 could not be saved.";
   }
 }
+    
 
 
 
@@ -12136,6 +12140,7 @@ function openMakoraHistoryScript(id) {
       "Previously generated using: " + (script.provider || "Unknown");
 
     resultBox.hidden = false;
+    document.getElementById("ms-version-tools").hidden = false;
 
     await loadMakoraScriptVersions();
 

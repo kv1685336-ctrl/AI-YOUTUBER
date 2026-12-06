@@ -10649,6 +10649,27 @@ function showScriptGenerator() {
         <h2>Your Generated Script</h2>
         <p id="ms-provider"></p>
         <pre id="ms-script-output"></pre>
+      <div class="ms-script-actions">
+  <button type="button" onclick="speakMakoraScript()" title="Speak aloud">
+    <i data-lucide="volume-2"></i>
+  </button>
+
+  <button type="button" onclick="copyMakoraScript()" title="Copy">
+    <i data-lucide="copy"></i>
+  </button>
+
+  <button type="button" onclick="downloadMakoraScript()" title="Download">
+    <i data-lucide="download"></i>
+  </button>
+
+  <button type="button" onclick="editMakoraScript()" title="Edit">
+    <i data-lucide="pencil"></i>
+  </button>
+
+  <button type="button" onclick="regenerateMakoraScript()" title="Regenerate">
+    <i data-lucide="refresh-cw"></i>
+  </button>
+</div>
 
         <button type="button"
           class="ms-generate-btn"
@@ -11182,22 +11203,29 @@ async function generateMakoraScript() {
     // Save script to Supabase history
     status.textContent = "Saving your script to history...";
 
-    const { error: saveError } = await supabaseClient
-      .from("script_history")
-      .insert({
-        user_id: session.user.id,
-        title: scriptTitle,
-        original_idea: idea,
-        generated_script: result.script,
-        mode: window.makoraScriptMode,
-        duration_seconds: durationSeconds,
-        mood: window.makoraScriptMood,
-        creative_control:
-          window.makoraScriptMode === "complete"
-            ? window.makoraScriptCreativeControl
-            : null,
-        provider: result.provider || "Unknown"
-      });
+    const { data: savedScript, error: saveError } =
+  await supabaseClient
+    .from("script_history")
+    .insert({
+      user_id: session.user.id,
+      title: scriptTitle,
+      original_idea: idea,
+      generated_script: result.script,
+      mode: window.makoraScriptMode,
+      duration_seconds: durationSeconds,
+      mood: window.makoraScriptMood,
+      creative_control:
+        window.makoraScriptMode === "complete"
+          ? window.makoraScriptCreativeControl
+          : null,
+      provider: result.provider || "Unknown"
+    })
+    .select("id")
+    .single();
+
+if (!saveError) {
+  window.currentMakoraScriptHistoryId = savedScript.id;
+}
 
     if (saveError) {
       console.error("Script History Save Error:", saveError);
@@ -11227,6 +11255,143 @@ async function generateMakoraScript() {
         originalButtonText || "✨ Generate Complete Script";
     }
   }
+}
+
+function getCurrentMakoraScript() {
+  return document.getElementById("ms-script-output")?.textContent || "";
+}
+
+// 1. SPEAK ALOUD
+function speakMakoraScript() {
+  const script = getCurrentMakoraScript();
+
+  if (!script.trim()) return;
+
+  if (!("speechSynthesis" in window)) {
+    alert("Speak aloud is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(script);
+  speech.lang = "en-US";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+// 2. COPY
+async function copyMakoraScript() {
+  const script = getCurrentMakoraScript();
+
+  if (!script.trim()) return;
+
+  try {
+    await navigator.clipboard.writeText(script);
+    alert("Script copied successfully!");
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = script;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const copied = document.execCommand("copy");
+    textarea.remove();
+
+    alert(copied ? "Script copied!" : "Could not copy script.");
+  }
+}
+
+// 3. DOWNLOAD
+function downloadMakoraScript() {
+  const script = getCurrentMakoraScript();
+
+  if (!script.trim()) return;
+
+  const blob = new Blob([script], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Makora-Script.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+// 4. EDIT
+async function editMakoraScript() {
+  const scriptOutput = document.getElementById("ms-script-output");
+  if (!scriptOutput) return;
+
+  const currentScript = scriptOutput.textContent || "";
+
+  if (!currentScript.trim()) return;
+
+  const editedScript = prompt(
+    "Edit your generated script:",
+    currentScript
+  );
+
+  if (editedScript === null) return;
+
+  if (!editedScript.trim()) {
+    alert("Your script cannot be empty.");
+    return;
+  }
+
+  scriptOutput.textContent = editedScript;
+
+  const status = document.getElementById("ms-status");
+  const historyId = window.currentMakoraScriptHistoryId;
+
+  if (historyId) {
+    try {
+      const { error } = await supabaseClient
+        .from("script_history")
+        .update({
+          generated_script: editedScript
+        })
+        .eq("id", historyId);
+
+      if (error) throw error;
+
+      if (status) {
+        status.textContent = "Your edited script has been saved!";
+      }
+    } catch (error) {
+      console.error("Script Edit Error:", error);
+
+      if (status) {
+        status.textContent =
+          "Edited on screen, but could not update saved history.";
+      }
+    }
+  } else if (status) {
+    status.textContent = "Your script has been edited on screen.";
+  }
+}
+
+// 5. REGENERATE
+async function regenerateMakoraScript() {
+  const idea = document.getElementById("ms-idea")?.value.trim();
+
+  if (!idea) {
+    alert("Please enter your original idea first.");
+    return;
+  }
+
+  if (!confirm("Generate a new version of this script?")) {
+    return;
+  }
+
+  await generateMakoraScript();
 }
 
 async function loadMakoraScriptHistory() {

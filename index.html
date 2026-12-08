@@ -12198,18 +12198,20 @@ async function loadMakoraScriptVersions() {
 // MAKORA SCRIPT VERSION COMPARISON
 // =====================================
 
-function populateMakoraCompareSelectors() {
+function populateMakoraCompareSelectors(
+  versions = window.makoraScriptVersions || [],
+  selectedLeftId = "",
+  selectedRightId = ""
+) {
   const left = document.getElementById("ms-compare-left");
   const right = document.getElementById("ms-compare-right");
 
   if (!left || !right) return;
 
-  const versions = window.makoraScriptVersions || [];
-
   left.replaceChildren();
   right.replaceChildren();
 
-  if (versions.length === 0) {
+  if (!versions.length) {
     left.add(new Option("No versions available", ""));
     right.add(new Option("No versions available", ""));
     return;
@@ -12223,11 +12225,17 @@ function populateMakoraCompareSelectors() {
     right.add(new Option(label, version.id));
   });
 
-  // Default: oldest version vs newest version
-  left.value = versions[versions.length - 1].id;
-  right.value = versions[0].id;
-}
+  const leftExists = versions.some(v => v.id === selectedLeftId);
+  const rightExists = versions.some(v => v.id === selectedRightId);
 
+  left.value = leftExists
+    ? selectedLeftId
+    : versions[versions.length - 1].id;
+
+  right.value = rightExists
+    ? selectedRightId
+    : versions[0].id;
+}
 
 // Build a safe comparison cell
 function createMakoraDiffCell(text, lineNumber, className) {
@@ -12258,36 +12266,28 @@ async function compareMakoraScriptVersions() {
   const summary = document.getElementById("ms-compare-summary");
   const grid = document.getElementById("ms-compare-grid");
 
-  const previousLeftId = leftSelect?.value || "";
-const previousRightId = rightSelect?.value || "";
+    const previousLeftId = leftSelect?.value || "";
+  const previousRightId = rightSelect?.value || "";
 
-let versions;
+  let versions;
 
-try {
-  versions = await refreshMakoraScriptVersions();
+  try {
+    versions = await refreshMakoraScriptVersions();
 
-  // Rebuild selectors using fresh database data.
-  populateMakoraCompareSelectors(
-    versions,
-    previousLeftId,
-    previousRightId
-  );
+    populateMakoraCompareSelectors(
+      versions,
+      previousLeftId,
+      previousRightId
+    );
 
-} catch (error) {
-  status.textContent =
-    error.message || "Could not refresh versions.";
+  } catch (error) {
+    status.textContent =
+      error.message || "Could not refresh versions.";
 
-  result.hidden = true;
-  return;
-}
+    result.hidden = true;
+    return;
+  }
 
-const older = versions.find(
-  version => version.id === leftSelect?.value
-);
-
-const newer = versions.find(
-  version => version.id === rightSelect?.value
-);
   const older = versions.find(
     version => version.id === leftSelect?.value
   );
@@ -12295,7 +12295,6 @@ const newer = versions.find(
   const newer = versions.find(
     version => version.id === rightSelect?.value
   );
-
   if (!older || !newer) {
     status.textContent = "Please select both versions.";
     result.hidden = true;

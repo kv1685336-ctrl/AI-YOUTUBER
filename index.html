@@ -5630,6 +5630,147 @@ body.light-theme #ms-provider {
   }
 }
 
+/* =====================================
+   MAKORA SCRIPT COMPARISON
+===================================== */
+
+#ms-compare-section {
+  margin-top: 22px;
+}
+
+.ms-compare-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.ms-compare-selectors label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.ms-compare-selectors select {
+  width: 100%;
+  min-width: 0;
+}
+
+#ms-compare-summary {
+  margin: 18px 0;
+  padding: 13px;
+  border-radius: 10px;
+  background: #191920;
+  color: #f5f5f7;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.ms-compare-grid {
+  min-width: 600px;
+  overflow: hidden;
+  border: 1px solid #30303a;
+  border-radius: 12px;
+}
+
+#ms-comparison-result {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.ms-diff-header,
+.ms-diff-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ms-diff-header > div {
+  padding: 13px;
+  background: #22222b;
+  font-weight: 800;
+  border-bottom: 1px solid #383844;
+}
+
+.ms-diff-header > div + div,
+.ms-diff-cell + .ms-diff-cell {
+  border-left: 1px solid #30303a;
+}
+
+.ms-diff-cell {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #25252d;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ms-diff-line-number {
+  flex: 0 0 30px;
+  color: #858591;
+  text-align: right;
+  user-select: none;
+}
+
+.ms-diff-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ms-diff-equal {
+  background: #111116;
+  color: #c9c9d2;
+}
+
+.ms-diff-removed {
+  background: #421b22;
+  color: #ffb4bd;
+}
+
+.ms-diff-added {
+  background: #153526;
+  color: #a7f0c4;
+}
+
+body.light-theme #ms-compare-summary {
+  background: #f0f0f4;
+  color: #202027;
+}
+
+body.light-theme .ms-diff-header > div {
+  background: #eeeeF3;
+  color: #202027;
+}
+
+body.light-theme .ms-diff-equal {
+  background: #ffffff;
+  color: #34343d;
+}
+
+body.light-theme .ms-diff-removed {
+  background: #ffe8eb;
+  color: #9d1c30;
+}
+
+body.light-theme .ms-diff-added {
+  background: #e3f8eb;
+  color: #146b3b;
+}
+
+@media (max-width: 600px) {
+  .ms-compare-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-diff-cell {
+    padding: 7px 5px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 <body>

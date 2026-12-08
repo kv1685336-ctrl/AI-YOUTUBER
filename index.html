@@ -11179,7 +11179,70 @@ function showScriptGenerator() {
         </div>
         <strong id="ms-credit-value">--</strong>
       </div>
-              <div id="ms-version-tools" hidden>
+             
+
+      <button type="button"
+        class="ms-generate-btn"
+        onclick="generateMakoraScript()">
+        ✨ Generate Complete Script
+      </button>
+
+      <div id="ms-status" class="ms-status"></div>
+
+      <div id="ms-result" class="ms-result" hidden>
+        <h2>Your Generated Script</h2>
+        <p id="ms-provider"></p>
+        <pre id="ms-script-output"></pre>
+      <div class="ms-script-actions">
+  <button type="button" onclick="speakMakoraScript()" title="Speak aloud">
+    <i data-lucide="volume-2"></i>
+  </button>
+
+  <button type="button" onclick="copyMakoraScript()" title="Copy">
+    <i data-lucide="copy"></i>
+  </button>
+
+  <button type="button" onclick="downloadMakoraScript()" title="Download">
+    <i data-lucide="download"></i>
+  </button>
+
+  <button type="button" onclick="editMakoraScript()" title="Edit">
+    <i data-lucide="pencil"></i>
+  </button>
+
+  <button type="button" onclick="regenerateMakoraScript()" title="Regenerate">
+    <i data-lucide="refresh-cw"></i>
+  </button>
+</div>
+
+        <button type="button"
+          class="ms-generate-btn"
+          id="ms-quality-check-btn"
+          onclick="analyseMakoraScript()">
+          Analyse Script
+        </button>
+
+        <p class="ms-quality-disclaimer">
+          Makora can make mistakes. Please review the generated script,
+          check for errors, and edit any minor details before using it.
+        </p>
+
+        <p id="ms-quality-status" class="ms-status"></p>
+
+        <div id="ms-quality-report" hidden>
+          <h2>Script Quality Report</h2>
+          <p id="ms-quality-provider"></p>
+          <div id="ms-quality-summary"></div>
+          <div id="ms-quality-categories"></div>
+          <h3>Critical Issues</h3>
+          <ul id="ms-quality-critical"></ul>
+          <h3>Minor Issues</h3>
+          <ul id="ms-quality-minor"></ul>
+          <h3>Suggestions</h3>
+          <ul id="ms-quality-suggestions"></ul>
+        </div>
+      </div>
+       <div id="ms-version-tools" hidden>
   <div class="ms-section" id="ms-revision-section">
           <h3>Improve your script with AI</h3>
           <p>Tell Makora what you want changed. Your previous versions will be preserved.</p>
@@ -11261,68 +11324,6 @@ function showScriptGenerator() {
 
         </div>
         </div>
-
-      <button type="button"
-        class="ms-generate-btn"
-        onclick="generateMakoraScript()">
-        ✨ Generate Complete Script
-      </button>
-
-      <div id="ms-status" class="ms-status"></div>
-
-      <div id="ms-result" class="ms-result" hidden>
-        <h2>Your Generated Script</h2>
-        <p id="ms-provider"></p>
-        <pre id="ms-script-output"></pre>
-      <div class="ms-script-actions">
-  <button type="button" onclick="speakMakoraScript()" title="Speak aloud">
-    <i data-lucide="volume-2"></i>
-  </button>
-
-  <button type="button" onclick="copyMakoraScript()" title="Copy">
-    <i data-lucide="copy"></i>
-  </button>
-
-  <button type="button" onclick="downloadMakoraScript()" title="Download">
-    <i data-lucide="download"></i>
-  </button>
-
-  <button type="button" onclick="editMakoraScript()" title="Edit">
-    <i data-lucide="pencil"></i>
-  </button>
-
-  <button type="button" onclick="regenerateMakoraScript()" title="Regenerate">
-    <i data-lucide="refresh-cw"></i>
-  </button>
-</div>
-
-        <button type="button"
-          class="ms-generate-btn"
-          id="ms-quality-check-btn"
-          onclick="analyseMakoraScript()">
-          Analyse Script
-        </button>
-
-        <p class="ms-quality-disclaimer">
-          Makora can make mistakes. Please review the generated script,
-          check for errors, and edit any minor details before using it.
-        </p>
-
-        <p id="ms-quality-status" class="ms-status"></p>
-
-        <div id="ms-quality-report" hidden>
-          <h2>Script Quality Report</h2>
-          <p id="ms-quality-provider"></p>
-          <div id="ms-quality-summary"></div>
-          <div id="ms-quality-categories"></div>
-          <h3>Critical Issues</h3>
-          <ul id="ms-quality-critical"></ul>
-          <h3>Minor Issues</h3>
-          <ul id="ms-quality-minor"></ul>
-          <h3>Suggestions</h3>
-          <ul id="ms-quality-suggestions"></ul>
-        </div>
-      </div>
 
       
 <div class="ms-history-entry">
@@ -12249,7 +12250,7 @@ function createMakoraDiffCell(text, lineNumber, className) {
 
 
 // Compare two saved versions
-function compareMakoraScriptVersions() {
+async function compareMakoraScriptVersions() {
   const leftSelect = document.getElementById("ms-compare-left");
   const rightSelect = document.getElementById("ms-compare-right");
 
@@ -12258,8 +12259,15 @@ function compareMakoraScriptVersions() {
   const summary = document.getElementById("ms-compare-summary");
   const grid = document.getElementById("ms-compare-grid");
 
-  const versions = window.makoraScriptVersions || [];
+  let versions;
 
+try {
+  versions = await refreshMakoraScriptVersions();
+} catch (error) {
+  status.textContent = error.message || "Could not refresh versions.";
+  result.hidden = true;
+  return;
+}
   const older = versions.find(
     version => version.id === leftSelect?.value
   );
@@ -12482,8 +12490,27 @@ function compareMakoraScriptVersions() {
 
   result.hidden = false;
 }
+async function refreshMakoraScriptVersions() {
+  const historyId = window.currentMakoraScriptHistoryId;
 
+  if (!historyId) {
+    throw new Error("No script is currently open.");
+  }
+
+  const { data, error } = await supabaseClient
+    .from("script_versions")
+    .select("id, version_number, change_note, created_at, script_text")
+    .eq("script_id", historyId)
+    .order("version_number", { ascending: false });
+
+  if (error) throw error;
+
+  window.makoraScriptVersions = data || [];
+
+  return window.makoraScriptVersions;
+}
 // Display a selected old version without changing saved history
+
 function loadSelectedMakoraVersion() {
   const select = document.getElementById("ms-version-select");
   const scriptOutput = document.getElementById("ms-script-output");
@@ -12513,7 +12540,6 @@ function loadSelectedMakoraVersion() {
     block: "start"
   });
 }
-
 
 // Restore a previous version by creating a NEW version
 async function restoreMakoraScriptVersion() {

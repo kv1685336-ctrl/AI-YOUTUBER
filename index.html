@@ -12139,33 +12139,30 @@ async function loadMakoraScriptVersions() {
   const select = document.getElementById("ms-version-select");
   const status = document.getElementById("ms-version-status");
 
-  const historyId = window.currentMakoraScriptHistoryId;
+  if (!select || !window.currentMakoraScriptHistoryId) return;
 
-  if (!select || !historyId) return;
-
-  select.innerHTML = '<option value="">Loading versions...</option>';
+  select.replaceChildren(
+    new Option("Loading versions...", "")
+  );
 
   try {
-    const { data, error } = await supabaseClient
-      .from("script_versions")
-      .select("id, version_number, change_note, created_at, script_text")
-      .eq("script_id", historyId)
-      .order("version_number", { ascending: false });
-
-    if (error) throw error;
-
-    window.makoraScriptVersions = data || [];
-    populateMakoraCompareSelectors();
+    const versions = await refreshMakoraScriptVersions();
 
     select.replaceChildren();
 
-    if (!data || data.length === 0) {
+    if (versions.length === 0) {
       select.add(new Option("No versions found", ""));
-      if (status) status.textContent = "No saved versions yet.";
+
+      populateMakoraCompareSelectors(versions);
+
+      if (status) {
+        status.textContent = "No saved versions yet.";
+      }
+
       return;
     }
 
-    data.forEach(version => {
+    versions.forEach(version => {
       const date = version.created_at
         ? new Date(version.created_at).toLocaleString()
         : "";
@@ -12173,27 +12170,29 @@ async function loadMakoraScriptVersions() {
       const label =
         `Version ${version.version_number} — ${version.change_note || "Edit"} — ${date}`;
 
-      select.add(
-        new Option(label, version.id)
-      );
+      select.add(new Option(label, version.id));
     });
 
+    populateMakoraCompareSelectors(versions);
+
     if (status) {
-      status.textContent = `${data.length} version(s) available.`;
+      status.textContent =
+        `${versions.length} version(s) available.`;
     }
 
   } catch (error) {
     console.error("Load Script Versions Error:", error);
 
-    select.innerHTML =
-      '<option value="">Could not load versions</option>';
+    select.replaceChildren(
+      new Option("Could not load versions", "")
+    );
 
     if (status) {
-      status.textContent = error.message || "Could not load versions.";
+      status.textContent =
+        error.message || "Could not load versions.";
     }
   }
 }
-
 
 // =====================================
 // MAKORA SCRIPT VERSION COMPARISON
@@ -12259,15 +12258,36 @@ async function compareMakoraScriptVersions() {
   const summary = document.getElementById("ms-compare-summary");
   const grid = document.getElementById("ms-compare-grid");
 
-  let versions;
+  const previousLeftId = leftSelect?.value || "";
+const previousRightId = rightSelect?.value || "";
+
+let versions;
 
 try {
   versions = await refreshMakoraScriptVersions();
+
+  // Rebuild selectors using fresh database data.
+  populateMakoraCompareSelectors(
+    versions,
+    previousLeftId,
+    previousRightId
+  );
+
 } catch (error) {
-  status.textContent = error.message || "Could not refresh versions.";
+  status.textContent =
+    error.message || "Could not refresh versions.";
+
   result.hidden = true;
   return;
 }
+
+const older = versions.find(
+  version => version.id === leftSelect?.value
+);
+
+const newer = versions.find(
+  version => version.id === rightSelect?.value
+);
   const older = versions.find(
     version => version.id === leftSelect?.value
   );
@@ -12505,62 +12525,110 @@ async function refreshMakoraScriptVersions() {
 
   if (error) throw error;
 
-  window.makoraScriptVersions = data || [];
+  const versions = Array.isArray(data) ? data : [];
 
-  return window.makoraScriptVersions;
+  window.makoraScriptVersions = versions;
+
+  return versions;
 }
 // Display a selected old version without changing saved history
 
-function loadSelectedMakoraVersion() {
+async function loadSelectedMakoraVersion() {
   const select = document.getElementById("ms-version-select");
   const scriptOutput = document.getElementById("ms-script-output");
   const status = document.getElementById("ms-version-status");
 
-  if (!select || !scriptOutput) return;
+  const historyId = window.currentMakoraScriptHistoryId;
+  const selectedId = select?.value;
 
-  const selected = (window.makoraScriptVersions || [])
-    .find(version => version.id === select.value);
-
-  if (!selected) {
-    if (status) status.textContent = "Please select a version.";
+  if (!select || !scriptOutput || !historyId || !selectedId) {
+    if (status) {
+      status.textContent = "Please select a version.";
+    }
     return;
   }
 
-  scriptOutput.textContent = selected.script_text;
+  try {
+    if (status) {
+      status.textContent = "Loading selected version...";
+    }
 
-  window.makoraSelectedScriptVersionId = selected.id;
+    const { data, error } = await supabaseClient
+      .from("script_versions")
+      .select("id, version_number, change_note, created_at, script_text")
+      .eq("id", selectedId)
+      .eq("script_id", historyId)
+      .single();
 
-  if (status) {
-    status.textContent =
-      `Viewing Version ${selected.version_number}. Your saved latest version has not been changed.`;
+    if (error) throw error;
+
+    if (!data || typeof data.script_text !== "string") {
+      throw new Error("The selected version could not be found.");
+    }
+
+    // Update the displayed script with the exact selected database row.
+    scriptOutput.textContent = data.script_text;
+
+    window.makoraSelectedScriptVersionId = data.id;
+
+    // Refresh the local cache too.
+    const versions = await refreshMakoraScriptVersions();
+
+    if (status) {
+      status.textContent =
+        `Now viewing Version ${data.version_number}. Your saved versions remain unchanged.`;
+    }
+
+    document.getElementById("ms-result")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    console.error("View Script Version Error:", error);
+
+    if (status) {
+      status.textContent =
+        error.message || "Could not load the selected version.";
+    }
   }
-
-  document.getElementById("ms-result")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
 }
-
 // Restore a previous version by creating a NEW version
+
 async function restoreMakoraScriptVersion() {
   const select = document.getElementById("ms-version-select");
   const status = document.getElementById("ms-version-status");
 
-  const selected = (window.makoraScriptVersions || [])
-    .find(version => version.id === select?.value);
+  const historyId = window.currentMakoraScriptHistoryId;
+  const selectedId = select?.value;
 
-  if (!selected) {
+  if (!historyId || !selectedId) {
     if (status) status.textContent = "Please select a version.";
     return;
   }
 
-  const confirmed = confirm(
-    `Restore Version ${selected.version_number}? This will create a new version and preserve all existing versions.`
-  );
-
-  if (!confirmed) return;
-
   try {
+    if (status) status.textContent = "Loading selected version...";
+
+    const { data: selected, error } = await supabaseClient
+      .from("script_versions")
+      .select("id, version_number, script_text")
+      .eq("id", selectedId)
+      .eq("script_id", historyId)
+      .single();
+
+    if (error) throw error;
+
+    if (!selected || typeof selected.script_text !== "string") {
+      throw new Error("Selected version could not be found.");
+    }
+
+    const confirmed = confirm(
+      `Restore Version ${selected.version_number}? This will create a new version and preserve all existing versions.`
+    );
+
+    if (!confirmed) return;
+
     if (status) status.textContent = "Restoring version...";
 
     const newVersion = await saveMakoraScriptVersion(
@@ -12574,21 +12642,22 @@ async function restoreMakoraScriptVersion() {
       scriptOutput.textContent = selected.script_text;
     }
 
-    if (status) {
-      status.textContent = `Restored successfully as Version ${newVersion}.`;
-    }
-
     await loadMakoraScriptVersions();
+
+    if (status) {
+      status.textContent =
+        `Restored successfully as Version ${newVersion}.`;
+    }
 
   } catch (error) {
     console.error("Restore Script Version Error:", error);
 
     if (status) {
-      status.textContent = error.message || "Could not restore version.";
+      status.textContent =
+        error.message || "Could not restore version.";
     }
   }
 }
-
 
 // =====================================
 // MAKORA AI SCRIPT REVISION
@@ -12893,10 +12962,26 @@ function openMakoraHistoryScript(id) {
 
     await loadMakoraScriptVersions();
 
-    resultBox.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+// Always display the newest saved version when opening history.
+try {
+  const versions = await refreshMakoraScriptVersions();
+
+  if (versions.length > 0) {
+    scriptOutput.textContent = versions[0].script_text;
+
+    window.makoraSelectedScriptVersionId = versions[0].id;
+  } else {
+    scriptOutput.textContent = script.generated_script || "";
+  }
+
+} catch (error) {
+  console.error("Could not load latest script version:", error);
+}
+
+resultBox.scrollIntoView({
+  behavior: "smooth",
+  block: "start"
+});
 
   }, 100);
 }

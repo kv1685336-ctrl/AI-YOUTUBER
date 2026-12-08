@@ -11081,6 +11081,43 @@ function showScriptGenerator() {
           </div>
 
           <p id="ms-version-status" class="ms-status"></p>
+          
+<div class="ms-section" id="ms-compare-section">
+  <h3>Compare Script Versions</h3>
+  <p>Choose two saved versions to see exactly what changed.</p>
+
+  <div class="ms-compare-selectors">
+    <div>
+      <label for="ms-compare-left">Older version</label>
+      <select id="ms-compare-left">
+        <option value="">Loading versions...</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="ms-compare-right">Newer version</label>
+      <select id="ms-compare-right">
+        <option value="">Loading versions...</option>
+      </select>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="ms-generate-btn"
+    onclick="compareMakoraScriptVersions()"
+  >
+    Compare Versions
+  </button>
+
+  <p id="ms-compare-status" class="ms-status"></p>
+
+  <div id="ms-comparison-result" hidden>
+    <div id="ms-compare-summary"></div>
+    <div id="ms-compare-grid" class="ms-compare-grid"></div>
+  </div>
+</div>
+
         </div>
         </div>
 
@@ -11976,6 +12013,7 @@ async function loadMakoraScriptVersions() {
     if (error) throw error;
 
     window.makoraScriptVersions = data || [];
+    populateMakoraCompareSelectors();
 
     select.replaceChildren();
 
@@ -12014,6 +12052,295 @@ async function loadMakoraScriptVersions() {
   }
 }
 
+
+// =====================================
+// MAKORA SCRIPT VERSION COMPARISON
+// =====================================
+
+function populateMakoraCompareSelectors() {
+  const left = document.getElementById("ms-compare-left");
+  const right = document.getElementById("ms-compare-right");
+
+  if (!left || !right) return;
+
+  const versions = window.makoraScriptVersions || [];
+
+  left.replaceChildren();
+  right.replaceChildren();
+
+  if (versions.length === 0) {
+    left.add(new Option("No versions available", ""));
+    right.add(new Option("No versions available", ""));
+    return;
+  }
+
+  versions.forEach(version => {
+    const label =
+      `Version ${version.version_number} — ${version.change_note || "Edit"}`;
+
+    left.add(new Option(label, version.id));
+    right.add(new Option(label, version.id));
+  });
+
+  // Default: oldest version vs newest version
+  left.value = versions[versions.length - 1].id;
+  right.value = versions[0].id;
+}
+
+
+// Build a safe comparison cell
+function createMakoraDiffCell(text, lineNumber, className) {
+  const cell = document.createElement("div");
+  cell.className = "ms-diff-cell " + className;
+
+  const number = document.createElement("span");
+  number.className = "ms-diff-line-number";
+  number.textContent = lineNumber || "";
+
+  const content = document.createElement("span");
+  content.className = "ms-diff-text";
+  content.textContent = text === "" ? " " : text;
+
+  cell.append(number, content);
+
+  return cell;
+}
+
+
+// Compare two saved versions
+function compareMakoraScriptVersions() {
+  const leftSelect = document.getElementById("ms-compare-left");
+  const rightSelect = document.getElementById("ms-compare-right");
+
+  const status = document.getElementById("ms-compare-status");
+  const result = document.getElementById("ms-comparison-result");
+  const summary = document.getElementById("ms-compare-summary");
+  const grid = document.getElementById("ms-compare-grid");
+
+  const versions = window.makoraScriptVersions || [];
+
+  const older = versions.find(
+    version => version.id === leftSelect?.value
+  );
+
+  const newer = versions.find(
+    version => version.id === rightSelect?.value
+  );
+
+  if (!older || !newer) {
+    status.textContent = "Please select both versions.";
+    result.hidden = true;
+    return;
+  }
+
+  if (older.id === newer.id) {
+    status.textContent = "Please choose two different versions.";
+    result.hidden = true;
+    return;
+  }
+
+  const oldLines = String(older.script_text || "").split(/\r?\n/);
+  const newLines = String(newer.script_text || "").split(/\r?\n/);
+
+  // Prevent extremely large comparisons from slowing the browser
+  const cells = (oldLines.length + 1) * (newLines.length + 1);
+
+  if (cells > 1000000) {
+    status.textContent =
+      "These scripts are too large for this comparison. Try comparing shorter versions.";
+    result.hidden = true;
+    return;
+  }
+
+  status.textContent = "Comparing versions...";
+
+  const n = oldLines.length;
+  const m = newLines.length;
+  const width = m + 1;
+
+  // Longest Common Subsequence table
+  const dp = new Uint32Array((n + 1) * (m + 1));
+
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      const index = i * width + j;
+
+      if (oldLines[i] === newLines[j]) {
+        dp[index] =
+          dp[(i + 1) * width + j + 1] + 1;
+      } else {
+        dp[index] = Math.max(
+          dp[(i + 1) * width + j],
+          dp[i * width + j + 1]
+        );
+      }
+    }
+  }
+
+  // Build the difference operations
+  const operations = [];
+
+  let i = 0;
+  let j = 0;
+
+  while (i < n && j < m) {
+    if (oldLines[i] === newLines[j]) {
+      operations.push({
+        type: "equal",
+        oldText: oldLines[i],
+        newText: newLines[j],
+        oldNo: i + 1,
+        newNo: j + 1
+      });
+
+      i++;
+      j++;
+
+    } else if (
+      dp[(i + 1) * width + j] >=
+      dp[i * width + j + 1]
+    ) {
+      operations.push({
+        type: "delete",
+        oldText: oldLines[i],
+        oldNo: i + 1
+      });
+
+      i++;
+
+    } else {
+      operations.push({
+        type: "insert",
+        newText: newLines[j],
+        newNo: j + 1
+      });
+
+      j++;
+    }
+  }
+
+  while (i < n) {
+    operations.push({
+      type: "delete",
+      oldText: oldLines[i],
+      oldNo: i + 1
+    });
+    i++;
+  }
+
+  while (j < m) {
+    operations.push({
+      type: "insert",
+      newText: newLines[j],
+      newNo: j + 1
+    });
+    j++;
+  }
+
+  // Prepare side-by-side comparison
+  grid.replaceChildren();
+
+  const heading = document.createElement("div");
+  heading.className = "ms-diff-header";
+
+  const oldHeading = document.createElement("div");
+  oldHeading.textContent =
+    `Version ${older.version_number}`;
+
+  const newHeading = document.createElement("div");
+  newHeading.textContent =
+    `Version ${newer.version_number}`;
+
+  heading.append(oldHeading, newHeading);
+  grid.appendChild(heading);
+
+  let additions = 0;
+  let removals = 0;
+
+  function addRow(oldText, oldNo, newText, newNo, type) {
+    const row = document.createElement("div");
+    row.className = "ms-diff-row";
+
+    const oldClass =
+      type === "equal" ? "ms-diff-equal" : "ms-diff-removed";
+
+    const newClass =
+      type === "equal" ? "ms-diff-equal" : "ms-diff-added";
+
+    row.append(
+      createMakoraDiffCell(oldText, oldNo, oldClass),
+      createMakoraDiffCell(newText, newNo, newClass)
+    );
+
+    grid.appendChild(row);
+  }
+
+  // Group adjacent additions/removals into matching rows
+  let position = 0;
+
+  while (position < operations.length) {
+    const operation = operations[position];
+
+    if (operation.type === "equal") {
+      addRow(
+        operation.oldText,
+        operation.oldNo,
+        operation.newText,
+        operation.newNo,
+        "equal"
+      );
+
+      position++;
+      continue;
+    }
+
+    const deleted = [];
+    const inserted = [];
+
+    while (
+      position < operations.length &&
+      operations[position].type !== "equal"
+    ) {
+      const current = operations[position];
+
+      if (current.type === "delete") {
+        deleted.push(current);
+      } else {
+        inserted.push(current);
+      }
+
+      position++;
+    }
+
+    const count = Math.max(deleted.length, inserted.length);
+
+    for (let k = 0; k < count; k++) {
+      const oldItem = deleted[k];
+      const newItem = inserted[k];
+
+      if (oldItem) removals++;
+      if (newItem) additions++;
+
+      addRow(
+        oldItem ? oldItem.oldText : "",
+        oldItem ? oldItem.oldNo : "",
+        newItem ? newItem.newText : "",
+        newItem ? newItem.newNo : "",
+        "changed"
+      );
+    }
+  }
+
+  summary.textContent =
+    `+${additions} lines added  |  -${removals} lines removed`;
+
+  status.textContent =
+    additions === 0 && removals === 0
+      ? "These two versions are identical."
+      : "Comparison completed.";
+
+  result.hidden = false;
+}
 
 // Display a selected old version without changing saved history
 function loadSelectedMakoraVersion() {

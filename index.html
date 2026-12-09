@@ -12359,7 +12359,7 @@ async function compareMakoraScriptVersions() {
         newText: newLines[j],
         oldNo: i + 1,
         newNo: j + 1
-      });
+      }); 
 
       i++;
       j++;
@@ -12532,6 +12532,7 @@ async function refreshMakoraScriptVersions() {
 }
 // Display a selected old version without changing saved history
 
+
 async function loadSelectedMakoraVersion() {
   const select = document.getElementById("ms-version-select");
   const scriptOutput = document.getElementById("ms-script-output");
@@ -12541,9 +12542,7 @@ async function loadSelectedMakoraVersion() {
   const selectedId = select?.value;
 
   if (!select || !scriptOutput || !historyId || !selectedId) {
-    if (status) {
-      status.textContent = "Please select a version.";
-    }
+    if (status) status.textContent = "Please select a version.";
     return;
   }
 
@@ -12552,6 +12551,7 @@ async function loadSelectedMakoraVersion() {
       status.textContent = "Loading selected version...";
     }
 
+    // Fetch the exact version selected by the user.
     const { data, error } = await supabaseClient
       .from("script_versions")
       .select("id, version_number, change_note, created_at, script_text")
@@ -12565,17 +12565,29 @@ async function loadSelectedMakoraVersion() {
       throw new Error("The selected version could not be found.");
     }
 
-    // Update the displayed script with the exact selected database row.
+    // Refresh the saved-version cache before updating the screen.
+    await refreshMakoraScriptVersions();
+
+    // Make sure the user has not switched scripts or versions
+    // while the database request was running.
+    if (
+      window.currentMakoraScriptHistoryId !== historyId ||
+      select.value !== selectedId
+    ) {
+      if (status) {
+        status.textContent = "Selection changed. Please tap View Version again.";
+      }
+      return;
+    }
+
+    // Display the exact selected version LAST.
     scriptOutput.textContent = data.script_text;
 
     window.makoraSelectedScriptVersionId = data.id;
 
-    // Refresh the local cache too.
-    const versions = await refreshMakoraScriptVersions();
-
     if (status) {
       status.textContent =
-        `Now viewing Version ${data.version_number}. Your saved versions remain unchanged.`;
+        `Now viewing Version ${data.version_number}.`;
     }
 
     document.getElementById("ms-result")?.scrollIntoView({
@@ -12592,6 +12604,7 @@ async function loadSelectedMakoraVersion() {
     }
   }
 }
+
 // Restore a previous version by creating a NEW version
 
 async function restoreMakoraScriptVersion() {

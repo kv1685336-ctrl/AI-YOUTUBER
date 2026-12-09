@@ -12901,8 +12901,7 @@ function filterMakoraScriptHistory() {
 }
 
 
-
-function openMakoraHistoryScript(id) {
+async function openMakoraHistoryScript(id) {
   const scripts = window.makoraScriptHistoryItems || [];
   const script = scripts.find(item => item.id === id);
 
@@ -12914,73 +12913,74 @@ function openMakoraHistoryScript(id) {
     const resultBox = document.getElementById("ms-result");
     const scriptOutput = document.getElementById("ms-script-output");
     const providerOutput = document.getElementById("ms-provider");
+    const versionTools = document.getElementById("ms-version-tools");
 
     if (!resultBox || !scriptOutput || !providerOutput) return;
 
-    window.currentMakoraScriptHistoryId = script.id;
+    try {
+      window.currentMakoraScriptHistoryId = script.id;
 
-    // Restore original settings
-    document.getElementById("ms-idea").value =
-      script.original_idea || "";
+      document.getElementById("ms-idea").value =
+        script.original_idea || "";
 
-    window.makoraScriptMode = script.mode || "complete";
-    window.makoraScriptMood = script.mood || "Supernatural";
-    window.makoraScriptCreativeControl =
-      script.creative_control || null;
+      window.makoraScriptMode = script.mode || "complete";
+      window.makoraScriptMood = script.mood || "Supernatural";
+      window.makoraScriptCreativeControl =
+        script.creative_control || null;
 
-    selectScriptMode(window.makoraScriptMode);
+      selectScriptMode(window.makoraScriptMode);
 
-    if (["strict", "creative"].includes(script.creative_control)) {
-      selectScriptCreativeControl(script.creative_control);
+      if (["strict", "creative"].includes(script.creative_control)) {
+        selectScriptCreativeControl(script.creative_control);
+      }
+
+      const duration = Number(script.duration_seconds || 0);
+
+      document.getElementById("ms-minutes").value =
+        Math.floor(duration / 60);
+
+      document.getElementById("ms-seconds").value =
+        duration % 60;
+
+      document.querySelectorAll(".ms-mood").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.textContent.includes(script.mood || "Supernatural")
+        );
+      });
+
+      updateScriptCreditEstimate();
+
+      providerOutput.textContent =
+        "Previously generated using: " + (script.provider || "Unknown");
+
+      // Load versions before showing the script controls.
+      await loadMakoraScriptVersions();
+
+      const versions = window.makoraScriptVersions || [];
+
+      if (versions.length > 0) {
+        scriptOutput.textContent = versions[0].script_text;
+        window.makoraSelectedScriptVersionId = versions[0].id;
+      } else {
+        scriptOutput.textContent = script.generated_script || "";
+      }
+
+      resultBox.hidden = false;
+
+      if (versionTools) {
+        versionTools.hidden = false;
+      }
+
+      resultBox.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    } catch (error) {
+      console.error("Open Script Error:", error);
+      alert(error.message || "Could not open this script.");
     }
-
-    const duration = Number(script.duration_seconds || 0);
-
-    document.getElementById("ms-minutes").value =
-      Math.floor(duration / 60);
-
-    document.getElementById("ms-seconds").value =
-      duration % 60;
-
-    document.querySelectorAll(".ms-mood").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.textContent.includes(script.mood || "Supernatural")
-      );
-    });
-
-    updateScriptCreditEstimate();
-
-    scriptOutput.textContent = script.generated_script;
-
-    providerOutput.textContent =
-      "Previously generated using: " + (script.provider || "Unknown");
-
-    resultBox.hidden = false;
-    document.getElementById("ms-version-tools").hidden = false;
-
-    await loadMakoraScriptVersions();
-
-// Always display the newest saved version when opening history.
-try {
-  const versions = await refreshMakoraScriptVersions();
-
-  if (versions.length > 0) {
-    scriptOutput.textContent = versions[0].script_text;
-
-    window.makoraSelectedScriptVersionId = versions[0].id;
-  } else {
-    scriptOutput.textContent = script.generated_script || "";
-  }
-
-} catch (error) {
-  console.error("Could not load latest script version:", error);
-}
-
-resultBox.scrollIntoView({
-  behavior: "smooth",
-  block: "start"
-});
 
   }, 100);
 }

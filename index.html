@@ -12021,6 +12021,7 @@ function downloadMakoraScript() {
 
 // 4. EDIT
 
+
 async function editMakoraScript() {
   const scriptOutput = document.getElementById("ms-script-output");
   if (!scriptOutput) return;
@@ -12028,17 +12029,103 @@ async function editMakoraScript() {
   const currentScript = scriptOutput.textContent || "";
   if (!currentScript.trim()) return;
 
-  const editedScript = prompt(
-    "Edit your generated script:",
-    currentScript
-  );
+  // Create Makora's custom editing window
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  `;
+
+  const modal = document.createElement("div");
+
+  modal.style.cssText = `
+    width: 100%;
+    max-width: 700px;
+    background: var(--card-bg, #1c1c1c);
+    color: var(--text-color, white);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 90vh;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+  `;
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Edit your script";
+  heading.style.margin = "0";
+
+  const textarea = document.createElement("textarea");
+  textarea.value = currentScript;
+  textarea.placeholder = "Edit your generated script...";
+
+  textarea.style.cssText = `
+    width: 100%;
+    min-height: 45vh;
+    max-height: 60vh;
+    resize: vertical;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #555;
+    background: var(--input-bg, #292929);
+    color: var(--text-color, white);
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: inherit;
+  `;
+
+  const buttons = document.createElement("div");
+
+  buttons.style.cssText = `
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  `;
+
+  const cancelButton = document.createElement("button");
+  cancelButton.textContent = "Cancel";
+  cancelButton.className = "secondary";
+
+  const saveButton = document.createElement("button");
+  saveButton.textContent = "Save Changes";
+  saveButton.className = "primary";
+
+  buttons.append(cancelButton, saveButton);
+  modal.append(heading, textarea, buttons);
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+
+  // Wait for the user's decision
+  const editedScript = await new Promise(resolve => {
+    cancelButton.onclick = () => {
+      overlay.remove();
+      resolve(null);
+    };
+
+    saveButton.onclick = () => {
+      const value = textarea.value;
+
+      if (!value.trim()) {
+        alert("Your script cannot be empty.");
+        return;
+      }
+
+      overlay.remove();
+      resolve(value);
+    };
+  });
 
   if (editedScript === null) return;
-
-  if (!editedScript.trim()) {
-    alert("Your script cannot be empty.");
-    return;
-  }
 
   const status = document.getElementById("ms-status");
   const historyId = window.currentMakoraScriptHistoryId;
@@ -12070,6 +12157,7 @@ async function editMakoraScript() {
 
   if (window.lucide) lucide.createIcons();
 }
+
 // =====================================
 // MAKORA SCRIPT VERSION MANAGEMENT
 // =====================================

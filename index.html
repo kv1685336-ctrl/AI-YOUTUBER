@@ -12235,8 +12235,28 @@ function makoraSelectionOffsets(root) {
   return {
     start: before.toString().length,
     end: before.toString().length + selectedText.length,
-    text: selectedText
+    text: selectedText,
+    range: range.cloneRange()
   };
+}
+function makoraReplaceSelection(root, selected, html) {
+  if (
+    !selected?.range ||
+    !root.contains(selected.range.commonAncestorContainer)
+  ) {
+    return false;
+  }
+
+  const range = selected.range;
+  range.deleteContents();
+
+  const template = document.createElement("template");
+  template.innerHTML = sanitizeMakoraHighlightHTML(html);
+
+  range.insertNode(template.content);
+  root.normalize();
+
+  return true;
 }
 
 function makoraReplaceOffsets(root, start, end, html) {
@@ -12541,89 +12561,70 @@ async function editMakoraScript() {
   });
 
   revertSelectedButton.onclick = () => {
-    const selected = makoraSelectionOffsets(editor);
+  const selected = makoraSelectionOffsets(editor);
 
-    if (!selected) {
-      alert("Select the text you want to revert.");
-      return;
+  if (!selected) {
+    alert("Select the text you want to revert.");
+    return;
+  }
+
+  let foundIndex = -1;
+
+  for (let i = operations.length - 1; i >= 0; i--) {
+    const op = operations[i];
+
+    const activeText = op.reverted
+      ? op.beforeText
+      : op.afterText;
+
+    if (activeText === selected.text) {
+      foundIndex = i;
+      break;
     }
+  }
 
-    // Find the most recent matching manual operation.
-    let foundIndex = -1;
+  if (foundIndex === -1) {
+    alert("No saved manual change was found for this selection.");
+    return;
+  }
 
-    for (let i = operations.length - 1; i >= 0; i--) {
-      const op = operations[i];
-      const activeText = op.reverted
-        ? op.beforeText
-        : op.afterText;
+  const op = operations[foundIndex];
 
-      if (
-        op.start === selected.start &&
-        activeText === selected.text
-      ) {
-        foundIndex = i;
-        break;
-      }
-    }
+  const replacementHtml = op.reverted
+    ? op.afterHtml
+    : op.beforeHtml;
 
-    if (foundIndex === -1) {
-      alert("No saved manual change was found for this selection.");
-      return;
-    }
+  const success = makoraReplaceSelection(
+    editor,
+    selected,
+    replacementHtml
+  );
 
-    const op = operations[foundIndex];
+  if (!success) {
+    alert("Could not revert this selection.");
+    return;
+  }
 
-    const currentEnd =
-      selected.start + selected.text.length;
+  op.reverted = !op.reverted;
 
-    const replacementText = op.reverted
-      ? op.afterText
-      : op.beforeText;
-
-    const replacementHtml = op.reverted
-      ? op.afterHtml
-      : op.beforeHtml;
-
-    const success = makoraReplaceOffsets(
-      editor,
-      selected.start,
-      currentEnd,
-      replacementHtml
-    );
-
-    if (!success) {
-      alert("Could not revert this selection.");
-      return;
-    }
-
-    const difference =
-      replacementText.length - selected.text.length;
-
-    // Keep later operation positions aligned.
-    operations.forEach((other, index) => {
-      if (
-        index !== foundIndex &&
-        other.start > selected.start
-      ) {
-        other.start += difference;
-      }
-    });
-
-    op.reverted = !op.reverted;
-  };
+  savingRevertAction = true;
+  saveButton.click();
+};
 
   revertAllButton.onclick = () => {
-    if (!confirm(
-      "Revert all manual text edits and highlights in this version?"
-    )) return;
+  if (!confirm(
+    "Revert all manual text edits and highlights in this version?"
+  )) return;
 
-    editor.innerHTML = sanitizeMakoraHighlightHTML(
-      baselineHtml
-    );
+  editor.innerHTML = sanitizeMakoraHighlightHTML(
+    baselineHtml
+  );
 
-    operations = [];
-  };
+  operations = [];
 
+  savingRevertAction = true;
+  saveButton.click();
+};
   const buttons = document.createElement("div");
   buttons.style.cssText =
     "display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;";

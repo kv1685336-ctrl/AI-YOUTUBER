@@ -11861,22 +11861,35 @@ async function generateMakoraScript() {
   window.currentMakoraScriptHistoryId = savedScript.id;
 
   // Save the original script as Version 1
-  const { error: versionError } = await supabaseClient
-    .from("script_versions")
-    .insert({
-      script_id: savedScript.id,
-      user_id: session.user.id,
-      version_number: 1,
-      script_text: result.script,
-      change_note: "Original version"
-    });
+  
+  // Save the original script as Version 1
+  const { data: firstVersion, error: versionError } =
+    await supabaseClient
+      .from("script_versions")
+      .insert({
+        script_id: savedScript.id,
+        user_id: session.user.id,
+        version_number: 1,
+        script_text: result.script,
+        script_html: null,
+
+        manual_base_text: result.script,
+        manual_base_html: null,
+        manual_edit_history: [],
+
+        change_note: "Original version"
+      })
+      .select("id")
+      .single();
 
   if (versionError) {
     console.error("Version 1 Save Error:", versionError);
     status.textContent =
       "Script saved, but Version 1 could not be saved.";
+  } else {
+    window.makoraSelectedScriptVersionId = firstVersion.id;
   }
-}
+
     
 
 
@@ -12142,7 +12155,178 @@ function renderMakoraScriptVersion(scriptText, scriptHtml) {
     output.textContent = scriptText || "";
   }
 }
+
+// =====================================
+// MAKORA MANUAL EDIT / REVERT HELPERS
+// =====================================
+
+function makoraTextRange(root, start, end) {
+  const walker = document.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  let position = 0;
+  let startNode = null;
+  let startOffset = 0;
+  let endNode = null;
+  let endOffset = 0;
+
+  while ((node = walker.nextNode())) {
+    const length = node.textContent.length;
+
+    if (!startNode && start <= position + length) {
+      startNode = node;
+      startOffset = Math.max(0, start - position);
+    }
+
+    if (end <= position + length) {
+      endNode = node;
+      endOffset = Math.max(0, end - position);
+      break;
+    }
+
+    position += length;
+  }
+
+  if (!startNode || !endNode) return null;
+
+  const range = document.createRange();
+  range.setStart(startNode, startOffset);
+  range.setEnd(endNode, endOffset);
+
+  return range;
+}
+
+function makoraHtmlAtOffsets(html, start, end) {
+  const temp = document.createElement("div");
+  temp.innerHTML = html;
+
+  const range = makoraTextRange(temp, start, end);
+  if (!range) return "";
+
+  const fragment = range.cloneContents();
+  const holder = document.createElement("div");
+  holder.appendChild(fragment);
+
+  return holder.innerHTML;
+}
+
+function makoraSelectionOffsets(root) {
+  const selection = window.getSelection();
+
+  if (
+    !selection ||
+    selection.isCollapsed ||
+    !root.contains(selection.anchorNode) ||
+    !root.contains(selection.focusNode)
+  ) return null;
+
+  const range = selection.getRangeAt(0);
+
+  const before = document.createRange();
+  before.selectNodeContents(root);
+  before.setEnd(range.startContainer, range.startOffset);
+
+  const selectedText = range.toString();
+
+  return {
+    start: before.toString().length,
+    end: before.toString().length + selectedText.length,
+    text: selectedText
+  };
+}
+
+function makoraReplaceOffsets(root, start, end, html) {
+  const range = makoraTextRange(root, start, end);
+  if (!range) return false;
+
+  range.deleteContents();
+
+  const template = document.createElement("template");
+  template.innerHTML = sanitizeMakoraHighlightHTML(html);
+
+  range.insertNode(template.content);
+  root.normalize();
+
+  return true;
+}
+
+function makoraRecordTextChange(beforeHtml, afterHtml, beforeText, afterText) {
+  let start = 0;
+
+  while (
+    start < beforeText.length &&
+    start < afterText.length &&
+    beforeText[start] === afterText[start]
+  ) {
+    start++;
+  }
+
+  let beforeEnd = beforeText.length;
+  let afterEnd = afterText.length;
+
+  while (
+    beforeEnd > start &&
+    afterEnd > start &&
+    beforeText[beforeEnd - 1] === afterText[afterEnd - 1]
+  ) {
+    beforeEnd--;
+    afterEnd--;
+  }
+
+  if (start === beforeEnd && start === afterEnd) return null;
+
+  return {
+    start,
+    beforeText: beforeText.slice(start, beforeEnd),
+    afterText: afterText.slice(start, afterEnd),
+    beforeHtml: makoraHtmlAtOffsets(beforeHtml, start, beforeEnd),
+    afterHtml: makoraHtmlAtOffsets(afterHtml, start, afterEnd),
+    reverted: false
+  };
+}
+
+async function makoraSaveManualVersion(
+  versionId,
+  scriptText,
+  scriptHtml,
+  operations
+) {
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError || !sessionData?.session?.user) {
+    throw new Error("Please log in again.");
+  }
+
+  const userId = sessionData.session.user.id;
+  const historyId = window.currentMakoraScriptHistoryId;
+
+  const { error } = await supabaseClient
+    .from("script_versions")
+    .update({
+      script_text: scriptText,
+      script_html: scriptHtml,
+      manual_edit_history: operations
+    })
+    .eq("id", versionId)
+    .eq("user_id", userId)
+    .eq("script_id", historyId);
+
+  if (error) throw error;
+
+  const { error: historyError } = await supabaseClient
+    .from("script_history")
+    .update({ generated_script: scriptText })
+    .eq("id", historyId);
+
+  if (historyError) throw historyError;
+}
+
 // 4. EDIT
+
 
 
 async function editMakoraScript() {
@@ -12151,10 +12335,45 @@ async function editMakoraScript() {
 
   if (!scriptOutput) return;
 
-  const currentScript =
-    scriptOutput.textContent || "";
+  const historyId = window.currentMakoraScriptHistoryId;
+  let versionData = null;
 
-  if (!currentScript.trim()) return;
+  // Load the currently selected saved version.
+  if (historyId && window.makoraSelectedScriptVersionId) {
+    const { data, error } = await supabaseClient
+      .from("script_versions")
+      .select("*")
+      .eq("id", window.makoraSelectedScriptVersionId)
+      .eq("script_id", historyId)
+      .single();
+
+    if (error) {
+      alert("Could not load the selected version.");
+      return;
+    }
+
+    versionData = data;
+  }
+
+  const initialHtml = sanitizeMakoraHighlightHTML(
+    scriptOutput.innerHTML
+  );
+
+  const initialText = scriptOutput.innerText.trim();
+
+  if (!initialText) return;
+
+  const baselineText =
+    versionData?.manual_base_text ?? initialText;
+
+  const baselineHtml =
+    versionData?.manual_base_html ?? initialHtml;
+
+  let operations = Array.isArray(
+    versionData?.manual_edit_history
+  )
+    ? [...versionData.manual_edit_history]
+    : [];
 
   const overlay = document.createElement("div");
 
@@ -12188,76 +12407,14 @@ async function editMakoraScript() {
 
   const heading = document.createElement("h2");
   heading.textContent = "Edit your script";
-  heading.style.margin = "0";
 
   const instruction = document.createElement("p");
   instruction.textContent =
-    "Select a word or sentence, then choose a highlight colour.";
-  instruction.style.margin = "0";
+    "Select text to highlight or revert. Save Changes to store your edits.";
 
-  // Highlight colour toolbar
   const toolbar = document.createElement("div");
-
-  toolbar.style.cssText = `
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  `;
-
-  const colourNames = [
-    "yellow", "green", "blue",
-    "pink", "purple", "red"
-  ];
-
-  colourNames.forEach(name => {
-    const colourButton = document.createElement("button");
-
-    colourButton.type = "button";
-    colourButton.title = name;
-    colourButton.setAttribute(
-      "aria-label",
-      "Highlight " + name
-    );
-
-    colourButton.style.cssText = `
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid #888;
-      background: ${MAKORA_HIGHLIGHT_COLORS[name]};
-      cursor: pointer;
-    `;
-
-    // Keep the text selection when tapping a colour.
-    colourButton.addEventListener("mousedown", event => {
-      event.preventDefault();
-    });
-
-    colourButton.addEventListener("click", () => {
-      editor.focus();
-
-      const selection = window.getSelection();
-
-      if (
-        !selection ||
-        selection.isCollapsed ||
-        !editor.contains(selection.anchorNode) ||
-        !editor.contains(selection.focusNode)
-      ) {
-        alert("Select some text first.");
-        return;
-      }
-
-      document.execCommand(
-        "hiliteColor",
-        false,
-        MAKORA_HIGHLIGHT_COLORS[name]
-      );
-    });
-
-    toolbar.appendChild(colourButton);
-  });
+  toolbar.style.cssText =
+    "display:flex;gap:10px;flex-wrap:wrap;align-items:center;";
 
   const editor = document.createElement("div");
 
@@ -12285,18 +12442,190 @@ async function editMakoraScript() {
     outline: none;
   `;
 
-  editor.innerHTML = sanitizeMakoraHighlightHTML(
-    scriptOutput.innerHTML
+  editor.innerHTML = initialHtml;
+
+  const colourNames = [
+    "yellow", "green", "blue",
+    "pink", "purple", "red"
+  ];
+
+  colourNames.forEach(name => {
+    const colourButton = document.createElement("button");
+
+    colourButton.type = "button";
+    colourButton.title = "Highlight " + name;
+    colourButton.style.cssText = `
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #888;
+      background: ${MAKORA_HIGHLIGHT_COLORS[name]};
+      cursor: pointer;
+    `;
+
+    colourButton.addEventListener("mousedown", event => {
+      event.preventDefault();
+    });
+
+    colourButton.addEventListener("click", () => {
+      const selected = makoraSelectionOffsets(editor);
+
+      if (!selected) {
+        alert("Select some text first.");
+        return;
+      }
+
+      const beforeHtml = editor.innerHTML;
+
+      editor.focus();
+
+      document.execCommand(
+        "hiliteColor",
+        false,
+        MAKORA_HIGHLIGHT_COLORS[name]
+      );
+
+      const afterHtml = sanitizeMakoraHighlightHTML(
+        editor.innerHTML
+      );
+
+      const beforeFragment = makoraHtmlAtOffsets(
+        beforeHtml,
+        selected.start,
+        selected.end
+      );
+
+      const afterFragment = makoraHtmlAtOffsets(
+        afterHtml,
+        selected.start,
+        selected.end
+      );
+
+      if (beforeFragment !== afterFragment) {
+        operations.push({
+          start: selected.start,
+          beforeText: selected.text,
+          afterText: selected.text,
+          beforeHtml: beforeFragment,
+          afterHtml: afterFragment,
+          reverted: false
+        });
+      }
+    });
+
+    toolbar.appendChild(colourButton);
+  });
+
+  const actionButtons = document.createElement("div");
+  actionButtons.style.cssText =
+    "display:flex;gap:8px;flex-wrap:wrap;";
+
+  const revertSelectedButton = document.createElement("button");
+  revertSelectedButton.type = "button";
+  revertSelectedButton.textContent = "Revert Selected Text";
+  revertSelectedButton.className = "secondary";
+
+  const revertAllButton = document.createElement("button");
+  revertAllButton.type = "button";
+  revertAllButton.textContent = "Revert All Manual Edits";
+  revertAllButton.className = "secondary";
+
+  actionButtons.append(
+    revertSelectedButton,
+    revertAllButton
   );
 
-  const buttons = document.createElement("div");
+  revertSelectedButton.addEventListener("mousedown", event => {
+    event.preventDefault();
+  });
 
-  buttons.style.cssText = `
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-wrap: wrap;
-  `;
+  revertSelectedButton.onclick = () => {
+    const selected = makoraSelectionOffsets(editor);
+
+    if (!selected) {
+      alert("Select the text you want to revert.");
+      return;
+    }
+
+    // Find the most recent matching manual operation.
+    let foundIndex = -1;
+
+    for (let i = operations.length - 1; i >= 0; i--) {
+      const op = operations[i];
+      const activeText = op.reverted
+        ? op.beforeText
+        : op.afterText;
+
+      if (
+        op.start === selected.start &&
+        activeText === selected.text
+      ) {
+        foundIndex = i;
+        break;
+      }
+    }
+
+    if (foundIndex === -1) {
+      alert("No saved manual change was found for this selection.");
+      return;
+    }
+
+    const op = operations[foundIndex];
+
+    const currentEnd =
+      selected.start + selected.text.length;
+
+    const replacementText = op.reverted
+      ? op.afterText
+      : op.beforeText;
+
+    const replacementHtml = op.reverted
+      ? op.afterHtml
+      : op.beforeHtml;
+
+    const success = makoraReplaceOffsets(
+      editor,
+      selected.start,
+      currentEnd,
+      replacementHtml
+    );
+
+    if (!success) {
+      alert("Could not revert this selection.");
+      return;
+    }
+
+    const difference =
+      replacementText.length - selected.text.length;
+
+    // Keep later operation positions aligned.
+    operations.forEach((other, index) => {
+      if (
+        index !== foundIndex &&
+        other.start > selected.start
+      ) {
+        other.start += difference;
+      }
+    });
+
+    op.reverted = !op.reverted;
+  };
+
+  revertAllButton.onclick = () => {
+    if (!confirm(
+      "Revert all manual text edits and highlights in this version?"
+    )) return;
+
+    editor.innerHTML = sanitizeMakoraHighlightHTML(
+      baselineHtml
+    );
+
+    operations = [];
+  };
+
+  const buttons = document.createElement("div");
+  buttons.style.cssText =
+    "display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;";
 
   const cancelButton = document.createElement("button");
   cancelButton.type = "button";
@@ -12314,6 +12643,7 @@ async function editMakoraScript() {
     heading,
     instruction,
     toolbar,
+    actionButtons,
     editor,
     buttons
   );
@@ -12328,61 +12658,88 @@ async function editMakoraScript() {
     };
 
     saveButton.onclick = () => {
-      const plainText = editor.innerText.trim();
+      const text = editor.innerText.trim();
 
-      if (!plainText) {
+      if (!text) {
         alert("Your script cannot be empty.");
         return;
       }
 
-      const safeHtml =
-        sanitizeMakoraHighlightHTML(editor.innerHTML);
+      const html = sanitizeMakoraHighlightHTML(
+        editor.innerHTML
+      );
 
-      overlay.remove();
-
-      resolve({
-        text: plainText,
-        html: safeHtml
-      });
+      resolve({ text, html });
     };
   });
 
-  if (editedContent === null) return;
-
-  const status = document.getElementById("ms-status");
-  const historyId = window.currentMakoraScriptHistoryId;
+  if (!editedContent) {
+    overlay.remove();
+    return;
+  }
 
   try {
-    if (historyId) {
-      await saveMakoraScriptVersion(
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    if (versionData?.id) {
+      // Record one contiguous text replacement in this save session.
+      const textOperation = makoraRecordTextChange(
+        initialHtml,
+        editedContent.html,
+        initialText,
+        editedContent.text
+      );
+
+      if (textOperation) {
+        operations.push(textOperation);
+      }
+
+      await makoraSaveManualVersion(
+        versionData.id,
         editedContent.text,
-        "Manual edit",
+        editedContent.html,
+        operations
+      );
+
+      renderMakoraScriptVersion(
+        editedContent.text,
         editedContent.html
       );
-    }
 
-    renderMakoraScriptVersion(
-      editedContent.text,
-      editedContent.html
-    );
+      const status = document.getElementById("ms-status");
+      if (status) {
+        status.textContent =
+          "Manual changes saved to the selected version.";
+      }
 
-    if (status) {
-      status.textContent = historyId
-        ? "Manual edit and highlights saved as a new version!"
-        : "Edited on screen. Generate and save the script to keep version history.";
-    }
-
-    if (historyId) {
       await loadMakoraScriptVersions();
+
+    } else {
+      renderMakoraScriptVersion(
+        editedContent.text,
+        editedContent.html
+      );
+
+      const status = document.getElementById("ms-status");
+      if (status) {
+        status.textContent =
+          "Edited on screen. Save the script to history to enable version revert.";
+      }
     }
+
+    overlay.remove();
 
   } catch (error) {
     console.error("Manual Script Edit Error:", error);
     alert(error.message || "Could not save your edit.");
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Changes";
   }
 
   if (window.lucide) lucide.createIcons();
 }
+
 // =====================================
 // MAKORA SCRIPT VERSION MANAGEMENT
 // =====================================
@@ -12407,7 +12764,6 @@ async function saveMakoraScriptVersion(
 
   const userId = sessionData.session.user.id;
 
-  // Find the latest version number
   const { data: latestVersion, error: readError } =
     await supabaseClient
       .from("script_versions")
@@ -12422,8 +12778,7 @@ async function saveMakoraScriptVersion(
   const nextVersion =
     (latestVersion?.version_number || 0) + 1;
 
-  // Save the new version
-  const { error: insertError } =
+  const { data: insertedVersion, error: insertError } =
     await supabaseClient
       .from("script_versions")
       .insert({
@@ -12432,21 +12787,27 @@ async function saveMakoraScriptVersion(
         version_number: nextVersion,
         script_text: scriptText,
         script_html: scriptHtml,
+
+        // Every new version starts a fresh manual-edit baseline.
+        manual_base_text: scriptText,
+        manual_base_html: scriptHtml,
+        manual_edit_history: [],
+
         change_note: String(changeNote || "Script edit").slice(0, 200)
-      });
+      })
+      .select("id")
+      .single();
 
   if (insertError) throw insertError;
 
-  // Update the latest script in history
-  const { error: updateError } =
-    await supabaseClient
-      .from("script_history")
-      .update({
-        generated_script: scriptText
-      })
-      .eq("id", historyId);
+  const { error: updateError } = await supabaseClient
+    .from("script_history")
+    .update({ generated_script: scriptText })
+    .eq("id", historyId);
 
   if (updateError) throw updateError;
+
+  window.makoraSelectedScriptVersionId = insertedVersion.id;
 
   return nextVersion;
 }
@@ -12836,7 +13197,7 @@ async function refreshMakoraScriptVersions() {
 
   const { data, error } = await supabaseClient
     .from("script_versions")
-    .select("id, version_number, change_note, created_at, script_text, script_html")
+    .select("id, version_number, change_note, created_at, script_text, script_html, manual_base_text, manual_base_html, manual_edit_history")
     .eq("script_id", historyId)
     .order("version_number", { ascending: false });
 
@@ -12872,7 +13233,7 @@ async function loadSelectedMakoraVersion() {
     // Fetch the exact version selected by the user.
     const { data, error } = await supabaseClient
       .from("script_versions")
-      .select("id, version_number, change_note, created_at, script_text, script_html")
+      .select("id, version_number, change_note, created_at, script_text, script_html, manual_base_text, manual_base_html, manual_edit_history")
       .eq("id", selectedId)
       .eq("script_id", historyId)
       .single();

@@ -15339,540 +15339,1270 @@ function selectMakoraVideoFormat(format) {
   });
 }
 function showMakoraPlatformDemo() {
-  const chatMessages = document.getElementById("chatMessages");
-  if (!chatMessages) return;
+  const root = document.getElementById("chatMessages");
+  if (!root) return;
+
   const inputArea = document.querySelector(".chat-input-area");
   if (inputArea) inputArea.style.display = "none";
   if (typeof showChatInput === "function") showChatInput(false);
 
-  if (!document.getElementById("makora-ops-styles")) {
-    const style = document.createElement("style");
-    style.id = "makora-ops-styles";
-    style.textContent = `
-      .mkops{--mk-bg:#0b0c0f;--mk-panel:#121419;--mk-panel2:#181b22;--mk-line:#292d36;--mk-text:#f5f6f8;--mk-muted:#9299a7;--mk-red:#e23b46;--mk-green:#39c58a;color:var(--mk-text);background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:18px;max-width:1440px;margin:12px auto;padding:clamp(14px,2.2vw,28px);font-family:inherit;box-sizing:border-box;min-height:760px}
-      .mkops *{box-sizing:border-box}.mkops button,.mkops input,.mkops select{font:inherit}.mkops button{cursor:pointer}.mkops-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--mk-line);padding-bottom:18px}.mkops-brand{display:flex;align-items:center;gap:12px}.mkops-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f04450,#9e1825);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 24px #e23b462b}.mkops-eyebrow{font-size:10px;letter-spacing:2px;color:var(--mk-muted);font-weight:800}.mkops-title{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.7px;margin:2px 0}.mkops-sub{font-size:12px;color:var(--mk-muted)}.mkops-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mkops-btn{border:1px solid var(--mk-line);background:var(--mk-panel2);color:var(--mk-text);border-radius:10px;padding:10px 13px;font-size:12px;font-weight:700}.mkops-btn.primary{background:var(--mk-red);border-color:var(--mk-red);color:white}.mkops-btn.ghost{background:transparent}.mkops-btn:disabled{opacity:.45;cursor:not-allowed}.mkops-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:20px;padding-top:20px}.mkops-nav{border-right:1px solid var(--mk-line);padding-right:16px}.mkops-nav-label{font-size:9px;letter-spacing:1.6px;color:#737b89;font-weight:800;margin:10px 8px}.mkops-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#aab0bc;border:0;padding:11px 10px;border-radius:9px;font-size:12px;margin:3px 0}.mkops-nav button.active,.mkops-nav button:hover{background:#e23b4618;color:white}.mkops-nav button.active{box-shadow:inset 3px 0 var(--mk-red)}.mkops-nav-icon{width:20px;text-align:center;font-size:15px}.mkops-main{min-width:0}.mkops-pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}.mkops-h2{font-size:20px;font-weight:800;margin:0 0 5px}.mkops-muted{color:var(--mk-muted);font-size:12px;line-height:1.55}.mkops-live{display:inline-flex;align-items:center;gap:7px;border:1px solid #236849;background:#123225;color:#73e0ad;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.5px}.mkops-dot{width:7px;height:7px;border-radius:50%;background:#43d395;box-shadow:0 0 0 4px #43d39520}.mkops-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}.mkops-card{background:var(--mk-panel);border:1px solid var(--mk-line);border-radius:13px;padding:15px;min-width:0}.mkops-stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--mk-muted);font-size:10px}.mkops-stat{font-size:27px;font-weight:800;letter-spacing:-1px;margin:8px 0 3px}.mkops-stat-foot{font-size:10px;color:var(--mk-muted)}.mkops-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 0 12px}.mkops-section-head h3{font-size:14px;margin:0;font-weight:800}.mkops-section-head span{font-size:10px;color:var(--mk-muted)}.mkops-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.mkops-account{background:linear-gradient(145deg,#171a21,#111319);border:1px solid var(--mk-line);border-radius:14px;padding:15px;cursor:pointer;transition:.18s;min-width:0}.mkops-account:hover{border-color:#b83a43;transform:translateY(-2px)}.mkops-account-top{display:flex;align-items:center;gap:10px}.mkops-platform{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:13px;background:#292d36;color:white;flex-shrink:0}.mkops-account-name{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mkops-handle{font-size:10px;color:var(--mk-muted);margin-top:3px}.mkops-pill{margin-left:auto;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap}.mkops-pill.ok{background:#153a2b;color:#70dca7}.mkops-pill.warn{background:#44351a;color:#f0c36c}.mkops-pill.off{background:#292d36;color:#aab0bc}.mkops-account-metrics{display:flex;gap:18px;border-top:1px solid var(--mk-line);margin-top:13px;padding-top:11px}.mkops-account-metrics b{display:block;font-size:14px}.mkops-account-metrics small{display:block;color:var(--mk-muted);font-size:9px;margin-top:3px}.mkops-account-foot{display:flex;align-items:center;justify-content:space-between;margin-top:13px;color:#d6d9df;font-size:10px}.mkops-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:12px}.mkops-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--mk-line)}.mkops-row:last-child{border-bottom:0}.mkops-row-icon{width:28px;height:28px;border-radius:8px;background:#252a33;display:grid;place-items:center;flex-shrink:0}.mkops-row-title{font-size:11px;font-weight:800}.mkops-row-desc{font-size:10px;color:var(--mk-muted);margin-top:3px;line-height:1.45}.mkops-row-time{font-size:9px;color:var(--mk-muted);white-space:nowrap;margin-left:auto}.mkops-bar{height:6px;background:#292d36;border-radius:10px;overflow:hidden;margin-top:8px}.mkops-bar i{display:block;height:100%;background:linear-gradient(90deg,#b92331,#f15a63);border-radius:10px}.mkops-search{background:var(--mk-panel);border:1px solid var(--mk-line);color:white;padding:10px 12px;border-radius:9px;width:min(100%,260px);font-size:11px}.mkops-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--mk-line);margin:15px 0}.mkops-tabs button{background:transparent;color:var(--mk-muted);border:0;padding:10px 12px;font-size:11px;border-bottom:2px solid transparent}.mkops-tabs button.active{color:white;border-color:var(--mk-red)}.mkops-empty{border:1px dashed #424854;border-radius:12px;padding:28px;text-align:center;color:var(--mk-muted);font-size:12px}.mkops-table{width:100%;border-collapse:collapse;font-size:10px}.mkops-table th{text-align:left;color:var(--mk-muted);font-weight:700;padding:11px 8px;border-bottom:1px solid var(--mk-line)}.mkops-table td{padding:12px 8px;border-bottom:1px solid var(--mk-line);vertical-align:top}.mkops-toggle{appearance:none;width:34px;height:19px;border-radius:20px;background:#424854;position:relative;cursor:pointer;vertical-align:middle;transition:.2s}.mkops-toggle:checked{background:var(--mk-red)}.mkops-toggle:before{content:'';position:absolute;width:13px;height:13px;background:white;border-radius:50%;top:3px;left:3px;transition:.2s}.mkops-toggle:checked:before{left:18px}.mkops-detail-hero{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#21171c,#15171d 70%);border:1px solid #493039;border-radius:14px;padding:17px;margin-bottom:13px}.mkops-detail-hero .mkops-platform{width:50px;height:50px;font-size:17px}.mkops-back{background:transparent;border:0;color:#ff7880;font-size:11px;font-weight:800;padding:0;margin-bottom:15px}.mkops-chart{height:130px;display:flex;align-items:flex-end;gap:8px;padding:12px 4px 0}.mkops-chart span{flex:1;background:linear-gradient(180deg,#f05a64,#8e202b);border-radius:5px 5px 0 0;min-width:8px;opacity:.88}.mkops-chart-labels{display:flex;justify-content:space-between;color:var(--mk-muted);font-size:9px;padding-top:7px}.mkops-mobile-nav{display:none}
-      @media(max-width:760px){.mkops{margin:0;border-radius:12px;padding:13px;min-height:0}.mkops-layout{grid-template-columns:1fr;gap:10px}.mkops-nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--mk-line);padding:0 0 9px;gap:4px}.mkops-nav-label{display:none}.mkops-nav button{width:auto;white-space:nowrap;padding:9px 11px;margin:0}.mkops-nav button.active{box-shadow:inset 0 -2px var(--mk-red)}.mkops-nav-icon{display:none}.mkops-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mkops-account-grid{grid-template-columns:1fr}.mkops-two{grid-template-columns:1fr}.mkops-stat{font-size:23px}.mkops-top{align-items:flex-start}.mkops-top-actions{width:100%}.mkops-top-actions .mkops-btn{flex:1}.mkops-search{width:100%}.mkops-section-head{align-items:flex-start}.mkops-table-wrap{overflow-x:auto}.mkops-table{min-width:560px}}
-    `;
-    document.head.appendChild(style);
-  }
-
-  window.mkOpsState = window.mkOpsState || {
-    page: "overview",
-    selected: null,
-    activityFilter: "All",
-    query: "",
+  window.mkUIState = {
+    page: "dashboard",
+    selectedAccount: null,
+    chartTab: "Video 1",
     paused: false,
+    period: "7 days",
     accounts: [
       {
-        id:"yt-main",platform:"YouTube",handle:"@yourchannel",
-        name:"Main YouTube Channel",initial:"▶",color:"#ff3434",
-        status:"Connected",followers:"12.8K",published:18,
-        scheduled:4,processing:1,views:"248.6K",engagement:"6.8%",
-        activity:[
-          ["Video published","A new video was published successfully.","Today · 10:42 AM","success"],
-          ["Thumbnail created","Thumbnail prepared for the next upload.","Today · 10:18 AM","success"],
-          ["Script completed","The script is ready for production.","Today · 9:56 AM","success"],
-          ["Topic research","Five topic opportunities were identified.","Today · 9:30 AM","success"],
-          ["Upload retry required","A scheduled upload needs attention.","Yesterday · 6:15 PM","failed"]
+        id: "youtube",
+        name: "YouTube",
+        handle: "@yourchannel",
+        logo: "▶",
+        color: "#ff3434",
+        views: "24.7K",
+        followers: "28",
+        published: "8",
+        credits: "400",
+        videos: [
+          { name: "Video 1", views: "12.4K", followers: "28", progress: 100 },
+          { name: "Video 2", views: "8.2K", followers: "16", progress: 100 },
+          { name: "Video 3", views: "4.1K", followers: "9", progress: 100 }
         ]
       },
       {
-        id:"ig-brand",platform:"Instagram",handle:"@yourbrand",
-        name:"Brand Instagram",initial:"◎",color:"#d64a9b",
-        status:"Connected",followers:"8.4K",published:12,
-        scheduled:3,processing:0,views:"96.2K",engagement:"4.9%",
-        activity:[
-          ["Reel prepared","A Reel draft is ready for review.","Today · 9:15 AM","success"],
-          ["Caption generated","Caption and hashtags generated.","Yesterday · 4:20 PM","success"],
-          ["Post scheduled","A post was added to the calendar.","Yesterday · 2:05 PM","success"]
+        id: "instagram",
+        name: "Instagram",
+        handle: "@yourbrand",
+        logo: "◎",
+        color: "#d64a9b",
+        views: "18.2K",
+        followers: "16",
+        published: "5",
+        credits: "220",
+        videos: [
+          { name: "Reel 1", views: "9.2K", followers: "12", progress: 100 },
+          { name: "Reel 2", views: "6.1K", followers: "8", progress: 100 },
+          { name: "Reel 3", views: "2.9K", followers: "4", progress: 100 }
         ]
       },
       {
-        id:"fb-page",platform:"Facebook",handle:"Your Brand Page",
-        name:"Facebook Page",initial:"f",color:"#3478e5",
-        status:"Connected",followers:"3.2K",published:7,
-        scheduled:2,processing:0,views:"41.7K",engagement:"3.2%",
-        activity:[
-          ["Post scheduled","A post is scheduled for tomorrow.","Today · 8:40 AM","success"],
-          ["Performance checked","Recent post performance was updated.","Yesterday · 7:10 PM","success"]
+        id: "facebook",
+        name: "Facebook",
+        handle: "Your Brand Page",
+        logo: "f",
+        color: "#3478e5",
+        views: "8.6K",
+        followers: "8",
+        published: "3",
+        credits: "120",
+        videos: [
+          { name: "Post 1", views: "4.5K", followers: "5", progress: 100 },
+          { name: "Post 2", views: "2.8K", followers: "2", progress: 100 },
+          { name: "Post 3", views: "1.3K", followers: "1", progress: 100 }
         ]
       },
       {
-        id:"x-brand",platform:"X",handle:"@yourbrand",
-        name:"X Profile",initial:"𝕏",color:"#777f8c",
-        status:"Connected",followers:"1.6K",published:9,
-        scheduled:1,processing:0,views:"22.4K",engagement:"2.7%",
-        activity:[
-          ["Draft created","A new thread draft is ready.","Today · 8:05 AM","success"],
-          ["Trend research","Relevant conversation topics found.","Yesterday · 11:30 AM","success"]
+        id: "x",
+        name: "X",
+        handle: "@yourbrand",
+        logo: "𝕏",
+        color: "#aeb4c0",
+        views: "3.2K",
+        followers: "4",
+        published: "2",
+        credits: "60",
+        videos: [
+          { name: "Post 1", views: "1.8K", followers: "3", progress: 100 },
+          { name: "Post 2", views: "1.4K", followers: "1", progress: 100 }
         ]
       }
     ]
   };
 
-  mkOpsRender();
+  if (!document.getElementById("mkui-styles")) {
+    const style = document.createElement("style");
+    style.id = "mkui-styles";
+    style.textContent = `
+      .mkui {
+        --bg:#0b0c10;
+        --panel:#12151b;
+        --panel2:#181c24;
+        --line:#292e38;
+        --text:#f4f5f7;
+        --muted:#9299a7;
+        --red:#e43c48;
+        --green:#43c98b;
+        background:var(--bg);
+        color:var(--text);
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:18px;
+        margin:10px auto;
+        max-width:1500px;
+        min-height:780px;
+        font-family:inherit;
+        box-sizing:border-box;
+      }
+
+      .mkui * {box-sizing:border-box}
+      .mkui button,.mkui select {font:inherit}
+      .mkui button {cursor:pointer}
+
+      .mkui-layout {
+        display:grid;
+        grid-template-columns:175px minmax(0,1fr) 245px;
+        gap:20px;
+      }
+
+      .mkui-sidebar {
+        border-right:1px solid var(--line);
+        padding-right:15px;
+        min-height:720px;
+      }
+
+      .mkui-brand {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        margin-bottom:30px;
+      }
+
+      .mkui-logo {
+        width:37px;
+        height:37px;
+        border-radius:11px;
+        background:linear-gradient(145deg,#f14c57,#9e1522);
+        display:grid;
+        place-items:center;
+        font-weight:900;
+        font-size:18px;
+      }
+
+      .mkui-brand-name {
+        font-weight:900;
+        font-size:17px;
+        letter-spacing:1px;
+      }
+
+      .mkui-nav-label {
+        font-size:9px;
+        color:#727987;
+        letter-spacing:1.5px;
+        font-weight:800;
+        margin:18px 8px 8px;
+      }
+
+      .mkui-nav button {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        width:100%;
+        background:transparent;
+        color:#aeb4c0;
+        border:0;
+        padding:11px 10px;
+        border-radius:9px;
+        text-align:left;
+        font-size:12px;
+        margin:3px 0;
+      }
+
+      .mkui-nav button:hover,
+      .mkui-nav button.active {
+        background:#e43c4819;
+        color:white;
+      }
+
+      .mkui-nav button.active {
+        box-shadow:inset 3px 0 var(--red);
+      }
+
+      .mkui-nav-icon {
+        width:19px;
+        text-align:center;
+        font-size:15px;
+      }
+
+      .mkui-main {min-width:0}
+
+      .mkui-header {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        flex-wrap:wrap;
+        margin-bottom:23px;
+      }
+
+      .mkui-heading {
+        font-size:22px;
+        font-weight:850;
+        letter-spacing:-.6px;
+        margin:0 0 5px;
+      }
+
+      .mkui-subtitle {
+        font-size:11px;
+        color:var(--muted);
+        line-height:1.5;
+      }
+
+      .mkui-profile {
+        display:flex;
+        align-items:center;
+        gap:9px;
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:11px;
+        padding:8px 11px;
+      }
+
+      .mkui-avatar {
+        width:30px;
+        height:30px;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
+        background:#382027;
+        color:#ff7b84;
+        font-weight:800;
+      }
+
+      .mkui-profile-name {font-size:11px;font-weight:800}
+      .mkui-profile-type {font-size:9px;color:var(--muted);margin-top:3px}
+
+      .mkui-stats {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+        margin-bottom:20px;
+      }
+
+      .mkui-card {
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:13px;
+        padding:14px;
+        min-width:0;
+      }
+
+      .mkui-stat-label {
+        color:var(--muted);
+        font-size:9px;
+        font-weight:800;
+        letter-spacing:.7px;
+      }
+
+      .mkui-stat-number {
+        font-size:25px;
+        font-weight:850;
+        margin:9px 0 4px;
+        letter-spacing:-.8px;
+      }
+
+      .mkui-stat-note {
+        color:var(--muted);
+        font-size:9px;
+      }
+
+      .mkui-section-title {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+        margin:22px 0 11px;
+      }
+
+      .mkui-section-title h3 {
+        font-size:13px;
+        font-weight:800;
+        margin:0;
+      }
+
+      .mkui-section-title span {
+        font-size:9px;
+        color:var(--muted);
+      }
+
+      .mkui-account-list {
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+      }
+
+      .mkui-account {
+        background:linear-gradient(145deg,#171b23,#11141a);
+        border:1px solid var(--line);
+        border-radius:12px;
+        padding:13px;
+        cursor:pointer;
+        transition:.18s;
+      }
+
+      .mkui-account:hover {
+        border-color:#a93842;
+        transform:translateY(-2px);
+      }
+
+      .mkui-account-top {
+        display:flex;
+        align-items:center;
+        gap:9px;
+      }
+
+      .mkui-platform-logo {
+        width:35px;
+        height:35px;
+        border-radius:10px;
+        display:grid;
+        place-items:center;
+        font-size:17px;
+        font-weight:900;
+        flex-shrink:0;
+      }
+
+      .mkui-account-name {
+        font-size:11px;
+        font-weight:800;
+      }
+
+      .mkui-account-handle {
+        color:var(--muted);
+        font-size:9px;
+        margin-top:3px;
+      }
+
+      .mkui-account-view {
+        margin-left:auto;
+        background:#202630;
+        border:1px solid #343b48;
+        color:#e9ebef;
+        padding:6px 9px;
+        border-radius:7px;
+        font-size:9px;
+      }
+
+      .mkui-account-bottom {
+        display:flex;
+        justify-content:space-between;
+        gap:7px;
+        border-top:1px solid var(--line);
+        padding-top:11px;
+        margin-top:12px;
+      }
+
+      .mkui-mini-stat b {
+        display:block;
+        font-size:13px;
+      }
+
+      .mkui-mini-stat small {
+        display:block;
+        font-size:8px;
+        color:var(--muted);
+        margin-top:3px;
+      }
+
+      .mkui-work-card {
+        background:linear-gradient(145deg,#191a22,#13151b);
+        border:1px solid #493039;
+        border-radius:13px;
+        padding:14px;
+      }
+
+      .mkui-work-top {
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        align-items:center;
+      }
+
+      .mkui-status {
+        color:#65dba4;
+        background:#15382a;
+        border-radius:20px;
+        padding:5px 8px;
+        font-size:8px;
+        font-weight:800;
+      }
+
+      .mkui-progress {
+        height:6px;
+        background:#30343e;
+        border-radius:10px;
+        overflow:hidden;
+        margin:13px 0 7px;
+      }
+
+      .mkui-progress i {
+        display:block;
+        height:100%;
+        background:linear-gradient(90deg,#a91d2b,#f04b56);
+        border-radius:10px;
+      }
+
+      .mkui-btn {
+        border:1px solid var(--line);
+        background:var(--panel2);
+        color:white;
+        border-radius:8px;
+        padding:8px 11px;
+        font-size:10px;
+        font-weight:750;
+      }
+
+      .mkui-btn.red {
+        background:var(--red);
+        border-color:var(--red);
+      }
+
+      .mkui-btn.outline {
+        background:transparent;
+      }
+
+      .mkui-schedule {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        padding:11px 0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .mkui-schedule:last-child {border-bottom:0}
+
+      .mkui-schedule-logo {
+        width:30px;
+        height:30px;
+        display:grid;
+        place-items:center;
+        border-radius:8px;
+        background:#272c36;
+        font-size:13px;
+        flex-shrink:0;
+      }
+
+      .mkui-schedule-title {
+        font-size:10px;
+        font-weight:800;
+      }
+
+      .mkui-schedule-meta {
+        font-size:9px;
+        color:var(--muted);
+        margin-top:4px;
+      }
+
+      .mkui-schedule-time {
+        margin-left:auto;
+        color:var(--muted);
+        font-size:9px;
+        white-space:nowrap;
+      }
+
+      .mkui-right {
+        border-left:1px solid var(--line);
+        padding-left:15px;
+      }
+
+      .mkui-right h3 {
+        font-size:13px;
+        margin:3px 0 5px;
+      }
+
+      .mkui-setting {
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:10px;
+        padding:13px 0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .mkui-setting-name {
+        font-size:10px;
+        font-weight:800;
+      }
+
+      .mkui-setting-desc {
+        font-size:9px;
+        color:var(--muted);
+        margin-top:4px;
+        line-height:1.4;
+      }
+
+      .mkui-switch {
+        appearance:none;
+        width:32px;
+        height:18px;
+        border-radius:20px;
+        background:#414753;
+        position:relative;
+        flex-shrink:0;
+        cursor:pointer;
+      }
+
+      .mkui-switch:checked {background:var(--red)}
+
+      .mkui-switch:before {
+        content:'';
+        position:absolute;
+        width:12px;
+        height:12px;
+        top:3px;
+        left:3px;
+        border-radius:50%;
+        background:white;
+        transition:.2s;
+      }
+
+      .mkui-switch:checked:before {left:17px}
+
+      .mkui-pause-all {
+        width:100%;
+        margin-top:18px;
+        padding:11px;
+        background:#3a1920;
+        color:#ff858d;
+        border:1px solid #71303a;
+        border-radius:9px;
+        font-size:10px;
+        font-weight:850;
+      }
+
+      .mkui-back {
+        background:transparent;
+        color:#ff7b84;
+        border:0;
+        font-size:10px;
+        font-weight:800;
+        padding:0;
+        margin-bottom:15px;
+      }
+
+      .mkui-channel-hero {
+        display:flex;
+        align-items:center;
+        gap:14px;
+        padding:16px;
+        background:linear-gradient(120deg,#24171c,#151820);
+        border:1px solid #493039;
+        border-radius:13px;
+        margin-bottom:15px;
+      }
+
+      .mkui-channel-logo {
+        width:65px;
+        height:65px;
+        border-radius:50%;
+        display:grid;
+        place-items:center;
+        font-size:28px;
+        font-weight:900;
+        flex-shrink:0;
+      }
+
+      .mkui-channel-name {
+        font-size:17px;
+        font-weight:850;
+        margin-bottom:4px;
+      }
+
+      .mkui-channel-handle {
+        color:var(--muted);
+        font-size:10px;
+      }
+
+      .mkui-channel-actions {
+        margin-left:auto;
+        display:flex;
+        flex-direction:column;
+        gap:7px;
+      }
+
+      .mkui-video-list {
+        display:flex;
+        flex-wrap:wrap;
+        gap:7px;
+        margin-bottom:13px;
+      }
+
+      .mkui-video-tab {
+        background:#171b22;
+        border:1px solid var(--line);
+        color:var(--muted);
+        border-radius:8px;
+        padding:8px 13px;
+        font-size:10px;
+      }
+
+      .mkui-video-tab.active {
+        color:white;
+        border-color:var(--red);
+        background:#3b1c23;
+      }
+
+      .mkui-chart {
+        height:165px;
+        display:flex;
+        align-items:flex-end;
+        gap:8px;
+        padding:15px 5px 0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .mkui-chart span {
+        flex:1;
+        min-width:5px;
+        border-radius:5px 5px 0 0;
+        background:linear-gradient(180deg,#f35b65,#8f202d);
+      }
+
+      .mkui-chart-labels {
+        display:flex;
+        justify-content:space-between;
+        color:var(--muted);
+        font-size:8px;
+        padding-top:7px;
+      }
+
+      .mkui-account-metrics {
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:10px;
+        margin:15px 0;
+      }
+
+      .mkui-detail-tabs {
+        display:flex;
+        gap:6px;
+        flex-wrap:wrap;
+        border-bottom:1px solid var(--line);
+        margin:17px 0;
+      }
+
+      .mkui-detail-tabs button {
+        background:transparent;
+        color:var(--muted);
+        border:0;
+        padding:10px 12px;
+        font-size:10px;
+        border-bottom:2px solid transparent;
+      }
+
+      .mkui-detail-tabs button.active {
+        color:white;
+        border-color:var(--red);
+      }
+
+      .mkui-activity {
+        display:flex;
+        align-items:flex-start;
+        gap:10px;
+        padding:12px 0;
+        border-bottom:1px solid var(--line);
+      }
+
+      .mkui-activity:last-child {border-bottom:0}
+
+      .mkui-activity-icon {
+        width:27px;
+        height:27px;
+        display:grid;
+        place-items:center;
+        background:#242a34;
+        border-radius:8px;
+        color:#70d9a5;
+      }
+
+      .mkui-empty {
+        border:1px dashed #424956;
+        border-radius:10px;
+        padding:25px;
+        text-align:center;
+        color:var(--muted);
+        font-size:11px;
+      }
+
+      .mkui-toast {
+        position:fixed;
+        bottom:20px;
+        right:20px;
+        max-width:320px;
+        z-index:99999;
+        padding:13px 16px;
+        background:#242a34;
+        color:white;
+        border:1px solid #454d5b;
+        border-radius:10px;
+        font-size:11px;
+        box-shadow:0 8px 30px #0008;
+      }
+
+      @media(max-width:1050px) {
+        .mkui-layout {
+          grid-template-columns:155px minmax(0,1fr);
+        }
+        .mkui-right {
+          grid-column:2;
+          border-left:0;
+          border-top:1px solid var(--line);
+          padding:16px 0 0;
+        }
+      }
+
+      @media(max-width:650px) {
+        .mkui {padding:12px}
+        .mkui-layout {grid-template-columns:1fr;gap:15px}
+        .mkui-sidebar {
+          min-height:0;
+          border-right:0;
+          border-bottom:1px solid var(--line);
+          padding:0 0 10px;
+        }
+        .mkui-brand {margin-bottom:12px}
+        .mkui-nav {
+          display:flex;
+          overflow-x:auto;
+          gap:4px;
+        }
+        .mkui-nav-label {display:none}
+        .mkui-nav button {
+          width:auto;
+          white-space:nowrap;
+          padding:9px 11px;
+        }
+        .mkui-nav-icon {display:none}
+        .mkui-right {
+          grid-column:auto;
+          border-top:1px solid var(--line);
+        }
+        .mkui-stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+        .mkui-stat-number {font-size:19px}
+        .mkui-stat-label {font-size:8px}
+        .mkui-account-list {grid-template-columns:1fr}
+        .mkui-account-metrics {gap:6px}
+        .mkui-channel-hero {flex-wrap:wrap}
+        .mkui-channel-actions {
+          flex-direction:row;
+          width:100%;
+          margin:0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  mkUIRender();
 }
 
-function mkOpsEsc(value) {
-  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function mkUIToast(message) {
+  const old = document.querySelector(".mkui-toast");
+  if (old) old.remove();
+
+  const toast = document.createElement("div");
+  toast.className = "mkui-toast";
+  toast.textContent = message;
+  document.body.appendChild(toast);
+
+  setTimeout(() => toast.remove(), 3000);
 }
 
-function mkOpsRender() {
+function mkUIRender() {
   const root = document.getElementById("chatMessages");
-  const s = window.mkOpsState;
+  const s = window.mkUIState;
   if (!root || !s) return;
 
-  const nav = [
-    ["overview","▦","Command Centre"],
-    ["accounts","◉","Connected Accounts"],
-    ["content","▤","Content Library"],
-    ["calendar","▦","Publishing Calendar"],
-    ["analytics","⌁","Analytics"],
-    ["automation","⚙","Automation Rules"],
-    ["activity","◷","Activity Logs"]
-  ];
+  root.innerHTML = `
+    <div class="mkui">
+      <div class="mkui-layout">
 
-  root.innerHTML = `<div class="mkops">
-    <div class="mkops-top">
-      <div class="mkops-brand">
-        <div class="mkops-mark">M</div>
-        <div>
-          <div class="mkops-eyebrow">MAKORA · SOCIAL OPERATIONS</div>
-          <div class="mkops-title">Autonomous Command Centre</div>
-          <div class="mkops-sub">One workspace for every connected social account.</div>
-        </div>
-      </div>
-      <div class="mkops-top-actions">
-        <span class="mkops-live"><i class="mkops-dot"></i> UI PREVIEW MODE</span>
-        <button class="mkops-btn ghost" onclick="mkOpsSetPage('automation')">⚙ Automation settings</button>
-        <button class="mkops-btn primary" onclick="mkOpsToast('Connect flow is a UI preview. Platform authorization is not connected yet.')">＋ Connect account</button>
+        <aside class="mkui-sidebar">
+          <div class="mkui-brand">
+            <div class="mkui-logo">M</div>
+            <div class="mkui-brand-name">MAKORA</div>
+          </div>
+
+          <div class="mkui-nav">
+            ${[
+              ["dashboard","▦","Overview"],
+              ["script","✎","Script"],
+              ["editor","▧","Editor"],
+              ["video","▶","Video"],
+              ["audio","♫","Audio"],
+              ["chat","◉","Chat"],
+              ["history","◷","Chat history"],
+              ["settings","⚙","Settings"]
+            ].map(item => `
+              <button class="${s.page === item[0] ? "active" : ""}"
+                onclick="mkUINavigate('${item[0]}')">
+                <span class="mkui-nav-icon">${item[1]}</span>
+                ${item[2]}
+              </button>
+            `).join("")}
+          </div>
+
+          <div style="margin-top:35px">
+            <button class="mkui-nav button"
+              style="background:transparent;color:#9299a7;border:0;font-size:11px"
+              onclick="mkUIToast('Log out action is not connected to this preview.')">
+              ↪ Log out
+            </button>
+          </div>
+        </aside>
+
+        <main class="mkui-main">
+          ${s.page === "account" ? mkUIAccountPage() : mkUIDashboard()}
+        </main>
+
+        <aside class="mkui-right">
+          ${mkUIAutomationPanel()}
+        </aside>
+
       </div>
     </div>
-    <div class="mkops-layout">
-      <aside class="mkops-nav">
-        <div class="mkops-nav-label">WORKSPACE</div>
-        ${nav.map(n=>`<button class="${s.page===n[0]?'active':''}" onclick="mkOpsSetPage('${n[0]}')"><span class="mkops-nav-icon">${n[1]}</span>${n[2]}</button>`).join('')}
-        <div class="mkops-nav-label" style="margin-top:22px">WORKSPACE STATUS</div>
-        <div style="padding:9px;color:#9299a7;font-size:10px;line-height:1.7">
-          Preview data only<br>
-          <b style="color:#e6e8ed">No accounts are linked</b><br>
-          Connect platform APIs to activate operations.
-        </div>
-      </aside>
-      <main class="mkops-main">
-        ${s.page==='account'?mkOpsAccountPage():mkOpsPageContent()}
-      </main>
-    </div>
-  </div>`;
+  `;
 }
 
-function mkOpsSetPage(page) {
-  window.mkOpsState.page=page;
-  mkOpsRender();
-}
+function mkUINavigate(page) {
+  const s = window.mkUIState;
 
-function mkOpsOpenAccount(id) {
-  window.mkOpsState.selected=id;
-  window.mkOpsState.page="account";
-  mkOpsRender();
-}
+  if (["script","editor","video","audio","chat","history","settings"].includes(page)) {
+    if (page === "editor" && typeof showEditor === "function") {
+      showEditor();
+      return;
+    }
 
-function mkOpsToast(message) {
-  const root=document.querySelector('.mkops');
-  if(!root)return;
+    if (page === "audio" && typeof showAudioGenerator === "function") {
+      showAudioGenerator();
+      return;
+    }
 
-  let toast=root.querySelector('.mkops-toast');
-  if(!toast){
-    toast=document.createElement('div');
-    toast.className='mkops-toast';
-    toast.style.cssText='position:sticky;bottom:12px;margin:12px 0 0 auto;max-width:420px;background:#292d36;border:1px solid #535b68;color:white;padding:12px 14px;border-radius:10px;font-size:11px;z-index:5';
-    root.appendChild(toast);
+    if (page === "chat") {
+      if (typeof showChatInput === "function") showChatInput(true);
+      if (typeof newChat === "function") newChat();
+      return;
+    }
+
+    if (page === "history" && typeof showChatHistory === "function") {
+      showChatHistory();
+      return;
+    }
+
+    mkUIToast("This tool can be opened from your existing Makora navigation.");
+    return;
   }
 
-  toast.textContent=message;
-  clearTimeout(window.mkOpsToastTimer);
-  window.mkOpsToastTimer=setTimeout(()=>toast.remove(),3500);
+  s.page = page;
+  s.selectedAccount = null;
+  mkUIRender();
 }
 
-function mkOpsPageContent() {
-  const s=window.mkOpsState;
-  const accounts=s.accounts;
+function mkUIDashboard() {
+  const s = window.mkUIState;
+  const accounts = s.accounts;
 
-  if(s.page==='overview') return `
-    <div class="mkops-pagehead">
+  return `
+    <div class="mkui-header">
       <div>
-        <h2 class="mkops-h2">Operations overview</h2>
-        <div class="mkops-muted">A unified view of your social presence and content workflow.</div>
+        <h2 class="mkui-heading">Social Media Overview</h2>
+        <div class="mkui-subtitle">
+          Manage your social media presence from one place.
+        </div>
       </div>
-      <span class="mkops-muted">Last updated just now · Preview data</span>
-    </div>
 
-    <div class="mkops-stats">
-      <div class="mkops-card">
-        <div class="mkops-stat-top">CONNECTED ACCOUNTS <span>◉</span></div>
-        <div class="mkops-stat">${accounts.length}</div>
-        <div class="mkops-stat-foot">Across ${new Set(accounts.map(a=>a.platform)).size} platforms</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">PUBLISHED CONTENT <span>↗</span></div>
-        <div class="mkops-stat">${accounts.reduce((n,a)=>n+a.published,0)}</div>
-        <div class="mkops-stat-foot">Across all connected profiles</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">SCHEDULED <span>◷</span></div>
-        <div class="mkops-stat">${accounts.reduce((n,a)=>n+a.scheduled,0)}</div>
-        <div class="mkops-stat-foot">Upcoming content items</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">NEEDS ATTENTION <span>!</span></div>
-        <div class="mkops-stat">1</div>
-        <div class="mkops-stat-foot">One sample task needs review</div>
+      <div class="mkui-profile">
+        <div class="mkui-avatar">M</div>
+        <div>
+          <div class="mkui-profile-name">My Workspace</div>
+          <div class="mkui-profile-type">Creator account</div>
+        </div>
       </div>
     </div>
 
-    <div class="mkops-section-head">
-      <h3>Connected account workspaces</h3>
-      <span>SELECT AN ACCOUNT TO OPEN ITS OPERATIONS</span>
-    </div>
-    <div class="mkops-account-grid">${accounts.map(mkOpsAccountCard).join('')}</div>
+    <div class="mkui-stats">
+      <div class="mkui-card">
+        <div class="mkui-stat-label">TOTAL VIEWS</div>
+        <div class="mkui-stat-number">24.7K</div>
+        <div class="mkui-stat-note">Combined account views</div>
+      </div>
 
-    <div class="mkops-two">
-      <section>
-        <div class="mkops-section-head">
-          <h3>Recent AI operations</h3><span>ALL ACCOUNTS</span>
-        </div>
-        <div class="mkops-card">
-          ${accounts.slice(0,3).map(a=>a.activity.slice(0,1).map(x=>mkOpsActivityRow(x,a.platform+' · '+a.handle)).join('')).join('')}
-        </div>
-      </section>
-      <section>
-        <div class="mkops-section-head">
-          <h3>Content pipeline</h3><span>WORKFLOW OVERVIEW</span>
-        </div>
-        <div class="mkops-card">
-          ${[['Research & planning',100],['Script & copy',82],['Media production',58],['Review & scheduling',35]].map(x=>`
-            <div style="margin:12px 0">
-              <div class="mkops-stat-top"><b style="color:#e8eaf0">${x[0]}</b><span>${x[1]}%</span></div>
-              <div class="mkops-bar"><i style="width:${x[1]}%"></i></div>
+      <div class="mkui-card">
+        <div class="mkui-stat-label">CONTENT PUBLISHED</div>
+        <div class="mkui-stat-number">18</div>
+        <div class="mkui-stat-note">Across connected accounts</div>
+      </div>
+
+      <div class="mkui-card">
+        <div class="mkui-stat-label">NEW FOLLOWERS</div>
+        <div class="mkui-stat-number">28</div>
+        <div class="mkui-stat-note">Combined new followers</div>
+      </div>
+    </div>
+
+    <div class="mkui-section-title">
+      <h3>Connected accounts</h3>
+      <span>${accounts.length} ACCOUNTS</span>
+    </div>
+
+    <div class="mkui-account-list">
+      ${accounts.map(a => `
+        <div class="mkui-account" onclick="mkUIOpenAccount('${a.id}')">
+          <div class="mkui-account-top">
+            <div class="mkui-platform-logo"
+              style="background:${a.color}20;color:${a.color}">
+              ${a.logo}
             </div>
-          `).join('')}
-          <div class="mkops-muted" style="margin-top:12px">Illustrative pipeline progress. No jobs are running.</div>
-        </div>
-      </section>
-    </div>`;
 
-  if(s.page==='accounts') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Connected accounts</h2>
-        <div class="mkops-muted">Each profile has its own activity feed, content queue and controls.</div>
-      </div>
-      <button class="mkops-btn primary" onclick="mkOpsToast('Platform authorization is not connected in this UI-only build.')">＋ Add account</button>
-    </div>
-    <div class="mkops-account-grid">${accounts.map(mkOpsAccountCard).join('')}</div>`;
+            <div style="min-width:0">
+              <div class="mkui-account-name">${a.name}</div>
+              <div class="mkui-account-handle">${a.handle}</div>
+            </div>
 
-  if(s.page==='content') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Content library</h2>
-        <div class="mkops-muted">A central view of drafts, generated assets and ready-to-publish content.</div>
-      </div>
-      <button class="mkops-btn primary" onclick="mkOpsToast('Content creation remains in your existing Makora tools.')">＋ New content</button>
-    </div>
-    <div class="mkops-card">
-      <div class="mkops-empty">
-        <div style="font-size:25px;margin-bottom:8px">▤</div>
-        <b style="color:#e7e9ef">Your content library will appear here</b><br><br>
-        Connect generation and storage workflows to populate drafts, thumbnails, videos and captions. This UI preview does not invent saved assets.
-      </div>
-    </div>`;
-
-  if(s.page==='calendar') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Publishing calendar</h2>
-        <div class="mkops-muted">Plan and review upcoming content across platforms.</div>
-      </div>
-      <button class="mkops-btn" onclick="mkOpsToast('Calendar controls are visual only in this UI build.')">This month⌄</button>
-    </div>
-    <div class="mkops-card">
-      <div class="mkops-empty">
-        <div style="font-size:25px;margin-bottom:8px">▦</div>
-        <b style="color:#e7e9ef">Your publishing calendar is ready for integration</b><br><br>
-        Scheduled items will appear here after a calendar data source is connected.
-      </div>
-    </div>`;
-
-  if(s.page==='analytics') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Performance intelligence</h2>
-        <div class="mkops-muted">Cross-platform reach, engagement and audience trends.</div>
-      </div>
-      <span class="mkops-pill off">SAMPLE METRICS</span>
-    </div>
-    <div class="mkops-stats">
-      <div class="mkops-card">
-        <div class="mkops-stat-top">TOTAL VIEWS</div>
-        <div class="mkops-stat">409K</div>
-        <div class="mkops-stat-foot">Sample combined metric</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">TOTAL FOLLOWERS</div>
-        <div class="mkops-stat">26K</div>
-        <div class="mkops-stat-foot">Across sample profiles</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">AVG. ENGAGEMENT</div>
-        <div class="mkops-stat">4.4%</div>
-        <div class="mkops-stat-foot">Illustrative only</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">TOP PLATFORM</div>
-        <div class="mkops-stat">YouTube</div>
-        <div class="mkops-stat-foot">By sample views</div>
-      </div>
-    </div>
-    <div class="mkops-card">
-      <b style="font-size:12px">Reach trend</b>
-      <div class="mkops-chart">${[35,48,42,64,56,78,68,92,73,100,82,95].map(h=>`<span style="height:${h}%"></span>`).join('')}</div>
-      <div class="mkops-chart-labels">
-        <span>WEEK 1</span><span>WEEK 2</span><span>WEEK 3</span><span>WEEK 4</span>
-      </div>
-      <div class="mkops-muted" style="margin-top:12px">Decorative sample chart. Replace with platform analytics before displaying real performance.</div>
-    </div>`;
-
-  if(s.page==='automation') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Automation rules</h2>
-        <div class="mkops-muted">Configure the boundaries for Makora's autonomous workflows.</div>
-      </div>
-      <span class="mkops-pill warn">PREVIEW CONTROLS</span>
-    </div>
-    <div class="mkops-card">
-      <h3 style="font-size:13px;margin:0 0 5px">AI permissions</h3>
-      <div class="mkops-muted">These switches demonstrate the intended settings UI. They do not change backend permissions.</div>
-      ${[
-        ['Research topics','Discover ideas and audience trends.'],
-        ['Generate scripts and captions','Prepare written content.'],
-        ['Generate media','Create videos, images and audio.'],
-        ['Prepare thumbnails','Create platform-ready thumbnails.'],
-        ['Schedule content','Add content to a publishing calendar.'],
-        ['Publish automatically','Publish only through authorized platform APIs.'],
-        ['Analyze performance','Review available platform metrics.']
-      ].map((x,i)=>`
-        <div class="mkops-row">
-          <div style="flex:1">
-            <div class="mkops-row-title">${x[0]}</div>
-            <div class="mkops-row-desc">${x[1]}</div>
+            <button class="mkui-account-view"
+              onclick="event.stopPropagation();mkUIOpenAccount('${a.id}')">
+              View →
+            </button>
           </div>
-          <input class="mkops-toggle" type="checkbox" ${i===5?'':'checked'} onchange="mkOpsToast('Preview setting changed. Backend permissions are not connected.')">
+
+          <div class="mkui-account-bottom">
+            <div class="mkui-mini-stat">
+              <b>${a.views}</b>
+              <small>Views</small>
+            </div>
+            <div class="mkui-mini-stat">
+              <b>${a.published}</b>
+              <small>Published</small>
+            </div>
+            <div class="mkui-mini-stat">
+              <b>${a.followers}</b>
+              <small>New followers</small>
+            </div>
+          </div>
         </div>
-      `).join('')}
-      <div class="mkops-row">
-        <div style="flex:1">
-          <div class="mkops-row-title">Daily publishing limit</div>
-          <div class="mkops-row-desc">Maximum number of posts per account per day.</div>
+      `).join("")}
+    </div>
+
+    <div class="mkui-section-title">
+      <h3>Current work</h3>
+      <span>AI OPERATIONS</span>
+    </div>
+
+    <div class="mkui-work-card">
+      <div class="mkui-work-top">
+        <div>
+          <div style="font-size:11px;font-weight:850">
+            Generating script for YouTube
+          </div>
+          <div class="mkui-subtitle" style="margin-top:5px">
+            AI is preparing your next video.
+          </div>
         </div>
-        <select class="mkops-search" style="width:110px">
-          <option>3 posts</option><option>1 post</option><option>5 posts</option><option>10 posts</option>
+        <span class="mkui-status">IN PROGRESS</span>
+      </div>
+
+      <div class="mkui-progress">
+        <i style="width:65%"></i>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="mkui-subtitle">65% completed · Writing script</span>
+        <button class="mkui-btn"
+          onclick="mkUIToast('Task details will be available when the AI job system is connected.')">
+          Details
+        </button>
+      </div>
+    </div>
+
+    <div class="mkui-section-title">
+      <h3>Planned schedule</h3>
+      <span>UPCOMING CONTENT</span>
+    </div>
+
+    <div class="mkui-card">
+      ${[
+        ["◎","Instagram","Reel · Product introduction","Today · 6:00 PM"],
+        ["▶","YouTube","Video · 5 useful AI tools","Tomorrow · 10:00 AM"],
+        ["f","Facebook","Post · New announcement","Tomorrow · 5:30 PM"]
+      ].map(item => `
+        <div class="mkui-schedule">
+          <div class="mkui-schedule-logo">${item[0]}</div>
+          <div>
+            <div class="mkui-schedule-title">${item[1]} · ${item[2]}</div>
+            <div class="mkui-schedule-meta">Scheduled content</div>
+          </div>
+          <div class="mkui-schedule-time">${item[3]}</div>
+        </div>
+      `).join("")}
+
+      <button class="mkui-btn outline"
+        style="margin-top:13px"
+        onclick="mkUIToast('Your full publishing calendar will be connected here.')">
+        View full schedule →
+      </button>
+    </div>
+  `;
+}
+
+function mkUIOpenAccount(id) {
+  const s = window.mkUIState;
+  s.selectedAccount = id;
+  s.page = "account";
+  s.chartTab = "Video 1";
+  mkUIRender();
+}
+
+function mkUIAccountPage() {
+  const s = window.mkUIState;
+  const a = s.accounts.find(x => x.id === s.selectedAccount);
+
+  if (!a) {
+    s.page = "dashboard";
+    return mkUIDashboard();
+  }
+
+  const video = a.videos.find(v => v.name === s.chartTab) || a.videos[0];
+
+  return `
+    <button class="mkui-back" onclick="mkUIGoBack()">
+      ← BACK TO OVERVIEW
+    </button>
+
+    <div class="mkui-channel-hero">
+      <div class="mkui-channel-logo"
+        style="background:${a.color}20;color:${a.color}">
+        ${a.logo}
+      </div>
+
+      <div style="min-width:0">
+        <div class="mkui-channel-name">${a.name}</div>
+        <div class="mkui-channel-handle">${a.handle}</div>
+        <div class="mkui-subtitle" style="margin-top:7px">
+          Social media account workspace
+        </div>
+      </div>
+
+      <div class="mkui-channel-actions">
+        <button class="mkui-btn"
+          onclick="mkUIPauseAccount()">
+          ${s.paused ? "Resume AI bot" : "Pause only bot"}
+        </button>
+
+        <button class="mkui-btn outline"
+          onclick="mkUIToast('Account settings are ready for platform integration.')">
+          Settings
+        </button>
+      </div>
+    </div>
+
+    <div class="mkui-stats">
+      <div class="mkui-card">
+        <div class="mkui-stat-label">PUBLISHED VIDEOS</div>
+        <div class="mkui-stat-number">${a.published}</div>
+        <div class="mkui-stat-note">Total published content</div>
+      </div>
+
+      <div class="mkui-card">
+        <div class="mkui-stat-label">TOTAL CREDITS SPENT</div>
+        <div class="mkui-stat-number">${a.credits}</div>
+        <div class="mkui-stat-note">Account usage</div>
+      </div>
+
+      <div class="mkui-card">
+        <div class="mkui-stat-label">TOTAL VIEWS</div>
+        <div class="mkui-stat-number">${a.views}</div>
+        <div class="mkui-stat-note">Combined account views</div>
+      </div>
+    </div>
+
+    <div class="mkui-section-title">
+      <h3>Video performance</h3>
+      <span>SELECT A VIDEO</span>
+    </div>
+
+    <div class="mkui-video-list">
+      ${a.videos.map(v => `
+        <button class="mkui-video-tab ${s.chartTab === v.name ? "active" : ""}"
+          onclick="mkUISelectVideo('${v.name}')">
+          ${v.name}
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="mkui-card">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <div>
+          <div style="font-size:12px;font-weight:850">${video.name}</div>
+          <div class="mkui-subtitle" style="margin-top:4px">
+            Performance overview
+          </div>
+        </div>
+
+        <select class="mkui-btn"
+          onchange="mkUIChangePeriod(this.value)">
+          <option>7 days</option>
+          <option>30 days</option>
+          <option>90 days</option>
         </select>
       </div>
-      <div class="mkops-row">
-        <div style="flex:1">
-          <div class="mkops-row-title">Emergency stop</div>
-          <div class="mkops-row-desc">Pause all autonomous operations immediately.</div>
+
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:18px">
+        <div style="font-size:27px;font-weight:850">${video.views}</div>
+        <div class="mkui-subtitle">Views</div>
+      </div>
+
+      <div class="mkui-chart">
+        ${[22,30,26,42,38,55,48,67,61,75,84,100].map(h =>
+          `<span style="height:${h}%"></span>`
+        ).join("")}
+      </div>
+
+      <div class="mkui-chart-labels">
+        <span>DAY 1</span>
+        <span>DAY 3</span>
+        <span>DAY 5</span>
+        <span>DAY 7</span>
+      </div>
+
+      <div class="mkui-account-metrics">
+        <div class="mkui-card">
+          <div class="mkui-stat-label">VIDEO VIEWS</div>
+          <div class="mkui-stat-number" style="font-size:20px">${video.views}</div>
         </div>
-        <button class="mkops-btn" onclick="mkOpsToast('Emergency stop is a UI preview; no background jobs are connected.')">Pause all</button>
-      </div>
-    </div>`;
 
-  if(s.page==='activity') return `
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">Activity logs</h2>
-        <div class="mkops-muted">A unified audit trail of account-level operations.</div>
-      </div>
-      <input class="mkops-search" placeholder="Search activity..." oninput="window.mkOpsState.query=this.value;mkOpsRender()" value="${mkOpsEsc(s.query)}">
-    </div>
-    <div class="mkops-card">
-      ${accounts.flatMap(a=>a.activity.map(x=>({x,a})))
-        .filter(o=>(o.x[0]+' '+o.x[1]+' '+o.a.platform).toLowerCase().includes(s.query.toLowerCase()))
-        .map(o=>mkOpsActivityRow(o.x,o.a.platform+' · '+o.a.handle)).join('')
-        ||'<div class="mkops-empty">No matching activity.</div>'}
-    </div>`;
-
-  return '';
-}
-
-function mkOpsAccountCard(a) {
-  return `
-    <div class="mkops-account" role="button" tabindex="0"
-      onclick="mkOpsOpenAccount('${a.id}')"
-      onkeydown="if(event.key==='Enter')mkOpsOpenAccount('${a.id}')">
-      <div class="mkops-account-top">
-        <div class="mkops-platform" style="background:${a.color}20;color:${a.color}">${a.initial}</div>
-        <div style="min-width:0;flex:1">
-          <div class="mkops-account-name">${mkOpsEsc(a.name)}</div>
-          <div class="mkops-handle">${mkOpsEsc(a.platform)} · ${mkOpsEsc(a.handle)}</div>
+        <div class="mkui-card">
+          <div class="mkui-stat-label">NEW FOLLOWERS</div>
+          <div class="mkui-stat-number" style="font-size:20px">${video.followers}</div>
         </div>
-        <span class="mkops-pill ok">SAMPLE DATA</span>
-      </div>
-      <div class="mkops-account-metrics">
-        <div><b>${a.followers}</b><small>Followers</small></div>
-        <div><b>${a.published}</b><small>Published</small></div>
-        <div><b>${a.scheduled}</b><small>Scheduled</small></div>
-        <div><b>${a.processing}</b><small>In progress</small></div>
-      </div>
-      <div class="mkops-account-foot">
-        <span>Open account workspace</span><span>↗</span>
-      </div>
-    </div>`;
-}
 
-function mkOpsActivityRow(item,source) {
-  const failed=item[3]==='failed';
-  return `
-    <div class="mkops-row">
-      <div class="mkops-row-icon" style="color:${failed?'#f0b85e':'#65d6a0'}">${failed?'!':'✓'}</div>
-      <div style="flex:1;min-width:0">
-        <div class="mkops-row-title">${mkOpsEsc(item[0])}</div>
-        <div class="mkops-row-desc">${mkOpsEsc(item[1])}</div>
-        <div class="mkops-row-desc">${mkOpsEsc(source)}</div>
-      </div>
-      <div class="mkops-row-time">${mkOpsEsc(item[2])}</div>
-    </div>`;
-}
-
-function mkOpsAccountPage() {
-  const s=window.mkOpsState;
-  const a=s.accounts.find(x=>x.id===s.selected);
-
-  if(!a){
-    s.page='overview';
-    return mkOpsPageContent();
-  }
-
-  const tab=s.accountTab||'activity';
-  let body='';
-
-  if(tab==='activity') body=`
-    <div class="mkops-card">
-      ${a.activity.map(x=>mkOpsActivityRow(x,a.platform+' · '+a.handle)).join('')}
-    </div>`;
-
-  if(tab==='content') body=`
-    <div class="mkops-card">
-      <div class="mkops-empty">
-        No actual content records are connected yet.<br><br>
-        Generated drafts and published posts for this account will appear here.
-      </div>
-    </div>`;
-
-  if(tab==='publishing') body=`
-    <div class="mkops-card">
-      <div class="mkops-empty">
-        The account publishing queue will appear here when a scheduler is connected.
-      </div>
-    </div>`;
-
-  if(tab==='analytics') body=`
-    <div class="mkops-two">
-      <div class="mkops-card">
-        <div class="mkops-stat-top">ACCOUNT VIEWS</div>
-        <div class="mkops-stat">${a.views}</div>
-        <div class="mkops-muted">Sample metric · connect ${a.platform} analytics for live data.</div>
-        <div class="mkops-chart">
-          ${[30,48,39,60,54,74,66,92,72,85].map(h=>`<span style="height:${h}%"></span>`).join('')}
+        <div class="mkui-card">
+          <div class="mkui-stat-label">VIDEO STATUS</div>
+          <div class="mkui-stat-number" style="font-size:17px;color:#65dba4">Live</div>
         </div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">ENGAGEMENT RATE</div>
-        <div class="mkops-stat">${a.engagement}</div>
-        <div class="mkops-muted">Illustrative account metric.</div>
-      </div>
-    </div>`;
-
-  if(tab==='settings') body=`
-    <div class="mkops-card">
-      <div class="mkops-row">
-        <div style="flex:1">
-          <div class="mkops-row-title">Autonomous operations</div>
-          <div class="mkops-row-desc">Enable or pause this account's automation (preview only).</div>
-        </div>
-        <input class="mkops-toggle" type="checkbox" checked onchange="mkOpsToast('Account automation setting changed in preview only.')">
-      </div>
-      <div class="mkops-row">
-        <div style="flex:1">
-          <div class="mkops-row-title">Publishing permission</div>
-          <div class="mkops-row-desc">Require a review before publishing.</div>
-        </div>
-        <input class="mkops-toggle" type="checkbox" checked onchange="mkOpsToast('Publishing preference changed in preview only.')">
-      </div>
-      <button class="mkops-btn" onclick="mkOpsToast('Account authorization management is not connected.')">Manage connection</button>
-    </div>`;
-
-  return `
-    <button class="mkops-back" onclick="mkOpsSetPage('accounts')">← ALL ACCOUNTS</button>
-    <div class="mkops-detail-hero">
-      <div class="mkops-platform" style="background:${a.color}20;color:${a.color}">${a.initial}</div>
-      <div style="flex:1;min-width:0">
-        <div class="mkops-eyebrow">ACCOUNT WORKSPACE · ${mkOpsEsc(a.platform.toUpperCase())}</div>
-        <div class="mkops-h2" style="margin:3px 0">${mkOpsEsc(a.name)}</div>
-        <div class="mkops-muted">${mkOpsEsc(a.handle)} · Sample account preview</div>
-      </div>
-      <span class="mkops-pill ok">SAMPLE DATA</span>
-    </div>
-
-    <div class="mkops-stats">
-      <div class="mkops-card">
-        <div class="mkops-stat-top">FOLLOWERS</div>
-        <div class="mkops-stat">${a.followers}</div>
-        <div class="mkops-stat-foot">Sample value</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">PUBLISHED</div>
-        <div class="mkops-stat">${a.published}</div>
-        <div class="mkops-stat-foot">Content items</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">SCHEDULED</div>
-        <div class="mkops-stat">${a.scheduled}</div>
-        <div class="mkops-stat-foot">Upcoming items</div>
-      </div>
-      <div class="mkops-card">
-        <div class="mkops-stat-top">IN PROGRESS</div>
-        <div class="mkops-stat">${a.processing}</div>
-        <div class="mkops-stat-foot">Active jobs</div>
       </div>
     </div>
 
-    <div class="mkops-tabs">
+    <div class="mkui-section-title">
+      <h3>AI activity</h3>
+      <span>ACCOUNT OPERATIONS</span>
+    </div>
+
+    <div class="mkui-card">
       ${[
-        ['activity','AI Activity'],
-        ['content','Content'],
-        ['publishing','Publishing'],
-        ['analytics','Analytics'],
-        ['settings','Account settings']
-      ].map(t=>`
-        <button class="${tab===t[0]?'active':''}"
-          onclick="window.mkOpsState.accountTab='${t[0]}';mkOpsRender()">
-          ${t[1]}
-        </button>
-      `).join('')}
+        ["✓","Video published","Your video was published successfully.","Today"],
+        ["✓","Thumbnail generated","Thumbnail preparation completed.","Today"],
+        ["✓","Script generated","The video script was completed.","Today"],
+        ["◷","Topic research","Researching the next video topic.","Yesterday"]
+      ].map(item => `
+        <div class="mkui-activity">
+          <div class="mkui-activity-icon">${item[0]}</div>
+          <div style="flex:1">
+            <div style="font-size:10px;font-weight:850">${item[1]}</div>
+            <div class="mkui-subtitle" style="margin-top:4px">${item[2]}</div>
+          </div>
+          <div class="mkui-subtitle">${item[3]}</div>
+        </div>
+      `).join("")}
     </div>
+  `;
+}
 
-    <div class="mkops-pagehead">
-      <div>
-        <h2 class="mkops-h2">
-          ${{activity:'Account activity timeline',content:'Account content library',publishing:'Publishing queue',analytics:'Account performance',settings:'Account controls'}[tab]}
-        </h2>
-        <div class="mkops-muted">All information shown here is sample UI data, not a live platform connection.</div>
+function mkUIGoBack() {
+  window.mkUIState.page = "dashboard";
+  window.mkUIState.selectedAccount = null;
+  mkUIRender();
+}
+
+function mkUISelectVideo(name) {
+  window.mkUIState.chartTab = name;
+  mkUIRender();
+}
+
+function mkUIChangePeriod(period) {
+  window.mkUIState.period = period;
+  mkUIToast("Chart period changed to " + period + ". Connect analytics data for real results.");
+}
+
+function mkUIPauseAccount() {
+  const s = window.mkUIState;
+  s.paused = !s.paused;
+  mkUIRender();
+
+  mkUIToast(
+    s.paused
+      ? "AI bot paused in this preview."
+      : "AI bot resumed in this preview."
+  );
+}
+
+function mkUIAutomationPanel() {
+  const s = window.mkUIState;
+
+  return `
+    <div>
+      <div class="mkui-section-title" style="margin-top:5px">
+        <h3>Automation settings</h3>
       </div>
-      <button class="mkops-btn" onclick="mkOpsToast('Account actions are UI-only in this build.')">⋯ Account actions</button>
+
+      <div class="mkui-subtitle">
+        Control what Makora can do automatically.
+      </div>
+
+      ${[
+        ["AI video generation","Generate videos for your accounts.",true],
+        ["Script generation","Create scripts and captions.",true],
+        ["Thumbnail creation","Prepare video thumbnails.",true],
+        ["Content scheduling","Schedule your content.",true],
+        ["Auto publishing","Publish through authorized accounts.",false],
+        ["Performance analysis","Analyze views and engagement.",true]
+      ].map(item => `
+        <div class="mkui-setting">
+          <div>
+            <div class="mkui-setting-name">${item[0]}</div>
+            <div class="mkui-setting-desc">${item[1]}</div>
+          </div>
+          <input class="mkui-switch" type="checkbox"
+            ${item[2] ? "checked" : ""}
+            onchange="mkUIToast('Setting changed in UI preview only.')">
+        </div>
+      `).join("")}
+
+      <div class="mkui-setting">
+        <div>
+          <div class="mkui-setting-name">Daily publishing limit</div>
+          <div class="mkui-setting-desc">Maximum posts per day.</div>
+        </div>
+      </div>
+
+      <select class="mkui-btn" style="width:100%"
+        onchange="mkUIToast('Daily limit changed in preview.')">
+        <option>3 posts / day</option>
+        <option>1 post / day</option>
+        <option>5 posts / day</option>
+        <option>10 posts / day</option>
+      </select>
+
+      <button class="mkui-pause-all"
+        onclick="mkUIPauseAll()">
+        ${s.paused ? "RESUME AI OPERATIONS" : "Ⅱ PAUSE ALL AI OPERATIONS"}
+      </button>
+
+      <div class="mkui-subtitle" style="margin-top:12px">
+        Pausing AI operations should not affect content already published or scheduled.
+      </div>
     </div>
-    ${body}`;
+  `;
+}
+
+function mkUIPauseAll() {
+  const s = window.mkUIState;
+  s.paused = !s.paused;
+  mkUIRender();
+
+  mkUIToast(
+    s.paused
+      ? "All AI operations paused in this preview."
+      : "AI operations resumed in this preview."
+  );
 }
 async function testMakoraResearch() {
   const chatMessages = document.getElementById("chatMessages");

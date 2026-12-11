@@ -11275,14 +11275,31 @@ function showScriptGenerator() {
           </select>
 
           <div class="ms-script-actions">
-            <button type="button" onclick="loadSelectedMakoraVersion()">
-              View Version
-            </button>
+  <button
+    type="button"
+    onclick="loadSelectedMakoraVersion()">
+    View Version
+  </button>
 
-            <button type="button" onclick="restoreMakoraScriptVersion()">
-              Restore Version
-            </button>
-          </div>
+  <button
+    type="button"
+    onclick="restoreMakoraScriptVersion()">
+    Restore Version
+  </button>
+
+  <button
+    type="button"
+    onclick="renameMakoraScriptVersion()">
+    Rename Version
+  </button>
+
+  <button
+    type="button"
+    onclick="deleteMakoraScriptVersion()"
+    style="background:#35151b;color:#ff5969;border:1px solid #71303c;">
+    Delete Version
+  </button>
+</div>
 
           <p id="ms-version-status" class="ms-status"></p>
           
@@ -12511,7 +12528,176 @@ async function loadMakoraScriptVersions() {
     }
   }
 }
+// =====================================
+// RENAME MAKORA SCRIPT VERSION
+// =====================================
 
+async function renameMakoraScriptVersion() {
+  const select = document.getElementById("ms-version-select");
+  const status = document.getElementById("ms-version-status");
+
+  const historyId = window.currentMakoraScriptHistoryId;
+  const selectedId = select?.value;
+
+  if (!historyId || !selectedId) {
+    if (status) status.textContent = "Please select a version.";
+    return;
+  }
+
+  const version = (window.makoraScriptVersions || [])
+    .find(v => v.id === selectedId);
+
+  if (!version) {
+    if (status) status.textContent = "Version not found.";
+    return;
+  }
+
+  const newName = prompt(
+    "Enter a new name for this version:",
+    version.change_note || ""
+  );
+
+  if (newName === null) return;
+
+  const cleanName = newName.trim();
+
+  if (!cleanName) {
+    alert("Version name cannot be empty.");
+    return;
+  }
+
+  if (cleanName.length > 200) {
+    alert("Version name must be 200 characters or fewer.");
+    return;
+  }
+
+  try {
+    if (status) status.textContent = "Renaming version...";
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const userId = sessionData?.session?.user?.id;
+
+    if (!userId) {
+      throw new Error("Please log in again.");
+    }
+
+    const { error } = await supabaseClient
+      .from("script_versions")
+      .update({
+        change_note: cleanName
+      })
+      .eq("id", selectedId)
+      .eq("script_id", historyId)
+      .eq("user_id", userId);
+
+    if (error) throw error;
+
+    await loadMakoraScriptVersions();
+
+    select.value = selectedId;
+
+    if (status) {
+      status.textContent = "Version renamed successfully.";
+    }
+
+  } catch (error) {
+    console.error("Rename Version Error:", error);
+
+    if (status) {
+      status.textContent =
+        error.message || "Could not rename version.";
+    }
+  }
+}
+// =====================================
+// DELETE MAKORA SCRIPT VERSION
+// =====================================
+
+async function deleteMakoraScriptVersion() {
+  const select = document.getElementById("ms-version-select");
+  const status = document.getElementById("ms-version-status");
+
+  const historyId = window.currentMakoraScriptHistoryId;
+  const selectedId = select?.value;
+
+  if (!historyId || !selectedId) {
+    if (status) status.textContent = "Please select a version.";
+    return;
+  }
+
+  const versions = window.makoraScriptVersions || [];
+
+  const version = versions.find(v => v.id === selectedId);
+
+  if (!version) {
+    if (status) status.textContent = "Version not found.";
+    return;
+  }
+
+  if (versions.length <= 1) {
+    alert("You cannot delete the last remaining version.");
+    return;
+  }
+
+  const confirmed = confirm(
+    `Are you sure you want to permanently delete Version ${version.version_number} (${version.change_note || "Edit"})? This cannot be undone.`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    if (status) status.textContent = "Deleting version...";
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const userId = sessionData?.session?.user?.id;
+
+    if (!userId) {
+      throw new Error("Please log in again.");
+    }
+
+    const { data, error } = await supabaseClient
+      .from("script_versions")
+      .delete()
+      .eq("id", selectedId)
+      .eq("script_id", historyId)
+      .eq("user_id", userId)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error(
+        "Version was not deleted. Check your database permissions."
+      );
+    }
+
+    if (window.makoraSelectedScriptVersionId === selectedId) {
+      window.makoraSelectedScriptVersionId = null;
+    }
+
+    await loadMakoraScriptVersions();
+
+    if (status) {
+      status.textContent = "Version deleted successfully.";
+    }
+
+  } catch (error) {
+    console.error("Delete Version Error:", error);
+
+    if (status) {
+      status.textContent =
+        error.message || "Could not delete version.";
+    }
+  }
+}
 // =====================================
 // MAKORA SCRIPT VERSION COMPARISON
 // =====================================

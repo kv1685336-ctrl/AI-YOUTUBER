@@ -17960,6 +17960,144 @@ function showAudioGenerator() {
           min-height: 210px;
         }
       }
+      
+/* TABLET — 721px to 899px */
+@media (min-width: 721px) and (max-width: 899px) {
+  .mk-audio-studio {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mk-audio-hero {
+    padding: 28px;
+  }
+
+  .mk-audio-textarea {
+    min-height: 230px;
+  }
+}
+
+/* LARGE TABLET / SMALL LAPTOP */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .mk-audio-studio {
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+    gap: 16px;
+  }
+
+  .mk-audio-panel {
+    padding: 19px;
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .mk-audio-studio {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px;
+    box-sizing: border-box;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.85fr);
+    gap: 22px;
+  }
+
+  .mk-audio-textarea {
+    min-height: 300px;
+  }
+}
+
+/* LARGE DESKTOP / MONITOR */
+@media (min-width: 1600px) {
+  .mk-audio-studio {
+    width: 100%;
+    max-width: 1750px;
+    margin: 0 auto;
+    padding: 36px;
+    box-sizing: border-box;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
+    gap: 26px;
+  }
+
+  .mk-audio-panel {
+    padding: 26px;
+  }
+
+  .mk-audio-textarea {
+    min-height: 340px;
+  }
+}
+/* AUDIO PREVIEW — TABLET */
+.mk-audio-preview-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.mk-audio-preview {
+  min-height: 210px;
+  padding: 28px;
+}
+
+.mk-audio-preview p {
+  max-width: 560px;
+  font-size: 13px;
+}
+
+#generatedAudio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* AUDIO PREVIEW — LAPTOP */
+@media (min-width: 900px) {
+  .mk-audio-preview {
+    min-height: 230px;
+    padding: 35px;
+  }
+
+  .mk-audio-preview-panel {
+    padding: 24px;
+  }
+
+  .mk-audio-status {
+    font-size: 13px;
+  }
+}
+
+/* AUDIO PREVIEW — LARGE SCREENS */
+@media (min-width: 1200px) {
+  .mk-audio-preview-panel {
+    padding: 28px;
+  }
+
+  .mk-audio-preview {
+    min-height: 250px;
+  }
+
+  .mk-audio-preview p {
+    max-width: 700px;
+    line-height: 1.8;
+  }
+}
+
     `;
 
     document.head.appendChild(style);
@@ -17984,7 +18122,7 @@ function showAudioGenerator() {
       <div class="mk-audio-layout">
 
         <!-- SCRIPT EDITOR -->
-        <section class="mk-audio-panel">
+        <section class="mk-audio-panel mk-audio-preview-panel" style="margin-top:18px;">
 
           <div class="mk-audio-panel-title">
             <h3>01. Your Script</h3>

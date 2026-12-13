@@ -6310,6 +6310,245 @@ body.light-theme .ms-diff-added {
   }
 }
 
+/* =========================================
+   MAKORA — WELCOME SETTINGS RESPONSIVE UI
+   AND PASSWORD RESET RESPONSIVE UI
+   Mobile layout remains unchanged.
+========================================= */
+
+
+/* =========================================
+   TABLETS — 768px to 1023px
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  #welcomeSettings,
+  #passwordReset {
+    width: calc(100% - 64px);
+    max-width: 720px;
+    min-height: calc(100vh - 100px);
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #welcomeSettings .card,
+  #passwordReset .card {
+    width: 100%;
+    max-width: 620px;
+    padding: 40px;
+    border-radius: 20px;
+  }
+
+  #welcomeSettings .card h2,
+  #passwordReset .card h2 {
+    font-size: 29px;
+    margin-bottom: 24px;
+  }
+
+  #welcomeSettings .settings-note,
+  #passwordReset .card > p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  #welcomeSettings label,
+  #passwordReset label {
+    display: block;
+    font-size: 14px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+
+  #welcomeSettings .welcome-setting-select,
+  #passwordReset input {
+    width: 100%;
+    min-height: 54px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  #welcomeSettings button,
+  #passwordReset button {
+    min-height: 52px;
+    font-size: 15px;
+    margin-top: 16px;
+  }
+
+  #welcomeSettings .message,
+  #passwordReset #passwordResetCompleteStatus {
+    font-size: 14px;
+    margin-top: 18px;
+  }
+}
+
+
+/* =========================================
+   LAPTOPS — 1024px to 1439px
+========================================= */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #welcomeSettings,
+  #passwordReset {
+    width: calc(100% - 100px);
+    max-width: 1100px;
+    min-height: calc(100vh - 110px);
+    margin: 45px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #welcomeSettings .card,
+  #passwordReset .card {
+    width: 100%;
+    max-width: 700px;
+    padding: 48px;
+    border-radius: 22px;
+  }
+
+  #welcomeSettings .card h2,
+  #passwordReset .card h2 {
+    font-size: 32px;
+    margin-bottom: 26px;
+  }
+
+  #welcomeSettings .settings-note,
+  #passwordReset .card > p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  #welcomeSettings label,
+  #passwordReset label {
+    display: block;
+    font-size: 15px;
+    margin-top: 22px;
+    margin-bottom: 9px;
+  }
+
+  #welcomeSettings .welcome-setting-select,
+  #passwordReset input {
+    width: 100%;
+    min-height: 58px;
+    font-size: 16px;
+    border-radius: 11px;
+  }
+
+  #welcomeSettings button,
+  #passwordReset button {
+    min-height: 56px;
+    font-size: 16px;
+    margin-top: 18px;
+  }
+
+  #welcomeSettings .message,
+  #passwordReset #passwordResetCompleteStatus {
+    font-size: 15px;
+    margin-top: 20px;
+  }
+}
+
+
+/* =========================================
+   LARGE DESKTOPS — 1440px AND ABOVE
+========================================= */
+
+@media (min-width: 1440px) {
+
+  #welcomeSettings,
+  #passwordReset {
+    width: calc(100% - 160px);
+    max-width: 1400px;
+    min-height: calc(100vh - 120px);
+    margin: 55px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #welcomeSettings .card,
+  #passwordReset .card {
+    width: 100%;
+    max-width: 760px;
+    padding: 56px;
+    border-radius: 24px;
+  }
+
+  #welcomeSettings .card h2,
+  #passwordReset .card h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  #welcomeSettings .settings-note,
+  #passwordReset .card > p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 34px;
+  }
+
+  #welcomeSettings label,
+  #passwordReset label {
+    display: block;
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  #welcomeSettings .welcome-setting-select,
+  #passwordReset input {
+    width: 100%;
+    min-height: 62px;
+    font-size: 17px;
+    border-radius: 12px;
+  }
+
+  #welcomeSettings button,
+  #passwordReset button {
+    min-height: 60px;
+    font-size: 17px;
+    margin-top: 20px;
+  }
+
+  #welcomeSettings .message,
+  #passwordReset #passwordResetCompleteStatus {
+    font-size: 16px;
+    margin-top: 22px;
+  }
+}
+
+
+/* =========================================
+   LIGHT THEME SUPPORT
+========================================= */
+
+@media (min-width: 768px) {
+
+  body.light-theme #welcomeSettings .card,
+  body.light-theme #passwordReset .card {
+    background: #ffffff;
+    border-color: #dddddd;
+  }
+
+  body.light-theme #welcomeSettings .settings-note,
+  body.light-theme #passwordReset .card > p {
+    color: #555555;
+  }
+
+  body.light-theme #passwordReset input {
+    background: #ffffff;
+    color: #171717;
+    border-color: #bbbbbb;
+  }
+
+}
+
 
 
 

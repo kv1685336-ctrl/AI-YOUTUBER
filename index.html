@@ -6123,6 +6123,194 @@ body.light-theme .ms-diff-added {
   }
 }
 
+/* =========================================
+   MAKORA SIGN UP & LOGIN
+   RESPONSIVE UPGRADE
+   Existing mobile design is preserved.
+========================================= */
+
+
+/* TABLETS */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  #signup,
+  #login {
+    width: calc(100% - 64px);
+    max-width: 620px;
+    min-height: calc(100dvh - 100px);
+    margin: 0 auto;
+    padding: 45px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #signup > .card,
+  #login > .card {
+    width: 100%;
+    max-width: 560px;
+    padding: 38px;
+    border-radius: 20px;
+  }
+
+  #signup .card h2,
+  #login .card h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  #signup label,
+  #login label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  #signup input,
+  #login input {
+    min-height: 54px;
+    padding: 16px;
+    font-size: 16px;
+    margin: 8px 0 22px;
+    box-sizing: border-box;
+  }
+
+  #signup .full,
+  #login .full {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  #signup .switch,
+  #login .switch {
+    margin-top: 25px;
+    line-height: 1.8;
+  }
+}
+
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #signup,
+  #login {
+    width: calc(100% - 100px);
+    max-width: 760px;
+    min-height: calc(100dvh - 100px);
+    margin: 0 auto;
+    padding: 50px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #signup > .card,
+  #login > .card {
+    width: 100%;
+    max-width: 590px;
+    padding: 44px 48px;
+    border-radius: 22px;
+  }
+
+  #signup .card h2,
+  #login .card h2 {
+    font-size: 31px;
+    margin-bottom: 34px;
+  }
+
+  #signup label,
+  #login label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  #signup input,
+  #login input {
+    min-height: 56px;
+    padding: 17px;
+    font-size: 16px;
+    margin: 8px 0 24px;
+    box-sizing: border-box;
+  }
+
+  #signup .full,
+  #login .full {
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  #signup .switch,
+  #login .switch {
+    margin-top: 28px;
+    line-height: 1.8;
+  }
+}
+
+
+/* LARGE DESKTOPS AND MONITORS */
+@media (min-width: 1440px) {
+
+  #signup,
+  #login {
+    width: calc(100% - 140px);
+    max-width: 900px;
+    min-height: calc(100dvh - 110px);
+    margin: 0 auto;
+    padding: 60px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #signup > .card,
+  #login > .card {
+    width: 100%;
+    max-width: 640px;
+    padding: 52px 58px;
+    border-radius: 24px;
+  }
+
+  #signup .card h2,
+  #login .card h2 {
+    font-size: 34px;
+    margin-bottom: 38px;
+  }
+
+  #signup label,
+  #login label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+
+  #signup input,
+  #login input {
+    min-height: 60px;
+    padding: 19px;
+    font-size: 17px;
+    margin: 8px 0 26px;
+    box-sizing: border-box;
+  }
+
+  #signup .full,
+  #login .full {
+    min-height: 60px;
+    font-size: 17px;
+  }
+
+  #signup .switch,
+  #login .switch {
+    margin-top: 30px;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+}
+
+
 
 
 </style>

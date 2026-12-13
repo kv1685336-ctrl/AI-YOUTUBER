@@ -17652,6 +17652,9 @@ let audioContext = null;
 let audioDestination = null;
 
 
+
+
+
 function showAudioGenerator() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;
@@ -17667,62 +17670,463 @@ function showAudioGenerator() {
 
     style.textContent = `
       
-/* =================================
-   AUDIO STUDIO — RESPONSIVE PANELS
-================================= */
+/* =========================================
+   MAKORA AUDIO STUDIO — COMPLETE UI
+========================================= */
 
-/* TABLETS */
-@media (min-width: 721px) {
+.mk-audio-studio {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 4px 35px;
+  color: var(--text-color, #fff);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.mk-audio-studio *,
+.mk-audio-studio *::before,
+.mk-audio-studio *::after {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.mk-audio-hero {
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,48,48,.17), transparent 38%),
+    linear-gradient(135deg,#191919,#101010);
+  margin-bottom: 22px;
+}
+
+.mk-audio-eyebrow {
+  color: #ff4545;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.mk-audio-hero h1 {
+  font-size: clamp(27px,5vw,39px);
+  margin: 0 0 9px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.mk-audio-hero p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* MAIN LAYOUT */
+
+.mk-audio-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(260px,.85fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.mk-audio-panel {
+  background: var(--card-bg, #151515);
+  border: 1px solid var(--border-color, #303030);
+  border-radius: 17px;
+  padding: 21px;
+  min-width: 0;
+}
+
+.mk-audio-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.mk-audio-panel-title h3 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 750;
+}
+
+.mk-audio-tag {
+  color: #ff6666;
+  background: rgba(255,48,48,.10);
+  border: 1px solid rgba(255,48,48,.2);
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* SCRIPT EDITOR */
+
+.mk-audio-textarea {
+  display: block;
+  width: 100%;
+  min-height: 245px;
+  resize: vertical;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid #383838;
+  background: #0d0d0d;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  outline: none;
+}
+
+.mk-audio-textarea:focus,
+.mk-audio-select:focus {
+  border-color: #ff4545;
+  box-shadow: 0 0 0 3px rgba(255,48,48,.10);
+}
+
+.mk-audio-textarea::placeholder {
+  color: #666;
+}
+
+.mk-audio-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #777;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+/* VOICE SETTINGS */
+
+.mk-audio-label {
+  display: block;
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 17px 0 8px;
+}
+
+.mk-audio-select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  background: #101010;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.mk-audio-slider-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.mk-audio-slider-row label {
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.mk-audio-slider-value {
+  color: #ff5555;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.mk-audio-slider {
+  width: 100%;
+  margin: 12px 0 2px;
+  accent-color: #ff3030;
+  cursor: pointer;
+}
+
+.mk-audio-divider {
+  height: 1px;
+  background: #303030;
+  margin: 20px 0;
+}
+
+/* ACTION BUTTONS */
+
+.mk-audio-generate {
+  width: 100%;
+  min-height: 49px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#ff4545,#d71920);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.mk-audio-generate:hover {
+  filter: brightness(1.12);
+}
+
+.mk-audio-stop {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid #393939;
+  border-radius: 11px;
+  background: #1b1b1b;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 9px;
+}
+
+/* AUDIO PREVIEW */
+
+.mk-audio-preview {
+  min-height: 180px;
+  border: 1px solid #303030;
+  background:
+    radial-gradient(circle at center,rgba(255,48,48,.10),transparent 65%),
+    #101010;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.mk-audio-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 45px;
+  margin-bottom: 17px;
+}
+
+.mk-audio-wave span {
+  display: block;
+  width: 4px;
+  height: 12px;
+  border-radius: 5px;
+  background: #ff4545;
+  opacity: .8;
+}
+
+.mk-audio-wave span:nth-child(2),
+.mk-audio-wave span:nth-child(6) {
+  height: 24px;
+}
+
+.mk-audio-wave span:nth-child(3),
+.mk-audio-wave span:nth-child(5) {
+  height: 36px;
+}
+
+.mk-audio-wave span:nth-child(4) {
+  height: 44px;
+}
+
+.mk-audio-preview strong {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.mk-audio-preview p {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 700px;
+}
+
+.mk-audio-status {
+  color: #ff7777;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 15px;
+  min-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.mk-audio-note {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+/* =========================================
+   MOBILE — PRESERVE ORIGINAL LAYOUT
+========================================= */
+
+@media (max-width:720px) {
   .mk-audio-layout {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr;
+  }
+
+  .mk-audio-hero {
+    padding: 21px;
+  }
+
+  .mk-audio-panel {
+    padding: 17px;
+  }
+
+  .mk-audio-textarea {
+    min-height: 210px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width:721px) {
+  .mk-audio-studio {
+    max-width: 100%;
+    padding: 16px 20px 40px;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: minmax(0,1.15fr) minmax(260px,.85fr);
     gap: 22px;
-    align-items: stretch;
   }
 
   .mk-audio-layout > .mk-audio-panel {
-    min-width: 0;
     height: 100%;
-    box-sizing: border-box;
   }
 
   .mk-audio-textarea {
     min-height: 300px;
   }
-}
 
-/* LAPTOPS */
-@media (min-width: 1000px) {
-  .mk-audio-layout {
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 26px;
+  .mk-audio-preview {
+    min-height: 210px;
+    padding: 28px;
   }
 
-  .mk-audio-textarea {
-    min-height: 360px;
+  .mk-audio-preview p {
+    max-width: 560px;
+  }
+
+  #generatedAudio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   LARGE TABLETS AND SMALL LAPTOPS
+========================================= */
+
+@media (min-width:900px) {
+  .mk-audio-studio {
+    padding: 20px 26px 45px;
+  }
+
+  .mk-audio-layout {
+    grid-template-columns: minmax(0,1.2fr) minmax(300px,.8fr);
+    gap: 26px;
   }
 
   .mk-audio-layout > .mk-audio-panel {
     padding: 26px;
   }
+
+  .mk-audio-textarea {
+    min-height: 340px;
+  }
+
+  .mk-audio-preview {
+    min-height: 230px;
+    padding: 35px;
+  }
+
+  .mk-audio-status {
+    font-size: 13px;
+  }
 }
 
-/* LARGE DESKTOPS */
-@media (min-width: 1400px) {
+/* =========================================
+   LAPTOPS AND DESKTOPS
+========================================= */
+
+@media (min-width:1200px) {
+  .mk-audio-studio {
+    max-width: 1500px;
+    padding: 24px 32px 50px;
+  }
+
   .mk-audio-layout {
-    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-columns: minmax(0,1.25fr) minmax(340px,.75fr);
     gap: 30px;
+  }
+
+  .mk-audio-layout > .mk-audio-panel {
+    padding: 28px;
+  }
+
+  .mk-audio-textarea {
+    min-height: 380px;
+  }
+
+  .mk-audio-preview {
+    min-height: 250px;
+  }
+
+  .mk-audio-preview p {
+    max-width: 700px;
+    line-height: 1.8;
+  }
+}
+
+/* =========================================
+   LARGE MONITORS
+========================================= */
+
+@media (min-width:1600px) {
+  .mk-audio-studio {
+    max-width: 1750px;
+    padding: 28px 40px 55px;
+  }
+
+  .mk-audio-layout {
+    gap: 34px;
+  }
+
+  .mk-audio-layout > .mk-audio-panel {
+    padding: 32px;
   }
 
   .mk-audio-textarea {
     min-height: 420px;
+    font-size: 15px;
   }
 
-  .mk-audio-layout > .mk-audio-panel {
-    padding: 30px;
+  .mk-audio-preview {
+    min-height: 270px;
+  }
+
+  .mk-audio-panel-title h3 {
+    font-size: 18px;
   }
 }
-
 
     `;
 
@@ -17748,7 +18152,7 @@ function showAudioGenerator() {
       <div class="mk-audio-layout">
 
         <!-- SCRIPT EDITOR -->
-        <section class="mk-audio-panel mk-audio-preview-panel" style="margin-top:18px;">
+        <section class="mk-audio-panel">
 
           <div class="mk-audio-panel-title">
             <h3>01. Your Script</h3>

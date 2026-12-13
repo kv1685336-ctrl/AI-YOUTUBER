@@ -5770,284 +5770,90 @@ body.light-theme .ms-diff-added {
     font-size: 11px;
   }
 }
+/* =====================================
+   MAKORA — TABLET ADAPTATION
+   ===================================== */
 
-/* =========================================
-   MAKORA ADAPTIVE UI ENGINE — FOUNDATION
-   ========================================= */
-
-:root {
-  --mk-mobile-padding: 14px;
-  --mk-tablet-padding: 22px;
-  --mk-laptop-padding: 30px;
-  --mk-large-padding: 36px;
-
-  --mk-sidebar-width: 250px;
-  --mk-content-max: 1800px;
-
-  --mk-red: #ff3030;
-}
-
-/* GLOBAL SAFETY */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  width: 100%;
-  min-height: 100%;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  width: 100%;
-  min-width: 320px;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-img,
-video,
-canvas,
-iframe {
-  max-width: 100%;
-}
-
-input,
-textarea,
-select,
-button {
-  max-width: 100%;
-  font: inherit;
-}
-
-/* SHARED WORKSPACE */
-
-#workspace {
-  width: 100%;
-  max-width: none;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
-.chat-layout {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  align-items: stretch;
-}
-
-.side-menu {
-  flex: 0 0 var(--mk-sidebar-width);
-  min-width: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.chat-main {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.chat-messages {
-  min-width: 0;
-  width: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.chat-answer {
-  width: 100%;
-  max-width: min(100%, 820px);
-  overflow-wrap: anywhere;
-}
-
-.settings-panel {
-  width: 100%;
-  min-width: 0;
-}
-
-.settings-section {
-  width: 100%;
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-
-  :root {
-    --mk-sidebar-width: 0px;
-  }
-
-  .chat-header {
-    padding: 10px 12px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .chat-header h2 {
-    font-size: 14px;
-    min-width: 0;
-  }
+@media (min-width: 768px) and (max-width: 1023px) {
 
   .chat-layout {
-    position: relative;
-    min-height: calc(100svh - 60px);
-    min-height: calc(100dvh - 60px);
+    display: flex;
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
   }
 
   .side-menu {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(280px, 88vw);
-    z-index: 30;
-    background: #0e0e13;
+    flex: 0 0 215px;
+    width: 215px;
+    min-width: 215px;
     overflow-y: auto;
   }
 
   .chat-main {
-    width: 100%;
-    min-height: calc(100svh - 60px);
-    min-height: calc(100dvh - 60px);
-  }
-
-  .chat-messages {
-    padding: var(--mk-mobile-padding);
-  }
-
-  .chat-input-area {
-    padding: 10px;
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
-
-  .chat-input-row {
-    width: 100%;
-    gap: 5px;
-  }
-
-  .chat-input-row input {
     flex: 1;
     min-width: 0;
   }
 
-  .chat-input-row button {
-    min-width: 42px;
-    min-height: 44px;
-    padding: 10px;
-  }
-
-  main {
-    width: calc(100% - 24px);
-    max-width: 500px;
-    padding: 16px;
-  }
-
-  .settings-panel {
-    padding: 16px 12px;
-  }
-
-  .settings-section {
-    padding: 15px;
-  }
-
-  .settings-row {
-    gap: 10px;
-  }
-
-  .settings-row select {
-    width: 100%;
-    max-width: 100%;
-  }
-}
-
-/* LARGE MOBILE */
-
-@media (min-width: 481px) and (max-width: 767px) {
-
-  .chat-layout {
-    position: relative;
-  }
-
-  .side-menu {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(280px, 80vw);
-    z-index: 30;
-  }
-
-  .chat-main {
-    width: 100%;
+  .chat-header {
+    padding: 14px 18px;
+    gap: 12px;
   }
 
   .chat-messages {
-    padding: 20px;
+    padding: 25px 22px;
   }
 
   .settings-panel {
-    padding: 22px;
-  }
-}
-
-/* TABLETS */
-
-@media (min-width: 768px) and (max-width: 1023px) {
-
-  :root {
-    --mk-sidebar-width: 210px;
-  }
-
-  .chat-layout {
-    min-height: calc(100dvh - 72px);
-  }
-
-  .chat-main {
-    min-height: calc(100dvh - 72px);
-  }
-
-  .chat-messages {
-    padding: var(--mk-tablet-padding);
-  }
-
-  .settings-panel {
-    padding: var(--mk-tablet-padding);
+    padding: 25px;
   }
 
   .settings-section {
-    max-width: 900px;
+    max-width: 950px;
   }
 
   .dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/* LAPTOPS */
+/* =====================================
+   MAKORA — LAPTOP ADAPTATION
+   ===================================== */
 
 @media (min-width: 1024px) and (max-width: 1439px) {
 
-  :root {
-    --mk-sidebar-width: 250px;
+  .chat-layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
   }
 
-  .chat-layout {
-    min-height: calc(100dvh - 72px);
+  .side-menu {
+    flex: 0 0 255px;
+    width: 255px;
+    min-width: 255px;
+    overflow-y: auto;
   }
 
   .chat-main {
-    min-height: calc(100dvh - 72px);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-header {
+    padding: 14px 28px;
+    gap: 18px;
   }
 
   .chat-messages {
-    padding: var(--mk-laptop-padding);
+    padding: 35px 5%;
+  }
+
+  .chat-answer {
+    max-width: 850px;
   }
 
   .settings-panel {
-    padding: var(--mk-laptop-padding);
+    padding: 35px;
   }
 
   .settings-section {
@@ -6058,30 +5864,43 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/* DESKTOP AND LARGE MONITORS */
+/* =====================================
+   MAKORA — LARGE DESKTOP ADAPTATION
+   ===================================== */
 
 @media (min-width: 1440px) {
 
-  :root {
-    --mk-sidebar-width: 280px;
-  }
-
   #workspace {
     max-width: 2200px;
-    margin-inline: auto;
+    margin: 0 auto;
   }
 
   .chat-layout {
+    display: flex;
+    min-height: calc(100vh - 72px);
     min-height: calc(100dvh - 72px);
+  }
+
+  .side-menu {
+    flex: 0 0 280px;
+    width: 280px;
+    min-width: 280px;
+    overflow-y: auto;
+    padding: 25px 18px;
   }
 
   .chat-main {
-    min-height: calc(100dvh - 72px);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-header {
+    padding: 15px 35px;
+    gap: 22px;
   }
 
   .chat-messages {
-    padding: var(--mk-large-padding);
+    padding: 45px 6%;
   }
 
   .chat-answer {
@@ -6089,7 +5908,7 @@ button {
   }
 
   .settings-panel {
-    padding: var(--mk-large-padding);
+    padding: 45px;
   }
 
   .settings-section {
@@ -6098,33 +5917,6 @@ button {
 
   .dashboard-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* TOUCH-FRIENDLY CONTROLS */
-
-@media (hover: none) and (pointer: coarse) {
-
-  button,
-  .menu-item {
-    min-height: 44px;
-  }
-
-  button {
-    touch-action: manipulation;
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }
 

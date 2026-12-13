@@ -6926,6 +6926,224 @@ body.light-theme .ms-diff-added {
 }
 
 
+/* ==========================================
+   MAKORA CHAT INTERFACE — RESPONSIVE UPGRADE
+   Tablet, Laptop and Desktop
+   Mobile layout remains unchanged.
+========================================== */
+
+/* TABLETS */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .chat-main {
+    min-width: 0;
+    min-height: calc(100dvh - 76px);
+  }
+
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 35px;
+    gap: 4px;
+  }
+
+  .chat-logo {
+    margin: 0 auto 12px;
+  }
+
+  .chat-logo img {
+    width: 180px;
+    height: 205px;
+    object-fit: contain;
+  }
+
+  .chat-answer {
+    width: 100%;
+    max-width: 540px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 12px auto;
+    text-align: center;
+  }
+
+  #muteButton {
+    margin: 8px auto 15px;
+    padding: 11px 19px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .chat-input-area {
+    padding: 18px 28px 24px;
+  }
+
+  .chat-input-row {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 62px;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 17px;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 13px;
+  }
+
+  .chat-input-row button {
+    min-width: 45px;
+    min-height: 45px;
+  }
+}
+
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .chat-main {
+    min-width: 0;
+    min-height: calc(100dvh - 82px);
+  }
+
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 55px;
+    gap: 6px;
+  }
+
+  .chat-logo {
+    margin: 0 auto 15px;
+  }
+
+  .chat-logo img {
+    width: 220px;
+    height: 245px;
+    object-fit: contain;
+  }
+
+  .chat-answer {
+    width: 100%;
+    max-width: 650px;
+    font-size: 18px;
+    line-height: 1.85;
+    margin: 14px auto;
+    text-align: center;
+  }
+
+  #muteButton {
+    margin: 10px auto 20px;
+    padding: 12px 21px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .chat-input-area {
+    padding: 20px 45px 28px;
+  }
+
+  .chat-input-row {
+    width: 100%;
+    max-width: 850px;
+    min-height: 66px;
+    margin: 0 auto;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 15px;
+  }
+
+  .chat-input-row button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+
+/* LARGE DESKTOPS AND MONITORS */
+@media (min-width: 1440px) {
+
+  .chat-main {
+    min-width: 0;
+    min-height: calc(100dvh - 88px);
+  }
+
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 75px;
+    gap: 8px;
+  }
+
+  .chat-logo {
+    margin: 0 auto 18px;
+  }
+
+  .chat-logo img {
+    width: 255px;
+    height: 285px;
+    object-fit: contain;
+  }
+
+  .chat-answer {
+    width: 100%;
+    max-width: 760px;
+    font-size: 19px;
+    line-height: 1.9;
+    margin: 16px auto;
+    text-align: center;
+  }
+
+  #muteButton {
+    margin: 12px auto 22px;
+    padding: 13px 23px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+
+  .chat-input-area {
+    padding: 24px 60px 32px;
+  }
+
+  .chat-input-row {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 72px;
+    margin: 0 auto;
+    gap: 14px;
+    padding: 11px;
+    border-radius: 20px;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 17px;
+    padding: 17px;
+  }
+
+  .chat-input-row button {
+    min-width: 52px;
+    min-height: 52px;
+  }
+}
+
 
 
 </style>

@@ -17501,79 +17501,497 @@ let generatedAudioUrl = null;
 let audioContext = null;
 let audioDestination = null;
 
+
 function showAudioGenerator() {
   const chatMessages = document.getElementById("chatMessages");
+  if (!chatMessages) return;
+
+  if (typeof showChatInput === "function") {
+    showChatInput(false);
+  }
+
+  // Add Audio Studio styles once.
+  if (!document.getElementById("makora-audio-studio-styles")) {
+    const style = document.createElement("style");
+    style.id = "makora-audio-studio-styles";
+
+    style.textContent = `
+      .mk-audio-studio {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 4px 35px;
+        color: var(--text-color, #fff);
+        font-family: inherit;
+      }
+
+      .mk-audio-hero {
+        padding: 26px;
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 20px;
+        background:
+          radial-gradient(circle at 90% 10%, rgba(255,48,48,.17), transparent 38%),
+          linear-gradient(135deg,#191919,#101010);
+        margin-bottom: 22px;
+      }
+
+      .mk-audio-eyebrow {
+        color: #ff4545;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+
+      .mk-audio-hero h1 {
+        font-size: clamp(27px,5vw,39px);
+        margin: 0 0 9px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      .mk-audio-hero p {
+        color: #aaa;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+        max-width: 580px;
+      }
+
+      .mk-audio-layout {
+        display: grid;
+        grid-template-columns: minmax(0,1.5fr) minmax(260px,.85fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .mk-audio-panel {
+        background: var(--card-bg, #151515);
+        border: 1px solid var(--border-color, #303030);
+        border-radius: 17px;
+        padding: 21px;
+        min-width: 0;
+      }
+
+      .mk-audio-panel-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 17px;
+      }
+
+      .mk-audio-panel-title h3 {
+        font-size: 16px;
+        margin: 0;
+        font-weight: 750;
+      }
+
+      .mk-audio-tag {
+        color: #ff6666;
+        background: rgba(255,48,48,.10);
+        border: 1px solid rgba(255,48,48,.2);
+        border-radius: 20px;
+        padding: 5px 9px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .mk-audio-label {
+        display: block;
+        color: #bbb;
+        font-size: 12px;
+        font-weight: 700;
+        margin: 17px 0 8px;
+      }
+
+      .mk-audio-textarea {
+        display: block;
+        width: 100%;
+        min-height: 245px;
+        resize: vertical;
+        padding: 17px;
+        border-radius: 12px;
+        border: 1px solid #383838;
+        background: #0d0d0d;
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.8;
+        outline: none;
+        box-sizing: border-box;
+      }
+
+      .mk-audio-textarea:focus,
+      .mk-audio-select:focus {
+        border-color: #ff4545;
+        box-shadow: 0 0 0 3px rgba(255,48,48,.10);
+      }
+
+      .mk-audio-textarea::placeholder {
+        color: #666;
+      }
+
+      .mk-audio-count {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: #777;
+        font-size: 11px;
+        margin-top: 9px;
+      }
+
+      .mk-audio-select {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #383838;
+        border-radius: 10px;
+        background: #101010;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+        box-sizing: border-box;
+      }
+
+      .mk-audio-slider-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 19px;
+      }
+
+      .mk-audio-slider-row label {
+        color: #ccc;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .mk-audio-slider-value {
+        color: #ff5555;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .mk-audio-slider {
+        width: 100%;
+        margin: 12px 0 2px;
+        accent-color: #ff3030;
+        cursor: pointer;
+      }
+
+      .mk-audio-divider {
+        height: 1px;
+        background: #303030;
+        margin: 20px 0;
+      }
+
+      .mk-audio-generate {
+        width: 100%;
+        min-height: 49px;
+        border: 0;
+        border-radius: 11px;
+        background: linear-gradient(135deg,#ff4545,#d71920);
+        color: white;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+
+      .mk-audio-generate:hover {
+        filter: brightness(1.12);
+      }
+
+      .mk-audio-stop {
+        width: 100%;
+        min-height: 43px;
+        border: 1px solid #393939;
+        border-radius: 11px;
+        background: #1b1b1b;
+        color: #ddd;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 9px;
+      }
+
+      .mk-audio-preview {
+        min-height: 180px;
+        border: 1px solid #303030;
+        background:
+          radial-gradient(circle at center,rgba(255,48,48,.10),transparent 65%),
+          #101010;
+        border-radius: 13px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .mk-audio-wave {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        height: 45px;
+        margin-bottom: 17px;
+      }
+
+      .mk-audio-wave span {
+        display: block;
+        width: 4px;
+        height: 12px;
+        border-radius: 5px;
+        background: #ff4545;
+        opacity: .8;
+      }
+
+      .mk-audio-wave span:nth-child(2),
+      .mk-audio-wave span:nth-child(6) {
+        height: 24px;
+      }
+
+      .mk-audio-wave span:nth-child(3),
+      .mk-audio-wave span:nth-child(5) {
+        height: 36px;
+      }
+
+      .mk-audio-wave span:nth-child(4) {
+        height: 44px;
+      }
+
+      .mk-audio-preview strong {
+        font-size: 14px;
+        margin-bottom: 7px;
+      }
+
+      .mk-audio-preview p {
+        color: #888;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .mk-audio-status {
+        color: #ff7777;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 15px;
+        min-height: 20px;
+        overflow-wrap: anywhere;
+      }
+
+      .mk-audio-note {
+        color: #777;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 15px;
+      }
+
+      @media(max-width:720px) {
+        .mk-audio-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .mk-audio-hero {
+          padding: 21px;
+        }
+
+        .mk-audio-panel {
+          padding: 17px;
+        }
+
+        .mk-audio-textarea {
+          min-height: 210px;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
 
   chatMessages.innerHTML = `
-    <h2>Audio Generator</h2>
-    <p class="chat-answer">
-      Generate, preview and download your narration.
-    </p>
+    <div class="mk-audio-studio">
 
-    <textarea id="audioText"
-      placeholder="Type your narration here..."
-      style="width:min(100%,650px);min-height:180px;
-      padding:15px;background:#151515;color:white;
-      border:1px solid #444;border-radius:8px;font:inherit;">
-    </textarea>
+      <section class="mk-audio-hero">
+        <div class="mk-audio-eyebrow">
+          MAKORA CREATIVE STUDIO / AUDIO
+        </div>
 
-    <div style="margin:15px auto;max-width:650px;text-align:left;">
+        <h1>Audio Studio<span style="color:#ff4545">.</span></h1>
 
-      <label for="audioLanguage">Language</label>
-      <select id="audioLanguage"
-        style="display:block;width:100%;margin:8px 0 15px;padding:12px;">
-        <option value="all">All languages</option>
-        <option value="en">English</option>
-        <option value="hi">Hindi</option>
-        <option value="ta">Tamil</option>
-        <option value="te">Telugu</option>
-      </select>
+        <p>
+          Turn your scripts into spoken narration.
+          Choose a voice, adjust its delivery and listen to your result.
+        </p>
+      </section>
 
-      <label for="audioVoice">Voice</label>
-      <select id="audioVoice"
-        style="display:block;width:100%;margin:8px 0 15px;padding:12px;">
-        <option value="">Default voice</option>
-      </select>
+      <div class="mk-audio-layout">
 
-      <label for="audioRate">Speaking speed</label>
-      <input id="audioRate" type="range"
-        min="0.5" max="2" step="0.1" value="1">
+        <!-- SCRIPT EDITOR -->
+        <section class="mk-audio-panel">
 
-      <label for="audioPitch">Voice pitch</label>
-      <input id="audioPitch" type="range"
-        min="0.5" max="2" step="0.1" value="1">
+          <div class="mk-audio-panel-title">
+            <h3>01. Your Script</h3>
+            <span class="mk-audio-tag">TEXT INPUT</span>
+          </div>
 
-      <p id="audioSettingsInfo" class="chat-answer">
-        Speed: 1× | Pitch: 1
-      </p>
+          <textarea
+            id="audioText"
+            class="mk-audio-textarea"
+            placeholder="Write or paste your narration here...&#10;&#10;Example: Welcome to our channel. Today, we're exploring something amazing."
+          ></textarea>
 
-      <p id="audioCharacterCount" class="chat-answer">
-        0 characters
-      </p>
-    </div>
+          <div class="mk-audio-count">
+            <span id="audioCharacterCount">0 characters</span>
+            <span>Script editor</span>
+          </div>
 
-    <button class="primary" onclick="generateAudio()">
-      Generate Audio
-    </button>
+          <button
+            class="mk-audio-generate"
+            type="button"
+            onclick="generateAudio()"
+          >
+            ▶ &nbsp; Generate & Play
+          </button>
 
-    <button class="secondary" onclick="stopAudio()">
-      ■ Stop
-    </button>
+          <button
+            class="mk-audio-stop"
+            type="button"
+            onclick="stopAudio()"
+          >
+            ■ &nbsp; Stop Playback
+          </button>
 
-    <div style="max-width:650px;margin:20px auto;">
-      <p id="audioStatus" class="chat-answer"></p>
+          <p class="mk-audio-note">
+            Playback uses voices available in your device or browser.
+            Available voices may differ between devices.
+          </p>
 
-      <audio id="generatedAudio"
-        controls
-        style="width:100%;display:none;margin-top:15px;">
-      </audio>
+        </section>
 
-      <a id="downloadAudio"
-        style="display:none;margin-top:15px;
-        color:#ff3030;font-weight:bold;"
-        download="makora-audio.wav">
-        ↓ Download Audio
-      </a>
+        <!-- VOICE SETTINGS -->
+        <section class="mk-audio-panel">
+
+          <div class="mk-audio-panel-title">
+            <h3>02. Voice Settings</h3>
+            <span class="mk-audio-tag">CUSTOMIZE</span>
+          </div>
+
+          <label class="mk-audio-label" for="audioLanguage">
+            Language
+          </label>
+
+          <select id="audioLanguage" class="mk-audio-select">
+            <option value="all">All available languages</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+          </select>
+
+          <label class="mk-audio-label" for="audioVoice">
+            Select Voice
+          </label>
+
+          <select id="audioVoice" class="mk-audio-select">
+            <option value="">Default voice</option>
+          </select>
+
+          <div class="mk-audio-divider"></div>
+
+          <div class="mk-audio-slider-row">
+            <label for="audioRate">Speaking Speed</label>
+            <span class="mk-audio-slider-value" id="audioRateValue">1.0×</span>
+          </div>
+
+          <input
+            id="audioRate"
+            class="mk-audio-slider"
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value="1"
+          >
+
+          <div class="mk-audio-slider-row">
+            <label for="audioPitch">Voice Pitch</label>
+            <span class="mk-audio-slider-value" id="audioPitchValue">1.0</span>
+          </div>
+
+          <input
+            id="audioPitch"
+            class="mk-audio-slider"
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value="1"
+          >
+
+          <p id="audioSettingsInfo" class="mk-audio-note">
+            Speed: 1× | Pitch: 1
+          </p>
+
+        </section>
+
+      </div>
+
+      <!-- PREVIEW -->
+      <section class="mk-audio-panel" style="margin-top:18px;">
+
+        <div class="mk-audio-panel-title">
+          <h3>03. Audio Preview</h3>
+          <span class="mk-audio-tag">LIVE STATUS</span>
+        </div>
+
+        <div class="mk-audio-preview">
+
+          <div class="mk-audio-wave" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <strong>Ready for playback</strong>
+
+          <p>
+            Your spoken narration will play here.
+            Enter a script and select Generate & Play.
+          </p>
+
+        </div>
+
+        <p id="audioStatus" class="mk-audio-status">
+          Waiting for your script...
+        </p>
+
+        <audio
+          id="generatedAudio"
+          controls
+          style="display:none;width:100%;margin-top:15px;"
+        ></audio>
+
+        <a
+          id="downloadAudio"
+          style="display:none;margin-top:15px;color:#ff4545;"
+          download="makora-audio.wav"
+        >
+          Download Audio
+        </a>
+
+      </section>
+
     </div>
   `;
 
@@ -17586,6 +18004,12 @@ function showAudioGenerator() {
   const settingsInfo = document.getElementById("audioSettingsInfo");
 
   function updateAudioSettings() {
+    document.getElementById("audioRateValue").textContent =
+      Number(audioRate.value).toFixed(1) + "×";
+
+    document.getElementById("audioPitchValue").textContent =
+      Number(audioPitch.value).toFixed(1);
+
     settingsInfo.textContent =
       `Speed: ${audioRate.value}× | Pitch: ${audioPitch.value}`;
   }
@@ -17600,6 +18024,7 @@ function showAudioGenerator() {
 
   updateAudioSettings();
 }
+
 
 function loadAudioVoices() {
   const voiceSelect = document.getElementById("audioVoice");

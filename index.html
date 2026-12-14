@@ -21346,6 +21346,229 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     min-height: 60px;
   }
 }
+
+/* =========================================
+   MAKORA EDITOR — RESPONSIVE WORKSPACE
+   Mobile styles (below 768px) stay untouched.
+========================================= */
+
+/* TABLETS */
+@media (min-width: 768px) {
+
+  .studio {
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(270px, 0.85fr);
+
+    grid-template-areas:
+      "top top"
+      "preview heading"
+      "preview tools"
+      "preview toolpanel"
+      "timeline timeline"
+      "library library";
+
+    align-items: start;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .studio > * {
+    min-width: 0;
+  }
+
+  .studio .studio-top {
+    grid-area: top;
+    width: 100%;
+  }
+
+  .studio .studio-preview-area {
+    grid-area: preview;
+    margin-top: 0;
+    padding: 18px;
+  }
+
+  .studio > h3 {
+    grid-area: heading;
+    margin: 0 !important;
+    align-self: end;
+  }
+
+  .studio .studio-tools {
+    grid-area: tools;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .studio .studio-tools button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .studio #studioToolPanel {
+    grid-area: toolpanel;
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .studio .studio-timeline {
+    grid-area: timeline;
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .studio > .studio-panel:not(#studioToolPanel) {
+    grid-area: library;
+    margin-top: 0;
+    min-width: 0;
+  }
+
+  .studio .studio-preview {
+    width: 100%;
+    max-width: none;
+    min-height: 220px;
+  }
+
+  .studio .studio-track {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .studio .studio-track-content {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .studio .studio-panel input,
+  .studio .studio-panel select,
+  .studio .studio-panel textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+/* LAPTOPS AND SMALL DESKTOPS */
+@media (min-width: 1024px) {
+
+  .studio {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(320px, 0.85fr);
+
+    gap: 20px;
+    padding: 28px;
+  }
+
+  .studio .studio-preview-area {
+    padding: 22px;
+  }
+
+  .studio .studio-preview {
+    min-height: 280px;
+  }
+
+  .studio .studio-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .studio .studio-tools button {
+    min-height: 46px;
+  }
+
+  .studio .studio-timeline {
+    padding: 22px;
+  }
+
+  .studio .studio-track {
+    min-height: 76px;
+  }
+
+  .studio .studio-track-content {
+    min-height: 68px;
+  }
+
+  .studio .studio-top {
+    padding-bottom: 22px;
+  }
+}
+
+
+/* LARGE DESKTOPS AND MONITORS */
+@media (min-width: 1440px) {
+
+  .studio {
+    grid-template-columns:
+      minmax(0, 1.7fr)
+      minmax(360px, 0.8fr);
+
+    gap: 24px;
+    padding: 34px;
+    border-radius: 22px;
+  }
+
+  .studio .studio-preview-area {
+    padding: 28px;
+  }
+
+  .studio .studio-preview {
+    min-height: 340px;
+  }
+
+  .studio .studio-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .studio .studio-tools button {
+    min-height: 50px;
+    font-size: 14px;
+  }
+
+  .studio .studio-panel,
+  .studio .studio-timeline {
+    padding: 26px;
+  }
+
+  .studio .studio-top .editorheading {
+    font-size: 25px;
+  }
+
+  .studio .studio-muted {
+    font-size: 13px;
+  }
+}
+
+
+/* PREVENT HORIZONTAL PAGE OVERFLOW */
+@media (min-width: 768px) {
+
+  .studio,
+  .studio * {
+    box-sizing: border-box;
+  }
+
+  .studio .studio-preview video {
+    max-width: 100%;
+  }
+
+  .studio .studio-track-content {
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .studio .studio-panel {
+    overflow-wrap: anywhere;
+  }
+}
+
     </style>
 
     <div class="studio">

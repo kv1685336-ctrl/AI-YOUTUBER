@@ -15322,6 +15322,352 @@ body.light-theme .mv-enhance-button {
   font-weight:800;
 }
 
+
+/* =========================================
+   MAKORA VIDEO GENERATOR
+   RESPONSIVE LAYOUT UPGRADE
+   Mobile remains unchanged.
+========================================= */
+
+/* TABLETS */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .makora-video-studio {
+    width: min(100%, 850px);
+    margin: 18px auto 30px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .mv-header {
+    align-items: center;
+    margin-bottom: 22px;
+  }
+
+  .mv-title {
+    font-size: 27px;
+  }
+
+  .mv-subtitle {
+    max-width: 520px;
+    font-size: 14px;
+  }
+
+  .mv-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .mv-card {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .mv-card-title {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .mv-prompt {
+    min-height: 170px;
+    font-size: 14px;
+    padding: 15px;
+  }
+
+  .mv-label {
+    font-size: 13px;
+  }
+
+  .mv-select {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .mv-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mv-style-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mv-style-option {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .mv-reference-box {
+    padding: 17px;
+  }
+
+  .mv-preview {
+    min-height: 260px;
+  }
+
+  .mv-generate {
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+  #vidhis {
+    max-width: 100%;
+    margin-top: 18px;
+    min-height: 48px;
+  }
+}
+
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  .makora-video-studio {
+    width: min(100%, 1250px);
+    margin: 24px auto 38px;
+    padding: 28px;
+    border-radius: 20px;
+  }
+
+  .mv-header {
+    align-items: center;
+    margin-bottom: 26px;
+  }
+
+  .mv-title {
+    font-size: 30px;
+  }
+
+  .mv-subtitle {
+    max-width: 600px;
+    font-size: 14px;
+  }
+
+  .mv-layout {
+    grid-template-columns:
+      minmax(0, 1.25fr)
+      minmax(280px, .75fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .mv-card {
+    padding: 23px;
+    border-radius: 17px;
+  }
+
+  .mv-card-title {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .mv-prompt {
+    min-height: 180px;
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .mv-label {
+    font-size: 13px;
+    margin-top: 18px;
+  }
+
+  .mv-select {
+    min-height: 49px;
+    font-size: 13px;
+  }
+
+  .mv-two-col {
+    gap: 16px;
+  }
+
+  .mv-style-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mv-style-option {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .mv-reference-box {
+    padding: 18px;
+  }
+
+  .mv-preview {
+    min-height: 300px;
+    position: sticky;
+    top: 20px;
+  }
+
+  .mv-preview-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 25px;
+  }
+
+  .mv-preview strong {
+    font-size: 15px;
+  }
+
+  .mv-preview span {
+    font-size: 12px;
+  }
+
+  .mv-generate {
+    min-height: 55px;
+    font-size: 14px;
+  }
+
+  #vidhis {
+    max-width: 100%;
+    margin-top: 20px;
+    min-height: 48px;
+  }
+}
+
+
+/* LARGE DESKTOPS AND MONITORS */
+@media (min-width: 1440px) {
+
+  .makora-video-studio {
+    width: min(100%, 1600px);
+    margin: 30px auto 45px;
+    padding: 36px;
+    border-radius: 22px;
+  }
+
+  .mv-header {
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .mv-title {
+    font-size: 35px;
+  }
+
+  .mv-subtitle {
+    max-width: 700px;
+    font-size: 15px;
+  }
+
+  .mv-layout {
+    grid-template-columns:
+      minmax(0, 1.3fr)
+      minmax(340px, .7fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .mv-card {
+    padding: 30px;
+    border-radius: 19px;
+  }
+
+  .mv-card-title {
+    font-size: 18px;
+    margin-bottom: 22px;
+  }
+
+  .mv-prompt {
+    min-height: 205px;
+    padding: 19px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .mv-label {
+    font-size: 14px;
+    margin-top: 21px;
+  }
+
+  .mv-hint {
+    font-size: 12px;
+  }
+
+  .mv-select {
+    min-height: 54px;
+    font-size: 14px;
+  }
+
+  .mv-two-col {
+    gap: 20px;
+  }
+
+  .mv-style-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .mv-style-option {
+    padding: 11px;
+    gap: 9px;
+    font-size: 14px;
+    border-radius: 13px;
+  }
+
+  .mv-style-image {
+    border-radius: 9px;
+  }
+
+  .mv-reference-box {
+    padding: 22px;
+    margin-top: 22px;
+  }
+
+  .mv-upload-button {
+    min-height: 50px;
+    font-size: 13px;
+  }
+
+  .mv-preview {
+    min-height: 360px;
+    position: sticky;
+    top: 25px;
+    border-radius: 15px;
+  }
+
+  .mv-preview-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+    border-radius: 18px;
+  }
+
+  .mv-preview strong {
+    font-size: 16px;
+  }
+
+  .mv-preview span {
+    font-size: 13px;
+    max-width: 280px;
+  }
+
+  .mv-generate {
+    min-height: 60px;
+    font-size: 15px;
+    border-radius: 13px;
+  }
+
+  .mv-credit-display {
+    padding: 17px;
+    font-size: 14px;
+  }
+
+  .mv-credit-display strong {
+    font-size: 22px;
+  }
+
+  #vidhis {
+    max-width: 100%;
+    margin-top: 24px;
+    min-height: 54px;
+    font-size: 14px;
+  }
+}
+
+
     </style>
 
     <section class="makora-video-studio">

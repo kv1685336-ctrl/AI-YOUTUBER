@@ -7145,6 +7145,231 @@ body.light-theme .ms-diff-added {
 }
 
 
+/* ==========================================
+   MAKORA VIDEO GENERATION HISTORY
+   TABLET / LAPTOP / DESKTOP RESPONSIVE UI
+   Mobile layout remains unchanged.
+========================================== */
+
+/* TABLETS */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  #mv-history {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 28px !important;
+  }
+
+  #mv-history h2 {
+    font-size: 27px !important;
+  }
+
+  #mv-history-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  #mv-history-filters {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  #mv-history-toolbar > div:last-child {
+    width: 100%;
+  }
+
+  #mv-history-sort,
+  #mv-history-search {
+    min-height: 48px;
+    font-size: 14px !important;
+  }
+
+  #mv-history-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #mv-history-list > div {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px !important;
+    gap: 18px !important;
+  }
+
+  #mv-history-list > div > div:first-of-type {
+    width: 150px !important;
+    min-height: 105px !important;
+    flex-shrink: 0;
+  }
+
+  #mv-history-list h3 {
+    font-size: 16px !important;
+  }
+
+  #mv-history-list video {
+    max-width: 100% !important;
+  }
+}
+
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #mv-history {
+    width: 100% !important;
+    max-width: 1250px !important;
+    margin: 0 auto !important;
+    padding: 34px !important;
+  }
+
+  #mv-history h2 {
+    font-size: 31px !important;
+  }
+
+  #mv-history-toolbar {
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+  }
+
+  #mv-history-filters {
+    flex: 1 1 100%;
+    flex-wrap: wrap !important;
+  }
+
+  #mv-history-toolbar > div:last-child {
+    margin-left: auto;
+  }
+
+  #mv-history-sort,
+  #mv-history-search {
+    min-height: 50px;
+    font-size: 14px !important;
+  }
+
+  #mv-history-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  #mv-history-list > div {
+    display: grid !important;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-content: start;
+    gap: 16px !important;
+    min-width: 0;
+    padding: 20px !important;
+    margin-bottom: 0 !important;
+    border-radius: 15px !important;
+  }
+
+  #mv-history-list > div > div:first-of-type {
+    width: 100% !important;
+    min-height: 100px !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  #mv-history-list > div > div:nth-of-type(2) {
+    min-width: 0 !important;
+  }
+
+  #mv-history-list h3 {
+    font-size: 15px !important;
+    line-height: 1.5;
+  }
+
+  #mv-history-list video {
+    max-width: 100% !important;
+  }
+
+  #mv-history-list > div > button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-width: 90px;
+    min-height: 38px;
+  }
+}
+
+
+/* LARGE DESKTOP / MONITORS */
+@media (min-width: 1440px) {
+
+  #mv-history {
+    width: 100% !important;
+    max-width: 1650px !important;
+    margin: 0 auto !important;
+    padding: 42px !important;
+  }
+
+  #mv-history h2 {
+    font-size: 35px !important;
+  }
+
+  #mv-history-toolbar {
+    align-items: center !important;
+    gap: 20px !important;
+  }
+
+  #mv-history-filters {
+    flex-wrap: wrap !important;
+  }
+
+  #mv-history-sort,
+  #mv-history-search {
+    min-height: 54px;
+    font-size: 15px !important;
+  }
+
+  #mv-history-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  #mv-history-list > div {
+    display: grid !important;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-content: start;
+    gap: 18px !important;
+    min-width: 0;
+    padding: 24px !important;
+    margin-bottom: 0 !important;
+    border-radius: 17px !important;
+  }
+
+  #mv-history-list > div > div:first-of-type {
+    width: 100% !important;
+    min-height: 115px !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  #mv-history-list > div > div:nth-of-type(2) {
+    min-width: 0 !important;
+  }
+
+  #mv-history-list h3 {
+    font-size: 16px !important;
+    line-height: 1.5;
+  }
+
+  #mv-history-list video {
+    max-width: 100% !important;
+  }
+
+  #mv-history-list > div > button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-width: 100px;
+    min-height: 40px;
+  }
+}
+
 
 </style>
 </head>

@@ -7370,6 +7370,397 @@ body.light-theme .ms-diff-added {
   }
 }
 
+/* =====================================
+   MAKORA CHAT HISTORY RESPONSIVE UI
+   Mobile layout remains unchanged.
+===================================== */
+
+/* TABLET */
+@media (min-width: 701px) and (max-width: 1023px) {
+
+  #chatMessages > h2 {
+    max-width: 850px;
+    margin: 25px auto 30px;
+    font-size: 27px;
+    text-align: left;
+  }
+
+  #chatMessages > div:has(> button.menu-item) {
+    max-width: 850px !important;
+    width: 100%;
+    gap: 12px !important;
+    margin: 14px auto !important;
+  }
+
+  #chatMessages > div:has(> button.menu-item) > button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #chatMessages > h2 {
+    max-width: 1150px;
+    margin: 30px auto 35px;
+    font-size: 31px;
+    text-align: left;
+  }
+
+  #chatMessages > div:has(> button.menu-item) {
+    max-width: 1150px !important;
+    width: 100%;
+    gap: 14px !important;
+    margin: 15px auto !important;
+  }
+
+  #chatMessages > div:has(> button.menu-item) > button {
+    min-height: 50px;
+    font-size: 15px;
+  }
+}
+
+/* DESKTOP AND LARGE MONITORS */
+@media (min-width: 1440px) {
+
+  #chatMessages > h2 {
+    max-width: 1450px;
+    margin: 40px auto;
+    font-size: 35px;
+    text-align: left;
+  }
+
+  #chatMessages > div:has(> button.menu-item) {
+    max-width: 1450px !important;
+    width: 100%;
+    gap: 16px !important;
+    margin: 18px auto !important;
+  }
+
+  #chatMessages > div:has(> button.menu-item) > button {
+    min-height: 54px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   MAKORA SCRIPT GENERATOR — RESPONSIVE
+   Mobile layout remains unchanged.
+========================================= */
+
+/* TABLETS */
+@media (min-width: 701px) and (max-width: 1023px) {
+
+  #chatMessages .makora-script-studio {
+    max-width: 1050px;
+    padding: 32px 30px 55px;
+  }
+
+  #chatMessages .ms-header {
+    margin-bottom: 38px;
+  }
+
+  #chatMessages .ms-header h1 {
+    font-size: 34px;
+  }
+
+  #chatMessages .ms-section {
+    margin-bottom: 34px;
+  }
+
+  #chatMessages .ms-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #chatMessages .ms-mode-card {
+    min-height: 200px;
+    padding: 22px;
+  }
+
+  #chatMessages .ms-mood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #chatMessages .ms-credit-box {
+    padding: 22px;
+  }
+
+  #chatMessages .ms-duration-picker {
+    gap: 24px;
+  }
+
+  #chatMessages .ms-script-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #chatMessages .makora-script-studio {
+    max-width: 1200px;
+    padding: 38px 40px 60px;
+  }
+
+  #chatMessages .ms-header {
+    margin-bottom: 42px;
+  }
+
+  #chatMessages .ms-header h1 {
+    font-size: 38px;
+  }
+
+  #chatMessages .ms-section {
+    margin-bottom: 38px;
+  }
+
+  #chatMessages .ms-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  #chatMessages .ms-mode-card {
+    min-height: 215px;
+    padding: 25px;
+  }
+
+  #chatMessages .ms-mode-card strong {
+    font-size: 16px;
+  }
+
+  #chatMessages .ms-mode-card > span:nth-of-type(2) {
+    font-size: 13px;
+  }
+
+  #chatMessages .ms-mood-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  #chatMessages .ms-credit-box {
+    padding: 24px;
+  }
+
+  #chatMessages .ms-script-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* DESKTOP AND LARGE MONITORS */
+@media (min-width: 1440px) {
+
+  #chatMessages .makora-script-studio {
+    max-width: 1450px;
+    padding: 45px 55px 70px;
+  }
+
+  #chatMessages .ms-header {
+    margin-bottom: 48px;
+  }
+
+  #chatMessages .ms-header h1 {
+    font-size: 42px;
+  }
+
+  #chatMessages .ms-header p {
+    font-size: 16px;
+  }
+
+  #chatMessages .ms-section {
+    margin-bottom: 42px;
+  }
+
+  #chatMessages .ms-section h3 {
+    font-size: 19px;
+  }
+
+  #chatMessages .ms-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  #chatMessages .ms-mode-card {
+    min-height: 230px;
+    padding: 28px;
+  }
+
+  #chatMessages .ms-mode-card strong {
+    font-size: 17px;
+  }
+
+  #chatMessages .ms-mode-card > span:nth-of-type(2) {
+    font-size: 14px;
+  }
+
+  #chatMessages .ms-mood-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  #chatMessages .ms-credit-box {
+    padding: 28px;
+  }
+
+  #chatMessages .ms-generate-btn {
+    min-height: 60px;
+    font-size: 16px;
+  }
+
+  #chatMessages .ms-script-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* RESPONSIVE VERSION COMPARISON */
+@media (min-width: 701px) {
+
+  #chatMessages .ms-compare-selectors {
+    gap: 20px;
+  }
+
+  #chatMessages #ms-comparison-result {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* =========================================
+   MAKORA SCRIPT HISTORY — RESPONSIVE
+   Existing mobile layout remains unchanged.
+========================================= */
+
+/* TABLETS */
+@media (min-width: 701px) and (max-width: 1023px) {
+
+  #chatMessages .ms-history-entry {
+    max-width: 1000px;
+    margin: 35px auto 0;
+    padding-top: 28px;
+  }
+
+  #chatMessages .ms-history-open-btn {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  #chatMessages .ms-history-open-btn strong {
+    font-size: 16px;
+  }
+
+  #chatMessages #ms-history-search {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+
+  #chatMessages .ms-history-card {
+    padding: 22px;
+    margin-bottom: 17px;
+  }
+
+  #chatMessages .ms-history-card h3 {
+    font-size: 17px;
+  }
+
+  #chatMessages .ms-history-card button {
+    padding: 11px 17px;
+    font-size: 13px;
+  }
+}
+
+/* LAPTOPS */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  #chatMessages .ms-history-entry {
+    max-width: 1200px;
+    margin: 42px auto 0;
+    padding-top: 32px;
+  }
+
+  #chatMessages .ms-history-open-btn {
+    padding: 25px;
+    gap: 20px;
+  }
+
+  #chatMessages .ms-history-open-btn strong {
+    font-size: 17px;
+  }
+
+  #chatMessages .ms-history-open-btn small {
+    font-size: 13px;
+  }
+
+  #chatMessages #ms-history-search {
+    padding: 17px 20px;
+    font-size: 15px;
+  }
+
+  #chatMessages .ms-history-card {
+    padding: 25px;
+    margin-bottom: 19px;
+  }
+
+  #chatMessages .ms-history-card h3 {
+    font-size: 18px;
+  }
+
+  #chatMessages .ms-history-card p {
+    font-size: 13px;
+  }
+
+  #chatMessages .ms-history-card button {
+    padding: 12px 18px;
+    font-size: 13px;
+  }
+}
+
+/* DESKTOP AND LARGE MONITORS */
+@media (min-width: 1440px) {
+
+  #chatMessages .ms-history-entry {
+    max-width: 1450px;
+    margin: 48px auto 0;
+    padding-top: 38px;
+  }
+
+  #chatMessages .ms-history-open-btn {
+    padding: 28px;
+    gap: 22px;
+  }
+
+  #chatMessages .ms-history-open-btn strong {
+    font-size: 18px;
+  }
+
+  #chatMessages .ms-history-open-btn small {
+    font-size: 14px;
+  }
+
+  #chatMessages #ms-history-search {
+    padding: 19px 22px;
+    font-size: 16px;
+  }
+
+  #chatMessages .ms-history-card {
+    padding: 29px;
+    margin-bottom: 22px;
+  }
+
+  #chatMessages .ms-history-card h3 {
+    font-size: 20px;
+  }
+
+  #chatMessages .ms-history-card p {
+    font-size: 14px;
+  }
+
+  #chatMessages .ms-history-card button {
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+}
+
 
 </style>
 </head>

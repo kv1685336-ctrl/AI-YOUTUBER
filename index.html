@@ -18425,6 +18425,373 @@ function showMakoraPlatformDemo() {
           margin:0;
         }
       }
+      
+/* ==========================================
+   MAKORA — COMPLETE RESPONSIVE WORKSPACE
+========================================== */
+
+.mkui,
+.mkui * {
+  box-sizing: border-box;
+}
+
+.mkui {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.mkui-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 190px)
+    minmax(0, 1fr)
+    minmax(0, 270px);
+  gap: 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.mkui-sidebar,
+.mkui-main,
+.mkui-right {
+  min-width: 0;
+  width: 100%;
+}
+
+.mkui-main > *,
+.mkui-right > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mkui-main {
+  overflow-wrap: anywhere;
+}
+
+.mkui-card,
+.mkui-account,
+.mkui-work-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mkui-account-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mkui-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mkui-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mkui-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.mkui-right {
+  overflow-wrap: anywhere;
+}
+
+.mkui-nav button {
+  max-width: 100%;
+}
+
+.mkui button,
+.mkui input,
+.mkui select,
+.mkui textarea {
+  max-width: 100%;
+}
+
+.mkui img,
+.mkui video {
+  max-width: 100%;
+}
+
+
+/* MOBILE PHONES */
+@media (max-width: 650px) {
+
+  .mkui {
+    padding: 10px;
+  }
+
+  .mkui-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .mkui-sidebar {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+    padding: 0 0 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mkui-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .mkui-nav {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mkui-nav button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    width: auto;
+    min-height: 40px;
+    padding: 9px 12px;
+  }
+
+  .mkui-nav-label,
+  .mkui-nav-icon {
+    display: inline;
+  }
+
+  .mkui-sidebar > div:last-child {
+    margin-top: 8px !important;
+  }
+
+  .mkui-main {
+    width: 100%;
+  }
+
+  .mkui-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mkui-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mkui-account-list {
+    grid-template-columns: 1fr;
+  }
+
+  .mkui-account-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mkui-right {
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mkui-chart {
+    height: 130px;
+  }
+
+  .mkui-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+
+/* TABLETS */
+@media (min-width: 651px) and (max-width: 1050px) {
+
+  .mkui {
+    padding: 18px;
+  }
+
+  .mkui-layout {
+    grid-template-columns:
+      minmax(135px, 180px)
+      minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .mkui-sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 12px;
+  }
+
+  .mkui-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .mkui-right {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mkui-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mkui-account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mkui-nav button {
+    width: 100%;
+  }
+}
+
+
+/* LAPTOPS */
+@media (min-width: 1051px) and (max-width: 1439px) {
+
+  .mkui {
+    max-width: 1500px;
+    padding: 22px;
+  }
+
+  .mkui-layout {
+    grid-template-columns:
+      175px
+      minmax(0, 1fr)
+      260px;
+    gap: 18px;
+  }
+
+  .mkui-sidebar {
+    position: sticky;
+    top: 15px;
+  }
+
+  .mkui-account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mkui-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mkui-nav button {
+    width: 100%;
+  }
+}
+
+
+/* LARGE DESKTOPS AND MONITORS */
+@media (min-width: 1440px) {
+
+  .mkui {
+    max-width: 1900px;
+    padding: 30px;
+  }
+
+  .mkui-layout {
+    grid-template-columns:
+      230px
+      minmax(0, 1fr)
+      340px;
+    gap: 26px;
+  }
+
+  .mkui-sidebar {
+    position: sticky;
+    top: 20px;
+  }
+
+  .mkui-brand-name {
+    font-size: 17px;
+  }
+
+  .mkui-nav button {
+    width: 100%;
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  .mkui-heading {
+    font-size: 25px;
+  }
+
+  .mkui-account-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mkui-stats {
+    gap: 18px;
+  }
+
+  .mkui-card {
+    padding: 20px;
+  }
+
+  .mkui-chart {
+    height: 210px;
+  }
+}
+
+
+/* EXTRA-WIDE MONITORS */
+@media (min-width: 1900px) {
+
+  .mkui {
+    max-width: 2100px;
+  }
+
+  .mkui-layout {
+    grid-template-columns:
+      250px
+      minmax(0, 1fr)
+      380px;
+    gap: 32px;
+  }
+}
+
+
+/* ACCESSIBILITY AND OVERFLOW */
+.mkui button {
+  overflow-wrap: anywhere;
+}
+
+.mkui input,
+.mkui select,
+.mkui textarea {
+  min-width: 0;
+}
+
+.mkui-account,
+.mkui-card,
+.mkui-work-card {
+  overflow-wrap: anywhere;
+}
+
     `;
     document.head.appendChild(style);
   }

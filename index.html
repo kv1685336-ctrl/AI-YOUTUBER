@@ -24483,6 +24483,169 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   }
 }
 
+/* =========================================
+   MAKORA — FULL WIDTH SINGLE COLUMN EDITOR
+========================================= */
+
+.studio {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(10px, 2vw, 24px) !important;
+  gap: 14px !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+
+.studio > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  grid-area: auto !important;
+}
+
+.studio .studio-top {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.studio .studio-top .studio-row {
+  width: auto !important;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.studio .studio-preview-area {
+  padding: clamp(10px, 2vw, 22px) !important;
+}
+
+.studio .studio-preview {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 12px;
+}
+
+.studio .studio-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.studio .studio-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio .studio-timeline,
+.studio .studio-panel {
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.studio .studio-track {
+  width: 100%;
+  min-width: 0 !important;
+}
+
+.studio .studio-track-content {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.studio .studio-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 8px 2px;
+  scrollbar-width: thin;
+}
+
+.studio .studio-tools button {
+  flex: 0 0 auto;
+  min-width: 80px;
+}
+
+.studio #studioToolPanel {
+  min-height: 90px;
+}
+
+.studio .makora-upload-card {
+  width: 100%;
+  padding: 14px;
+}
+
+.studio .studio-media-library {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio #studioMediaList {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .studio {
+    padding: 9px !important;
+    gap: 10px !important;
+  }
+
+  .studio .studio-top {
+    align-items: center;
+  }
+
+  .studio .studio-top > div:first-child {
+    min-width: 0;
+  }
+
+  .studio .studio-top .studio-row {
+    width: auto !important;
+  }
+
+  .studio .studio-top .studio-row button {
+    flex: 0 1 auto;
+  }
+
+  .studio .studio-preview-area,
+  .studio .studio-timeline,
+  .studio .studio-panel {
+    padding: 11px !important;
+  }
+
+  .studio .studio-track {
+    gap: 5px;
+  }
+
+  .studio .studio-track-name {
+    flex: 0 0 42px;
+    width: 42px;
+  }
+
+  .studio .studio-track-content {
+    min-height: 52px;
+  }
+
+  .studio .makora-upload-card {
+    padding: 10px;
+  }
+}
+
 
 
 
@@ -24490,199 +24653,208 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     </style>
 
     <div class="studio">
+      
+<!-- 1. HEADER -->
+<div class="studio-top">
+  <div>
+    <h2 class="editorheading">MAKORA EDITOR STUDIO</h2>
+    <span class="studio-muted">Manual Video Editor</span>
+  </div>
 
-      <div class="studio-top">
-        <div>
-          <h2 class="editorheading">MAKORA EDITOR STUDIO</h2>
-          <span class="studio-muted">Manual Video Editor</span>
-        </div>
-
-        <div class="studio-row">
-          <button id="studioUndo" disabled>↶</button>
-          <button id="studioRedo" disabled>↷</button>
-          <button id="studioExport" class="studio-export">Export</button>
-        </div>
-      </div>
-
-      <div class="studio-preview-area">
-
-        <div class="studio-row" style="margin-bottom:12px;">
-          <span class="studio-muted">VIDEO PREVIEW</span>
-
-          <select id="studioRatio"
-            style="background:#252525;color:white;padding:8px;">
-            <option value="16:9">16:9 YouTube</option>
-            <option value="9:16">9:16 Shorts</option>
-            <option value="1:1">1:1 Square</option>
-          </select>
-        </div>
-
-        <div class="studio-preview" id="studioPreview">
-          <span id="studioPlaceholder" class="studio-muted">
-            Import videos to begin editing
-          </span>
-
-          <video id="studioVideo" playsinline
-            style="display:none;"></video>
-          <div id="studioTextOverlay" style="
-          
-
-    position:absolute;
-
-    z-index:5;
-
-    left:50%;
-
-    top:50%;
-
-    transform:translate(-50%,-50%);
-
-    color:white;
-
-    font-size:28px;
-
-    font-weight:bold;
-
-    text-align:center;
-
-    text-shadow:2px 2px 5px black;
-
-    width:90%;
-
-    pointer-events:none;
-
-    display:none;
-
-    overflow-wrap:anywhere;
-
-  ">
-
+  <div class="studio-row">
+    <button id="studioUndo" disabled>↶ Undo</button>
+    <button id="studioRedo" disabled>↷ Redo</button>
+    <button id="studioExport" class="studio-export">Export</button>
+  </div>
 </div>
 
-  
-        </div>
+<!-- 2. VIDEO PREVIEW -->
+<div class="studio-preview-area">
 
-        <div class="studio-row" style="justify-content:center;margin-top:15px;">
-          <button id="studioPlay">▶ Play</button>
-          <button id="studioPause">Ⅱ Pause</button>
-          <span id="studioTime" class="studio-muted">0:00 / 0:00</span>
-        </div>
+  <div class="studio-row">
+    <span class="studio-muted">VIDEO PREVIEW</span>
 
-      </div>
-
-      <h3 style="margin-top:20px;">Editing Tools</h3>
-
-      <div class="studio-tools">
-        <button data-tool="media">＋ Media</button>
-        <button data-tool="trim">✂ Trim</button>
-        <button data-tool="split">⫽ Split</button>
-        <button data-tool="audio">♫ Audio</button>
-        <button data-tool="text">T Text</button>
-
-        <button data-tool="filters">◐ Filters</button>
-
-        <button data-tool="speed">⏩ Speed</button>
-      </div>
-
-      <div class="studio-panel" id="studioToolPanel">
-        <span class="studio-muted">
-          Select a tool to begin.
-        </span>
-      </div>
-
-      <div class="studio-timeline">
-
-        <div class="studio-row">
-          <h3>Timeline</h3>
-          <span id="studioDuration" class="studio-muted">
-            No videos
-          </span>
-        </div>
-
-        <div class="studio-track">
-          <div class="studio-track-name">VIDEO</div>
-          <div class="studio-track-content" id="videoTrack">
-            <span class="studio-muted">No clips</span>
-          </div>
-        </div>
-        <div class="studio-track">
-        
-          <div class="studio-track-name">AUDIO</div>
-          <div class="studio-track-content" id="audioTrack">
-            <span class="studio-muted">No audio</span>
-          </div>
-       </div>
-
-        <p class="studio-muted">
-          Timeline position:
-          <span id="studioPosition">0.0s</span>
-        </p>
-
-        <input id="studioPlayhead" type="range"
-          min="0" max="0" value="0" step="0.1"
-          disabled style="width:100%;accent-color:#ff3030;">
-
-      </div>
-      
-<div class="studio-panel studio-media-library">
-
-  <div class="upload-section-heading">
-    <h3>Media Library</h3>
-    <span>IMPORT FILES</span>
+    <select id="studioRatio">
+      <option value="16:9">16:9 YouTube</option>
+      <option value="9:16">9:16 Shorts</option>
+      <option value="1:1">1:1 Square</option>
+    </select>
   </div>
 
-  <!-- VIDEO UPLOAD -->
-  <div class="makora-upload-card">
-    <div class="upload-icon video-upload-icon">▶</div>
+  <div class="studio-preview" id="studioPreview">
+    <span id="studioPlaceholder" class="studio-muted">
+      Import videos to begin editing
+    </span>
 
-    <div class="upload-card-info">
-      <strong>Upload Media</strong>
-      <span>Import video clips</span>
-    </div>
+    <video id="studioVideo" playsinline style="display:none;"></video>
 
-    <label for="studioVideoInput" class="upload-action">
-      + Add
-    </label>
-
-    <input
-      id="studioVideoInput"
-      class="makora-hidden-input"
-      type="file"
-      accept="video/*"
-      multiple
-    />
+    <div id="studioTextOverlay" style="
+      position:absolute;
+      z-index:5;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+      text-align:center;
+      text-shadow:2px 2px 5px black;
+      width:90%;
+      pointer-events:none;
+      display:none;
+      overflow-wrap:anywhere;
+    "></div>
   </div>
+</div>
 
-  <!-- AUDIO UPLOAD -->
-  <div class="makora-upload-card">
-    <div class="upload-icon audio-upload-icon">♫</div>
-
-    <div class="upload-card-info">
-      <strong>Upload Audio</strong>
-      <span>Music and sound effects</span>
-    </div>
-
-    <label for="studioAudioInput" class="upload-action">
-      + Add
-    </label>
-
-    <input
-      id="studioAudioInput"
-      class="makora-hidden-input"
-      type="file"
-      accept="audio/*"
-      multiple
-    />
+<!-- 3. PLAY / PAUSE / MESSAGE -->
+<div class="studio-panel">
+  <div class="studio-row" style="justify-content:center;">
+    <button id="studioPlay" class="studio-export">▶ Play</button>
+    <button id="studioPause">Ⅱ Pause</button>
+    <span id="studioTime" class="studio-muted">0:00 / 0:00</span>
   </div>
-
-  <div id="studioMediaList" class="studio-media-list"></div>
 
   <p id="studioStatus" class="studio-muted">
     Ready to edit.
   </p>
+</div>
+
+<!-- 4. VIDEO CONTROLS -->
+<div class="studio-timeline">
+  <h3>Video Controls</h3>
+
+  <div class="studio-track">
+    <div class="studio-track-name">VIDEO</div>
+
+    <div class="studio-track-content" id="videoTrack">
+      <span class="studio-muted">No clips</span>
+    </div>
+  </div>
+
+  <input id="studioPlayhead"
+    type="range"
+    min="0"
+    max="0"
+    value="0"
+    step="0.1"
+    disabled
+    style="width:100%;accent-color:#ff3030;">
+</div>
+
+<!-- 5. VIDEO DETAILS -->
+<div class="studio-panel" id="studioVideoDetails">
+  <h3>Video Details</h3>
+  <p class="studio-muted">No video selected.</p>
+
+  <span id="studioDuration" class="studio-muted">
+    No videos
+  </span>
+
+  <p class="studio-muted">
+    Timeline position:
+    <span id="studioPosition">0.0s</span>
+  </p>
+</div>
+
+<!-- 6. AUDIO CONTROLS -->
+<div class="studio-timeline">
+  <h3>Audio Controls</h3>
+
+  <div class="studio-track">
+    <div class="studio-track-name">AUDIO</div>
+
+    <div class="studio-track-content" id="audioTrack">
+      <span class="studio-muted">No audio</span>
+    </div>
+  </div>
+</div>
+
+<!-- 7. AUDIO DETAILS -->
+<div class="studio-panel" id="studioAudioDetails">
+  <h3>Audio Details</h3>
+  <p class="studio-muted">No audio selected.</p>
+</div>
+
+<!-- 8. TOOLS LIST -->
+<div>
+  <h3>Editing Tools</h3>
+
+  <div class="studio-tools">
+    <button data-tool="media">＋ Media</button>
+    <button data-tool="trim">✂ Trim</button>
+    <button data-tool="split">⫽ Split</button>
+    <button data-tool="audio">♫ Audio</button>
+    <button data-tool="text">T Text</button>
+    <button data-tool="filters">◐ Filters</button>
+    <button data-tool="speed">⏩ Speed</button>
+  </div>
+</div>
+
+<!-- 9. SELECTED TOOL -->
+<div class="studio-panel" id="studioToolPanel">
+  <span class="studio-muted">
+    Select a tool to begin.
+  </span>
+</div>
+
+<!-- 10. ADD VIDEO -->
+<div class="studio-panel studio-media-library">
+
+  <h3>Add Video</h3>
+
+  <div class="makora-upload-card">
+    <div class="upload-icon video-upload-icon">▶</div>
+
+    <div class="upload-card-info">
+      <strong>Import Videos</strong>
+      <span>Select one or multiple video clips</span>
+    </div>
+
+    <label for="studioVideoInput" class="upload-action">
+      + Add Video
+    </label>
+
+    <input id="studioVideoInput"
+      class="makora-hidden-input"
+      type="file"
+      accept="video/*"
+      multiple>
+  </div>
+
+  <div id="studioMediaList" class="studio-media-list"></div>
 
 </div>
 
+<!-- 11. ADD AUDIO -->
+<div class="studio-panel studio-media-library">
+
+  <h3>Add Audio</h3>
+
+  <div class="makora-upload-card">
+    <div class="upload-icon audio-upload-icon">♫</div>
+
+    <div class="upload-card-info">
+      <strong>Import Audio</strong>
+      <span>Select music and sound effects</span>
+    </div>
+
+    <label for="studioAudioInput" class="upload-action">
+      + Add Audio
+    </label>
+
+    <input id="studioAudioInput"
+      class="makora-hidden-input"
+      type="file"
+      accept="audio/*"
+      multiple>
+  </div>
+
+</div>
+
+    
+
+      
 
      
 `;

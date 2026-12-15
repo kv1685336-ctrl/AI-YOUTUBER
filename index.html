@@ -24172,6 +24172,216 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   }
 }
 
+/* =========================================
+   MAKORA — HORIZONTAL CREATIVE WORKSPACE
+========================================= */
+
+/* Main horizontal workspace */
+
+.studio {
+  display: grid !important;
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 16px;
+
+  grid-template-columns:
+    minmax(190px, 230px)
+    minmax(360px, 1fr)
+    minmax(240px, 300px);
+
+  grid-template-areas:
+    "top top top"
+    "library preview heading"
+    "library preview tools"
+    "library preview toolpanel"
+    "timeline timeline timeline";
+
+  align-items: start;
+  overflow-x: auto;
+}
+
+/* Header */
+
+.studio .studio-top {
+  grid-area: top;
+  width: 100%;
+}
+
+/* Left: Media library */
+
+.studio > .studio-panel:not(#studioToolPanel) {
+  grid-area: library;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* Centre: Video preview */
+
+.studio .studio-preview-area {
+  grid-area: preview;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  position: sticky;
+  top: 12px;
+}
+
+.studio .studio-preview {
+  width: 100%;
+  max-width: none;
+  min-height: 220px;
+}
+
+/* Right: Editing controls */
+
+.studio > h3 {
+  grid-area: heading;
+  margin: 0 !important;
+}
+
+.studio .studio-tools {
+  grid-area: tools;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  overflow: visible;
+  padding: 0;
+}
+
+.studio .studio-tools button {
+  min-width: 0;
+  width: 100%;
+}
+
+.studio #studioToolPanel {
+  grid-area: toolpanel;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* Bottom: Timeline */
+
+.studio .studio-timeline {
+  grid-area: timeline;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.studio .studio-track {
+  min-width: 0;
+  width: 100%;
+}
+
+.studio .studio-track-content {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* TABLETS */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .studio {
+    grid-template-columns:
+      180px
+      minmax(340px, 1fr)
+      230px;
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+/* LAPTOPS */
+
+@media (min-width: 1100px) {
+  .studio {
+    grid-template-columns:
+      220px
+      minmax(400px, 1fr)
+      290px;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .studio .studio-preview {
+    min-height: 300px;
+  }
+}
+
+/* LARGE DESKTOPS */
+
+@media (min-width: 1500px) {
+  .studio {
+    grid-template-columns:
+      260px
+      minmax(500px, 1fr)
+      340px;
+    gap: 22px;
+    padding: 28px;
+  }
+
+  .studio .studio-preview {
+    min-height: 380px;
+  }
+}
+
+/* PHONES:
+   Keep the workspace horizontal.
+   Scroll inside the editor to reach panels.
+*/
+
+@media (max-width: 767px) {
+  .studio {
+    display: grid !important;
+
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    grid-template-columns:
+      190px
+      420px
+      250px;
+
+    grid-template-areas:
+      "top top top"
+      "library preview heading"
+      "library preview tools"
+      "library preview toolpanel"
+      "timeline timeline timeline";
+
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .studio .studio-top {
+    width: 100%;
+  }
+
+  .studio .studio-preview {
+    min-height: 220px;
+  }
+
+  .studio .studio-track {
+    min-width: 500px;
+  }
+
+  .studio .studio-timeline {
+    overflow-x: auto;
+  }
+
+  .studio .studio-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
     </style>
 
     <div class="studio">

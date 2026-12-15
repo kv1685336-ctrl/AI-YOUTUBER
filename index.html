@@ -24381,6 +24381,259 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   }
 }
 
+/* =========================================
+   MAKORA — TRUE RESPONSIVE FIT-TO-SCREEN
+   No horizontal workspace scrolling
+========================================= */
+
+.studio {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.6fr)
+    minmax(0, 1fr);
+
+  grid-template-areas:
+    "top top top"
+    "library preview heading"
+    "library preview tools"
+    "library preview toolpanel"
+    "timeline timeline timeline";
+
+  gap: clamp(5px, 1.2vw, 18px);
+  padding: clamp(6px, 1.5vw, 24px);
+}
+
+.studio > * {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+/* Header */
+
+.studio .studio-top {
+  grid-area: top;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Media library */
+
+.studio > .studio-panel:not(#studioToolPanel) {
+  grid-area: library;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: clamp(6px, 1vw, 16px);
+}
+
+/* Video preview */
+
+.studio .studio-preview-area {
+  grid-area: preview;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: clamp(6px, 1.2vw, 20px);
+}
+
+.studio .studio-preview {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.studio .studio-preview video {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Editing tools */
+
+.studio > h3 {
+  grid-area: heading;
+  margin: 0 !important;
+  min-width: 0;
+  font-size: clamp(10px, 1.2vw, 17px);
+}
+
+.studio .studio-tools {
+  grid-area: tools;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3px, 0.6vw, 9px);
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.studio .studio-tools button {
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(27px, 3.5vw, 44px);
+  padding: clamp(3px, 0.7vw, 10px);
+  font-size: clamp(8px, 0.9vw, 13px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Tool inspector */
+
+.studio #studioToolPanel {
+  grid-area: toolpanel;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: clamp(6px, 1vw, 16px);
+  overflow: hidden;
+}
+
+.studio #studioToolPanel input,
+.studio #studioToolPanel select,
+.studio #studioToolPanel textarea,
+.studio #studioToolPanel button {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Timeline */
+
+.studio .studio-timeline {
+  grid-area: timeline;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: clamp(6px, 1.2vw, 20px);
+  overflow: hidden;
+}
+
+.studio .studio-track {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  gap: clamp(3px, 0.7vw, 10px);
+}
+
+.studio .studio-track-name {
+  width: clamp(28px, 5vw, 58px);
+  flex: 0 0 clamp(28px, 5vw, 58px);
+  font-size: clamp(7px, 0.8vw, 10px);
+}
+
+.studio .studio-track-content {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  gap: 4px;
+  padding: 4px;
+}
+
+.studio .studio-clip {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px;
+  font-size: clamp(7px, 0.8vw, 11px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Scale text and controls with screen size */
+
+.studio h2.editorheading {
+  font-size: clamp(11px, 2vw, 25px);
+}
+
+.studio .studio-muted {
+  font-size: clamp(7px, 0.9vw, 12px);
+  overflow-wrap: anywhere;
+}
+
+.studio button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: clamp(27px, 3.5vw, 44px);
+  padding: clamp(4px, 0.8vw, 12px);
+  font-size: clamp(8px, 0.9vw, 13px);
+}
+
+.studio input,
+.studio select,
+.studio textarea {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(8px, 0.9vw, 13px);
+}
+
+/* Larger screens: increase workspace proportions */
+
+@media (min-width: 768px) {
+  .studio {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.8fr)
+      minmax(0, 1.1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .studio {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 2fr)
+      minmax(0, 1.15fr);
+  }
+}
+
+/* Smaller phones: compact everything */
+
+@media (max-width: 420px) {
+  .studio {
+    gap: 5px;
+    padding: 6px;
+    border-radius: 10px;
+
+    grid-template-columns:
+      minmax(0, 0.8fr)
+      minmax(0, 1.5fr)
+      minmax(0, 0.9fr);
+  }
+
+  .studio .studio-preview-area,
+  .studio .studio-panel,
+  .studio .studio-timeline {
+    border-radius: 8px;
+  }
+
+  .studio .studio-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio .studio-top {
+    gap: 5px;
+    padding-bottom: 7px;
+  }
+
+  .studio .studio-top > div:first-child {
+    min-width: 0;
+  }
+}
+
+
 
     </style>
 

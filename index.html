@@ -24633,6 +24633,166 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   }
 }
 
+/* ==================================
+   MAKORA UPLOAD CARDS
+================================== */
+
+.studio .studio-media-library {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.studio .upload-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.studio .upload-section-heading h3 {
+  margin: 0;
+}
+
+.studio .upload-section-heading > span {
+  color: var(--studio-muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.studio .makora-upload-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--studio-border);
+  border-radius: 13px;
+  background: var(--studio-card-2);
+  transition: border-color .2s, background .2s;
+}
+
+.studio .makora-upload-card:hover {
+  border-color: var(--studio-accent);
+}
+
+.studio .upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.studio .video-upload-icon {
+  color: #ff777c;
+  background: #f0444420;
+}
+
+.studio .audio-upload-icon {
+  color: #c19aff;
+  background: #9861e820;
+}
+
+.studio .upload-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.studio .upload-card-info strong {
+  font-size: 12px;
+  color: var(--studio-text);
+  overflow-wrap: anywhere;
+}
+
+.studio .upload-card-info span {
+  font-size: 10px;
+  color: var(--studio-muted);
+  overflow-wrap: anywhere;
+}
+
+.studio .upload-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--studio-accent-dark);
+  color: white;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.studio .upload-action:hover {
+  background: var(--studio-accent);
+}
+
+.studio .makora-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.studio .studio-media-list {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Light theme */
+
+body.light-theme .studio .makora-upload-card {
+  background: #f5f5f8;
+  border-color: #dedee5;
+}
+
+body.light-theme .studio .upload-card-info strong {
+  color: #202027;
+}
+
+/* Responsive upload cards */
+
+@media (max-width: 420px) {
+  .studio .makora-upload-card {
+    flex-wrap: wrap;
+    padding: 7px;
+    gap: 5px;
+  }
+
+  .studio .upload-icon {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+
+  .studio .upload-card-info strong {
+    font-size: 9px;
+  }
+
+  .studio .upload-card-info span {
+    font-size: 8px;
+  }
+
+  .studio .upload-action {
+    padding: 6px;
+    font-size: 9px;
+  }
+}
+
+
 
 
     </style>
@@ -24771,48 +24931,68 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
           disabled style="width:100%;accent-color:#ff3030;">
 
       </div>
+      
+<div class="studio-panel studio-media-library">
 
-      <div class="studio-panel">
+  <div class="upload-section-heading">
+    <h3>Media Library</h3>
+    <span>IMPORT FILES</span>
+  </div>
 
-        <h3>Media Library</h3>
+  <!-- VIDEO UPLOAD -->
+  <div class="makora-upload-card">
+    <div class="upload-icon video-upload-icon">▶</div>
 
-<p class="studio-muted" style="margin:10px 0;">
+    <div class="upload-card-info">
+      <strong>Upload Media</strong>
+      <span>Import video clips</span>
+    </div>
 
-  Select multiple video files.
+    <label for="studioVideoInput" class="upload-action">
+      + Add
+    </label>
 
-</p>
+    <input
+      id="studioVideoInput"
+      class="makora-hidden-input"
+      type="file"
+      accept="video/*"
+      multiple
+    />
+  </div>
 
-<input id="studioVideoInput"
+  <!-- AUDIO UPLOAD -->
+  <div class="makora-upload-card">
+    <div class="upload-icon audio-upload-icon">♫</div>
 
-  type="file"  accept="video/*" multiple
+    <div class="upload-card-info">
+      <strong>Upload Audio</strong>
+      <span>Music and sound effects</span>
+    </div>
 
-  style="max-width:100%;">
+    <label for="studioAudioInput" class="upload-action">
+      + Add
+    </label>
 
-<p class="studio-muted" style="margin:14px 0 10px;">
+    <input
+      id="studioAudioInput"
+      class="makora-hidden-input"
+      type="file"
+      accept="audio/*"
+      multiple
+    />
+  </div>
 
-  Import audio files.
+  <div id="studioMediaList" class="studio-media-list"></div>
 
-</p>
-
-<input id="studioAudioInput"
-
-  type="file" multiple
-
-  style="max-width:100%;">
-
-<div id="studioMediaList" style="margin-top:12px;"></div>
-
-<p id="studioStatus" class="studio-muted"
-
-  style="margin-top:12px;">
-
-  Ready to edit.
-
-</p>
+  <p id="studioStatus" class="studio-muted">
+    Ready to edit.
+  </p>
 
 </div>
 
-</div>
+
+     
 `;
 
   const video = document.getElementById("studioVideo");

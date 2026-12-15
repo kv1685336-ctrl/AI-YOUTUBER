@@ -25127,7 +25127,35 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     min-width: 68px;
   }
 }
+.mk-import-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px;
+  background: #171717;
+}
 
+.mk-import-button {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: #292929;
+  color: white;
+  cursor: pointer;
+}
+
+.mk-import-button span {
+  font-size: 25px;
+  color: #00c5d5;
+}
+
+.mk-import-button strong {
+  font-size: 14px;
+}
 
 
 
@@ -25336,6 +25364,19 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     </button>
 
   </nav>
+  <div class="mk-import-media">
+
+  <label for="studioVideoInput" class="mk-import-button">
+    <span>＋</span>
+    <strong>Add Video</strong>
+  </label>
+
+  <label for="studioAudioInput" class="mk-import-button">
+    <span>＋</span>
+    <strong>Add Audio</strong>
+  </label>
+
+</div>
 
   <!-- HIDDEN FILE INPUTS: KEEP EXISTING IDs -->
   <input id="studioVideoInput"

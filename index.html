@@ -24204,6 +24204,286 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   }
 }
 
+/* ============================================
+   MAKORA — NOTEBOOK LAYOUT
+   SAME STRUCTURE ON ALL DEVICE SIZES
+============================================ */
+
+.studio {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 1800px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(7px, 1.8vw, 24px) !important;
+
+  box-sizing: border-box;
+  overflow: hidden !important;
+
+  grid-template-columns:
+    minmax(105px, 0.30fr)
+    minmax(0, 0.70fr) !important;
+
+  grid-template-areas:
+    "top top"
+    "library preview"
+    "library timeline"
+    "tools-heading tools-heading"
+    "tools tools"
+    "toolpanel toolpanel" !important;
+
+  gap: clamp(6px, 1.2vw, 16px) !important;
+  align-items: start;
+}
+
+.studio > * {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+/* TOP BAR */
+
+.studio .studio-top {
+  grid-area: top !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* LEFT — MEDIA IMPORT AND IMPORTED FILES */
+
+.studio .studio-media-library {
+  grid-area: library !important;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0 !important;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+/* Keep imported media information in the left panel */
+
+.studio .studio-media-list {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.studio .makora-upload-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* RIGHT — LARGE VIDEO PREVIEW */
+
+.studio .studio-preview-area {
+  grid-area: preview !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(7px, 1.5vw, 20px);
+}
+
+.studio .studio-preview {
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+
+.studio .studio-preview video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* VIDEO AND AUDIO TIMELINES */
+
+.studio .studio-timeline {
+  grid-area: timeline !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.studio .studio-track {
+  width: 100%;
+  min-width: 600px;
+}
+
+.studio .studio-track-content {
+  min-width: 500px;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* TOOLS HEADING */
+
+.studio > h3 {
+  grid-area: tools-heading !important;
+  margin: 0 !important;
+  align-self: center;
+}
+
+/* ALL TOOLS IN ONE HORIZONTAL ROW */
+
+.studio .studio-tools {
+  grid-area: tools !important;
+
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+
+  padding: 8px 2px 12px;
+
+  overflow-x: auto !important;
+  overflow-y: hidden;
+
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.studio .studio-tools button {
+  flex: 0 0 auto !important;
+  min-width: 82px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+/* SELECTED TOOL CONTROLS */
+
+.studio #studioToolPanel {
+  grid-area: toolpanel !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+.studio #studioToolPanel input,
+.studio #studioToolPanel select,
+.studio #studioToolPanel textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* RESPONSIVE SIZING — SAME LAYOUT */
+
+/* Small phones */
+
+@media (max-width: 420px) {
+  .studio {
+    grid-template-columns:
+      minmax(100px, 0.32fr)
+      minmax(0, 0.68fr) !important;
+
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+
+  .studio .studio-preview-area,
+  .studio .studio-timeline,
+  .studio .studio-media-library {
+    padding: 7px;
+    border-radius: 9px;
+  }
+
+  .studio .studio-preview {
+    min-height: 0;
+  }
+
+  .studio .studio-top {
+    gap: 6px;
+  }
+
+  .studio .studio-top > div:first-child {
+    min-width: 0;
+  }
+
+  .studio .studio-tools {
+    gap: 6px;
+  }
+
+  .studio .studio-tools button {
+    min-width: 76px;
+    min-height: 38px;
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .studio .upload-action {
+    padding: 6px;
+  }
+}
+
+/* Tablets */
+
+@media (min-width: 600px) {
+  .studio {
+    grid-template-columns:
+      minmax(170px, 0.28fr)
+      minmax(0, 0.72fr) !important;
+  }
+
+  .studio .studio-preview-area {
+    padding: 14px;
+  }
+
+  .studio .studio-tools button {
+    min-width: 90px;
+  }
+}
+
+/* Laptops */
+
+@media (min-width: 1024px) {
+  .studio {
+    grid-template-columns:
+      minmax(230px, 0.25fr)
+      minmax(0, 0.75fr) !important;
+
+    gap: 16px !important;
+  }
+
+  .studio .studio-preview-area {
+    padding: 20px;
+  }
+
+  .studio .studio-tools button {
+    min-width: 100px;
+  }
+}
+
+/* Large monitors */
+
+@media (min-width: 1500px) {
+  .studio {
+    grid-template-columns:
+      minmax(270px, 0.23fr)
+      minmax(0, 0.77fr) !important;
+
+    gap: 20px !important;
+  }
+
+  .studio .studio-preview-area {
+    padding: 26px;
+  }
+}
+
+
 
 
 

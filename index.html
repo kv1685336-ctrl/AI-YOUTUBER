@@ -24579,10 +24579,22 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   flex: 0 0 auto;
   min-width: 80px;
 }
-
 .studio #studioToolPanel {
+  grid-area: toolpanel !important;
+  width: 100%;
+  min-width: 0;
   min-height: 90px;
+  max-height: 30vh;
+  margin: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
 }
+
 
 .studio .makora-upload-card {
   width: 100%;
@@ -25048,7 +25060,16 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 }
 
 .mk-hidden-file {
-  display: none !important;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
 }
 
 .mk-editor-status {
@@ -25183,6 +25204,16 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     </div>
 
     <div class="mk-header-right">
+      <select id="studioRatio" aria-label="Aspect ratio">
+
+  <option value="16:9" selected>16:9</option>
+
+  <option value="9:16">9:16</option>
+
+  <option value="1:1">1:1</option>
+
+</select>
+      
       <select id="studioResolution" aria-label="Export resolution">
         <option value="720">720P</option>
         <option value="1080" selected>1080P</option>
@@ -25227,11 +25258,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     </div>
 
     <!-- Existing aspect ratio support -->
-    <select id="studioRatio" hidden>
-      <option value="16:9" selected>16:9</option>
-      <option value="9:16">9:16</option>
-      <option value="1:1">1:1</option>
-    </select>
+   
 
   </section>
 
@@ -25258,9 +25285,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
         <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg>
       </button>
 
-      <button type="button" id="studioFullscreen" aria-label="Fullscreen">
-        <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
-      </button>
+      
 
     </div>
   </section>
@@ -25384,12 +25409,13 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     type="file"
     accept="video/*"
     multiple>
-
   <input id="studioAudioInput"
-    class="mk-hidden-file"
-    type="file"
-    accept="audio/*"
-    multiple>
+  class="mk-hidden-file"
+  type="file"
+  accept="audio/*,.mp3,.m4a,.wav,.aac,.aiff,.flac,.ogg,.opus"
+  multiple>
+
+  
 
   <div id="studioMediaList" hidden></div>
 

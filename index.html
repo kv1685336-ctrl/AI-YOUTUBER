@@ -23526,8 +23526,668 @@ function toggleThemeQuick() {
     document.getElementById("welcomeTheme").value = newTheme;
   }
 }
+// =====================================
+// MAKORA EDITOR MODE SELECTION
+// =====================================
 
 function showEditor() {
+  const chatMessages = document.getElementById("chatMessages");
+
+  chatMessages.innerHTML = `
+    <style>
+      .mk-mode-screen {
+        width: 100%;
+        max-width: 1050px;
+        margin: auto;
+        padding: 24px 16px;
+        color: white;
+        box-sizing: border-box;
+      }
+
+      .mk-mode-heading {
+        text-align: center;
+        margin: 35px 0;
+      }
+
+      .mk-mode-heading h1 {
+        font-size: clamp(25px, 5vw, 42px);
+        margin-bottom: 10px;
+      }
+
+      .mk-mode-heading p {
+        color: #999;
+      }
+
+      .mk-mode-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .mk-mode-card {
+        background: #15151b;
+        border: 1px solid #33333d;
+        border-radius: 18px;
+        padding: 22px;
+        color: white;
+        text-align: left;
+        cursor: pointer;
+        min-width: 0;
+        transition: .2s;
+      }
+
+      .mk-mode-card:hover {
+        border-color: #f04444;
+        transform: translateY(-3px);
+      }
+
+      .mk-mode-card .mk-mode-icon {
+        font-size: 35px;
+        margin-bottom: 20px;
+      }
+
+      .mk-mode-card h2 {
+        font-size: 21px;
+        margin: 0 0 10px;
+      }
+
+      .mk-mode-card p {
+        color: #aaa;
+        line-height: 1.6;
+        font-size: 13px;
+      }
+
+      .mk-mode-card button {
+        background: #f04444;
+        border: 0;
+        color: white;
+        border-radius: 9px;
+        padding: 11px 16px;
+        margin-top: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @media(max-width: 600px) {
+        .mk-mode-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .mk-mode-heading {
+          margin: 18px 0 25px;
+        }
+      }
+    </style>
+
+    <div class="mk-mode-screen">
+
+      <div class="mk-mode-heading">
+        <h1>Choose Your Editor</h1>
+        <p>Your creative studio. Your editing style.</p>
+      </div>
+
+      <div class="mk-mode-grid">
+
+        <div class="mk-mode-card"
+             onclick="showManualEditor()">
+
+          <div class="mk-mode-icon">✂️</div>
+
+          <h2>Manual Editor</h2>
+
+          <p>
+            Edit videos using the timeline, trimming,
+            audio, text, effects, filters and more.
+          </p>
+
+          <button type="button">
+            Open Manual Editor
+          </button>
+        </div>
+
+        <div class="mk-mode-card"
+             onclick="showAIEditor()">
+
+          <div class="mk-mode-icon">✦</div>
+
+          <h2>AI Editor</h2>
+
+          <p>
+            Upload videos and reference images.
+            Describe the changes you want and create
+            an AI editing plan.
+          </p>
+
+          <button type="button">
+            Open AI Editor
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  showChatInput(false);
+}
+// =====================================
+// MAKORA AI EDITOR
+// FRONT-END PROTOTYPE
+// =====================================
+
+function showAIEditor() {
+  const chatMessages = document.getElementById("chatMessages");
+
+  chatMessages.innerHTML = `
+    <style>
+      .mk-ai-editor {
+        width: 100%;
+        max-width: 1050px;
+        margin: auto;
+        padding: 15px;
+        color: white;
+        box-sizing: border-box;
+      }
+
+      .mk-ai-card {
+        background: #15151b;
+        border: 1px solid #30303a;
+        border-radius: 15px;
+        padding: 18px;
+        margin-bottom: 15px;
+      }
+
+      .mk-ai-editor h2 {
+        margin-top: 0;
+      }
+
+      .mk-ai-editor label {
+        display: block;
+        margin: 13px 0 7px;
+        font-size: 13px;
+        color: #ccc;
+      }
+
+      .mk-ai-editor input,
+      .mk-ai-editor textarea,
+      .mk-ai-editor select {
+        width: 100%;
+        padding: 12px;
+        background: #0d0d12;
+        color: white;
+        border: 1px solid #383842;
+        border-radius: 9px;
+        box-sizing: border-box;
+      }
+
+      .mk-ai-editor textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .mk-ai-upload {
+        display: block;
+        padding: 18px;
+        border: 1px dashed #555;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        color: #ddd;
+      }
+
+      .mk-ai-primary {
+        width: 100%;
+        padding: 14px;
+        border: 0;
+        border-radius: 10px;
+        background: #f04444;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      .mk-ai-secondary {
+        padding: 10px 14px;
+        background: #24242c;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      .mk-ai-credit {
+        color: #ff7777;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .mk-ai-preview-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .mk-ai-preview-images img {
+        width: 85px;
+        height: 85px;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+
+      .mk-ai-result {
+        white-space: pre-wrap;
+        color: #ccc;
+        line-height: 1.6;
+      }
+
+      .mk-ai-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      @media(max-width: 500px) {
+        .mk-ai-editor {
+          padding: 8px;
+        }
+      }
+    </style>
+
+    <div class="mk-ai-editor">
+
+      <div class="mk-ai-menu">
+        <button class="mk-ai-secondary"
+                id="mkAIMenuButton">☰</button>
+
+        <button class="mk-ai-secondary"
+                id="mkAIHistoryButton">AI Editing History</button>
+      </div>
+
+      <div id="mkAIMenuPanel"
+           class="mk-ai-card"
+           hidden>
+
+        <button class="mk-ai-secondary"
+                onclick="showEditor()">
+          Choose Editor
+        </button>
+
+        <button class="mk-ai-secondary"
+                onclick="showManualEditor()">
+          Manual Editor
+        </button>
+
+        <button class="mk-ai-secondary"
+                onclick="showAIEditorHistory()">
+          AI Editing History
+        </button>
+
+        <button class="mk-ai-secondary"
+                onclick="showManualEditorHistory()">
+          Manual Editing History
+        </button>
+      </div>
+
+      <h2>✦ AI Video Editor</h2>
+
+      <p style="color:#999">
+        Describe your vision. Prepare an editing plan.
+      </p>
+
+      <div class="mk-ai-card">
+
+        <h3>1. Upload your video</h3>
+
+        <label class="mk-ai-upload">
+          ＋ Choose Video
+          <input id="mkAIVideoInput"
+                 type="file"
+                 accept="video/*"
+                 hidden>
+        </label>
+
+        <p id="mkAIVideoName"
+           style="color:#aaa;font-size:12px">
+          No video selected
+        </p>
+
+      </div>
+
+      <div class="mk-ai-card">
+
+        <h3>2. Reference images</h3>
+
+        <p style="color:#999;font-size:13px">
+          Upload images to guide the visual style
+          you want.
+        </p>
+
+        <label class="mk-ai-upload">
+          ＋ Add Reference Images
+          <input id="mkAIReferenceInput"
+                 type="file"
+                 accept="image/*"
+                 multiple
+                 hidden>
+        </label>
+
+        <div id="mkAIReferencePreview"
+             class="mk-ai-preview-images"></div>
+
+      </div>
+
+      <div class="mk-ai-card">
+
+        <h3>3. Describe your edits</h3>
+
+        <label>Editing instructions</label>
+
+        <textarea id="mkAIInstructions"
+          placeholder="Example: Add subtitles, improve the pacing, use the reference image for the visual style, and add smooth transitions."></textarea>
+
+        <label>Editing style</label>
+
+        <select id="mkAIStyle">
+          <option value="Cinematic">Cinematic</option>
+          <option value="Professional">Professional</option>
+          <option value="Vlog">Vlog</option>
+          <option value="Short-form">Short-form</option>
+          <option value="Documentary">Documentary</option>
+          <option value="Custom">Custom</option>
+        </select>
+
+        <label>Output format</label>
+
+        <select id="mkAIFormat">
+          <option value="16:9">16:9 Landscape</option>
+          <option value="9:16">9:16 Portrait</option>
+          <option value="1:1">1:1 Square</option>
+        </select>
+
+      </div>
+
+      <div class="mk-ai-card">
+
+        <h3>4. Estimated credits</h3>
+
+        <p class="mk-ai-credit"
+           id="mkAICreditEstimate">
+          Estimated prototype cost: 50 credits
+        </p>
+
+        <p style="color:#999;font-size:12px">
+          Demonstration estimate only. No credits
+          are deducted in this prototype.
+        </p>
+
+      </div>
+
+      <button class="mk-ai-primary"
+              id="mkAICreatePlan">
+        Create AI Editing Plan
+      </button>
+
+      <div class="mk-ai-card"
+           id="mkAIResult"
+           hidden>
+
+        <h3>Your Editing Plan</h3>
+
+        <div class="mk-ai-result"
+             id="mkAIResultText"></div>
+
+        <p style="color:#999;font-size:12px">
+          This is a front-end demonstration.
+          No AI processing or video modification
+          has taken place.
+        </p>
+
+      </div>
+
+      <div class="mk-ai-card">
+
+        <h3>AI Editing History</h3>
+
+        <div id="mkAIHistoryPreview">
+          No AI editing projects yet.
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  showChatInput(false);
+
+  const videoInput =
+    document.getElementById("mkAIVideoInput");
+
+  const referenceInput =
+    document.getElementById("mkAIReferenceInput");
+
+  const videoName =
+    document.getElementById("mkAIVideoName");
+
+  const referencePreview =
+    document.getElementById("mkAIReferencePreview");
+
+  const instructions =
+    document.getElementById("mkAIInstructions");
+
+  const historyKey = "makoraAIEditorHistory";
+
+  let referenceFiles = [];
+
+  videoInput.addEventListener("change", () => {
+    const file = videoInput.files[0];
+
+    videoName.textContent = file
+      ? file.name
+      : "No video selected";
+  });
+
+  referenceInput.addEventListener("change", () => {
+    referenceFiles = Array.from(referenceInput.files || []);
+
+    referencePreview.innerHTML = "";
+
+    referenceFiles.forEach(file => {
+      const imageURL = URL.createObjectURL(file);
+
+      const image = document.createElement("img");
+      image.src = imageURL;
+      image.alt = "Reference image";
+
+      referencePreview.appendChild(image);
+    });
+  });
+
+  document.getElementById("mkAIMenuButton")
+    .addEventListener("click", () => {
+      const menu = document.getElementById("mkAIMenuPanel");
+      menu.hidden = !menu.hidden;
+    });
+
+  document.getElementById("mkAIHistoryButton")
+    .addEventListener("click", showAIEditorHistory);
+
+  document.getElementById("mkAICreatePlan")
+    .addEventListener("click", () => {
+
+      const videoFile = videoInput.files[0];
+      const instruction = instructions.value.trim();
+
+      if (!videoFile) {
+        alert("Please upload a video first.");
+        return;
+      }
+
+      if (!instruction) {
+        alert("Please enter your editing instructions.");
+        return;
+      }
+
+      const style =
+        document.getElementById("mkAIStyle").value;
+
+      const format =
+        document.getElementById("mkAIFormat").value;
+
+      const estimatedCredits =
+        50 + (referenceFiles.length * 10);
+
+      const project = {
+        id: Date.now(),
+        videoName: videoFile.name,
+        instructions: instruction,
+        style: style,
+        format: format,
+        referenceCount: referenceFiles.length,
+        estimatedCredits: estimatedCredits,
+        status: "Editing plan created",
+        createdAt: new Date().toLocaleString()
+      };
+
+      const history = JSON.parse(
+        localStorage.getItem(historyKey) || "[]"
+      );
+
+      history.unshift(project);
+
+      localStorage.setItem(
+        historyKey,
+        JSON.stringify(history.slice(0, 50))
+      );
+
+      document.getElementById("mkAIResultText")
+        .textContent =
+          "Video: " + project.videoName +
+          "\n\nInstructions: " + instruction +
+          "\n\nStyle: " + style +
+          "\n\nFormat: " + format +
+          "\n\nReference images: " + referenceFiles.length +
+          "\n\nEstimated credits: " + estimatedCredits +
+          "\n\nStatus: Editing plan created. " +
+          "Actual AI video editing is not connected yet.";
+
+      document.getElementById("mkAIResult").hidden = false;
+
+      renderAIHistoryPreview();
+    });
+
+  function renderAIHistoryPreview() {
+    const history = JSON.parse(
+      localStorage.getItem(historyKey) || "[]"
+    );
+
+    const container =
+      document.getElementById("mkAIHistoryPreview");
+
+    if (!container) return;
+
+    container.innerHTML = history.length
+      ? history.slice(0, 5).map(project => `
+          <div style="padding:12px 0;border-bottom:1px solid #333">
+            <strong>${escapeHTML(project.videoName)}</strong>
+            <p style="color:#aaa;font-size:12px">
+              ${escapeHTML(project.createdAt)}
+            </p>
+            <p style="color:#aaa;font-size:12px">
+              ${escapeHTML(project.status)}
+            </p>
+          </div>
+        `).join("")
+      : "No AI editing projects yet.";
+  }
+
+  renderAIHistoryPreview();
+}
+
+
+// =====================================
+// AI EDITING HISTORY
+// =====================================
+
+function showAIEditorHistory() {
+  const history = JSON.parse(
+    localStorage.getItem("makoraAIEditorHistory") || "[]"
+  );
+
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  chatMessages.innerHTML = `
+    <div class="mk-ai-editor" style="color:white">
+
+      <button class="mk-ai-secondary"
+              onclick="showAIEditor()">
+        ← Back to AI Editor
+      </button>
+
+      <h2 style="margin-top:25px">
+        AI Editing History
+      </h2>
+
+      ${
+        history.length
+          ? history.map(project => `
+              <div class="mk-ai-card">
+                <strong>${escapeHTML(project.videoName)}</strong>
+
+                <p style="color:#aaa">
+                  ${escapeHTML(project.createdAt)}
+                </p>
+
+                <p>${escapeHTML(project.instructions)}</p>
+
+                <p style="color:#ff7777">
+                  ${escapeHTML(project.status)}
+                </p>
+
+                <p style="color:#aaa;font-size:12px">
+                  Estimated credits: ${project.estimatedCredits}
+                </p>
+              </div>
+            `).join("")
+          : "<p>No AI editing history yet.</p>"
+      }
+
+    </div>
+  `;
+
+  showChatInput(false);
+}
+
+
+// =====================================
+// MANUAL EDITING HISTORY PLACEHOLDER
+// =====================================
+
+function showManualEditorHistory() {
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  chatMessages.innerHTML = `
+    <div class="mk-ai-editor" style="color:white">
+      <button class="mk-ai-secondary"
+              onclick="showManualEditor()">
+        ← Back to Manual Editor
+      </button>
+
+      <h2>Manual Editing History</h2>
+
+      <p style="color:#aaa">
+        Manual project history will appear here
+        when project saving is implemented.
+      </p>
+    </div>
+  `;
+
+  showChatInput(false);
+}
+function showManualEditor() {
   const chatMessages = document.getElementById("chatMessages");
 
   chatMessages.innerHTML = `
@@ -25228,10 +25888,47 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
   <!-- MENU DRAWER -->
   <div id="studioMenuDrawer" class="mk-editor-drawer" hidden>
-    <button type="button" data-editor-menu="workspace">Back to Workspace</button>
-    <button type="button" data-editor-menu="media">Media Library</button>
-    <button type="button" data-editor-menu="settings">Editor Settings</button>
-  </div>
+
+  <button type="button"
+          data-editor-menu="choose">
+    Choose Editor
+  </button>
+
+  <button type="button"
+          data-editor-menu="manual">
+    Manual Editor
+  </button>
+
+  <button type="button"
+          data-editor-menu="ai">
+    AI Editor
+  </button>
+
+  <hr>
+
+  <button type="button"
+          data-editor-menu="manual-history">
+    Manual Editing History
+  </button>
+
+  <button type="button"
+          data-editor-menu="ai-history">
+    AI Editing History
+  </button>
+
+  <hr>
+
+  <button type="button"
+          data-editor-menu="media">
+    Media Library
+  </button>
+
+  <button type="button"
+          data-editor-menu="settings">
+    Editor Settings
+  </button>
+
+</div>
 
   <!-- HELP PANEL -->
   <div id="studioHelpPanel" class="mk-editor-help" hidden>
@@ -26969,10 +27666,31 @@ menuButton.addEventListener("click", () => {
 
 document.querySelectorAll("[data-editor-menu]").forEach(button => {
   button.addEventListener("click", () => {
+
     const action = button.dataset.editorMenu;
 
-    if (action === "workspace") {
-      showMakoraPlatformDemo();
+    if (action === "choose") {
+      showEditor();
+      return;
+    }
+
+    if (action === "manual") {
+      showManualEditor();
+      return;
+    }
+
+    if (action === "ai") {
+      showAIEditor();
+      return;
+    }
+
+    if (action === "manual-history") {
+      showManualEditorHistory();
+      return;
+    }
+
+    if (action === "ai-history") {
+      showAIEditorHistory();
       return;
     }
 
@@ -26986,6 +27704,7 @@ document.querySelectorAll("[data-editor-menu]").forEach(button => {
       menuDrawer.hidden = true;
       status.textContent = "Editor settings selected.";
     }
+
   });
 });
 

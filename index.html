@@ -27001,20 +27001,6 @@ document.getElementById("studioCloseHelp")
     helpPanel.hidden = true;
   });
 
-document.getElementById("studioFullscreen")
-  .addEventListener("click", async () => {
-    const preview = document.getElementById("studioPreview");
-
-    try {
-      if (!document.fullscreenElement) {
-        await preview.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (error) {
-      status.textContent = "Fullscreen is not available in this browser.";
-    }
-  });
 
   showChatInput(false);
 }

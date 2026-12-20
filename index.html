@@ -10010,6 +10010,21 @@ body.light-theme .ms-diff-added {
         height: 220px;
     }
 }
+
+.welcome-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-logo img {
+  width: 230px;
+  height: 250px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+}
+
 </style>
 </head>
 <body>
@@ -10068,17 +10083,15 @@ body.light-theme .ms-diff-added {
 
 <section id="welcome" class="hero">
 
-  <div class="welcome-logo">
-    <video
-      src="app-logo-animated-transparent.webp"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-label="Animated Makora logo">
-    </video>
-  </div>
+  
+<div class="welcome-logo">
+  <img
+    src="./app-logo-animated-transparent.webp"
+    alt="Makora AI Logo"
+    class="main-logo"
+  >
+</div>
+
     
 
   <div class="tagline" data-i18n="tagline">

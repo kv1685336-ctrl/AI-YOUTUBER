@@ -23533,137 +23533,301 @@ function toggleThemeQuick() {
 function showEditor() {
   const chatMessages = document.getElementById("chatMessages");
 
+  const recentVideos = JSON.parse(
+    localStorage.getItem("makoraRecentVideos") || "[]"
+  );
+
+  const escapeText = value => String(value).replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+
+  const formatDuration = seconds => {
+    if (!Number.isFinite(seconds)) return "Unknown duration";
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(secs).padStart(2, "0");
+  };
+
   chatMessages.innerHTML = `
     <style>
-      .mk-mode-screen {
+      .mk-editor-home {
         width: 100%;
-        max-width: 1050px;
+        max-width: 1250px;
         margin: auto;
-        padding: 24px 16px;
-        color: white;
+        padding: clamp(16px, 3vw, 32px);
+        color: #f5f5f7;
         box-sizing: border-box;
       }
 
-      .mk-mode-heading {
-        text-align: center;
-        margin: 35px 0;
+      .mk-home-heading {
+        margin: 12px 0 24px;
       }
 
-      .mk-mode-heading h1 {
-        font-size: clamp(25px, 5vw, 42px);
-        margin-bottom: 10px;
+      .mk-home-heading h1 {
+        font-size: clamp(25px, 4vw, 36px);
+        margin-bottom: 9px;
       }
 
-      .mk-mode-heading p {
-        color: #999;
+      .mk-home-heading p {
+        color: #9999a5;
+        line-height: 1.6;
+        font-size: 14px;
       }
 
-      .mk-mode-grid {
+      .mk-home-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 14px;
+        margin-bottom: 30px;
       }
 
-      .mk-mode-card {
-        background: #15151b;
-        border: 1px solid #33333d;
-        border-radius: 18px;
-        padding: 22px;
+      .mk-home-action {
+        min-height: 105px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px;
+        background: #17171e;
         color: white;
-        text-align: left;
+        border: 1px solid #353540;
+        border-radius: 15px;
         cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .mk-home-action span {
+        color: #ff4658;
+        font-size: 27px;
+      }
+
+      .mk-home-action:hover {
+        border-color: #ff4658;
+        background: #21151a;
+      }
+
+      .mk-home-action:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+      }
+
+      .mk-home-section {
+        margin-top: 25px;
+      }
+
+      .mk-home-section h2 {
+        font-size: 19px;
+        margin-bottom: 14px;
+      }
+
+      .mk-home-video-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .mk-home-video {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px;
+        background: #15151b;
+        border: 1px solid #30303a;
+        border-radius: 12px;
         min-width: 0;
-        transition: .2s;
       }
 
-      .mk-mode-card:hover {
-        border-color: #f04444;
-        transform: translateY(-3px);
+      .mk-home-video-icon {
+        width: 48px;
+        height: 42px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #29202a;
+        color: #ff5969;
+        border-radius: 9px;
+        font-size: 19px;
       }
 
-      .mk-mode-card .mk-mode-icon {
-        font-size: 35px;
-        margin-bottom: 20px;
+      .mk-home-video-info {
+        min-width: 0;
+        flex: 1;
       }
 
-      .mk-mode-card h2 {
-        font-size: 21px;
-        margin: 0 0 10px;
-      }
-
-      .mk-mode-card p {
-        color: #aaa;
-        line-height: 1.6;
+      .mk-home-video-info strong {
+        display: block;
+        overflow-wrap: anywhere;
         font-size: 13px;
       }
 
-      .mk-mode-card button {
-        background: #f04444;
-        border: 0;
-        color: white;
+      .mk-home-video-info p {
+        color: #92929e;
+        font-size: 11px;
+        margin-top: 5px;
+      }
+
+      .mk-home-ai-card {
+        margin-top: 28px;
+        padding: clamp(17px, 3vw, 25px);
+        background: linear-gradient(135deg, #241117, #141419);
+        border: 1px solid #63303a;
+        border-radius: 17px;
+      }
+
+      .mk-home-ai-card h2 {
+        margin-bottom: 12px;
+        font-size: 21px;
+      }
+
+      .mk-home-ai-card p {
+        color: #c1b5b8;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+      }
+
+      .mk-home-ai-card button {
+        background: #ed354b;
+        border: none;
         border-radius: 9px;
-        padding: 11px 16px;
-        margin-top: 12px;
+        padding: 12px 17px;
+        color: white;
         font-weight: 700;
         cursor: pointer;
       }
 
-      @media(max-width: 600px) {
-        .mk-mode-grid {
-          grid-template-columns: 1fr;
+      .mk-home-empty {
+        padding: 25px 15px;
+        text-align: center;
+        background: #15151b;
+        border: 1px dashed #383842;
+        border-radius: 12px;
+        color: #9999a5;
+        font-size: 13px;
+      }
+
+      body.light-theme .mk-editor-home {
+        color: #202027;
+      }
+
+      body.light-theme .mk-home-action,
+      body.light-theme .mk-home-video {
+        background: white;
+        color: #202027;
+        border-color: #dedee5;
+      }
+
+      body.light-theme .mk-home-ai-card {
+        background: #fff0f2;
+        border-color: #ffc1c9;
+      }
+
+      body.light-theme .mk-home-ai-card p {
+        color: #5c4247;
+      }
+
+      @media(max-width: 550px) {
+        .mk-editor-home {
+          padding: 16px 12px;
         }
 
-        .mk-mode-heading {
-          margin: 18px 0 25px;
+        .mk-home-actions {
+          gap: 9px;
+        }
+
+        .mk-home-action {
+          min-height: 85px;
+          flex-direction: column;
+          gap: 6px;
+          padding: 12px 6px;
+          font-size: 12px;
         }
       }
     </style>
 
-    <div class="mk-mode-screen">
+    <div class="mk-editor-home">
 
-      <div class="mk-mode-heading">
-        <h1>Choose Your Editor</h1>
-        <p>Your creative studio. Your editing style.</p>
+      <div class="mk-home-heading">
+        <h1>Makora Editor Studio</h1>
+        <p>
+          Your workspace for editing videos and creating
+          content with manual tools or AI assistance.
+        </p>
       </div>
 
-      <div class="mk-mode-grid">
+      <div class="mk-home-actions">
 
-        <div class="mk-mode-card"
-             onclick="showManualEditor()">
+        <button class="mk-home-action"
+                onclick="showManualEditor()">
+          <span>＋</span>
+          New Video
+        </button>
 
-          <div class="mk-mode-icon">✂️</div>
-
-          <h2>Manual Editor</h2>
-
-          <p>
-            Edit videos using the timeline, trimming,
-            audio, text, effects, filters and more.
-          </p>
-
-          <button type="button">
-            Open Manual Editor
-          </button>
-        </div>
-
-        <div class="mk-mode-card"
-             onclick="showAIEditor()">
-
-          <div class="mk-mode-icon">✦</div>
-
-          <h2>AI Editor</h2>
-
-          <p>
-            Upload videos and reference images.
-            Describe the changes you want and create
-            an AI editing plan.
-          </p>
-
-          <button type="button">
-            Open AI Editor
-          </button>
-        </div>
+        <button class="mk-home-action"
+                disabled
+                title="Photo editing is not available yet">
+          <span>＋</span>
+          New Photo
+        </button>
 
       </div>
+
+      <section class="mk-home-section">
+        <h2>Previous Videos</h2>
+
+        <div class="mk-home-video-list">
+
+          ${
+            recentVideos.length
+              ? recentVideos.map(item => `
+                  <div class="mk-home-video">
+                    <div class="mk-home-video-icon">▶</div>
+
+                    <div class="mk-home-video-info">
+                      <strong>${escapeText(item.name)}</strong>
+                      <p>
+                        ${escapeText(item.createdAt)}
+                        · ${formatDuration(item.duration)}
+                      </p>
+                    </div>
+                  </div>
+                `).join("")
+              : `
+                  <div class="mk-home-empty">
+                    <p>No previous videos yet.</p>
+                    <p>Import a video to start your first project.</p>
+                  </div>
+                `
+          }
+
+        </div>
+      </section>
+
+      <section class="mk-home-ai-card">
+        <h2>✦ AI Editor</h2>
+
+        <p>
+          Makora's AI Editor helps you edit your existing
+          videos using written instructions and reference
+          images. It is designed to modify your content
+          according to your creative direction, rather
+          than generate a completely new video.
+        </p>
+
+        <button onclick="showAIEditor()">
+          Open AI Editor
+        </button>
+      </section>
+
     </div>
   `;
 
@@ -27036,11 +27200,33 @@ clipAudioNode.connect(audioDestination);
       imported++;
     }
 
-    videoInput.value = "";
+    // Save imported videos for the Editor home screen.
+if (imported > 0) {
+  const recentVideos = JSON.parse(
+    localStorage.getItem("makoraRecentVideos") || "[]"
+  );
 
-    updateMediaList();
-    updateTimeline();
-    saveEdit();
+  const newlyImported = clips.slice(-imported).map(clip => {
+    const source = sources[clip.sourceId];
+
+    return {
+      name: source.name,
+      duration: clip.end - clip.start,
+      createdAt: new Date().toLocaleString()
+    };
+  });
+
+  localStorage.setItem(
+    "makoraRecentVideos",
+    JSON.stringify([...newlyImported, ...recentVideos].slice(0, 20))
+  );
+}
+
+videoInput.value = "";
+
+updateMediaList();
+updateTimeline();
+saveEdit();
 
     if (!selectedClipId && clips.length) {
       selectClip(clips[0].id);

@@ -9997,7 +9997,19 @@ body.light-theme .ms-diff-added {
     font-size: 17px;
   }
 }
-
+.welcome-logo video {
+    width: 230px;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+    background: transparent;
+}
+@media (max-width: 700px) {
+    .welcome-logo video {
+        width: 210px;
+        height: 220px;
+    }
+}
 </style>
 </head>
 <body>
@@ -10052,10 +10064,20 @@ body.light-theme .ms-diff-added {
   
 <!-- WELCOME PAGE -->
 
+<!-- WELCOME PAGE -->
+
 <section id="welcome" class="hero">
 
   <div class="welcome-logo">
-    <img src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png" alt="Makora Logo">
+    <video
+      src="makora-logo.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label="Animated Makora logo">
+    </video>
   </div>
     
 

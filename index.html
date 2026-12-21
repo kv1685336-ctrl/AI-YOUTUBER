@@ -10026,106 +10026,87 @@ body.light-theme .ms-diff-added {
 }
 
 
-
-/* MAKORA THREE ORBIT ANIMATION */
+/* MAKORA COMPACT ORBIT SYSTEM */
 
 #welcome .welcome-logo {
     position: relative;
+    width: min(68vw, 280px);
+    aspect-ratio: 3 / 2;
+    height: auto;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     isolation: isolate;
     overflow: visible;
 }
 
 #welcome .welcome-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     position: relative;
     z-index: 2;
 }
 
-/* Orbit container */
+/* Keep all rings inside logo area */
 
-#welcome .welcome-orbits {
+#welcome .makora-orbit-system {
     position: absolute;
-    inset: 0;
+    width: 112%;
+    height: 112%;
+    left: -6%;
+    top: -6%;
     z-index: 3;
-    pointer-events: none;
     overflow: visible;
+    pointer-events: none;
 }
 
-/* Common orbit style */
-
-#welcome .orbit {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    border: 2px solid rgba(255, 35, 45, 0.9);
-    border-radius: 50%;
-    box-shadow:
-        0 0 7px #ff2020,
-        0 0 16px rgba(255, 30, 40, 0.5);
-    transform-origin: center;
+#welcome .makora-ring {
+    fill: none;
+    stroke: #ff3038;
+    stroke-width: 2.2;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px #ff2020)
+            drop-shadow(0 0 8px rgba(255,30,40,.5));
+    transform-box: view-box;
+    transform-origin: 180px 120px;
 }
 
-/* Orbit 1 */
-
-#welcome .orbit-one {
-    width: 135%;
-    height: 52%;
-    margin-left: -67.5%;
-    margin-top: -26%;
-    animation: orbitOne 7s linear infinite;
+#welcome .ring-a {
+    animation: makoraRingA 9s linear infinite;
 }
 
-/* Orbit 2 */
-
-#welcome .orbit-two {
-    width: 125%;
-    height: 65%;
-    margin-left: -62.5%;
-    margin-top: -32.5%;
-    animation: orbitTwo 10s linear infinite;
+#welcome .ring-b {
+    animation: makoraRingB 12s linear infinite;
 }
 
-/* Orbit 3 */
-
-#welcome .orbit-three {
-    width: 145%;
-    height: 40%;
-    margin-left: -72.5%;
-    margin-top: -20%;
-    animation: orbitThree 13s linear infinite;
+#welcome .ring-c {
+    animation: makoraRingC 15s linear infinite;
 }
 
-@keyframes orbitOne {
-    from {
-        transform: rotate(-30deg);
-    }
-    to {
-        transform: rotate(330deg);
-    }
+@keyframes makoraRingA {
+    from { transform: rotate(-30deg); }
+    to   { transform: rotate(330deg); }
 }
 
-@keyframes orbitTwo {
-    from {
-        transform: rotate(45deg);
-    }
-    to {
-        transform: rotate(405deg);
-    }
+@keyframes makoraRingB {
+    from { transform: rotate(45deg); }
+    to   { transform: rotate(405deg); }
 }
 
-@keyframes orbitThree {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+@keyframes makoraRingC {
+    from { transform: rotate(90deg); }
+    to   { transform: rotate(450deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #welcome .orbit {
+    #welcome .makora-ring {
         animation: none;
     }
 }
+
+
 
 
 </style>
@@ -10188,24 +10169,31 @@ body.light-theme .ms-diff-added {
 
   
 
+
 <div class="welcome-logo">
 
-  <!-- Original Makora logo -->
   <img
     src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png"
     alt="Makora Logo"
   >
-  
 
+  <svg class="makora-orbit-system"
+       viewBox="0 0 360 240"
+       preserveAspectRatio="none"
+       aria-hidden="true">
 
-  <div class="welcome-orbits">
-    <span class="orbit orbit-one"></span>
-    <span class="orbit orbit-two"></span>
-    <span class="orbit orbit-three"></span>
-  </div>
+    <ellipse class="makora-ring ring-a"
+      cx="180" cy="120" rx="165" ry="65"/>
+
+    <ellipse class="makora-ring ring-b"
+      cx="180" cy="120" rx="155" ry="75"/>
+
+    <ellipse class="makora-ring ring-c"
+      cx="180" cy="120" rx="170" ry="48"/>
+
+  </svg>
 
 </div>
-
 
  
 

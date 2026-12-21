@@ -10085,6 +10085,107 @@ body.light-theme .ms-diff-added {
     }
 }
 
+/* MAKORA THREE ORBIT ANIMATION */
+
+#welcome .welcome-logo {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+
+#welcome .welcome-logo img {
+    position: relative;
+    z-index: 2;
+}
+
+/* Orbit container */
+
+#welcome .welcome-orbits {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Common orbit style */
+
+#welcome .orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 2px solid rgba(255, 35, 45, 0.9);
+    border-radius: 50%;
+    box-shadow:
+        0 0 7px #ff2020,
+        0 0 16px rgba(255, 30, 40, 0.5);
+    transform-origin: center;
+}
+
+/* Orbit 1 */
+
+#welcome .orbit-one {
+    width: 135%;
+    height: 52%;
+    margin-left: -67.5%;
+    margin-top: -26%;
+    animation: orbitOne 7s linear infinite;
+}
+
+/* Orbit 2 */
+
+#welcome .orbit-two {
+    width: 125%;
+    height: 65%;
+    margin-left: -62.5%;
+    margin-top: -32.5%;
+    animation: orbitTwo 10s linear infinite;
+}
+
+/* Orbit 3 */
+
+#welcome .orbit-three {
+    width: 145%;
+    height: 40%;
+    margin-left: -72.5%;
+    margin-top: -20%;
+    animation: orbitThree 13s linear infinite;
+}
+
+@keyframes orbitOne {
+    from {
+        transform: rotate(-30deg);
+    }
+    to {
+        transform: rotate(330deg);
+    }
+}
+
+@keyframes orbitTwo {
+    from {
+        transform: rotate(45deg);
+    }
+    to {
+        transform: rotate(405deg);
+    }
+}
+
+@keyframes orbitThree {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #welcome .orbit {
+        animation: none;
+    }
+}
+
+
 </style>
 </head>
 <body>
@@ -10152,9 +10253,20 @@ body.light-theme .ms-diff-added {
     src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png"
     alt="Makora Logo"
   >
+  
+
+
+  <div class="welcome-orbits">
+    <span class="orbit orbit-one"></span>
+    <span class="orbit orbit-two"></span>
+    <span class="orbit orbit-three"></span>
+  </div>
+
+</div>
+
 
   <!-- Animated red orbital ring -->
-  <svg class="welcome-orbit"
+  <svg class="welcome-orbits"
        viewBox="0 0 360 240"
        aria-hidden="true">
 

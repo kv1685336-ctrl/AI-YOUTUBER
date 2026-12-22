@@ -11551,73 +11551,224 @@ body.light-theme #siteFooter {
 
 </main>
 
-<!-- SIGNUP PAGE -->
 
-<main id="signup" class="hidden">
+<!-- ==========================================
+     MAKORA — ELITE SIGNUP EXPERIENCE
+========================================== -->
 
-  <div class="card">
+<main id="signup" class="hidden makora-signup">
 
-    <h2 data-i18n="createAccountTitle">
-      Create your account
-    </h2>
+  <div class="signup-layout">
 
-    <form id="signupForm">
+    <!-- LEFT: BRAND EXPERIENCE -->
 
-      <label data-i18n="emailAddress">Email address</label>
+    <section class="signup-brand-panel">
 
-      <input id="signupEmail" type="email"
-        placeholder="Enter your email"
-        data-i18n-placeholder="enterEmail"
-        required>
+      <div class="signup-brand-content">
 
-      <label data-i18n="password">Password</label>
+        <div class="signup-brand-eyebrow">
+          <span class="signup-live-dot"></span>
+          THE NEXT GENERATION OF CONTENT CREATION
+        </div>
 
-      <input id="signupPassword" type="password"
-        placeholder="At least 8 characters"
-        data-i18n-placeholder="passwordLength"
-        minlength="8" required>
+        <h1>
+          Your ideas deserve
+          <span>a bigger stage.</span>
+        </h1>
 
-      <button class="primary full" type="submit"
-        data-i18n="createAccount">
-        Create account
-      </button>
+        <p class="signup-brand-description">
+          Create, edit and manage your content journey
+          with an intelligent workspace designed
+          to bring your creative vision together.
+        </p>
 
-    </form>
+        <div class="signup-brand-visual">
 
-    
-    <div id="signupMessage" class="message"></div>
+          <div class="signup-visual-orbit orbit-a"></div>
+          <div class="signup-visual-orbit orbit-b"></div>
 
-    <div id="signupResendArea" class="hidden">
+          <div class="signup-visual-logo">
+            M
+            <span class="signup-logo-star">✦</span>
+          </div>
 
-    <button
-        id="signupResendVerificationButton"
-        class="primary full"
-        type="button"
-        onclick="resendSignupVerificationEmail()">
-        Resend Verification Email
-    </button>
+          <div class="signup-visual-caption">
+            <span>YOUR CREATIVE WORKSPACE</span>
+            <span>POWERED BY MAKORA</span>
+          </div>
 
-    <div id="signupResendVerificationStatus"
-         class="message"></div>
+        </div>
 
-</div>
+        <div class="signup-brand-bottom">
+          <span>CREATE</span>
+          <span class="brand-separator">/</span>
+          <span>EDIT</span>
+          <span class="brand-separator">/</span>
+          <span>MANAGE</span>
+        </div>
 
-    <div class="switch">
+      </div>
 
-      <span data-i18n="alreadyAccount">
-        Already have an account?
-      </span>
+    </section>
 
-      <span class="link" onclick="showPage('login')"
-        data-i18n="login">
-        Log in
-      </span>
 
-    </div>
+    <!-- RIGHT: REGISTRATION FORM -->
+
+    <section class="signup-form-panel">
+
+      <div class="signup-form-container">
+
+        <div class="signup-form-eyebrow">
+          GET STARTED WITH MAKORA
+        </div>
+
+        <h2 data-i18n="createAccountTitle">
+          Create your account
+        </h2>
+
+        <p class="signup-form-description">
+          Your creative journey starts here.
+          Set up your account to get started.
+        </p>
+
+
+        <form id="signupForm">
+
+          <div class="signup-field">
+
+            <label for="signupEmail"
+              data-i18n="emailAddress">
+              Email address
+            </label>
+
+            <div class="signup-input-wrap">
+
+              <input
+                id="signupEmail"
+                type="email"
+                placeholder="Enter your email"
+                data-i18n-placeholder="enterEmail"
+                autocomplete="email"
+                required>
+
+            </div>
+
+          </div>
+
+
+          <div class="signup-field">
+
+            <label for="signupPassword"
+              data-i18n="password">
+              Password
+            </label>
+
+            <div class="signup-input-wrap">
+
+              <input
+                id="signupPassword"
+                type="password"
+                placeholder="At least 8 characters"
+                data-i18n-placeholder="passwordLength"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
+            </div>
+
+            <div class="signup-password-note">
+              Use at least 8 characters.
+            </div>
+
+          </div>
+
+
+          <button
+            class="primary full signup-submit"
+            type="submit"
+            data-i18n="createAccount">
+
+            Create account
+
+            <span class="signup-submit-arrow">→</span>
+
+          </button>
+
+        </form>
+
+
+        <!-- EXISTING AUTHENTICATION STATUS -->
+
+        <div id="signupMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+
+
+        <!-- EXISTING EMAIL VERIFICATION -->
+
+        <div id="signupResendArea" class="hidden">
+
+          <button
+            id="signupResendVerificationButton"
+            class="primary full"
+            type="button"
+            onclick="resendSignupVerificationEmail()">
+
+            Resend Verification Email
+
+          </button>
+
+          <div
+            id="signupResendVerificationStatus"
+            class="message"
+            role="status">
+          </div>
+
+        </div>
+
+
+        <div class="signup-login-switch">
+
+          <span data-i18n="alreadyAccount">
+            Already have an account?
+          </span>
+
+          <span
+            class="link"
+            onclick="showPage('login')"
+            data-i18n="login">
+
+            Log in
+
+          </span>
+
+        </div>
+
+
+        <div class="signup-form-divider"></div>
+
+
+        <div class="signup-privacy-note">
+
+          <span class="signup-privacy-symbol">◇</span>
+
+          <span>
+            Your account information is handled
+            according to Makora's privacy policy.
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
 
   </div>
 
 </main>
+
 
 <!-- LOGIN PAGE -->
 

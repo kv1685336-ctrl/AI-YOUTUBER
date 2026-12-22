@@ -10026,6 +10026,228 @@ body.light-theme .ms-diff-added {
 }
 
 
+/* =====================================
+   MAKORA — FUTURISTIC RED ENERGY
+===================================== */
+
+#welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Keep existing content above effects */
+
+#welcome > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ambient red glow */
+
+#welcome::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 35, 55, 0.15),
+    rgba(255, 35, 55, 0.04) 45%,
+    transparent 72%
+  );
+  filter: blur(25px);
+  pointer-events: none;
+  z-index: 0;
+  animation: makoraGlow 6s ease-in-out infinite alternate;
+}
+
+/* Moving red light beam */
+
+#welcome::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: -100%;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 40, 60, 0.8),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(255, 40, 60, 0.5);
+  pointer-events: none;
+  z-index: 1;
+  animation: makoraLightSweep 8s linear infinite;
+}
+
+/* Two energy rings behind logo */
+
+#welcome .welcome-logo {
+  position: relative;
+  isolation: isolate;
+}
+
+#welcome .welcome-logo::before,
+#welcome .welcome-logo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(255, 48, 63, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#welcome .welcome-logo::before {
+  width: 115%;
+  height: 55%;
+  animation: makoraOrbitOne 12s linear infinite;
+}
+
+#welcome .welcome-logo::after {
+  width: 125%;
+  height: 70%;
+  border-color: rgba(255, 48, 63, 0.12);
+  animation: makoraOrbitTwo 17s linear infinite;
+}
+
+/* Logo gentle floating motion */
+
+#welcome .welcome-logo img {
+  animation: makoraLogoFloat 5s ease-in-out infinite;
+}
+
+/* Tagline glow */
+
+#welcome .tagline {
+  animation: makoraTaglineGlow 4s ease-in-out infinite;
+}
+
+/* Headline entrance */
+
+#welcome h1 {
+  animation: makoraTextEnter 1s ease-out both;
+}
+
+/* Description entrance */
+
+#welcome p {
+  animation: makoraTextEnter 1.3s ease-out both;
+}
+
+/* Buttons entrance */
+
+#welcome .buttons {
+  animation: makoraTextEnter 1.6s ease-out both;
+}
+
+/* Animation definitions */
+
+@keyframes makoraGlow {
+  from {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+@keyframes makoraLightSweep {
+  0% {
+    left: -100%;
+  }
+  45%, 100% {
+    left: 130%;
+  }
+}
+
+@keyframes makoraOrbitOne {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes makoraOrbitTwo {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes makoraLogoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes makoraTaglineGlow {
+  0%, 100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(255, 48, 63, 0.4);
+  }
+}
+
+@keyframes makoraTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility and mobile performance */
+
+@media (max-width: 700px) {
+  #welcome::before {
+    width: 260px;
+    height: 260px;
+  }
+
+  #welcome .welcome-logo::before {
+    width: 110%;
+  }
+
+  #welcome .welcome-logo::after {
+    width: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #welcome::before,
+  #welcome::after,
+  #welcome .welcome-logo::before,
+  #welcome .welcome-logo::after,
+  #welcome .welcome-logo img,
+  #welcome .tagline,
+  #welcome h1,
+  #welcome p,
+  #welcome .buttons {
+    animation: none !important;
+  }
+}
+
 
 
 

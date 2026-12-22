@@ -14740,6 +14740,45 @@ body.light-mode .welcome-settings-footer {
 
 
 
+/* SHARED AUTH BACK BUTTON */
+
+.auth-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 13px;
+  margin-bottom: 27px;
+
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+
+  background: rgba(255,255,255,.035);
+  color: #b8b8c3;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.auth-back-button:hover {
+  color: #ff5368;
+  border-color: #ff5368;
+  background: rgba(255,48,75,.07);
+}
+
+.auth-back-button span {
+  font-size: 16px;
+}
+
+body.light-theme .auth-back-button {
+  background: #f7f7f9;
+  color: #555560;
+  border-color: #dedee6;
+}
+
 
 </style>
 </head>
@@ -15347,6 +15386,14 @@ body.light-mode .welcome-settings-footer {
     <section class="signup-form-panel">
 
       <div class="signup-form-container">
+        
+<button
+  type="button"
+  class="auth-back-button"
+  onclick="showPage('welcome')">
+  <span>←</span> Back
+</button>
+
 
         <div class="signup-form-eyebrow">
           GET STARTED WITH MAKORA
@@ -15564,6 +15611,14 @@ body.light-mode .welcome-settings-footer {
     <section class="login-form-panel">
 
       <div class="login-form-container">
+        
+<button
+  type="button"
+  class="auth-back-button"
+  onclick="showPage('welcome')">
+  <span>←</span> Back
+</button>
+
 
         <div class="login-form-eyebrow">
           YOUR WORKSPACE AWAITS
@@ -19749,11 +19804,27 @@ document.getElementById("welcomeShowcase").classList.toggle(
     "hidden",
     isWorkspace || isLegal
   );
+  
+// Update the top authentication button
+const authHeaderButton = document.getElementById("navLogin");
+
+if (page === "login") {
+  authHeaderButton.textContent = "Sign up";
+  authHeaderButton.onclick = () => showPage("signup");
+} else {
+  authHeaderButton.textContent = "Log in";
+  authHeaderButton.onclick = () => showPage("login");
+}
+
+// Prevent the old translation key from overriding the label
+authHeaderButton.removeAttribute("data-i18n");
+
 
   document.getElementById("navLogout").classList.toggle(
     "hidden",
     !isWorkspace && !isLegal
   );
+  
 
   document.getElementById("headerCredits").classList.toggle(
     "hidden",

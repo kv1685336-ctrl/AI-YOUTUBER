@@ -10389,6 +10389,592 @@ body.light-theme .ms-diff-added {
   }
 }
 
+/* =========================================
+   MAKORA PREMIUM LANDING PAGE SHOWCASE
+========================================= */
+
+/* SCROLL INDICATOR */
+
+.makora-scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  margin: 42px auto 0;
+  padding: 12px;
+
+  border: 0;
+  background: transparent;
+  color: #ff394b;
+
+  cursor: pointer;
+}
+
+.scroll-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 35px;
+
+  background: linear-gradient(
+    to bottom,
+    #ff3045,
+    transparent
+  );
+}
+
+.scroll-arrow {
+  font-size: 23px;
+  animation: makoraScrollArrow 1.8s ease-in-out infinite;
+}
+
+@keyframes makoraScrollArrow {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+/* MAIN SHOWCASE */
+
+#welcomeShowcase {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 110px 24px 85px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 35, 55, 0.09),
+      transparent 45%
+    ),
+    #080809;
+}
+
+.showcase-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* SECTION INTRODUCTION */
+
+.showcase-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #ff4658;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+
+  margin-bottom: 25px;
+}
+
+.showcase-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #ff3045;
+
+  box-shadow: 0 0 12px #ff3045;
+}
+
+.showcase-heading {
+  max-width: 850px;
+  margin: 0 auto;
+
+  text-align: center;
+
+  font-size: clamp(34px, 6vw, 65px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+
+  color: #f8f8fa;
+}
+
+.showcase-heading span {
+  display: block;
+  color: #ff394b;
+}
+
+.showcase-description {
+  max-width: 650px;
+
+  margin: 25px auto 65px;
+
+  text-align: center;
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  color: #a7a7ad;
+}
+
+/* FEATURE GRID */
+
+.makora-feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+/* FEATURE CARD */
+
+.makora-feature-card {
+  min-width: 0;
+
+  padding: 22px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #171719,
+    #0d0d0f
+  );
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.makora-feature-card:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(255,48,63,0.45);
+
+  box-shadow:
+    0 15px 45px rgba(255,30,50,0.08);
+}
+
+.feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.feature-number {
+  color: #85858d;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.feature-symbol {
+  color: #ff394b;
+  font-size: 23px;
+}
+
+/* FEATURE VISUALS */
+
+.feature-visual {
+  position: relative;
+
+  height: 185px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  overflow: hidden;
+
+  border-radius: 13px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,48,63,0.14),
+      transparent 70%
+    ),
+    #101012;
+}
+
+/* CREATE VISUAL */
+
+.visual-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  color: #a9a9b0;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.visual-icon {
+  font-size: 42px;
+  color: #ff394b;
+
+  text-shadow: 0 0 25px #ff3045;
+
+  animation: featureGlow 3s ease-in-out infinite;
+}
+
+.visual-arrow {
+  color: #ff394b;
+  font-size: 18px;
+}
+
+.visual-content strong {
+  color: white;
+  letter-spacing: 3px;
+}
+
+/* EDIT VISUAL */
+
+.editor-preview {
+  width: 75%;
+  padding: 10px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 9px;
+
+  background: #19191d;
+
+  transform: rotate(-3deg);
+
+  box-shadow: 0 10px 35px #00000080;
+}
+
+.editor-preview-top {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.editor-preview-top span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff394b;
+}
+
+.editor-preview-screen {
+  height: 90px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #32151b,
+      #151518 65%
+    );
+}
+
+.editor-preview-screen span {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #ff5364;
+}
+
+.editor-preview-screen strong {
+  color: white;
+  font-size: 12px;
+}
+
+.editor-timeline {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.editor-timeline span {
+  height: 5px;
+  flex: 1;
+  border-radius: 4px;
+  background: #ff394b;
+}
+
+.editor-timeline span:nth-child(2) {
+  background: #7c2934;
+}
+
+/* MANAGE VISUAL */
+
+.manage-orbit {
+  position: absolute;
+
+  width: 145px;
+  height: 80px;
+
+  border: 1px solid rgba(255,48,63,0.5);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: rotate(45deg);
+  animation: manageOrbitOne 12s linear infinite;
+}
+
+.orbit-two {
+  transform: rotate(-45deg);
+  animation: manageOrbitTwo 15s linear infinite;
+}
+
+.manage-center {
+  width: 53px;
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #ff3045;
+
+  color: white;
+
+  font-size: 26px;
+  font-weight: 800;
+
+  box-shadow: 0 0 35px rgba(255,48,63,0.45);
+}
+
+.manage-node {
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #242428;
+  border: 1px solid #ff394b;
+
+  color: white;
+  font-size: 10px;
+}
+
+.node-one {
+  top: 35px;
+  left: 25%;
+}
+
+.node-two {
+  right: 20%;
+  top: 55px;
+}
+
+.node-three {
+  bottom: 30px;
+  left: 45%;
+  color: #ff394b;
+}
+
+/* CARD TEXT */
+
+.makora-feature-card h3 {
+  margin: 0 0 12px;
+
+  color: #f8f8fa;
+
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.makora-feature-card p {
+  margin: 0;
+
+  color: #a3a3aa;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.feature-bottom {
+  display: block;
+
+  margin-top: 25px;
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+
+  color: #ff4658;
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* BOTTOM BRAND STATEMENT */
+
+.showcase-bottom {
+  margin-top: 90px;
+  text-align: center;
+}
+
+.showcase-bottom-line {
+  width: 65px;
+  height: 2px;
+
+  margin: 0 auto 25px;
+
+  background: #ff394b;
+
+  box-shadow: 0 0 15px #ff394b;
+}
+
+.showcase-bottom p {
+  color: #f5f5f7;
+
+  font-size: clamp(16px, 3vw, 25px);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.showcase-bottom p span {
+  color: #ff394b;
+}
+
+.showcase-brand {
+  display: block;
+
+  margin-top: 35px;
+
+  color: #77777e;
+
+  font-size: 12px;
+  letter-spacing: 6px;
+}
+
+/* ANIMATIONS */
+
+@keyframes featureGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes manageOrbitOne {
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+@keyframes manageOrbitTwo {
+  to {
+    transform: rotate(-405deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  #welcomeShowcase {
+    padding: 85px 18px 60px;
+  }
+
+  .showcase-heading {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+  }
+
+  .showcase-description {
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  .makora-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .makora-feature-card {
+    padding: 19px;
+  }
+
+  .feature-visual {
+    height: 175px;
+  }
+
+  .showcase-bottom {
+    margin-top: 60px;
+  }
+}
+
+/* TABLET */
+
+@media (min-width: 701px) and (max-width: 1023px) {
+
+  .makora-feature-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .makora-feature-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-arrow,
+  .visual-icon,
+  .orbit-one,
+  .orbit-two {
+    animation: none !important;
+  }
+
+  .makora-feature-card {
+    transition: none;
+  }
+}
+
 
 
 
@@ -10492,7 +11078,189 @@ body.light-theme .ms-diff-added {
     </button>
   </div>
 
+
+<button
+  class="makora-scroll-indicator"
+  onclick="document.getElementById('welcomeShowcase').scrollIntoView({behavior:'smooth'})"
+  aria-label="Explore Makora">
+
+  <span class="scroll-label">EXPLORE MAKORA</span>
+
+  <span class="scroll-line"></span>
+
+  <span class="scroll-arrow">↓</span>
+
+</button>
   
+</section>
+
+<!-- =====================================
+     MAKORA PREMIUM INTRODUCTION
+===================================== -->
+
+<section id="welcomeShowcase" class="hidden">
+
+  <div class="showcase-container">
+
+    <div class="showcase-eyebrow">
+      <span class="showcase-dot"></span>
+      THE MAKORA EXPERIENCE
+    </div>
+
+    <h2 class="showcase-heading">
+      Everything your content needs.
+      <span>One intelligent workspace.</span>
+    </h2>
+
+    <p class="showcase-description">
+      From your first idea to your final publication,
+      Makora brings your entire content journey
+      together in one creative environment.
+    </p>
+
+    <!-- FEATURE CARDS -->
+
+    <div class="makora-feature-grid">
+
+      <!-- CREATE -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">01 / CREATE</span>
+          <span class="feature-symbol">✳</span>
+        </div>
+
+        <div class="feature-visual create-visual">
+          <div class="visual-glow"></div>
+
+          <div class="visual-content">
+            <span class="visual-icon">✦</span>
+            <span>YOUR IDEAS</span>
+            <span class="visual-arrow">↓</span>
+            <strong>AI CREATION</strong>
+          </div>
+        </div>
+
+        <h3>Create without limits.</h3>
+
+        <p>
+          Turn your ideas into content with AI-powered
+          generation tools for your creative workflow.
+        </p>
+
+        <span class="feature-bottom">
+          AI CONTENT GENERATION
+        </span>
+
+      </article>
+
+      <!-- EDIT -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">02 / EDIT</span>
+          <span class="feature-symbol">◈</span>
+        </div>
+
+        <div class="feature-visual edit-visual">
+
+          <div class="editor-preview">
+
+            <div class="editor-preview-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="editor-preview-screen">
+              <span>MAKORA STUDIO</span>
+              <strong>CREATE YOUR STORY</strong>
+            </div>
+
+            <div class="editor-timeline">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <h3>Make every frame count.</h3>
+
+        <p>
+          Bring your videos together with creative
+          editing tools and AI-assisted improvements.
+        </p>
+
+        <span class="feature-bottom">
+          CREATIVE VIDEO EDITING
+        </span>
+
+      </article>
+
+      <!-- MANAGE -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">03 / MANAGE</span>
+          <span class="feature-symbol">◎</span>
+        </div>
+
+        <div class="feature-visual manage-visual">
+
+          <div class="manage-orbit orbit-one"></div>
+          <div class="manage-orbit orbit-two"></div>
+
+          <div class="manage-center">
+            M
+          </div>
+
+          <span class="manage-node node-one">AI</span>
+          <span class="manage-node node-two">↗</span>
+          <span class="manage-node node-three">●</span>
+
+        </div>
+
+        <h3>Manage your journey.</h3>
+
+        <p>
+          Organise your content workflow and manage
+          your connected social media activities
+          with greater control.
+        </p>
+
+        <span class="feature-bottom">
+          SOCIAL MEDIA MANAGEMENT
+        </span>
+
+      </article>
+
+    </div>
+
+    <!-- FINAL STATEMENT -->
+
+    <div class="showcase-bottom">
+
+      <div class="showcase-bottom-line"></div>
+
+      <p>
+        YOUR CONTENT.
+        <span>YOUR CREATIVE CONTROL.</span>
+      </p>
+
+      <span class="showcase-brand">
+        MΛKORΛ
+      </span>
+
+    </div>
+
+  </div>
+
 </section>
 
 <!-- WELCOME SETTINGS -->

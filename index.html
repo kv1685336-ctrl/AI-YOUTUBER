@@ -33861,17 +33861,59 @@ function saveSettings() {
 ].forEach(id => {
   document.getElementById(id).addEventListener("change", saveSettings);
 });
+
 function openWelcomeSettings() {
-  const saved = JSON.parse(localStorage.getItem("welcomePreferences") || "{}");
+  const saved = JSON.parse(
+    localStorage.getItem("welcomePreferences") || "{}"
+  );
 
   document.getElementById("welcomeLanguage").value =
     saved.language || "English";
 
-  document.getElementById("welcomeTheme").value =
-    saved.theme || "dark";
+  const theme = saved.theme || "dark";
+
+  document.getElementById("welcomeTheme").value = theme;
+
+  applyTheme(theme);
+  updateWelcomeThemeSelection(theme);
 
   showPage("welcomeSettings");
 }
+
+function setWelcomeTheme(theme) {
+  if (theme !== "dark" && theme !== "light") return;
+
+  // Apply theme immediately
+  applyTheme(theme);
+
+  // Update hidden theme selector
+  document.getElementById("welcomeTheme").value = theme;
+
+  // Update selected theme card
+  updateWelcomeThemeSelection(theme);
+
+  // Save selected theme
+  const saved = JSON.parse(
+    localStorage.getItem("welcomePreferences") || "{}"
+  );
+
+  saved.theme = theme;
+
+  localStorage.setItem(
+    "welcomePreferences",
+    JSON.stringify(saved)
+  );
+}
+
+function updateWelcomeThemeSelection(theme) {
+  document.querySelectorAll(".welcome-theme-option").forEach(button => {
+    const selected = button.dataset.themeChoice === theme;
+
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+}
+
 
 function saveWelcomeSettings() {
   const preferences = {

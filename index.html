@@ -15342,7 +15342,14 @@ function showPage(page) {
   selectedPage.classList.remove("hidden");
 
   const isWorkspace = page === "workspace";
+  
   const isLegal = page === "legal";
+  
+document.getElementById("welcomeShowcase").classList.toggle(
+  "hidden",
+  page !== "welcome"
+);
+
 
   document.getElementById("navLogin").classList.toggle(
     "hidden",

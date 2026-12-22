@@ -10026,86 +10026,6 @@ body.light-theme .ms-diff-added {
 }
 
 
-/* MAKORA COMPACT ORBIT SYSTEM */
-
-#welcome .welcome-logo {
-    position: relative;
-    width: min(68vw, 280px);
-    aspect-ratio: 3 / 2;
-    height: auto;
-    margin: 0 auto 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    isolation: isolate;
-    overflow: visible;
-}
-
-#welcome .welcome-logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-}
-
-/* Keep all rings inside logo area */
-
-#welcome .makora-orbit-system {
-    position: absolute;
-    width: 112%;
-    height: 112%;
-    left: -6%;
-    top: -6%;
-    z-index: 3;
-    overflow: visible;
-    pointer-events: none;
-}
-
-#welcome .makora-ring {
-    fill: none;
-    stroke: #ff3038;
-    stroke-width: 2.2;
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px #ff2020)
-            drop-shadow(0 0 8px rgba(255,30,40,.5));
-    transform-box: view-box;
-    transform-origin: 180px 120px;
-}
-
-#welcome .ring-a {
-    animation: makoraRingA 9s linear infinite;
-}
-
-#welcome .ring-b {
-    animation: makoraRingB 12s linear infinite;
-}
-
-#welcome .ring-c {
-    animation: makoraRingC 15s linear infinite;
-}
-
-@keyframes makoraRingA {
-    from { transform: rotate(-30deg); }
-    to   { transform: rotate(330deg); }
-}
-
-@keyframes makoraRingB {
-    from { transform: rotate(45deg); }
-    to   { transform: rotate(405deg); }
-}
-
-@keyframes makoraRingC {
-    from { transform: rotate(90deg); }
-    to   { transform: rotate(450deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #welcome .makora-ring {
-        animation: none;
-    }
-}
-
 
 
 
@@ -10173,26 +10093,7 @@ body.light-theme .ms-diff-added {
 <div class="welcome-logo">
 
   <img
-    src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png"
-    alt="Makora Logo"
-  >
-
-  <svg class="makora-orbit-system"
-       viewBox="0 0 360 240"
-       preserveAspectRatio="none"
-       aria-hidden="true">
-
-    <ellipse class="makora-ring ring-a"
-      cx="180" cy="120" rx="165" ry="65"/>
-
-    <ellipse class="makora-ring ring-b"
-      cx="180" cy="120" rx="155" ry="75"/>
-
-    <ellipse class="makora-ring ring-c"
-      cx="180" cy="120" rx="170" ry="48"/>
-
-  </svg>
-
+    src="
 </div>
 
  

@@ -16333,69 +16333,7 @@ body.light-theme #workspace #muteButton {
   }
 }
 
-/* =====================================
-   MAKORA CHAT — KEYBOARD VISIBILITY FIX
-===================================== */
 
-#workspace {
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#workspace .chat-layout {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#workspace .chat-main {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#workspace #chatMessages {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  justify-content: flex-start;
-  scroll-padding-bottom: 20px;
-}
-
-#workspace .chat-input-area {
-  position: relative;
-  flex-shrink: 0;
-  bottom: auto;
-}
-
-/* iPhone keyboard layout */
-@media (max-width: 650px) {
-  #workspace {
-    height: 100vh;
-    height: 100dvh;
-  }
-
-  #workspace .chat-layout,
-  #workspace .chat-main {
-    min-height: 0;
-  }
-
-  #workspace #chatMessages {
-    padding-bottom: 18px;
-  }
-
-  #workspace .chat-input-area {
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
-
-  #workspace .chat-input-row #chatInput {
-    scroll-margin-bottom: 15px;
-  }
-}
 
 /* =========================================
    MAKORA SIGNATURE CHAT — ELITE UI

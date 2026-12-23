@@ -16352,47 +16352,205 @@ body.light-theme #workspace #muteButton {
 
 /* Ambient lighting */
 
+
+/* =========================================
+   MAKORA — IMMERSIVE CHAT ENVIRONMENT
+========================================= */
+
+#workspace .chat-main {
+  isolation: isolate;
+  background: #09090d;
+  overflow: hidden;
+}
+
 #workspace .chat-main::before {
   content: "";
   position: absolute;
-  inset: -30%;
-  z-index: -1;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
+
   background:
     radial-gradient(
-      circle at 50% 15%,
-      rgba(255, 40, 62, .13),
-      transparent 27%
+      ellipse at 15% 20%,
+      rgba(255, 35, 60, .19),
+      transparent 35%
     ),
     radial-gradient(
-      circle at 85% 75%,
-      rgba(110, 20, 35, .08),
-      transparent 30%
+      ellipse at 85% 35%,
+      rgba(120, 20, 65, .15),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(255, 45, 65, .10),
+      transparent 40%
     );
-  animation: makoraAmbient 13s ease-in-out infinite alternate;
+
+  animation: makoraAtmosphere 12s ease-in-out infinite alternate;
 }
 
 #workspace .chat-main::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: .16;
+
   background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+    radial-gradient(circle, rgba(255,70,90,.75) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 1.8px);
+
+  background-size: 83px 83px, 127px 127px;
+  background-position: 0 0, 35px 50px;
+  opacity: .22;
+
+  animation: makoraParticles 35s linear infinite;
 }
 
-@keyframes makoraAmbient {
+@keyframes makoraAtmosphere {
+  0% {
+    background-position: 0% 0%, 100% 20%, 50% 100%;
+    filter: brightness(.85);
+  }
+
+  100% {
+    background-position: 30% 35%, 70% 70%, 50% 75%;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes makoraParticles {
   from {
-    transform: translate3d(-2%, -1%, 0) scale(1);
+    background-position: 0 0, 35px 50px;
   }
+
   to {
-    transform: translate3d(2%, 2%, 0) scale(1.08);
+    background-position: 0 400px, 35px -300px;
   }
+}
+
+/* Keep the actual chat content above the effects */
+
+#workspace .chat-header,
+#workspace #chatMessages,
+#workspace .chat-input-area {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   MOVING LIGHT BEAMS
+========================================= */
+
+#workspace .chat-main {
+  --makora-red: rgba(255, 45, 65, .5);
+}
+
+#workspace .makora-chat-empty {
+  position: relative;
+}
+
+#workspace .makora-chat-empty::before,
+#workspace .makora-chat-empty::after {
+  content: "";
+  position: absolute;
+  width: min(75vw, 620px);
+  height: 1px;
+  left: 50%;
+  top: 47%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 40, 65, .65),
+    transparent
+  );
+  filter: blur(1px);
+  transform: translate(-50%, -50%) rotate(-24deg);
+  animation: makoraLightSweep 8s ease-in-out infinite;
+}
+
+#workspace .makora-chat-empty::after {
+  width: min(65vw, 500px);
+  transform: translate(-50%, -50%) rotate(24deg);
+  animation-delay: -4s;
+  opacity: .5;
+}
+
+@keyframes makoraLightSweep {
+  0%, 100% {
+    opacity: .12;
+    width: 25%;
+  }
+
+  50% {
+    opacity: .8;
+    width: 85%;
+  }
+}
+
+/* =========================================
+   PREMIUM MESSAGE INTERACTIONS
+========================================= */
+
+#workspace .makora-message-bubble {
+  transition:
+    border-color .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+#workspace .makora-message.assistant .makora-message-bubble {
+  border-left: 2px solid rgba(255, 55, 75, .55);
+}
+
+#workspace .makora-message.assistant .makora-message-avatar {
+  position: relative;
+  box-shadow:
+    0 0 12px rgba(255, 45, 65, .25),
+    0 0 30px rgba(255, 45, 65, .10);
+}
+
+#workspace .makora-message.assistant .makora-message-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(255, 65, 85, .3);
+  border-radius: 15px;
+  animation: makoraAvatarPulse 3s ease-in-out infinite;
+}
+
+@keyframes makoraAvatarPulse {
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.95);
+  }
+
+  50% {
+    opacity: .8;
+    transform: scale(1.12);
+  }
+}
+
+/* More refined hover state */
+
+#workspace .makora-message-bubble:hover {
+  border-color: rgba(255, 60, 80, .3);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+body.light-theme #workspace .chat-main::before {
+  opacity: .55;
+}
+
+body.light-theme #workspace .chat-main::after {
+  opacity: .10;
+}
+
+body.light-theme #workspace .makora-chat-empty::before,
+body.light-theme #workspace .makora-chat-empty::after {
+  opacity: .3;
 }
 
 /* Chat header */

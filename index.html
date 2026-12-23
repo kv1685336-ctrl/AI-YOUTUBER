@@ -34699,6 +34699,39 @@ window.resendSignupVerificationEmail = async function() {
 
     }
 };
+function openPublicInfo(section = "about") {
+  showPage("publicInfo");
+  showPublicInfoSection(section);
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function showPublicInfoSection(section) {
+  const allowed = ["about", "help", "privacy", "terms"];
+
+  if (!allowed.includes(section)) {
+    section = "about";
+  }
+
+  document.querySelectorAll(".public-info-section").forEach(panel => {
+    panel.classList.toggle(
+      "hidden",
+      panel.id !== "publicInfo-" + section
+    );
+  });
+
+  document.querySelectorAll("[data-public-tab]").forEach(button => {
+    const active = button.dataset.publicTab === section;
+
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openLegal() {
+  openPublicInfo("terms");
+}
 </script>
 
 </body>

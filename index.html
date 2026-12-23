@@ -14778,7 +14778,453 @@ body.light-theme .auth-back-button {
   color: #555560;
   border-color: #dedee6;
 }
+/* PUBLIC INFORMATION CENTRE */
 
+.public-info-page {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  padding: 34px 22px 0;
+  background: var(--bg, #09090d);
+  color: var(--text, #f5f5f7);
+}
+
+.public-info-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.public-info-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0 28px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.public-info-back {
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(255,255,255,.035);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.public-info-brand {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.public-info-brand i {
+  font-style: normal;
+  color: #ff5364;
+  font-size: 9px;
+  margin-left: 9px;
+}
+
+.public-info-hero {
+  padding: 66px 0 38px;
+  max-width: 760px;
+}
+
+.public-info-eyebrow,
+.public-info-section-heading > span {
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+  color: #ff596a;
+}
+
+.public-info-hero h1 {
+  font-size: clamp(34px, 6vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 18px 0 14px;
+}
+
+.public-info-hero h1 em,
+.public-info-section-heading h2 em {
+  font-style: normal;
+  color: #ff5364;
+}
+
+.public-info-hero p,
+.public-info-section-heading p {
+  max-width: 680px;
+  color: #a6a6b1;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.public-info-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+  margin: 0 0 42px;
+}
+
+.public-info-nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a8a8b2;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.public-info-nav button.active,
+.public-info-nav button:hover {
+  color: #fff;
+  background: rgba(255,55,78,.12);
+  border-color: rgba(255,75,95,.3);
+}
+
+.public-info-section {
+  padding-bottom: 40px;
+}
+
+.public-info-section.hidden {
+  display: none !important;
+}
+
+.public-info-section-heading {
+  padding-bottom: 22px;
+}
+
+.public-info-section-heading h2 {
+  font-size: clamp(27px, 4vw, 42px);
+  letter-spacing: -1.2px;
+  margin: 13px 0 10px;
+  line-height: 1.15;
+}
+
+.public-policy-date {
+  display: inline-block;
+  color: #858591;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.public-about-brand-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 220px;
+  padding: 34px 42px;
+  margin: 12px 0 22px;
+  border: 1px solid rgba(255,65,86,.22);
+  border-radius: 20px;
+  background: linear-gradient(120deg,#171117,#0d0d12 72%);
+}
+
+.public-about-mark {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,65,86,.65);
+  border-radius: 28px;
+  color: #ff5364;
+  font-size: 58px;
+  font-weight: 900;
+}
+
+.public-about-kicker {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ff6575;
+  font-weight: 800;
+}
+
+.public-about-brand-card h3 {
+  font-size: 30px;
+  letter-spacing: 5px;
+  margin: 8px 0;
+}
+
+.public-about-brand-card p {
+  color: #b8b8c2;
+  margin: 0;
+}
+
+.public-about-orbit {
+  position: absolute;
+  width: 270px;
+  height: 95px;
+  border: 1px solid rgba(255,55,75,.22);
+  border-radius: 50%;
+  right: -40px;
+  top: 48px;
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+.public-about-orbit.orbit-b {
+  transform: rotate(28deg);
+  border-color: rgba(255,55,75,.12);
+}
+
+.public-info-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.public-info-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+  margin: 14px 0;
+}
+
+.public-info-card-grid .public-info-card {
+  margin: 0;
+}
+
+.public-card-index {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: #ff596a;
+  font-weight: 800;
+}
+
+.public-info-card h3,
+.public-contact-card h3 {
+  font-size: 19px;
+  margin: 12px 0 10px;
+}
+
+.public-info-card p,
+.public-info-card li,
+.public-contact-card p {
+  color: #a9a9b4;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.public-info-card a {
+  color: #ff6a79;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.public-capability-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.public-capability-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.public-capability-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  color: #ff5c6d;
+  background: rgba(255,55,75,.1);
+}
+
+.public-faq {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 15px 0;
+}
+
+.public-faq summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.public-faq p {
+  margin-top: 12px;
+}
+
+.public-contact-card,
+.public-feedback-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin: 22px 0;
+  padding: 28px;
+  border: 1px solid rgba(255,65,86,.25);
+  border-radius: 18px;
+}
+
+.public-contact-email {
+  display: inline-block;
+  color: #ff6474;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.public-contact-button {
+  padding: 13px 17px;
+  background: #ff465b;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.public-info-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 0 24px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.public-info-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.public-info-footer-links button,
+.public-info-footer-links a {
+  border: 0;
+  background: none;
+  color: #aaaab4;
+  text-decoration: none;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.welcome-footer {
+  padding: 42px 24px 20px;
+  background: #08080c;
+  border-top: 1px solid rgba(255,255,255,.09);
+  color: #eee;
+}
+
+.welcome-footer-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: 28px;
+  padding-bottom: 32px;
+}
+
+.welcome-footer-brand,
+.welcome-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.welcome-footer-column button,
+.welcome-footer-column a {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #a6a6b0;
+  text-decoration: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.welcome-footer-bottom {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  justify-content: space-between;
+  color: #777783;
+  font-size: 10px;
+}
+
+body.light-theme .public-info-page {
+  background: #f7f7fa;
+  color: #17171d;
+}
+
+.light-theme .public-info-card {
+  background: #fff;
+  border-color: #e5e5eb;
+}
+
+.light-theme .public-info-card p,
+.light-theme .public-info-card li {
+  color: #62626e;
+}
+
+.light-theme .welcome-footer {
+  background: #f1f1f5;
+  color: #17171d;
+}
+
+@media(max-width:760px) {
+  .public-info-page {
+    padding: 22px 16px 0;
+  }
+
+  .public-info-nav {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px;
+  }
+
+  .public-info-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-about-brand-card {
+    padding: 26px 20px;
+    gap: 17px;
+    min-height: 175px;
+  }
+
+  .public-about-mark {
+    width: 70px;
+    height: 70px;
+    font-size: 42px;
+  }
+
+  .public-contact-card,
+  .public-feedback-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .welcome-footer-main {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 26px 18px;
+  }
+
+  .welcome-footer-brand {
+    grid-column: 1/-1;
+  }
+}
 
 </style>
 </head>

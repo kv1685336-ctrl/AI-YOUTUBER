@@ -15063,7 +15063,346 @@ body.light-theme .auth-back-button {
   </div>
 
 </section>
+<!-- ==========================================
+     PUBLIC INFORMATION CENTRE
+========================================== -->
+<main id="publicInfo" class="hidden public-info-page">
+  <div class="public-info-shell">
 
+    <div class="public-info-topbar">
+      <button type="button" class="public-info-back" onclick="showPage('welcome')">
+        ← Back to Makora
+      </button>
+      <span class="public-info-brand">MΛKORΛ <i>INFORMATION CENTRE</i></span>
+    </div>
+
+    <section class="public-info-hero">
+      <span class="public-info-eyebrow">THE MAKORA EXPERIENCE</span>
+      <h1>Everything you need to <em>know.</em></h1>
+      <p>Learn about Makora, find answers, understand how your information is handled, and contact our team.</p>
+    </section>
+
+    <nav class="public-info-nav" aria-label="Information pages">
+      <button type="button" data-public-tab="about" onclick="showPublicInfoSection('about')">About Makora</button>
+      <button type="button" data-public-tab="help" onclick="showPublicInfoSection('help')">Help &amp; Support</button>
+      <button type="button" data-public-tab="privacy" onclick="showPublicInfoSection('privacy')">Privacy Policy</button>
+      <button type="button" data-public-tab="terms" onclick="showPublicInfoSection('terms')">Terms of Use</button>
+    </nav>
+
+    <!-- ABOUT -->
+    <section id="publicInfo-about" class="public-info-section">
+      <div class="public-info-section-heading">
+        <span>01 / ABOUT</span>
+        <h2>Your creative work. <em>One intelligent workspace.</em></h2>
+        <p>Makora is being developed to help creators bring content creation, editing, and social media workflows together.</p>
+      </div>
+
+      <div class="public-about-brand-card">
+        <div class="public-about-orbit orbit-a"></div>
+        <div class="public-about-orbit orbit-b"></div>
+        <div class="public-about-mark">M</div>
+        <div>
+          <span class="public-about-kicker">YOUR CREATIVE STUDIO</span>
+          <h3>MΛKORΛ</h3>
+          <p>Your creative studio, powered by AI.</p>
+        </div>
+      </div>
+
+      <div class="public-info-card-grid">
+        <article class="public-info-card">
+          <span class="public-card-index">OUR PURPOSE</span>
+          <h3>Make creating simpler.</h3>
+          <p>Creators often have to move between tools to plan ideas, make content, edit media, and manage their online presence. Makora aims to bring more of that workflow into one place.</p>
+        </article>
+
+        <article class="public-info-card">
+          <span class="public-card-index">OUR MISSION</span>
+          <h3>More time for creativity.</h3>
+          <p>Build useful, accessible tools that reduce repetitive work and help creators stay in control of their content decisions.</p>
+        </article>
+
+        <article class="public-info-card">
+          <span class="public-card-index">OUR VISION</span>
+          <h3>One connected workspace.</h3>
+          <p>A future where creators can plan, create, manage, and understand their social media activity through one connected platform.</p>
+        </article>
+      </div>
+
+      <div class="public-info-card public-capabilities-card">
+        <span class="public-card-index">THE PLATFORM</span>
+        <h3>What Makora is building</h3>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">✦</span>
+          <div><strong>AI content assistance</strong><p>Support for ideas, scripts, titles, descriptions, and creative workflows.</p></div>
+          <small class="status-building">In development</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">◈</span>
+          <div><strong>Video and audio tools</strong><p>Tools to create, edit, and prepare media for publishing.</p></div>
+          <small class="status-building">In development</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">◎</span>
+          <div><strong>Social media management</strong><p>A workspace for organising social media tasks and connected accounts.</p></div>
+          <small class="status-planned">Planned / evolving</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">↗</span>
+          <div><strong>Insights and automation</strong><p>Future tools to help creators understand performance and automate selected workflows with control.</p></div>
+          <small class="status-planned">Future vision</small>
+        </div>
+
+        <p class="public-info-disclaimer">Makora is actively being developed. Availability can vary by feature, account, and release.</p>
+      </div>
+    </section>
+
+    <!-- HELP & SUPPORT -->
+    <section id="publicInfo-help" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>02 / SUPPORT</span>
+        <h2>How can we <em>help?</em></h2>
+        <p>Find quick answers to common questions. If you still need help, contact the Makora team by email.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Getting started</h3>
+        <details class="public-faq">
+          <summary>What is Makora?</summary>
+          <p>Makora is an AI-powered creative and social media management workspace being built to help creators plan, create, edit, and manage content.</p>
+        </details>
+        <details class="public-faq">
+          <summary>Do I need an account?</summary>
+          <p>You can explore the public information pages without an account. An account is required for features that save personal settings, conversations, or account-related data.</p>
+        </details>
+        <details class="public-faq">
+          <summary>Are all features available now?</summary>
+          <p>No. Makora is under active development. Some tools may be available, some may be limited, and others are still planned.</p>
+        </details>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Account and privacy</h3>
+        <details class="public-faq">
+          <summary>I cannot log in. What should I do?</summary>
+          <p>Check your email address and password, confirm your internet connection, and use the password-reset option on the login page if needed.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How can I request a copy of my data?</summary>
+          <p>Sign in and open Settings → Privacy &amp; Data to use the available data-export control.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How can I request account deletion?</summary>
+          <p>Sign in and open Settings → Security to use the account-deletion controls. If the process does not complete, email us from the address associated with your account.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How do I connect social media accounts?</summary>
+          <p>Open Settings → Social Media. Only use integrations that are visibly enabled in your current Makora account.</p>
+        </details>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Troubleshooting</h3>
+        <details class="public-faq">
+          <summary>Makora is not responding</summary>
+          <p>Check your internet connection, refresh the page, and try again. If the problem continues, contact support with the feature name and a description of the issue.</p>
+        </details>
+        <details class="public-faq">
+          <summary>A generated result looks incorrect</summary>
+          <p>AI-generated content can be inaccurate or incomplete. Review and verify it before using or publishing it.</p>
+        </details>
+        <details class="public-faq">
+          <summary>My media upload is not working</summary>
+          <p>Check that the file format and size are supported by the specific tool, then try again with a stable internet connection.</p>
+        </details>
+      </div>
+
+      <div class="public-contact-card">
+        <div>
+          <span class="public-card-index">WE'RE HERE TO HELP</span>
+          <h3>Talk to the Makora team.</h3>
+          <p>For account issues, technical problems, privacy requests, or general questions, send us an email.</p>
+          <a class="public-contact-email" href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">kv1685336@gmail.com</a>
+        </div>
+        <a class="public-contact-button" href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">Contact Support ↗</a>
+      </div>
+
+      <div class="public-info-card public-feedback-card">
+        <div>
+          <h3>Have an idea or suggestion?</h3>
+          <p>Tell us what would make Makora more useful.</p>
+        </div>
+        <a href="mailto:kv1685336@gmail.com?subject=Makora%20Feedback%20and%20Suggestion">Send Feedback ↗</a>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="publicInfo-privacy" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>03 / PRIVACY</span>
+        <h2>Your information. <em>Your understanding.</em></h2>
+        <p>This notice explains the main categories of information the current Makora app may handle and the controls currently available.</p>
+        <small class="public-policy-date">Last updated: 23 December 2026</small>
+      </div>
+
+      <div class="public-info-card">
+        <h3>1. Information we handle</h3>
+        <p>Depending on the features you use, Makora may process account information, chat messages, prompts, uploaded content, activity records, wallet and transaction records, and browser preferences.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>2. How information is used</h3>
+        <p>Information may be used to provide account access, operate features, save conversations, manage credits, respond to support requests, troubleshoot errors, and protect the service.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>3. Service providers</h3>
+        <p><strong>Supabase:</strong> provides authentication and database services used by the current app.</p>
+        <p><strong>Google Gemini API:</strong> when a feature routes a request to Gemini, the prompt and included content are sent to Google for processing. The Free Tier may have different data-use terms from paid tiers. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms ↗</a></p>
+        <p><strong>Cloudflare Workers AI:</strong> when a feature routes a request to Workers AI, Cloudflare processes the input and output under its service terms. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener noreferrer">Cloudflare data usage ↗</a></p>
+        <p>Different features may use different providers. Not every request is sent to every provider; routing depends on the live backend configuration.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>4. Storage and retention</h3>
+        <p>The current app stores chat history and activity records in its Supabase project. Wallet and transaction information is handled by Makora's backend. Interface preferences may remain in your browser storage.</p>
+        <p>Information may remain while your account or the relevant feature is active and may persist in backups or operational records.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>5. Your controls and requests</h3>
+        <ul>
+          <li>Use Privacy &amp; Data settings to download account records Makora can retrieve.</li>
+          <li>Review or delete conversations through Chat History.</li>
+          <li>Use Settings → Security for account security and deletion controls.</li>
+          <li>Change interface preferences through Settings.</li>
+        </ul>
+        <p>Data exports may not include provider-side data, backups, or records unavailable through the current backend.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>6. Security</h3>
+        <p>Makora uses authenticated sessions for protected account operations. No website, database, or internet transmission can be guaranteed completely secure. Keep your password private and avoid entering confidential information into AI prompts.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>7. Contact</h3>
+        <p>For privacy questions or data requests, contact <a href="mailto:kv1685336@gmail.com?subject=Makora%20Privacy%20Request">kv1685336@gmail.com</a>.</p>
+      </div>
+
+      <div class="public-policy-footnote">
+        This policy should be checked against the live backend, provider agreements, and applicable law before public commercial launch.
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section id="publicInfo-terms" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>04 / TERMS</span>
+        <h2>Clear expectations. <em>Responsible creation.</em></h2>
+        <p>These terms explain the basic expectations for using the current Makora service.</p>
+        <small class="public-policy-date">Last updated: 23 December 2026</small>
+      </div>
+
+      <div class="public-info-card">
+        <h3>1. About the service</h3>
+        <p>Makora is an evolving AI-powered creative and social media management platform. Features may be added, changed, limited, paused, or removed while the service is being developed.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>2. Your account</h3>
+        <p>You are responsible for keeping your sign-in details secure and for activity carried out through your account.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>3. Acceptable use</h3>
+        <p>Do not use Makora to break the law, violate another person's rights, interfere with the service, attempt unauthorised access, or misuse connected third-party platforms.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>4. Your content and permissions</h3>
+        <p>You remain responsible for content you submit, generate, edit, or publish using Makora. You must have the rights and permissions needed to use uploaded text, images, audio, video, and other materials.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>5. AI-generated results</h3>
+        <p>AI outputs can be inaccurate or incomplete. Review important claims and respect copyright and platform rules before publishing.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>6. Third-party services</h3>
+        <p>Features that connect to external platforms or AI providers may also be subject to those providers' terms, privacy policies, and usage limits.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>7. Availability and changes</h3>
+        <p>Makora is under development. We do not guarantee uninterrupted availability or that every feature will remain available.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>8. Contact</h3>
+        <p>Questions about these terms can be sent to <a href="mailto:kv1685336@gmail.com?subject=Makora%20Terms%20Question">kv1685336@gmail.com</a>.</p>
+      </div>
+
+      <div class="public-policy-footnote">
+        These terms should receive a legal review before Makora's public commercial launch.
+      </div>
+    </section>
+
+    <footer class="public-info-footer">
+      <div>
+        <strong>MΛKORΛ</strong>
+        <span>Your creative studio, powered by AI.</span>
+      </div>
+      <div class="public-info-footer-links">
+        <button onclick="showPublicInfoSection('about')">About</button>
+        <button onclick="showPublicInfoSection('help')">Help &amp; Support</button>
+        <button onclick="showPublicInfoSection('privacy')">Privacy</button>
+        <button onclick="showPublicInfoSection('terms')">Terms</button>
+        <a href="mailto:kv1685336@gmail.com">Contact</a>
+      </div>
+      <small>© 2026 Makora. All rights reserved.</small>
+    </footer>
+
+  </div>
+</main>
+
+<!-- WELCOME PAGE FOOTER -->
+<footer id="welcomeFooter" class="welcome-footer hidden">
+  <div class="welcome-footer-main">
+    <div class="welcome-footer-brand">
+      <strong>MΛKORΛ</strong>
+      <span>Your creative studio, powered by AI.</span>
+      <p>One workspace for your creative journey.</p>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>EXPLORE</strong>
+      <button onclick="openPublicInfo('about')">About Makora</button>
+      <button onclick="openPublicInfo('help')">Help &amp; Support</button>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>INFORMATION</strong>
+      <button onclick="openPublicInfo('privacy')">Privacy Policy</button>
+      <button onclick="openPublicInfo('terms')">Terms of Use</button>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>CONTACT</strong>
+      <a href="mailto:kv1685336@gmail.com">kv1685336@gmail.com</a>
+      <a href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">Contact Support ↗</a>
+    </div>
+  </div>
+
+  <div class="welcome-footer-bottom">
+    <span>© 2026 Makora. All rights reserved.</span>
+    <span>Built for creators.</span>
+  </div>
+</footer>
 
 <!-- ==========================================
      MAKORA — WELCOME SETTINGS
@@ -19773,6 +20112,7 @@ const pages = [
   "signup",
   "login",
   "passwordReset",
+  "publicInfo",
   "workspace",
   "legal"
 ];
@@ -19795,6 +20135,10 @@ function showPage(page) {
   const isLegal = page === "legal";
   
 document.getElementById("welcomeShowcase").classList.toggle(
+  "hidden",
+  page !== "welcome"
+);
+  document.getElementById("welcomeFooter").classList.toggle(
   "hidden",
   page !== "welcome"
 );

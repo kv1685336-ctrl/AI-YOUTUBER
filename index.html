@@ -17240,6 +17240,62 @@ body.light-theme #workspace #muteButton {
   }
 }
 
+/* MAKORA MESSAGE CONTENT FORMATTING */
+
+#workspace .makora-message-bubble p {
+  margin: 0 0 10px;
+  line-height: 1.8;
+}
+
+#workspace .makora-message-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+#workspace .makora-message-bubble strong {
+  color: #ffffff;
+  font-weight: 750;
+}
+
+#workspace .makora-message-bubble h3 {
+  margin: 15px 0 9px;
+  color: #ff6575;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+#workspace .makora-message-bubble ul {
+  padding-left: 21px;
+  margin: 9px 0;
+}
+
+#workspace .makora-message-bubble li {
+  padding-left: 4px;
+  margin: 7px 0;
+  line-height: 1.7;
+}
+
+#workspace .makora-message-bubble code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.09);
+  color: #ff8794;
+  font-family: monospace;
+  font-size: .92em;
+}
+
+#workspace .makora-message.user .makora-message-bubble strong {
+  color: #ffffff;
+}
+
+body.light-theme #workspace .makora-message-bubble strong {
+  color: #191921;
+}
+
+body.light-theme #workspace .makora-message-bubble h3 {
+  color: #c9233c;
+}
+
+
 </style>
 </head>
 <body>
@@ -23075,51 +23131,174 @@ function toggleMenu() {
 
 
   
+
 function renderMessages() {
   const chatMessages = document.getElementById("chatMessages");
+  if (!chatMessages) return;
+
   chatMessages.innerHTML = "";
 
+  // Safely format basic Markdown
+  function formatMessage(text) {
+    const escaped = String(text ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+    const lines = escaped.split("\n");
+    let html = "";
+    let inList = false;
+
+    function formatInline(line) {
+      return line
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+    }
+
+    lines.forEach(line => {
+      const trimmed = line.trim();
+
+      if (/^[-*]\s+/.test(trimmed)) {
+        if (!inList) {
+          html += "<ul>";
+          inList = true;
+        }
+
+        html += `<li>${formatInline(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
+        return;
+      }
+
+      if (inList) {
+        html += "</ul>";
+        inList = false;
+      }
+
+      if (!trimmed) {
+        html += "<br>";
+        return;
+      }
+
+      const heading = trimmed.match(/^#{1,3}\s+(.*)$/);
+
+      if (heading) {
+        html += `<h3>${formatInline(heading[1])}</h3>`;
+      } else {
+        html += `<p>${formatInline(trimmed)}</p>`;
+      }
+    });
+
+    if (inList) html += "</ul>";
+
+    return html;
+  }
+
+  // Premium empty chat screen
   if (currentMessages.length === 0) {
-    chatMessages.innerHTML = `
-      <div class="chat-logo"><img src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png" alt="makora Logo"></div>
-      
-      
-      
-      
-      <p class="chat-answer">
-        Hi! I’m your MAKORA AI assistant. What would you like to create?
+    const emptyState = document.createElement("div");
+    emptyState.className = "makora-chat-empty";
+
+    emptyState.innerHTML = `
+      <div class="makora-orbit-stage">
+        <div class="makora-orbit-ring"></div>
+        <div class="makora-chat-logo">
+          <img
+            src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png"
+            alt="Makora logo"
+          >
+        </div>
+      </div>
+
+      <p class="makora-chat-eyebrow">
+        YOUR CREATIVE AI PARTNER
       </p>
-      <button class="icon-btn" onclick="toggleMute()" id="muteButton">
-        🔊 Mute
-      </button>
+
+      <h1 class="makora-chat-title">
+        Create something <span>remarkable.</span>
+      </h1>
+
+      <p class="makora-chat-subtitle">
+        Your ideas deserve more.
+        Start a conversation with Makora and bring your creativity to life.
+      </p>
     `;
+
+    chatMessages.appendChild(emptyState);
+
+    const muteButton = document.createElement("button");
+    muteButton.className = "icon-btn";
+    muteButton.id = "muteButton";
+    muteButton.textContent = "🔊 Mute";
+    muteButton.onclick = toggleMute;
+
+    emptyState.appendChild(muteButton);
     return;
   }
 
+  const displayName =
+    document.getElementById("settingsDisplayName")
+      ?.textContent.trim();
+
+  const userName =
+    displayName &&
+    ![
+      "Not set",
+      "Loading...",
+      "Not logged in",
+      "Could not load account"
+    ].includes(displayName)
+      ? displayName
+      : "You";
+
+  // Render conversation messages
   currentMessages.forEach(message => {
-    const paragraph = document.createElement("p");
-    paragraph.className = "chat-answer";
-    const displayName =
-  document.getElementById("settingsDisplayName")
-    ?.textContent.trim();
+    const isUser = message.role === "user";
 
-const userName =
-  displayName &&
-  displayName !== "Not set" &&
-  displayName !== "Loading..." &&
-  displayName !== "Not logged in" &&
-  displayName !== "Could not load account"
-    ? displayName
-    : "You";
+    const messageRow = document.createElement("div");
+    messageRow.className =
+      "makora-message " + (isUser ? "user" : "assistant");
 
-paragraph.textContent =
-  (message.role === "user" ? userName + ": " : "MAKORA AI: ") +
-  message.content;
-    chatMessages.appendChild(paragraph);
+    const avatar = document.createElement("div");
+    avatar.className = "makora-message-avatar";
+    avatar.textContent = isUser ? "Y" : "M";
+
+    const content = document.createElement("div");
+    content.className = "makora-message-content";
+
+    const name = document.createElement("span");
+    name.className = "makora-message-name";
+    name.textContent = isUser ? userName : "MAKORA AI";
+
+    const bubble = document.createElement("div");
+    bubble.className = "makora-message-bubble";
+
+    if (!isUser && message.content === "Thinking...") {
+      const thinking = document.createElement("div");
+      thinking.className = "makora-thinking";
+      thinking.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+      `;
+      bubble.appendChild(thinking);
+    } else {
+      bubble.innerHTML = formatMessage(message.content);
+    }
+
+    content.appendChild(name);
+    content.appendChild(bubble);
+
+    messageRow.appendChild(avatar);
+    messageRow.appendChild(content);
+
+    chatMessages.appendChild(messageRow);
   });
 
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+
 showChatInput(true);
 function newChat() {
   document.querySelector(".chat-input-area").style.display = "block";

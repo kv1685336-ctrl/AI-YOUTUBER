@@ -15936,347 +15936,402 @@ body.light-theme .public-info-page {
 }
 
 
-/* =====================================
-   MAKORA AI — CHAT WORKSPACE UPGRADE
-   ===================================== */
 
-#workspace {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background: #08080b;
-}
+/* =========================================
+   MAKORA AI — CHAT AREA VISUAL REDESIGN
+   Existing elements only. No new features.
+========================================= */
 
 #workspace .chat-header {
-  min-height: 76px;
-  height: auto;
+  min-height: 74px;
+  padding: 12px 25px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px clamp(14px, 3vw, 32px);
-  background: #101015;
-  border-bottom: 1px solid #292932;
+  gap: 16px;
+  background: #0d0d12;
+  border-bottom: 1px solid #26262e;
+  box-shadow: 0 4px 20px rgba(0,0,0,.12);
 }
 
 #workspace .chat-header h2 {
   flex: 1;
-  min-width: 0;
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: 2px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #f5f5f7;
 }
 
-#workspace .chat-header button {
-  flex-shrink: 0;
-  min-height: 46px;
-  border-radius: 14px;
+#workspace .chat-header > .icon-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #292932;
+  border-radius: 12px;
+  background: #17171e;
+  color: #f5f5f7;
+  transition: .2s ease;
 }
 
-#workspace .chat-header .icon-btn {
-  width: 44px;
-  font-size: 23px;
+#workspace .chat-header > .secondary {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #303039;
+  border-radius: 12px;
+  background: #17171e;
+  color: #e5e5eb;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s ease;
 }
 
-#workspace .chat-layout {
-  flex: 1;
-  min-height: 0;
-  display: flex;
+#workspace .chat-header button:hover {
+  border-color: #a52d40;
+  background: #211319;
 }
+
+#workspace .header-profile-button {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  border: 1px solid #71303b;
+  background: #211319;
+  overflow: hidden;
+}
+
+/* Main chat background */
 
 #workspace .chat-main {
-  flex: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(111, 25, 43, .12),
+      transparent 48%
+    ),
+    #09090d;
 }
 
-#workspace .chat-messages {
+/* Chat content area */
+
+#workspace #chatMessages {
   flex: 1;
-  min-height: 280px;
+  min-height: 0;
   overflow-y: auto;
-  padding: clamp(24px, 5vh, 65px) 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
+  padding: 35px clamp(18px, 5vw, 75px);
+  scrollbar-width: thin;
+  scrollbar-color: #41414b transparent;
 }
+
+/* Existing Makora logo */
 
 #workspace .chat-logo {
-  width: min(260px, 65vw);
-  margin: 0 auto 12px;
+  width: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
 }
 
 #workspace .chat-logo img {
-  width: 100%;
-  height: auto;
-  max-height: 230px;
+  display: block;
+  width: 190px;
+  height: 190px;
+  max-width: 55vw;
   object-fit: contain;
-  filter: drop-shadow(0 12px 35px #ff30302b);
+  filter: drop-shadow(0 0 28px rgba(255, 42, 69, .14));
 }
 
-#workspace .chat-answer {
-  width: 100%;
-  max-width: 680px;
-  margin: 0 auto;
-  color: #eeeeF4;
-  font-size: clamp(16px, 2vw, 21px);
+/* Existing greeting */
+
+#workspace #chatAnswer {
+  max-width: 580px;
+  margin: 0 auto 20px;
+  color: #e8e8ee;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 450;
   line-height: 1.8;
+  letter-spacing: .1px;
   text-align: center;
-  overflow-wrap: anywhere;
 }
+
+/* Existing mute button */
 
 #workspace #muteButton {
+  display: block;
+  margin: 12px auto;
+  padding: 9px 17px;
   border: 1px solid #30303a;
-  background: #15151c;
-  color: #d5d5df;
-  padding: 11px 19px;
   border-radius: 30px;
-  font-size: 14px;
+  background: #15151c;
+  color: #bdbdc8;
+  font-size: 12px;
+  transition: .2s ease;
 }
 
+#workspace #muteButton:hover {
+  border-color: #a52d40;
+  color: #fff;
+}
+
+/* Existing message composer */
+
 #workspace .chat-input-area {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
-  padding: 15px clamp(12px, 3vw, 30px);
-  background: #101015;
-  border-top: 1px solid #292932;
+  flex-shrink: 0;
+  padding: 18px 24px 22px;
+  background: #0e0e13;
+  border-top: 1px solid #272730;
 }
 
 #workspace .chat-input-row {
   width: 100%;
-  max-width: 900px;
-  min-height: 66px;
+  max-width: 850px;
+  min-height: 64px;
   margin: 0 auto;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  background: #191920;
-  border: 1px solid #34343f;
-  border-radius: 22px;
-  box-shadow: 0 10px 35px #00000030;
+  gap: 9px;
+  border: 1px solid #353540;
+  border-radius: 19px;
+  background: #17171e;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-#workspace .chat-input-row input#chatInput {
+#workspace .chat-input-row:focus-within {
+  border-color: #a93448;
+  box-shadow: 0 0 0 3px rgba(255, 48, 72, .08);
+}
+
+#workspace .chat-input-row #chatInput {
   flex: 1;
+  width: 100%;
   min-width: 0;
-  height: 48px;
+  height: 46px;
   margin: 0;
   padding: 0 10px;
-  background: transparent;
   border: none;
-  box-shadow: none;
-  color: #ffffff;
-  font-size: 16px;
-}
-
-#workspace .chat-input-row input#chatInput:focus {
   outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: #f5f5f7;
+  font-size: 15px;
 }
 
-#workspace .chat-input-row .icon-btn {
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
+#workspace .chat-input-row #chatInput::placeholder {
+  color: #858590;
+}
+
+#workspace .chat-input-row > .icon-btn {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
   padding: 0;
   display: grid;
   place-items: center;
   border: none;
   border-radius: 13px;
   background: transparent;
-  color: #c9c9d2;
-  font-size: 22px;
+  color: #bdbdc8;
+  font-size: 21px;
+  transition: .2s ease;
 }
 
-#workspace .chat-input-row .primary {
-  width: 52px;
-  min-width: 52px;
-  height: 50px;
+#workspace .chat-input-row > .icon-btn:hover {
+  background: #29202a;
+  color: #ff5369;
+}
+
+#workspace .chat-input-row > .primary {
+  width: 47px;
+  height: 47px;
+  min-width: 47px;
   padding: 0;
-  border-radius: 15px;
-  background: linear-gradient(135deg, #ff465c, #e51e3d);
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff435b, #d91f3d);
   color: white;
-  font-size: 23px;
-  box-shadow: 0 5px 18px #ff304033;
+  font-size: 20px;
+  box-shadow: 0 5px 18px rgba(255, 48, 72, .2);
+  transition: .2s ease;
 }
 
-/* Account bar while workspace is open */
-body:has(#workspace:not(.hidden)) .navbar {
-  min-height: 76px;
-  padding: 12px clamp(14px, 3vw, 32px);
-  background: #08080b;
-  border-bottom: 1px solid #292932;
-}
-
-/* Sidebar */
-#workspace .side-menu {
-  flex-shrink: 0;
-  overflow-y: auto;
+#workspace .chat-input-row > .primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
 }
 
 /* Light theme */
-body.light-theme #workspace,
-body.light-theme #workspace .chat-main {
-  background: #f5f5f8;
+
+body.light-theme #workspace .chat-header {
+  background: #fff;
+  border-color: #e6e6eb;
 }
 
-body.light-theme #workspace .chat-header,
-body.light-theme #workspace .chat-input-area,
-body.light-theme .navbar {
-  background: #ffffff;
-  border-color: #e1e1e8;
+body.light-theme #workspace .chat-header h2 {
+  color: #17171e;
 }
 
-body.light-theme #workspace .chat-input-row {
-  background: #ffffff;
-  border-color: #dedee6;
-}
-
-body.light-theme #workspace .chat-input-row input#chatInput {
-  color: #191920;
-}
-
-body.light-theme #workspace .chat-answer {
+body.light-theme #workspace .chat-header > .icon-btn,
+body.light-theme #workspace .chat-header > .secondary {
+  background: #f7f7f9;
+  border-color: #e5e5eb;
   color: #292932;
 }
 
-body.light-theme #workspace #muteButton {
-  background: #ffffff;
-  border-color: #dedee6;
-  color: #33333d;
+body.light-theme #workspace .chat-main {
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(255, 48, 72, .045),
+      transparent 48%
+    ),
+    #fafafd;
 }
 
-/* Mobile layout */
+body.light-theme #workspace #chatAnswer {
+  color: #292932;
+}
+
+body.light-theme #workspace .chat-input-area {
+  background: #fff;
+  border-color: #e6e6eb;
+}
+
+body.light-theme #workspace .chat-input-row {
+  background: #f8f8fa;
+  border-color: #dedee6;
+  box-shadow: 0 8px 28px rgba(0,0,0,.055);
+}
+
+body.light-theme #workspace .chat-input-row #chatInput {
+  color: #17171e;
+}
+
+body.light-theme #workspace .chat-input-row #chatInput::placeholder {
+  color: #858590;
+}
+
+body.light-theme #workspace .chat-input-row > .icon-btn {
+  color: #555561;
+}
+
+body.light-theme #workspace #muteButton {
+  background: #f5f5f8;
+  border-color: #dedee6;
+  color: #555561;
+}
+
+/* Mobile */
+
 @media (max-width: 650px) {
   #workspace .chat-header {
-    min-height: 70px;
+    min-height: 62px;
+    padding: 8px 11px;
     gap: 7px;
-    padding: 9px 10px;
   }
 
   #workspace .chat-header h2 {
-    font-size: 15px;
-    letter-spacing: 1.2px;
-  }
-
-  #workspace .chat-header button {
-    min-height: 44px;
-    padding: 9px 10px;
     font-size: 13px;
-    border-radius: 12px;
+    letter-spacing: 1.7px;
   }
 
-  #workspace .chat-header .icon-btn {
+  #workspace .chat-header > .icon-btn {
     width: 36px;
-    padding: 5px;
+    height: 36px;
+  }
+
+  #workspace .chat-header > .secondary {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 11px;
   }
 
   #workspace .header-profile-button {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    padding: 0;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
   }
 
-  #workspace .chat-layout {
-    min-height: 0;
-  }
-
-  #workspace .chat-main {
-    min-height: 0;
-  }
-
-  #workspace .chat-messages {
-    padding: 25px 17px;
-    gap: 18px;
+  #workspace #chatMessages {
+    padding: 24px 16px;
   }
 
   #workspace .chat-logo {
-    width: min(210px, 58vw);
-    margin-bottom: 5px;
+    margin-bottom: 13px;
   }
 
   #workspace .chat-logo img {
-    max-height: 190px;
+    width: 145px;
+    height: 145px;
   }
 
-  #workspace .chat-answer {
-    font-size: 17px;
+  #workspace #chatAnswer {
+    max-width: 340px;
+    font-size: 16px;
     line-height: 1.7;
   }
 
   #workspace .chat-input-area {
-    padding: 10px 11px;
+    padding: 11px 10px 14px;
   }
 
   #workspace .chat-input-row {
-    min-height: 60px;
-    gap: 5px;
-    padding: 6px;
-    border-radius: 19px;
+    min-height: 56px;
+    padding: 5px;
+    gap: 4px;
+    border-radius: 16px;
   }
 
-  #workspace .chat-input-row input#chatInput {
-    height: 44px;
-    font-size: 15px;
+  #workspace .chat-input-row #chatInput {
+    height: 42px;
     padding: 0 5px;
+    font-size: 14px;
   }
 
-  #workspace .chat-input-row .icon-btn {
-    width: 36px;
-    min-width: 36px;
-    height: 40px;
-    font-size: 19px;
+  #workspace .chat-input-row > .icon-btn {
+    width: 35px;
+    height: 38px;
+    min-width: 35px;
+    font-size: 18px;
   }
 
-  #workspace .chat-input-row .primary {
-    width: 46px;
-    min-width: 46px;
-    height: 46px;
-    font-size: 20px;
-  }
-
-  body:has(#workspace:not(.hidden)) .navbar {
-    min-height: 65px;
-    padding: 9px 12px;
-  }
-
-  body:has(#workspace:not(.hidden)) .navbar .logo {
-    font-size: 17px;
-  }
-
-  body:has(#workspace:not(.hidden)) .navbar > div {
-    gap: 7px !important;
-  }
-
-  body:has(#workspace:not(.hidden)) .navbar button {
-    padding: 10px 12px;
-    font-size: 13px;
+  #workspace .chat-input-row > .primary {
+    width: 41px;
+    height: 42px;
+    min-width: 41px;
+    border-radius: 12px;
   }
 }
 
-/* Prevent horizontal overflow */
-#workspace,
-#workspace .chat-layout,
-#workspace .chat-main {
-  max-width: 100%;
-  overflow-x: clip;
-}
+/* Large screens */
 
-@media (prefers-reduced-motion: reduce) {
-  #workspace * {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+@media (min-width: 1440px) {
+  #workspace .chat-logo img {
+    width: 215px;
+    height: 215px;
+  }
+
+  #workspace #chatAnswer {
+    max-width: 680px;
+    font-size: 22px;
+  }
+
+  #workspace .chat-input-row {
+    max-width: 950px;
+    min-height: 70px;
   }
 }
-
 
 </style>
 </head>

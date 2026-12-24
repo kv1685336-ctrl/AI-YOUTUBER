@@ -18149,6 +18149,268 @@ body.light-theme .makora-history option {
   background: #ffffff;
   color: #222222;
 }
+
+/* =========================================
+   MAKORA — SETTINGS HOME REDESIGN
+   ========================================= */
+
+#settingsPanel {
+  --mk-settings-accent: #f04459;
+  --mk-settings-border: rgba(255,255,255,.09);
+  min-width: 0;
+}
+
+#settingsHome {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-content: start;
+}
+
+#settingsHome > h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 750;
+  letter-spacing: -1.8px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+#settingsHome > h1::before {
+  content: "WORKSPACE CONTROL";
+  display: block;
+  color: var(--mk-settings-accent);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+#settingsHome > .settings-intro {
+  grid-column: 1 / -1;
+  margin: -10px 0 12px;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Category cards */
+
+#settingsHome > .settings-section {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 23px;
+  border-radius: 19px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.045),
+    rgba(255,255,255,.012)
+  );
+  border: 1px solid var(--mk-settings-border);
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+  transition:
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+#settingsHome > .settings-section:hover {
+  border-color: rgba(240,68,89,.35);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(0,0,0,.2);
+}
+
+#settingsHome > .settings-section h2 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mk-settings-accent);
+  margin: 0 0 17px;
+}
+
+/* Category navigation buttons */
+
+#settingsHome > .settings-section > button.secondary {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  margin: 7px 0 0;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,.035);
+  color: var(--text);
+  text-align: left;
+  transition: .22s ease;
+}
+
+#settingsHome > .settings-section > button.secondary:hover {
+  background: rgba(240,68,89,.09);
+  border-color: rgba(240,68,89,.25);
+  transform: translateX(3px);
+}
+
+#settingsHome > .settings-section > button.secondary i:first-child {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border-radius: 11px;
+  background: rgba(240,68,89,.12);
+  color: #ff687b;
+}
+
+#settingsHome > .settings-section > button.secondary span {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#settingsHome > .settings-section > button.secondary i:last-child {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  opacity: .7;
+}
+
+/* Activity card */
+
+#settingsHome > .settings-section:nth-of-type(7) {
+  border-color: rgba(240,68,89,.2);
+}
+
+/* Logout */
+
+#settingsHome > button.secondary {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 46px;
+  padding: 0 20px;
+  margin-top: 5px;
+  border: 1px solid rgba(240,68,89,.3);
+  border-radius: 12px;
+  background: rgba(240,68,89,.08);
+  color: #ff687b;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+#settingsHome > button.secondary:hover {
+  background: #d9233d;
+  color: white;
+  border-color: #d9233d;
+}
+
+/* Light theme */
+
+body.light-theme #settingsHome > .settings-section {
+  background: #fff;
+  border-color: #e7e7ed;
+  box-shadow: 0 10px 30px rgba(20,20,35,.045);
+}
+
+body.light-theme #settingsHome > .settings-section:hover {
+  border-color: rgba(217,35,61,.35);
+  box-shadow: 0 15px 35px rgba(20,20,35,.08);
+}
+
+body.light-theme #settingsHome > .settings-section > button.secondary {
+  background: #f7f7fa;
+  border-color: #eeeeF2;
+  color: #20202a;
+}
+
+body.light-theme #settingsHome > .settings-section > button.secondary:hover {
+  background: #fff0f2;
+  border-color: #ffcbd2;
+}
+
+body.light-theme #settingsHome > .settings-section > button.secondary i:first-child {
+  background: #fff0f2;
+  color: #d9233d;
+}
+
+body.light-theme #settingsHome > .settings-section > button.secondary i:last-child {
+  color: #777783;
+}
+
+body.light-theme #settingsHome > button.secondary {
+  background: #fff0f2;
+  color: #c51f36;
+  border-color: #ffd0d6;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  #settingsHome {
+    padding: 24px;
+    gap: 15px;
+  }
+
+  #settingsHome > .settings-section {
+    padding: 19px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #settingsHome {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 23px 15px 35px;
+    gap: 13px;
+  }
+
+  #settingsHome > h1,
+  #settingsHome > .settings-intro,
+  #settingsHome > button.secondary {
+    grid-column: 1;
+  }
+
+  #settingsHome > h1 {
+    font-size: 34px;
+  }
+
+  #settingsHome > .settings-intro {
+    margin-top: -7px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  #settingsHome > .settings-section {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  #settingsHome > .settings-section > button.secondary {
+    min-height: 55px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #settingsHome *,
+  #settingsHome *::before,
+  #settingsHome *::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

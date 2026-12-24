@@ -20112,85 +20112,1037 @@ body.light-theme #settingsHome > button.secondary {
       </button>
     </div>
 
-    <div class="settings-section">
-      <h2>Preferences</h2>
-      <button class="secondary" onclick="openSettingsSection('general')"> 
-        <i data-lucide="sliders-horizontal"></i>
-        <span>General Preferences →</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-      <button class="secondary" onclick="openSettingsSection('ai')">
-        <i data-lucide="sparkles"></i>
-        <span>AI Preferences →</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-      <button class="secondary" onclick="openSettingsSection('notifications')">
-        <i data-lucide="bell"></i>
-        <span>Notifications →</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-    </div>
-
-    <div class="settings-section">
-      <h2>Social Media</h2>
-      <button class="secondary" onclick="openSettingsSection('social')">
-        <i data-lucide="share-2"></i>
-        <span>Social Media Accounts →</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-    </div>
-
-    <div class="settings-section">
-      <h2>Payments & Usage</h2>
-      <button class="secondary" onclick="openSettingsSection('credits')">
-        <i data-lucide="coins"></i>
-        <span>Makora Credits & Wallet →</span>
-        <i data-lucide="chevron-right"></i>
-        
-      </button>
-      <button class="secondary" onclick="openSettingsSection('billing')">
-        <i data-lucide="credit-card"></i>
-        <span>Subscription & Billing →</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-    </div>
     
-<!-- ACTIVITY -->
-<div class="settings-section">
-  <h2>Activity</h2>
+<div id="settingsHome">
 
-  <button class="secondary"
-    onclick="openSettingsSection('activity')">
+<style>
+/* =========================================
+   MAKORA SETTINGS — CREATIVE CONTROL CENTRE
+========================================= */
 
-    <i data-lucide="activity"></i>
-    <span>Activity & Automation Logs →</span>
-    <i data-lucide="chevron-right"></i>
+#settingsHome {
+  --mk-red: #ff3548;
+  --mk-red-soft: rgba(255,53,72,.12);
+  --mk-panel: rgba(255,255,255,.035);
+  --mk-line: rgba(255,255,255,.085);
+  --mk-muted: #92929e;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 20px 55px;
+  color: var(--text);
+  box-sizing: border-box;
+  overflow: hidden;
+}
 
-  </button>
+#settingsHome * {
+  box-sizing: border-box;
+}
+
+#settingsHome .mk-settings-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:26px;
+}
+
+#settingsHome .mk-settings-breadcrumb {
+  color:var(--mk-muted);
+  font-size:12px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+#settingsHome .mk-settings-breadcrumb span {
+  color:var(--mk-red);
+}
+
+#settingsHome .mk-settings-top-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+#settingsHome .mk-settings-live {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--mk-line);
+  background:var(--mk-panel);
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:11px;
+  color:var(--mk-muted);
+}
+
+#settingsHome .mk-live-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#39d98a;
+  box-shadow:0 0 12px rgba(57,217,138,.7);
+}
+
+#settingsHome .mk-settings-heading {
+  position:relative;
+  padding:30px;
+  border:1px solid rgba(255,53,72,.18);
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(255,53,72,.17),transparent 42%),
+    linear-gradient(120deg,#17171c,#101014 65%,#1b1115);
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+#settingsHome .mk-settings-heading:after {
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  border:1px solid rgba(255,53,72,.12);
+  border-radius:50%;
+  right:-75px;
+  top:-130px;
+  box-shadow:0 0 0 25px rgba(255,53,72,.025),
+             0 0 0 55px rgba(255,53,72,.018);
+  pointer-events:none;
+}
+
+#settingsHome .mk-heading-kicker {
+  color:#ff6573;
+  font-size:10px;
+  letter-spacing:2.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+#settingsHome .mk-settings-heading h1 {
+  font-size:clamp(30px,4vw,46px);
+  line-height:1.05;
+  letter-spacing:-1.8px;
+  margin:0 0 12px;
+  font-weight:850;
+}
+
+#settingsHome .mk-settings-heading p {
+  color:#a6a6b1;
+  font-size:14px;
+  line-height:1.7;
+  max-width:570px;
+  margin:0;
+}
+
+#settingsHome .mk-settings-heading-bottom {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:23px;
+  color:#d5d5dc;
+  font-size:11px;
+  letter-spacing:.3px;
+}
+
+#settingsHome .mk-heading-symbol {
+  color:#ff6573;
+  font-size:17px;
+}
+
+#settingsHome .mk-settings-layout {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr) 255px;
+  gap:17px;
+  align-items:start;
+}
+
+#settingsHome .mk-settings-rail,
+#settingsHome .mk-settings-main,
+#settingsHome .mk-settings-side {
+  min-width:0;
+}
+
+#settingsHome .mk-settings-rail {
+  position:sticky;
+  top:16px;
+  border:1px solid var(--mk-line);
+  border-radius:19px;
+  background:var(--mk-panel);
+  padding:15px 11px;
+}
+
+#settingsHome .mk-rail-label {
+  color:var(--mk-muted);
+  font-size:9px;
+  letter-spacing:1.7px;
+  font-weight:800;
+  padding:12px 10px 8px;
+  text-transform:uppercase;
+}
+
+#settingsHome .mk-rail-link {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:left;
+  padding:11px 10px;
+  border:1px solid transparent;
+  border-radius:11px;
+  background:transparent;
+  color:var(--text);
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s ease;
+  margin:2px 0;
+}
+
+#settingsHome .mk-rail-link i {
+  width:17px;
+  height:17px;
+  color:var(--mk-muted);
+  flex-shrink:0;
+}
+
+#settingsHome .mk-rail-link:hover {
+  background:rgba(255,255,255,.055);
+  border-color:var(--mk-line);
+  transform:translateX(2px);
+}
+
+#settingsHome .mk-rail-link:hover i,
+#settingsHome .mk-rail-link.mk-rail-feature i {
+  color:var(--mk-red);
+}
+
+#settingsHome .mk-rail-divider {
+  height:1px;
+  background:var(--mk-line);
+  margin:10px 5px;
+}
+
+#settingsHome .mk-settings-main {
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+}
+
+#settingsHome .mk-section-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin:2px 2px 12px;
+}
+
+#settingsHome .mk-section-heading h2 {
+  font-size:16px;
+  letter-spacing:-.3px;
+  margin:0;
+}
+
+#settingsHome .mk-section-heading p {
+  color:var(--mk-muted);
+  font-size:11px;
+  margin:5px 0 0;
+}
+
+#settingsHome .mk-section-count {
+  color:var(--mk-muted);
+  font-size:10px;
+  white-space:nowrap;
+}
+
+#settingsHome .mk-settings-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+#settingsHome .mk-setting-card {
+  position:relative;
+  min-width:0;
+  min-height:148px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  padding:17px;
+  border:1px solid var(--mk-line);
+  border-radius:17px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  color:var(--text);
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease;
+}
+
+#settingsHome .mk-setting-card:before {
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-48px;
+  bottom:-55px;
+  border-radius:50%;
+  background:rgba(255,53,72,.07);
+  transition:transform .3s ease;
+}
+
+#settingsHome .mk-setting-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(255,53,72,.45);
+  background:linear-gradient(145deg,rgba(255,53,72,.09),rgba(255,255,255,.025));
+}
+
+#settingsHome .mk-setting-card:hover:before {
+  transform:scale(1.7);
+}
+
+#settingsHome .mk-card-icon {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:var(--mk-red-soft);
+  color:var(--mk-red);
+  margin-bottom:16px;
+}
+
+#settingsHome .mk-card-icon i {
+  width:17px;
+  height:17px;
+}
+
+#settingsHome .mk-setting-card strong {
+  font-size:13px;
+  font-weight:750;
+  margin-bottom:6px;
+}
+
+#settingsHome .mk-setting-card small {
+  color:var(--mk-muted);
+  font-size:10px;
+  line-height:1.6;
+  max-width:95%;
+}
+
+#settingsHome .mk-card-arrow {
+  position:absolute;
+  right:15px;
+  top:19px;
+  color:var(--mk-muted);
+  font-size:16px;
+}
+
+#settingsHome .mk-feature-card {
+  grid-column:span 2;
+  min-height:125px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,53,72,.14),transparent 55%),
+    linear-gradient(120deg,rgba(255,53,72,.07),rgba(255,255,255,.025));
+}
+
+#settingsHome .mk-feature-card .mk-card-icon {
+  width:46px;
+  height:46px;
+  margin:0;
+}
+
+#settingsHome .mk-feature-card .mk-card-copy {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+#settingsHome .mk-feature-card .mk-card-copy strong {
+  margin:0;
+}
+
+#settingsHome .mk-feature-card .mk-card-copy small {
+  max-width:390px;
+}
+
+#settingsHome .mk-feature-arrow {
+  color:var(--mk-red);
+  font-size:22px;
+}
+
+#settingsHome .mk-settings-side {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+#settingsHome .mk-side-panel {
+  border:1px solid var(--mk-line);
+  border-radius:17px;
+  background:var(--mk-panel);
+  padding:16px;
+}
+
+#settingsHome .mk-side-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+#settingsHome .mk-side-title strong {
+  font-size:12px;
+}
+
+#settingsHome .mk-side-title span {
+  color:var(--mk-muted);
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+#settingsHome .mk-side-visual {
+  border-radius:13px;
+  padding:16px;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(255,53,72,.22),transparent 55%),
+    #17171d;
+  border:1px solid rgba(255,53,72,.16);
+}
+
+#settingsHome .mk-side-orbit {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  color:#ff6573;
+  background:rgba(255,53,72,.12);
+  border:1px solid rgba(255,53,72,.2);
+  border-radius:13px;
+  margin-bottom:15px;
+}
+
+#settingsHome .mk-side-orbit i {
+  width:20px;
+  height:20px;
+}
+
+#settingsHome .mk-side-visual strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+#settingsHome .mk-side-visual p {
+  color:#a5a5b0;
+  font-size:10px;
+  line-height:1.7;
+  margin:0;
+}
+
+#settingsHome .mk-side-action {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:11px 0;
+  border:0;
+  border-bottom:1px solid var(--mk-line);
+  background:transparent;
+  color:var(--text);
+  font-size:11px;
+  text-align:left;
+  cursor:pointer;
+}
+
+#settingsHome .mk-side-action:last-child {
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+#settingsHome .mk-side-action i {
+  width:16px;
+  height:16px;
+  color:var(--mk-red);
+}
+
+#settingsHome .mk-side-action:hover {
+  color:var(--mk-red);
+}
+
+#settingsHome .mk-settings-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:20px;
+  padding:17px;
+  border:1px solid var(--mk-line);
+  border-radius:15px;
+  background:var(--mk-panel);
+}
+
+#settingsHome .mk-footer-copy strong {
+  display:block;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+#settingsHome .mk-footer-copy small {
+  color:var(--mk-muted);
+  font-size:10px;
+}
+
+#settingsHome .mk-logout-button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(255,53,72,.3);
+  background:rgba(255,53,72,.08);
+  color:#ff6877;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#settingsHome .mk-logout-button:hover {
+  background:rgba(255,53,72,.16);
+}
+
+#settingsHome button:focus-visible {
+  outline:2px solid var(--mk-red);
+  outline-offset:3px;
+}
+
+/* LIGHT THEME */
+
+body.light-theme #settingsHome {
+  --mk-panel:rgba(20,20,30,.025);
+  --mk-line:rgba(20,20,30,.10);
+  --mk-muted:#777783;
+}
+
+body.light-theme #settingsHome .mk-settings-heading {
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(255,53,72,.12),transparent 42%),
+    linear-gradient(120deg,#fff,#f5f5f8);
+  border-color:rgba(255,53,72,.2);
+}
+
+body.light-theme #settingsHome .mk-settings-heading p {
+  color:#666673;
+}
+
+body.light-theme #settingsHome .mk-settings-heading-bottom {
+  color:#555560;
+}
+
+body.light-theme #settingsHome .mk-setting-card {
+  background:linear-gradient(145deg,#fff,#f8f8fa);
+  box-shadow:0 5px 18px rgba(20,20,30,.035);
+}
+
+body.light-theme #settingsHome .mk-setting-card:hover {
+  background:linear-gradient(145deg,#fff5f6,#fff);
+}
+
+body.light-theme #settingsHome .mk-side-visual {
+  background:
+    radial-gradient(circle at 90% 10%,rgba(255,53,72,.12),transparent 55%),
+    #f5f1f2;
+}
+
+body.light-theme #settingsHome .mk-side-visual p {
+  color:#666673;
+}
+
+/* TABLET */
+
+@media(max-width:1100px) {
+  #settingsHome .mk-settings-layout {
+    grid-template-columns:190px minmax(0,1fr);
+  }
+
+  #settingsHome .mk-settings-side {
+    grid-column:2;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  #settingsHome {
+    padding:14px 10px 35px;
+  }
+
+  #settingsHome .mk-settings-topbar {
+    margin-bottom:16px;
+  }
+
+  #settingsHome .mk-settings-live {
+    font-size:9px;
+    padding:7px 9px;
+  }
+
+  #settingsHome .mk-settings-heading {
+    padding:23px 19px;
+    border-radius:19px;
+    margin-bottom:15px;
+  }
+
+  #settingsHome .mk-settings-heading h1 {
+    font-size:34px;
+  }
+
+  #settingsHome .mk-settings-layout {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+
+  #settingsHome .mk-settings-rail {
+    position:static;
+    width:100%;
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding:9px;
+    scrollbar-width:thin;
+  }
+
+  #settingsHome .mk-settings-rail .mk-rail-label,
+  #settingsHome .mk-settings-rail .mk-rail-divider {
+    display:none;
+  }
+
+  #settingsHome .mk-rail-link {
+    flex:0 0 auto;
+    width:auto;
+    white-space:nowrap;
+    padding:10px 12px;
+    background:rgba(255,255,255,.035);
+    border:1px solid var(--mk-line);
+  }
+
+  #settingsHome .mk-settings-main,
+  #settingsHome .mk-settings-side {
+    width:100%;
+  }
+
+  #settingsHome .mk-settings-grid {
+    gap:9px;
+  }
+
+  #settingsHome .mk-setting-card {
+    min-height:145px;
+    padding:13px;
+  }
+
+  #settingsHome .mk-setting-card strong {
+    font-size:12px;
+  }
+
+  #settingsHome .mk-setting-card small {
+    font-size:9px;
+  }
+
+  #settingsHome .mk-feature-card {
+    grid-template-columns:auto minmax(0,1fr);
+    gap:11px;
+  }
+
+  #settingsHome .mk-feature-arrow {
+    display:none;
+  }
+
+  #settingsHome .mk-settings-side {
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  #settingsHome .mk-settings-footer {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:380px) {
+  #settingsHome .mk-settings-grid {
+    grid-template-columns:1fr;
+  }
+
+  #settingsHome .mk-feature-card {
+    grid-column:span 1;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #settingsHome *,
+  #settingsHome *:before,
+  #settingsHome *:after {
+    transition:none !important;
+    animation:none !important;
+  }
+}
+</style>
+
+<!-- TOP BAR -->
+<div class="mk-settings-topbar">
+  <div class="mk-settings-breadcrumb">
+    MAKORA <span>/</span> WORKSPACE <span>/</span> SETTINGS
+  </div>
+
+  <div class="mk-settings-top-actions">
+    <div class="mk-settings-live">
+      <span class="mk-live-dot"></span>
+      Settings centre
+    </div>
+  </div>
 </div>
 
+<!-- HERO -->
+<header class="mk-settings-heading">
+  <div class="mk-heading-kicker">Workspace configuration</div>
+  <h1>Control your<br>Makora experience.</h1>
+  <p>
+    Your workspace, your preferences, your creative workflow.
+    Configure the systems that power your Makora experience.
+  </p>
+  <div class="mk-settings-heading-bottom">
+    <span class="mk-heading-symbol">✦</span>
+    <span>ONE WORKSPACE. COMPLETE CONTROL.</span>
+  </div>
+</header>
 
-    <div class="settings-section">
-      <h2>More</h2>
-      <button class="secondary" onclick="openSettingsSection('privacy')">
-        <i data-lucide="lock-keyhole"></i>
-        <span>Privacy & Data →</span>
-        <i data-lucide="chevron-right"></i>
+<div class="mk-settings-layout">
+
+  <!-- LEFT NAVIGATION -->
+  <nav class="mk-settings-rail" aria-label="Settings navigation">
+
+    <div class="mk-rail-label">Workspace</div>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('general')">
+      <i data-lucide="sliders-horizontal"></i>
+      General
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('ai')">
+      <i data-lucide="sparkles"></i>
+      AI preferences
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('notifications')">
+      <i data-lucide="bell"></i>
+      Notifications
+    </button>
+
+    <div class="mk-rail-divider"></div>
+    <div class="mk-rail-label">Account</div>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('profile')">
+      <i data-lucide="user-round"></i>
+      Profile
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('security')">
+      <i data-lucide="shield-check"></i>
+      Security
+    </button>
+
+    <div class="mk-rail-divider"></div>
+    <div class="mk-rail-label">Creator ecosystem</div>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('social')">
+      <i data-lucide="share-2"></i>
+      Social accounts
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('activity')">
+      <i data-lucide="activity"></i>
+      Activity logs
+    </button>
+
+    <div class="mk-rail-divider"></div>
+    <div class="mk-rail-label">Finance</div>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('credits')">
+      <i data-lucide="coins"></i>
+      Credits & wallet
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('billing')">
+      <i data-lucide="credit-card"></i>
+      Billing
+    </button>
+
+    <div class="mk-rail-divider"></div>
+    <div class="mk-rail-label">Support</div>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('privacy')">
+      <i data-lucide="lock-keyhole"></i>
+      Privacy & data
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('help')">
+      <i data-lucide="life-buoy"></i>
+      Help centre
+    </button>
+
+    <button class="mk-rail-link" onclick="openSettingsSection('about')">
+      <i data-lucide="info"></i>
+      About Makora
+    </button>
+
+  </nav>
+
+  <!-- CENTRAL CONTENT -->
+  <main class="mk-settings-main">
+
+    <section>
+      <div class="mk-section-heading">
+        <div>
+          <h2>Workspace & preferences</h2>
+          <p>Shape how Makora works for you.</p>
+        </div>
+        <span class="mk-section-count">01 / 03</span>
+      </div>
+
+      <div class="mk-settings-grid">
+
+        <button class="mk-setting-card mk-feature-card"
+          onclick="openSettingsSection('general')">
+          <span class="mk-card-icon">
+            <i data-lucide="sliders-horizontal"></i>
+          </span>
+          <span class="mk-card-copy">
+            <strong>General preferences</strong>
+            <small>Manage your interface, language, appearance and workspace behaviour.</small>
+          </span>
+          <span class="mk-feature-arrow">↗</span>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('ai')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="sparkles"></i></span>
+          <strong>AI preferences</strong>
+          <small>Configure your AI experience and creative preferences.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('notifications')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="bell-ring"></i></span>
+          <strong>Notifications</strong>
+          <small>Manage how and when you receive updates.</small>
+        </button>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="mk-section-heading">
+        <div>
+          <h2>Identity & security</h2>
+          <p>Manage your account and protection.</p>
+        </div>
+        <span class="mk-section-count">02 / 03</span>
+      </div>
+
+      <div class="mk-settings-grid">
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('profile')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="user-round"></i></span>
+          <strong>Profile & account</strong>
+          <small>Update your profile information and account details.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('security')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="shield-check"></i></span>
+          <strong>Security centre</strong>
+          <small>Review your account security and sign-in options.</small>
+        </button>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="mk-section-heading">
+        <div>
+          <h2>Creator ecosystem</h2>
+          <p>Your connected platforms and workspace records.</p>
+        </div>
+        <span class="mk-section-count">03 / 03</span>
+      </div>
+
+      <div class="mk-settings-grid">
+
+        <button class="mk-setting-card mk-feature-card"
+          onclick="openSettingsSection('social')">
+          <span class="mk-card-icon"><i data-lucide="network"></i></span>
+          <span class="mk-card-copy">
+            <strong>Social media connections</strong>
+            <small>Manage the social platforms connected to your Makora workspace.</small>
+          </span>
+          <span class="mk-feature-arrow">↗</span>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('activity')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="activity"></i></span>
+          <strong>Activity & automation</strong>
+          <small>Review available activity and automation records.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('credits')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="wallet"></i></span>
+          <strong>Credits & wallet</strong>
+          <small>View your Makora credit and wallet information.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('billing')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="receipt"></i></span>
+          <strong>Subscription & billing</strong>
+          <small>Manage your subscription and billing information.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('privacy')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="lock-keyhole"></i></span>
+          <strong>Privacy & data</strong>
+          <small>Explore your privacy and data management settings.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('help')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="headset"></i></span>
+          <strong>Help & support</strong>
+          <small>Find assistance and support information.</small>
+        </button>
+
+        <button class="mk-setting-card"
+          onclick="openSettingsSection('about')">
+          <span class="mk-card-arrow">↗</span>
+          <span class="mk-card-icon"><i data-lucide="info"></i></span>
+          <strong>About Makora</strong>
+          <small>Learn more about the Makora platform.</small>
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RIGHT INFORMATION PANEL -->
+  <aside class="mk-settings-side">
+
+    <div class="mk-side-panel">
+      <div class="mk-side-title">
+        <strong>Workspace overview</strong>
+        <span>Makora</span>
+      </div>
+
+      <div class="mk-side-visual">
+        <div class="mk-side-orbit">
+          <i data-lucide="command"></i>
+        </div>
+        <strong>Your creative control centre.</strong>
+        <p>
+          Manage your account, preferences, creator connections
+          and workspace settings from one place.
+        </p>
+      </div>
+    </div>
+
+    <div class="mk-side-panel">
+      <div class="mk-side-title">
+        <strong>Quick access</strong>
+        <span>Shortcuts</span>
+      </div>
+
+      <button class="mk-side-action"
+        onclick="openSettingsSection('profile')">
+        <i data-lucide="user-round"></i>
+        Edit profile
       </button>
-      <button class="secondary" onclick="openSettingsSection('help')">
-        <i data-lucide="life-buoy"></i>
-        <span>Help & Support →</span>
-        <i data-lucide="chevron-right"></i>
+
+      <button class="mk-side-action"
+        onclick="openSettingsSection('social')">
+        <i data-lucide="share-2"></i>
+        Manage connections
       </button>
-      <button class="secondary" onclick="openSettingsSection('about')">
-        <i data-lucide="info"></i>
-        <span>About Makora →</span>
-        <i data-lucide="chevron-right"></i>
+
+      <button class="mk-side-action"
+        onclick="openSettingsSection('credits')">
+        <i data-lucide="wallet"></i>
+        Open wallet
+      </button>
+
+      <button class="mk-side-action"
+        onclick="openSettingsSection('security')">
+        <i data-lucide="shield-check"></i>
+        Account security
       </button>
     </div>
 
-    <button class="secondary" onclick="logout()">Log out</button>
+    <div class="mk-side-panel">
+      <div class="mk-side-title">
+        <strong>Need assistance?</strong>
+        <span>Support</span>
+      </div>
+
+      <p style="font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 12px;">
+        Find help with your Makora workspace and settings.
+      </p>
+
+      <button class="mk-side-action"
+        onclick="openSettingsSection('help')">
+        <i data-lucide="life-buoy"></i>
+        Visit help & support
+      </button>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="mk-settings-footer">
+  <div class="mk-footer-copy">
+    <strong>Makora workspace settings</strong>
+    <small>Manage your creative workspace from one central place.</small>
   </div>
+
+  <button class="mk-logout-button" onclick="logout()">
+    <i data-lucide="log-out"></i>
+    Log out
+  </button>
+</footer>
+
+</div>
 
   
   

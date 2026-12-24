@@ -22119,6 +22119,531 @@ body.light-theme #settingsPage-social .settings-description {
   }
 }
 
+/* =========================================
+   MAKORA — ACTIVITY & AUTOMATION CONTROL
+========================================= */
+
+.activity-page {
+  position: relative;
+  isolation: isolate;
+  padding: 12px 0 45px;
+  overflow: hidden;
+  animation: activityPageEnter .7s ease both;
+}
+
+@keyframes activityPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.activity-page::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -150px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 35, 35, .13),
+    transparent 70%
+  );
+  filter: blur(35px);
+  pointer-events: none;
+  z-index: -1;
+  animation: activityGlow 9s ease-in-out infinite alternate;
+}
+
+.activity-page::after {
+  content: "";
+  position: absolute;
+  top: 260px;
+  left: -220px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 35, 35, .07),
+    transparent 70%
+  );
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: -1;
+  animation: activityGlow 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes activityGlow {
+  from { transform: translate3d(0, 0, 0) scale(.9); }
+  to { transform: translate3d(25px, 30px, 0) scale(1.15); }
+}
+
+/* PAGE HEADING */
+
+.activity-page > h1 {
+  position: relative;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 850;
+  letter-spacing: -1.2px;
+  margin: 28px 0 10px;
+  color: #fff;
+}
+
+.activity-page > h1::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 3px;
+  margin-top: 13px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff2424, transparent);
+  box-shadow: 0 0 15px rgba(255, 30, 30, .65);
+}
+
+.activity-page .settings-description {
+  color: #999;
+  line-height: 1.7;
+  font-size: 13px;
+  max-width: 650px;
+  margin-bottom: 28px;
+}
+
+/* ACTIVITY STATISTICS */
+
+.activity-overview {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 25px 0 30px;
+}
+
+.activity-stat {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 21px 18px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, rgba(34,34,34,.96), rgba(13,13,13,.98));
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  transition: transform .3s ease, border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+.activity-stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff2929, transparent 85%);
+  opacity: .8;
+}
+
+.activity-stat::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -45px;
+  bottom: -55px;
+  border-radius: 50%;
+  background: rgba(255,35,35,.10);
+  filter: blur(20px);
+  transition: transform .4s ease;
+}
+
+.activity-stat:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,55,55,.45);
+  box-shadow: 0 15px 40px rgba(255,25,25,.09);
+}
+
+.activity-stat:hover::after {
+  transform: scale(1.7);
+}
+
+.activity-stat span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #a5a5a5;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+.activity-stat strong {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #fff;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+/* HISTORY PANEL */
+
+.activity-page .settings-section {
+  position: relative;
+  overflow: hidden;
+  margin-top: 24px;
+  padding: 25px;
+  border-radius: 19px;
+  background: linear-gradient(
+    145deg,
+    rgba(25,25,25,.97),
+    rgba(12,12,12,.98)
+  );
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.activity-page .settings-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff2525, transparent);
+}
+
+.activity-page .settings-section h2 {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  margin: 0 0 22px;
+}
+
+/* FILTER CONTROLS */
+
+.activity-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 25px;
+}
+
+.activity-filters > div {
+  min-width: 0;
+}
+
+.activity-filters label {
+  display: block;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.activity-filters select {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 14px;
+  color: #fff;
+  background: #171717;
+  border: 1px solid #363636;
+  border-radius: 11px;
+  outline: none;
+  font-size: 13px;
+  transition: border-color .25s, box-shadow .25s;
+}
+
+.activity-filters select:focus {
+  border-color: #ff3333;
+  box-shadow: 0 0 0 3px rgba(255,40,40,.12);
+}
+
+/* ACTIVITY LIST */
+
+.activity-log-list {
+  position: relative;
+  min-height: 190px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 12px;
+}
+
+.activity-empty-state {
+  position: relative;
+  padding: 48px 20px;
+  text-align: center;
+  border: 1px dashed rgba(255,65,65,.22);
+  border-radius: 15px;
+  background: rgba(255,255,255,.015);
+}
+
+.activity-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  color: #ff4141;
+  font-size: 30px;
+  background: rgba(255,40,40,.09);
+  border: 1px solid rgba(255,50,50,.2);
+  box-shadow: 0 0 30px rgba(255,30,30,.08);
+  animation: activityIconPulse 3s ease-in-out infinite;
+}
+
+@keyframes activityIconPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255,30,30,.08);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(255,30,30,.2);
+    transform: translateY(-4px);
+  }
+}
+
+.activity-empty-state h3 {
+  color: #fff;
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+
+.activity-empty-state p {
+  max-width: 430px;
+  margin: 0 auto;
+  color: #929292;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* AUTOMATION TRANSPARENCY */
+
+.activity-info-item {
+  position: relative;
+  margin-top: 12px;
+  padding: 19px 18px 19px 23px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.075);
+  transition: .3s ease;
+}
+
+.activity-info-item::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 3px;
+  border-radius: 5px;
+  background: #ff3030;
+  box-shadow: 0 0 12px rgba(255,40,40,.5);
+}
+
+.activity-info-item:hover {
+  transform: translateX(4px);
+  background: rgba(255,40,40,.045);
+  border-color: rgba(255,50,50,.25);
+}
+
+.activity-info-item strong {
+  display: block;
+  color: #f4f4f4;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.activity-info-item p {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.activity-page .notification-footer {
+  position: relative;
+  margin-top: 22px;
+  padding: 17px 19px;
+  border-radius: 12px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.7;
+  background: rgba(255,35,35,.045);
+  border: 1px solid rgba(255,50,50,.16);
+}
+
+/* LIGHT THEME */
+
+body.light-theme .activity-page > h1 {
+  color: #171717;
+}
+
+body.light-theme .activity-page .settings-description {
+  color: #666;
+}
+
+body.light-theme .activity-stat {
+  background: linear-gradient(145deg, #fff, #f5f5f5);
+  border-color: #e6e6e6;
+  box-shadow: 0 10px 28px rgba(0,0,0,.045);
+}
+
+body.light-theme .activity-stat span {
+  color: #777;
+}
+
+body.light-theme .activity-stat strong {
+  color: #171717;
+}
+
+body.light-theme .activity-page .settings-section {
+  background: linear-gradient(145deg, #fff, #fafafa);
+  border-color: #e7e7e7;
+  box-shadow: 0 12px 35px rgba(0,0,0,.045);
+}
+
+body.light-theme .activity-page .settings-section h2 {
+  color: #171717;
+}
+
+body.light-theme .activity-filters label {
+  color: #666;
+}
+
+body.light-theme .activity-filters select {
+  color: #222;
+  background: #fff;
+  border-color: #ddd;
+}
+
+body.light-theme .activity-log-list {
+  border-color: #e9e9e9;
+}
+
+body.light-theme .activity-empty-state {
+  background: #fafafa;
+  border-color: #f0caca;
+}
+
+body.light-theme .activity-empty-state h3 {
+  color: #222;
+}
+
+body.light-theme .activity-empty-state p {
+  color: #777;
+}
+
+body.light-theme .activity-info-item {
+  background: #fafafa;
+  border-color: #e9e9e9;
+}
+
+body.light-theme .activity-info-item strong {
+  color: #222;
+}
+
+body.light-theme .activity-info-item p {
+  color: #777;
+}
+
+body.light-theme .activity-page .notification-footer {
+  color: #666;
+  background: #fff5f5;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .activity-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-page .settings-section {
+    padding: 21px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .activity-page {
+    padding-top: 5px;
+  }
+
+  .activity-page > h1 {
+    font-size: 25px;
+    margin-top: 23px;
+  }
+
+  .activity-overview {
+    gap: 9px;
+    margin: 20px 0;
+  }
+
+  .activity-stat {
+    padding: 16px 13px;
+    border-radius: 14px;
+  }
+
+  .activity-stat span {
+    font-size: 9px;
+    letter-spacing: .4px;
+  }
+
+  .activity-stat strong {
+    font-size: 26px;
+  }
+
+  .activity-page .settings-section {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .activity-page .settings-section h2 {
+    font-size: 17px;
+  }
+
+  .activity-filters {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .activity-empty-state {
+    padding: 35px 13px;
+  }
+
+  .activity-info-item {
+    padding: 16px 14px 16px 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-page,
+  .activity-page::before,
+  .activity-page::after,
+  .activity-empty-icon {
+    animation: none !important;
+  }
+
+  .activity-stat,
+  .activity-info-item {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

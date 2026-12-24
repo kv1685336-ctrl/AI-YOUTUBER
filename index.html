@@ -37667,6 +37667,40 @@ function showAudioGenerator() {
     font-size: 18px;
   }
 }
+/* CREDITS REQUIRED */
+
+.mk-audio-credit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 69, 69, .22);
+  border-radius: 12px;
+  background: rgba(255, 48, 48, .06);
+}
+
+.mk-audio-credit-label {
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mk-audio-credit-value {
+  color: #ff5555;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+body.light-theme .mk-audio-credit-row {
+  background: #fff5f5;
+  border-color: #ffdada;
+}
+
+body.light-theme .mk-audio-credit-label {
+  color: #555;
+}
 /* ==================================
    MAKORA AUDIO STUDIO — LIGHT THEME
 ================================== */
@@ -37870,26 +37904,45 @@ body.light-theme .mk-audio-stop {
         </section>
 
       </div>
-      <button
-            class="mk-audio-generate"
-            type="button"
-            onclick="generateAudio()"
-          >
-            ▶ &nbsp; Generate & Play
-          </button>
+      <!-- GENERATE SECTION -->
+<section class="mk-audio-panel">
 
-          <button
-            class="mk-audio-stop"
-            type="button"
-            onclick="stopAudio()"
-          >
-            ■ &nbsp; Stop Playback
-          </button>
+  <div class="mk-audio-panel-title">
+    <h3>03. Generate Audio</h3>
+    <span class="mk-audio-tag">CREATE</span>
+  </div>
 
-          <p class="mk-audio-note">
-            Playback uses voices available in your device or browser.
-            Available voices may differ between devices.
-          </p>
+  <div class="mk-audio-credit-row">
+    <span class="mk-audio-credit-label">
+      Credits Required
+    </span>
+
+    <span class="mk-audio-credit-value">
+      Coming soon
+    </span>
+  </div>
+
+  <button
+    class="mk-audio-generate"
+    type="button"
+    onclick="generateAudio()"
+  >
+    ▶ &nbsp; Generate & Play
+  </button>
+
+  <button
+    class="mk-audio-stop"
+    type="button"
+    onclick="stopAudio()"
+  >
+    ■ &nbsp; Stop Playback
+  </button>
+
+  <p class="mk-audio-note">
+    Review your voice settings and script before generating your audio.
+  </p>
+
+</section>
 
 
       <!-- PREVIEW -->

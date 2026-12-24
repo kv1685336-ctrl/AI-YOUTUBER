@@ -24009,87 +24009,672 @@ async function openChat(chatId) {
   renderMessages();
 }
 
+/* =========================================
+   MAKORA CHAT HISTORY — STATE
+========================================= */
+
+window.makoraHistoryState = {
+  chats: [],
+  filter: "all",
+  sort: "recent",
+  search: "",
+  folder: null
+};
+
+
+/* =========================================
+   LOAD AND DISPLAY CHAT HISTORY
+========================================= */
+
 async function showChatHistory() {
   const chatMessages = document.getElementById("chatMessages");
-  chatMessages.innerHTML = "<p class='chat-answer'>Loading your chats...</p>";
+
+  chatMessages.innerHTML =
+    "<p class='chat-answer'>Loading your conversations...</p>";
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    chatMessages.textContent = "Please log in to view your chat history.";
+    return;
+  }
 
   const { data, error } = await supabaseClient
     .from("chat_history")
-    .select("id, title, updated_at")
+    .select("id, title, messages, updated_at, is_pinned, folder_name")
+    .eq("user_id", userData.user.id)
     .order("updated_at", { ascending: false });
 
   if (error) {
-    chatMessages.textContent = "Could not load chat history: " + error.message;
+    chatMessages.textContent =
+      "Could not load chat history: " + error.message;
     return;
   }
 
-  chatMessages.innerHTML = "<h2>Your Chat History</h2>";
+  window.makoraHistoryState.chats = data || [];
 
-  if (!data || data.length === 0) {
-    chatMessages.innerHTML +=
-      "<p class='chat-answer'>No saved chats yet. Start a chat to save it.</p>";
+  renderMakoraHistory();
+}
+
+
+/* =========================================
+   MAIN HISTORY UI
+========================================= */
+
+function renderMakoraHistory() {
+  const chatMessages = document.getElementById("chatMessages");
+  const state = window.makoraHistoryState;
+  const chats = state.chats;
+
+  chatMessages.replaceChildren();
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "makora-history";
+
+  // Header
+  const header = document.createElement("div");
+  header.className = "makora-history-header";
+
+  const heading = document.createElement("div");
+  heading.className = "makora-history-heading";
+
+  const title = document.createElement("h2");
+  title.textContent = "Your conversations";
+
+  const subtitle = document.createElement("p");
+  subtitle.textContent =
+    "Your ideas, discussions and creative work — all in one place.";
+
+  heading.append(title, subtitle);
+
+  const count = document.createElement("span");
+  count.className = "makora-history-count";
+  count.textContent = chats.length + " conversations";
+
+  header.append(heading, count);
+  wrapper.appendChild(header);
+
+
+  // Search and controls
+  const toolbar = document.createElement("div");
+  toolbar.className = "makora-history-toolbar";
+
+  const searchBox = document.createElement("div");
+  searchBox.className = "makora-history-search";
+
+  const searchInput = document.createElement("input");
+  searchInput.type = "search";
+  searchInput.placeholder = "Search conversations and messages...";
+  searchInput.value = state.search;
+  searchInput.setAttribute("aria-label", "Search chat history");
+
+  searchBox.appendChild(searchInput);
+
+
+  const filterSelect = document.createElement("select");
+  filterSelect.setAttribute("aria-label", "Filter conversations");
+
+  [
+    ["all", "All conversations"],
+    ["pinned", "Pinned"],
+    ["unpinned", "Unpinned"],
+    ["folders", "Inside folders"],
+    ["unfiled", "Unfiled"]
+  ].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    filterSelect.appendChild(option);
+  });
+
+  filterSelect.value = state.filter;
+
+
+  const sortSelect = document.createElement("select");
+  sortSelect.setAttribute("aria-label", "Sort conversations");
+
+  [
+    ["recent", "Recently updated"],
+    ["oldest", "Oldest first"],
+    ["alphabetical", "Alphabetical"]
+  ].forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    sortSelect.appendChild(option);
+  });
+
+  sortSelect.value = state.sort;
+
+  toolbar.append(searchBox, filterSelect, sortSelect);
+  wrapper.appendChild(toolbar);
+
+
+  // Folder navigation
+  const folderSection = document.createElement("div");
+  folderSection.className = "makora-history-folders";
+
+  const folderLabel = document.createElement("div");
+  folderLabel.className = "makora-history-section-label";
+  folderLabel.textContent = "Folders";
+
+  folderSection.appendChild(folderLabel);
+
+  const allFolderButton = document.createElement("button");
+  allFolderButton.className =
+    "makora-history-folder" + (state.folder === null ? " active" : "");
+  allFolderButton.textContent = "All folders";
+  allFolderButton.type = "button";
+
+  allFolderButton.onclick = () => {
+    state.folder = null;
+    renderMakoraHistory();
+  };
+
+  folderSection.appendChild(allFolderButton);
+
+  const folderNames = [
+    ...new Set(
+      chats
+        .map(chat => chat.folder_name)
+        .filter(Boolean)
+    )
+  ].sort((a, b) => a.localeCompare(b));
+
+  folderNames.forEach(folderName => {
+    const folderButton = document.createElement("button");
+
+    folderButton.className =
+      "makora-history-folder" +
+      (state.folder === folderName ? " active" : "");
+
+    folderButton.type = "button";
+    folderButton.textContent = "▰ " + folderName;
+
+    folderButton.onclick = () => {
+      state.folder =
+        state.folder === folderName ? null : folderName;
+
+      renderMakoraHistory();
+    };
+
+    folderSection.appendChild(folderButton);
+  });
+
+  wrapper.appendChild(folderSection);
+
+
+  // Conversation list
+  const list = document.createElement("div");
+  list.className = "makora-history-list";
+
+  wrapper.appendChild(list);
+  chatMessages.appendChild(wrapper);
+
+
+  // Search updates only the list, so the input keeps focus.
+  function updateList() {
+    state.search = searchInput.value;
+    state.filter = filterSelect.value;
+    state.sort = sortSelect.value;
+
+    renderMakoraHistoryList(list, count);
+  }
+
+  searchInput.addEventListener("input", updateList);
+  filterSelect.addEventListener("change", updateList);
+  sortSelect.addEventListener("change", updateList);
+
+  renderMakoraHistoryList(list, count);
+}
+
+
+/* =========================================
+   FILTER AND RENDER CONVERSATIONS
+========================================= */
+
+function renderMakoraHistoryList(list, countElement) {
+  const state = window.makoraHistoryState;
+  const searchTerm = state.search.trim().toLowerCase();
+
+  let chats = [...state.chats];
+
+  // Search titles and message content.
+  if (searchTerm) {
+    chats = chats.filter(chat => {
+      const title = (chat.title || "").toLowerCase();
+
+      const messages = JSON.stringify(
+        chat.messages || []
+      ).toLowerCase();
+
+      return title.includes(searchTerm) ||
+        messages.includes(searchTerm);
+    });
+  }
+
+  // Filters
+  if (state.filter === "pinned") {
+    chats = chats.filter(chat => chat.is_pinned === true);
+  }
+
+  if (state.filter === "unpinned") {
+    chats = chats.filter(chat => !chat.is_pinned);
+  }
+
+  if (state.filter === "folders") {
+    chats = chats.filter(chat => !!chat.folder_name);
+  }
+
+  if (state.filter === "unfiled") {
+    chats = chats.filter(chat => !chat.folder_name);
+  }
+
+  // Selected folder
+  if (state.folder) {
+    chats = chats.filter(
+      chat => chat.folder_name === state.folder
+    );
+  }
+
+  // Sorting
+  if (state.sort === "recent") {
+    chats.sort(
+      (a, b) =>
+        new Date(b.updated_at || 0) -
+        new Date(a.updated_at || 0)
+    );
+  }
+
+  if (state.sort === "oldest") {
+    chats.sort(
+      (a, b) =>
+        new Date(a.updated_at || 0) -
+        new Date(b.updated_at || 0)
+    );
+  }
+
+  if (state.sort === "alphabetical") {
+    chats.sort(
+      (a, b) =>
+        (a.title || "").localeCompare(b.title || "")
+    );
+  }
+
+  countElement.textContent =
+    chats.length + " shown";
+
+  list.replaceChildren();
+
+  if (chats.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "makora-history-empty";
+
+    const emptyTitle = document.createElement("h3");
+    emptyTitle.textContent =
+      state.search || state.folder || state.filter !== "all"
+        ? "No matching conversations"
+        : "No conversations yet";
+
+    const emptyText = document.createElement("p");
+    emptyText.textContent =
+      state.search || state.folder || state.filter !== "all"
+        ? "Try another search or change your filters."
+        : "Start a conversation and it will appear here.";
+
+    empty.append(emptyTitle, emptyText);
+    list.appendChild(empty);
     return;
   }
 
-  data.forEach(chat => {
-    const row = document.createElement("div");
-    row.style.cssText =
-      "display:flex; gap:8px; align-items:center; max-width:650px; margin:10px auto;";
+  chats.forEach(chat => {
+    const card = document.createElement("div");
+    card.className = "makora-history-card";
 
-    const openButton = document.createElement("button");
-    openButton.className = "menu-item";
-    openButton.textContent = chat.title || "New Chat";
-    openButton.style.flex = "1";
-    openButton.onclick = () => openChat(chat.id);
+    // Conversation information
+    const main = document.createElement("div");
+    main.className = "makora-history-card-main";
+    main.onclick = () => openChat(chat.id);
 
-    const renameButton = document.createElement("button");
-    renameButton.className = "secondary";
-    renameButton.textContent = "Rename";
-    renameButton.onclick = () => renameChat(chat.id, chat.title || "");
+    const chatTitle = document.createElement("div");
+    chatTitle.className = "makora-history-card-title";
 
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "secondary";
-    deleteButton.textContent = "Delete";
-    deleteButton.onclick = () => deleteChat(chat.id);
+    chatTitle.textContent =
+      (chat.is_pinned ? "📌 " : "") +
+      (chat.title || "New Chat");
 
-    row.append(openButton, renameButton, deleteButton);
-    chatMessages.appendChild(row);
+    const meta = document.createElement("div");
+    meta.className = "makora-history-card-meta";
+
+    const date = document.createElement("span");
+
+    date.textContent = chat.updated_at
+      ? new Date(chat.updated_at).toLocaleDateString()
+      : "Date unavailable";
+
+    const messageCount = document.createElement("span");
+
+    const totalMessages = Array.isArray(chat.messages)
+      ? chat.messages.length
+      : 0;
+
+    messageCount.textContent =
+      totalMessages + " messages";
+
+    meta.append(date, messageCount);
+
+    if (chat.folder_name) {
+      const folder = document.createElement("span");
+      folder.className = "makora-history-card-folder";
+      folder.textContent = "▰ " + chat.folder_name;
+      meta.appendChild(folder);
+    }
+
+    main.append(chatTitle, meta);
+
+
+    // Actions
+    const actions = document.createElement("div");
+    actions.className = "makora-history-card-actions";
+
+    function makeAction(label, callback, extraClass = "") {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className =
+        "makora-history-action " + extraClass;
+
+      button.textContent = label;
+
+      button.onclick = event => {
+        event.stopPropagation();
+        callback();
+      };
+
+      return button;
+    }
+
+    actions.appendChild(
+      makeAction("Rename", () =>
+        renameChat(chat.id, chat.title || "")
+      )
+    );
+
+    actions.appendChild(
+      makeAction(
+        chat.is_pinned ? "Unpin" : "Pin",
+        () => toggleChatPin(chat.id, !chat.is_pinned)
+      )
+    );
+
+    actions.appendChild(
+      makeAction("Move", () =>
+        moveChatToFolder(chat.id, chat.folder_name)
+      )
+    );
+
+    actions.appendChild(
+      makeAction("Export", () =>
+        exportChat(chat)
+      )
+    );
+
+    actions.appendChild(
+      makeAction(
+        "Delete",
+        () => deleteChat(chat.id),
+        "danger"
+      )
+    );
+
+    card.append(main, actions);
+    list.appendChild(card);
   });
 }
-async function renameChat(chatId, oldTitle) {
-  const newTitle = prompt("Enter a new chat name:", oldTitle);
 
-  if (newTitle === null) return;
 
-  const title = newTitle.trim();
-  if (!title) {
-    alert("Chat name cannot be empty.");
+/* =========================================
+   PIN / UNPIN
+========================================= */
+
+async function toggleChatPin(chatId, shouldPin) {
+  const { data: userData } =
+    await supabaseClient.auth.getUser();
+
+  if (!userData.user) {
+    alert("Please log in again.");
     return;
   }
 
   const { error } = await supabaseClient
     .from("chat_history")
-    .update({ title, updated_at: new Date().toISOString() })
-    .eq("id", chatId);
+    .update({ is_pinned: shouldPin })
+    .eq("id", chatId)
+    .eq("user_id", userData.user.id);
 
   if (error) {
-    alert("Could not rename chat: " + error.message);
+    alert("Could not update pin: " + error.message);
     return;
   }
 
   await showChatHistory();
 }
 
+
+/* =========================================
+   MOVE CHAT TO FOLDER
+========================================= */
+
+async function moveChatToFolder(chatId, currentFolder) {
+  const folderName = prompt(
+    "Enter a folder name.\n\nLeave it empty to remove the chat from its folder:",
+    currentFolder || ""
+  );
+
+  if (folderName === null) return;
+
+  const cleanedFolder = folderName.trim();
+
+  if (cleanedFolder.length > 40) {
+    alert("Folder names must be 40 characters or fewer.");
+    return;
+  }
+
+  const { data: userData } =
+    await supabaseClient.auth.getUser();
+
+  if (!userData.user) {
+    alert("Please log in again.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("chat_history")
+    .update({
+      folder_name: cleanedFolder || null
+    })
+    .eq("id", chatId)
+    .eq("user_id", userData.user.id);
+
+  if (error) {
+    alert("Could not move conversation: " + error.message);
+    return;
+  }
+
+  await showChatHistory();
+}
+
+
+/* =========================================
+   RENAME CHAT
+========================================= */
+
+async function renameChat(chatId, oldTitle) {
+  const newTitle = prompt(
+    "Enter a new conversation name:",
+    oldTitle
+  );
+
+  if (newTitle === null) return;
+
+  const title = newTitle.trim();
+
+  if (!title) {
+    alert("Conversation name cannot be empty.");
+    return;
+  }
+
+  if (title.length > 100) {
+    alert("Conversation name must be 100 characters or fewer.");
+    return;
+  }
+
+  const { data: userData } =
+    await supabaseClient.auth.getUser();
+
+  if (!userData.user) {
+    alert("Please log in again.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("chat_history")
+    .update({
+      title,
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", chatId)
+    .eq("user_id", userData.user.id);
+
+  if (error) {
+    alert("Could not rename conversation: " + error.message);
+    return;
+  }
+
+  await showChatHistory();
+}
+
+
+/* =========================================
+   EXPORT CHAT
+========================================= */
+
+function exportChat(chat) {
+  const choice = prompt(
+    "Choose an export format:\n\n1 = Text (.txt)\n2 = Markdown (.md)\n3 = JSON (.json)",
+    "1"
+  );
+
+  if (choice === null) return;
+
+  const messages = Array.isArray(chat.messages)
+    ? chat.messages
+    : [];
+
+  let content = "";
+  let extension = "txt";
+  let mimeType = "text/plain";
+
+  if (choice === "1") {
+    content = messages.map(message => {
+      const role =
+        message.role === "user" ? "You" : "Makora";
+
+      const text = typeof message.content === "string"
+        ? message.content
+        : JSON.stringify(message.content ?? "");
+
+      return role + ":\n" + text;
+    }).join("\n\n--------------------\n\n");
+  }
+
+  else if (choice === "2") {
+    extension = "md";
+    mimeType = "text/markdown";
+
+    content = "# " + (chat.title || "New Chat") + "\n\n";
+
+    content += messages.map(message => {
+      const role =
+        message.role === "user" ? "You" : "Makora";
+
+      const text = typeof message.content === "string"
+        ? message.content
+        : JSON.stringify(message.content ?? "");
+
+      return "## " + role + "\n\n" + text;
+    }).join("\n\n---\n\n");
+  }
+
+  else if (choice === "3") {
+    extension = "json";
+    mimeType = "application/json";
+
+    content = JSON.stringify({
+      title: chat.title || "New Chat",
+      updated_at: chat.updated_at,
+      messages: messages
+    }, null, 2);
+  }
+
+  else {
+    alert("Please enter 1, 2 or 3.");
+    return;
+  }
+
+  const blob = new Blob(
+    [content],
+    { type: mimeType + ";charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  const safeName = (chat.title || "makora-chat")
+    .replace(/[^\w\- ]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 60) || "makora-chat";
+
+  link.href = url;
+  link.download = safeName + "." + extension;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+/* =========================================
+   DELETE CHAT
+========================================= */
+
 async function deleteChat(chatId) {
-  if (!confirm("Delete this chat? This cannot be undone.")) return;
+  if (!confirm(
+    "Delete this conversation permanently?\n\nThis cannot be undone."
+  )) {
+    return;
+  }
+
+  const { data: userData } =
+    await supabaseClient.auth.getUser();
+
+  if (!userData.user) {
+    alert("Please log in again.");
+    return;
+  }
 
   const { error } = await supabaseClient
     .from("chat_history")
     .delete()
-    .eq("id", chatId);
+    .eq("id", chatId)
+    .eq("user_id", userData.user.id);
 
   if (error) {
-    alert("Could not delete chat: " + error.message);
+    alert("Could not delete conversation: " + error.message);
     return;
   }
 
@@ -24100,6 +24685,8 @@ async function deleteChat(chatId) {
 
   await showChatHistory();
 }
+
+
 function showChatInput(show) {
   document.querySelector(".chat-input-area").classList.toggle("hidden", !show);
 }

@@ -37701,6 +37701,215 @@ body.light-theme .mk-audio-credit-row {
 body.light-theme .mk-audio-credit-label {
   color: #555;
 }
+/* =================================
+   MAKORA AUDIO DOWNLOAD SECTION
+================================= */
+
+.mk-audio-download-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.mk-audio-download-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff3030,
+    transparent
+  );
+  opacity: .8;
+}
+
+.mk-audio-download-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-top: 15px;
+  border: 1px solid #303030;
+  border-radius: 13px;
+  background: linear-gradient(
+    110deg,
+    rgba(255,48,48,.07),
+    rgba(255,255,255,.015)
+  );
+}
+
+.mk-audio-download-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,65,65,.35);
+  border-radius: 12px;
+  background: rgba(255,48,48,.10);
+  color: #ff4545;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.mk-audio-download-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mk-audio-download-info strong {
+  display: block;
+  color: #f2f2f2;
+  font-size: 13px;
+}
+
+.mk-audio-download-info p {
+  margin: 5px 0 0;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mk-audio-download-status {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #999;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.mk-audio-download-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.mk-audio-download-details > div {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.mk-audio-download-details span {
+  display: block;
+  margin-bottom: 7px;
+  color: #777;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .8px;
+}
+
+.mk-audio-download-details strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #ddd;
+  font-size: 11px;
+}
+
+.mk-audio-download-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 17px;
+  border: 1px solid #393939;
+  border-radius: 11px;
+  background: #202020;
+  color: #777;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: not-allowed;
+  opacity: .75;
+}
+
+.mk-audio-download-button span {
+  font-size: 19px;
+}
+
+.mk-audio-download-note {
+  margin: 11px 0 0;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .mk-audio-download-content {
+  border-color: #e8dada;
+  background: linear-gradient(
+    110deg,
+    #fff5f5,
+    #fff
+  );
+}
+
+body.light-theme .mk-audio-download-info strong {
+  color: #202020;
+}
+
+body.light-theme .mk-audio-download-info p,
+body.light-theme .mk-audio-download-note {
+  color: #777;
+}
+
+body.light-theme .mk-audio-download-details > div {
+  background: #fafafa;
+  border-color: #e5e5e5;
+}
+
+body.light-theme .mk-audio-download-details strong {
+  color: #333;
+}
+
+body.light-theme .mk-audio-download-status {
+  border-color: #ddd;
+  color: #777;
+}
+
+body.light-theme .mk-audio-download-button {
+  background: #f1f1f1;
+  border-color: #ddd;
+  color: #888;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .mk-audio-download-content {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .mk-audio-download-status {
+    margin-left: auto;
+  }
+
+  .mk-audio-download-details {
+    gap: 7px;
+  }
+
+  .mk-audio-download-details > div {
+    padding: 10px 8px;
+  }
+
+  .mk-audio-download-details strong {
+    font-size: 10px;
+  }
+}
 /* ==================================
    MAKORA AUDIO STUDIO — LIGHT THEME
 ================================== */
@@ -37993,6 +38202,64 @@ body.light-theme .mk-audio-stop {
         </a>
 
       </section>
+            <!-- DOWNLOAD AUDIO -->
+      <section class="mk-audio-panel mk-audio-download-panel">
+
+        <div class="mk-audio-panel-title">
+          <h3>Download Audio</h3>
+          <span class="mk-audio-tag">EXPORT</span>
+        </div>
+
+        <div class="mk-audio-download-content">
+
+          <div class="mk-audio-download-icon">
+            <span>↓</span>
+          </div>
+
+          <div class="mk-audio-download-info">
+            <strong>Your audio file</strong>
+            <p>Generate your narration to make it available for download.</p>
+          </div>
+
+          <span class="mk-audio-download-status">
+            NOT READY
+          </span>
+
+        </div>
+
+        <div class="mk-audio-download-details">
+
+          <div>
+            <span>FILE NAME</span>
+            <strong>makora-audio</strong>
+          </div>
+
+          <div>
+            <span>FORMAT</span>
+            <strong>Provider output</strong>
+          </div>
+
+          <div>
+            <span>FILE SIZE</span>
+            <strong>—</strong>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="mk-audio-download-button"
+          disabled
+        >
+          <span>↓</span> Download Audio
+        </button>
+
+        <p class="mk-audio-download-note">
+          Your download will become available after audio generation.
+        </p>
+
+      </section>
+      
 
     </div>
   `;

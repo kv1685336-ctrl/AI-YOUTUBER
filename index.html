@@ -23841,10 +23841,7 @@ chatMessages.appendChild(messageRow);
 
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
-function editAssistantMessage(messageIndex, contentElement) {
-  openAssistantEditor(messageIndex, contentElement);
-}
-
+function openAssistantEditor(messageIndex, contentElement) {
   const message = currentMessages[messageIndex];
 
   if (!message || message.role !== "assistant") {

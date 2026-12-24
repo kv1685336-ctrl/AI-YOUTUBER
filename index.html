@@ -21234,7 +21234,52 @@ body.light-theme #settingsPage-ai .notification-switch input:checked + .notifica
   background: #ed3048 !important;
   border-color: #ff6879 !important;
 }
+/* MAKORA — SMALL HORIZONTAL ON/OFF SWITCH */
 
+#settingsPage-general .notification-switch,
+#settingsPage-ai .notification-switch {
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  border-radius: 4px !important;
+  position: relative !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+}
+
+#settingsPage-general .notification-slider,
+#settingsPage-ai .notification-slider {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 4px !important;
+  background: #34343e !important;
+  transition: background .2s ease !important;
+}
+
+#settingsPage-general .notification-slider::before,
+#settingsPage-ai .notification-slider::before {
+  width: 14px !important;
+  height: 14px !important;
+  top: 3px !important;
+  left: 3px !important;
+  border-radius: 2px !important;
+  background: white !important;
+  transition: transform .2s ease !important;
+}
+
+#settingsPage-general .notification-switch input:checked + .notification-slider,
+#settingsPage-ai .notification-switch input:checked + .notification-slider {
+  background: #ed3048 !important;
+}
+
+#settingsPage-general .notification-switch input:checked + .notification-slider::before,
+#settingsPage-ai .notification-switch input:checked + .notification-slider::before {
+  transform: translateX(20px) !important;
+}
 </style>
 </head>
 <body>

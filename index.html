@@ -42023,7 +42023,86 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 .mk-import-button strong {
   font-size: 14px;
 }
+/* =====================================
+   MAKORA — TIMELINE / TOOL MODE SWITCH
+===================================== */
 
+.makora-mobile-editor {
+  min-height: 100dvh;
+  min-height: 100vh;
+}
+
+.makora-mobile-editor.tool-mode .mk-timeline-section {
+  display: none !important;
+}
+
+.makora-mobile-editor.tool-mode #studioToolPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 32vh;
+  max-height: none !important;
+  overflow: hidden !important;
+  padding: 0;
+  border: 0;
+  background: #202020;
+}
+
+.mk-tool-panel-header {
+  min-height: 54px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #202020;
+  border-bottom: 1px solid #393939;
+}
+
+.mk-tool-panel-header[hidden] {
+  display: none !important;
+}
+
+.mk-tool-panel-title {
+  color: #eeeeee;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mk-tool-close {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 !important;
+  border: 1px solid #444 !important;
+  border-radius: 50% !important;
+  background: #303030 !important;
+  color: #ffffff !important;
+  font-size: 25px !important;
+}
+
+#studioToolContent {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+#studioToolContent h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .makora-mobile-editor.tool-mode #studioToolPanel {
+    min-height: 35vh;
+  }
+
+  #studioToolContent {
+    padding: 13px;
+  }
+}
 .studio-adjust-control {
   margin: 17px 0;
 }
@@ -42250,8 +42329,28 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
   <!-- SELECTED TOOL SETTINGS -->
   <section id="studioToolPanel" class="mk-tool-settings">
-    <span class="studio-muted">Select a tool below to begin.</span>
-  </section>
+
+  <div class="mk-tool-panel-header" id="studioToolHeader" hidden>
+    <span class="mk-tool-panel-title" id="studioToolTitle">
+      TOOL WORKSPACE
+    </span>
+
+    <button
+      type="button"
+      id="studioToolClose"
+      class="mk-tool-close"
+      aria-label="Return to timeline">
+      ×
+    </button>
+  </div>
+
+  <div id="studioToolContent">
+    <span class="studio-muted">
+      Select a tool below to begin.
+    </span>
+  </div>
+
+</section>
 
   <!-- BOTTOM TOOLBAR -->
   <nav class="mk-bottom-toolbar">
@@ -42354,7 +42453,14 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
   const playhead = document.getElementById("studioPlayhead");
   const status = document.getElementById("studioStatus");
-  const panel = document.getElementById("studioToolPanel");
+  const panel = document.getElementById("studioToolContent");
+
+  const editorRoot = document.querySelector(".makora-mobile-editor");
+  const timelineSection = document.querySelector(".mk-timeline-section");
+
+const toolHeader = document.getElementById("studioToolHeader");
+const toolTitle = document.getElementById("studioToolTitle");
+const toolClose = document.getElementById("studioToolClose");
   const placeholder = document.getElementById("studioPlaceholder");
   video.addEventListener("volumechange", () => {
   console.log("Video volume:", video.volume);
@@ -43399,6 +43505,19 @@ video.addEventListener("pause", () => {
 
   // Tool panels.
   function openTool(tool) {
+        // Switch from timeline mode to tool workspace mode.
+    editorRoot.classList.add("tool-mode");
+    timelineSection.style.display = "none";
+
+    toolHeader.hidden = false;
+
+    const activeButton = document.querySelector(
+      `[data-tool="${tool}"]`
+    );
+
+    toolTitle.textContent = activeButton
+      ? activeButton.innerText.trim().replace(/\s+/g, " ") + " WORKSPACE"
+      : "TOOL WORKSPACE";
     document.querySelectorAll("[data-tool]").forEach(button => {
       button.classList.toggle(
         "active",
@@ -43874,6 +43993,28 @@ if (tool === "adjust") {
     });
 }
   }
+  // Return to the original timeline workspace.
+toolClose.addEventListener("click", () => {
+
+  editorRoot.classList.remove("tool-mode");
+
+  timelineSection.style.display = "";
+
+  toolHeader.hidden = true;
+
+  panel.innerHTML = `
+    <span class="studio-muted">
+      Select a tool below to begin.
+    </span>
+  `;
+
+  document.querySelectorAll("[data-tool]").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  status.textContent = "Returned to timeline.";
+
+});
     
     
     

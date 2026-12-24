@@ -21695,6 +21695,430 @@ body.light-theme #settingsPage-notifications .notification-footer {
   }
 }
 
+/* =====================================================
+   MAKORA — ELITE SOCIAL MEDIA ACCOUNT SETTINGS
+   ===================================================== */
+
+#settingsPage-social {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 12px 55px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Ambient lighting */
+#settingsPage-social::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  right: -130px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #ed304820, transparent 70%);
+  pointer-events: none;
+  animation: mkSocialAmbient 8s ease-in-out infinite alternate;
+}
+
+#settingsPage-social::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 100px;
+  left: -180px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #ed304810, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes mkSocialAmbient {
+  from { transform: translate(0, 0) scale(.9); opacity: .5; }
+  to { transform: translate(-25px, 20px) scale(1.12); opacity: 1; }
+}
+
+/* Entrance */
+#settingsPage-social:not(.hidden) {
+  animation: mkSocialEnter .6s ease both;
+}
+
+@keyframes mkSocialEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Back button */
+#settingsPage-social > button:first-child {
+  border: 1px solid #ffffff18;
+  background: #ffffff08;
+  border-radius: 10px;
+  padding: 11px 16px;
+  transition: .25s ease;
+}
+
+#settingsPage-social > button:first-child:hover {
+  border-color: #ed3048;
+  color: #ff6578;
+  transform: translateX(-3px);
+}
+
+/* Heading */
+#settingsPage-social > h1 {
+  margin: 30px 0 25px;
+  color: #fff;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 850;
+  letter-spacing: -1.3px;
+}
+
+#settingsPage-social > h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-top: 13px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ff304d, transparent);
+  box-shadow: 0 0 15px #ff304d80;
+}
+
+/* Main account container */
+#settingsPage-social > .settings-section {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  border: 1px solid #ffffff13;
+  border-radius: 19px;
+  background:
+    linear-gradient(135deg, #ffffff08, transparent 50%),
+    linear-gradient(145deg, #18181e, #101014);
+  box-shadow:
+    0 15px 40px #0004,
+    inset 0 1px 0 #ffffff08;
+}
+
+#settingsPage-social > .settings-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  width: 65px;
+  height: 2px;
+  background: #ed3048;
+  box-shadow: 0 0 15px #ed3048a0;
+}
+
+#settingsPage-social > .settings-section > p:first-child {
+  color: #a1a1ad;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+/* Individual platform cards */
+#settingsPage-social .social-account-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 21px;
+  margin: 15px 0;
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #ffffff08, #ffffff02);
+  box-shadow: inset 0 1px 0 #ffffff05;
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+  animation: mkSocialCardIn .65s ease both;
+}
+
+#settingsPage-social .social-account-card:nth-of-type(2) {
+  animation-delay: .08s;
+}
+
+#settingsPage-social .social-account-card:nth-of-type(3) {
+  animation-delay: .16s;
+}
+
+#settingsPage-social .social-account-card:nth-of-type(4) {
+  animation-delay: .24s;
+}
+
+@keyframes mkSocialCardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#settingsPage-social .social-account-card::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 2px;
+  border-radius: 5px;
+  background: #ed3048;
+  opacity: .45;
+  transition: opacity .25s ease, box-shadow .25s ease;
+}
+
+#settingsPage-social .social-account-card:hover {
+  transform: translateY(-3px);
+  border-color: #ed30484d;
+  background: linear-gradient(115deg, #ed304810, #ffffff03);
+  box-shadow: 0 12px 30px #0003, 0 0 20px #ed30480b;
+}
+
+#settingsPage-social .social-account-card:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 12px #ed3044;
+}
+
+/* Platform information */
+#settingsPage-social .social-account-info {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex: 1;
+  min-width: 0;
+}
+
+#settingsPage-social .social-brand-logo {
+  width: 48px;
+  height: 48px;
+  padding: 9px;
+  box-sizing: border-box;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 1px solid #ffffff14;
+  border-radius: 13px;
+  background: #ffffff08;
+  box-shadow: 0 5px 15px #0003;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#settingsPage-social .social-account-card:hover .social-brand-logo {
+  transform: scale(1.07) rotate(-3deg);
+  box-shadow: 0 0 18px #ed304825;
+}
+
+#settingsPage-social .social-account-info h3 {
+  color: #f6f6f8;
+  font-size: 15px;
+  font-weight: 750;
+  margin: 0 0 7px;
+}
+
+#settingsPage-social .social-account-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #9999a5;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Status indicator */
+#settingsPage-social .social-account-info p::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #777783;
+  box-shadow: 0 0 7px #77778355;
+}
+
+/* Connect buttons */
+#settingsPage-social .social-account-card button {
+  min-width: 100px;
+  min-height: 40px;
+  padding: 10px 17px;
+  border: 1px solid #ed30485c;
+  border-radius: 9px;
+  background: #ed304812;
+  color: #ff687b;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .2px;
+  transition: .25s ease;
+}
+
+#settingsPage-social .social-account-card button:hover {
+  color: #fff;
+  background: #ed3048;
+  border-color: #ed3048;
+  box-shadow: 0 0 20px #ed30484a;
+  transform: translateY(-2px);
+}
+
+#settingsPage-social .social-account-card button:active {
+  transform: scale(.97);
+}
+
+/* Security / integration notice */
+#settingsPage-social .settings-description {
+  position: relative;
+  margin-top: 25px;
+  padding: 15px 17px;
+  border: 1px solid #ed304825;
+  border-radius: 10px;
+  background: #ed304809;
+  color: #a6a6b1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* LIGHT THEME */
+body.light-theme #settingsPage-social > h1 {
+  color: #191920;
+}
+
+body.light-theme #settingsPage-social > .settings-section {
+  background: linear-gradient(145deg, #fff, #f6f6fa);
+  border-color: #dedee6;
+  box-shadow: 0 12px 35px #2020300c;
+}
+
+body.light-theme #settingsPage-social > .settings-section > p:first-child {
+  color: #666673;
+}
+
+body.light-theme #settingsPage-social .social-account-card {
+  background: linear-gradient(115deg, #ffffff, #f7f7fa);
+  border-color: #e3e3e9;
+}
+
+body.light-theme #settingsPage-social .social-account-info h3 {
+  color: #191920;
+}
+
+body.light-theme #settingsPage-social .social-account-info p {
+  color: #737380;
+}
+
+body.light-theme #settingsPage-social .social-brand-logo {
+  background: #fff;
+  border-color: #e4e4e9;
+  box-shadow: 0 4px 12px #0000000c;
+}
+
+body.light-theme #settingsPage-social .settings-description {
+  color: #666673;
+}
+
+/* TABLET */
+@media (min-width: 651px) {
+  #settingsPage-social {
+    max-width: 850px;
+    padding: 22px;
+  }
+
+  #settingsPage-social .social-account-card {
+    padding: 23px;
+    margin: 18px 0;
+  }
+
+  #settingsPage-social .social-brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  #settingsPage-social {
+    max-width: 1050px;
+  }
+
+  #settingsPage-social > .settings-section {
+    padding: 32px;
+  }
+
+  #settingsPage-social .social-account-card {
+    padding: 25px;
+  }
+}
+
+/* LARGE SCREENS */
+@media (min-width: 1440px) {
+  #settingsPage-social {
+    max-width: 1150px;
+  }
+
+  #settingsPage-social > .settings-section {
+    padding: 38px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  #settingsPage-social {
+    padding: 12px 8px 40px;
+  }
+
+  #settingsPage-social > h1 {
+    margin-top: 24px;
+  }
+
+  #settingsPage-social > .settings-section {
+    padding: 17px 13px;
+    border-radius: 15px;
+  }
+
+  #settingsPage-social .social-account-card {
+    gap: 9px;
+    padding: 14px 10px;
+    border-radius: 12px;
+  }
+
+  #settingsPage-social .social-account-info {
+    gap: 10px;
+  }
+
+  #settingsPage-social .social-brand-logo {
+    width: 39px;
+    height: 39px;
+    padding: 7px;
+    border-radius: 10px;
+  }
+
+  #settingsPage-social .social-account-info h3 {
+    font-size: 13px;
+  }
+
+  #settingsPage-social .social-account-info p {
+    font-size: 10px;
+  }
+
+  #settingsPage-social .social-account-card button {
+    min-width: 76px;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+  #settingsPage-social *,
+  #settingsPage-social::before,
+  #settingsPage-social::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

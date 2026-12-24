@@ -17777,6 +17777,268 @@ body.light-theme .makora-edit-cancel {
   color: #333;
   border-color: #ccc;
 }
+
+/* =========================================
+   MAKORA — PREMIUM CHAT HISTORY
+========================================= */
+
+.makora-history {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 50px;
+  color: var(--text-color, #f5f5f5);
+}
+
+.makora-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.makora-history-heading h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin-bottom: 7px;
+}
+
+.makora-history-heading p {
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.makora-history-count {
+  color: #ff4545;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 48, 48, 0.10);
+  border: 1px solid rgba(255, 48, 48, 0.22);
+  border-radius: 30px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.makora-history-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 190px 190px;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.makora-history-search {
+  position: relative;
+}
+
+.makora-history-search input,
+.makora-history-toolbar select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 11px;
+  background: rgba(255,255,255,0.045);
+  color: inherit;
+  outline: none;
+  font-size: 13px;
+}
+
+.makora-history-search input:focus,
+.makora-history-toolbar select:focus {
+  border-color: rgba(255,48,48,0.7);
+  box-shadow: 0 0 0 3px rgba(255,48,48,0.08);
+}
+
+.makora-history-toolbar select option {
+  background: #171717;
+  color: white;
+}
+
+.makora-history-folders {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.makora-history-section-label {
+  width: 100%;
+  color: #858585;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.makora-history-folder {
+  padding: 9px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.035);
+  color: #bdbdbd;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.makora-history-folder.active {
+  color: white;
+  border-color: rgba(255,48,48,0.55);
+  background: rgba(255,48,48,0.12);
+}
+
+.makora-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.makora-history-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,0.085);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.027);
+  transition: border-color .2s ease, background .2s ease,
+              transform .2s ease;
+}
+
+.makora-history-card:hover {
+  border-color: rgba(255,48,48,0.35);
+  background: rgba(255,255,255,0.045);
+  transform: translateY(-1px);
+}
+
+.makora-history-card-main {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.makora-history-card-title {
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  margin-bottom: 7px;
+}
+
+.makora-history-card-meta {
+  color: #858585;
+  font-size: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.makora-history-card-folder {
+  color: #ff7777;
+}
+
+.makora-history-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.makora-history-action {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.045);
+  color: #c7c7c7;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.makora-history-action:hover {
+  color: white;
+  border-color: rgba(255,48,48,0.55);
+  background: rgba(255,48,48,0.10);
+}
+
+.makora-history-action.danger:hover {
+  color: #ff7777;
+  border-color: rgba(255,70,70,0.6);
+}
+
+.makora-history-empty {
+  text-align: center;
+  padding: 55px 20px;
+  border: 1px dashed rgba(255,255,255,0.13);
+  border-radius: 15px;
+  color: #999;
+}
+
+.makora-history-empty h3 {
+  color: inherit;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.makora-history-empty p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .makora-history {
+    padding: 22px 13px 40px;
+  }
+
+  .makora-history-header {
+    align-items: center;
+  }
+
+  .makora-history-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .makora-history-search {
+    grid-column: 1 / -1;
+  }
+
+  .makora-history-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .makora-history-card-main {
+    flex-basis: calc(100% - 5px);
+  }
+
+  .makora-history-card-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .makora-history-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .makora-history-search {
+    grid-column: auto;
+  }
+
+  .makora-history-action {
+    padding: 8px;
+  }
+}
+
 </style>
 </head>
 <body>

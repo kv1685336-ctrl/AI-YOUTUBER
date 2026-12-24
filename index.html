@@ -23779,6 +23779,11 @@ if (!isUser && message.content !== "Thinking...") {
 
   const actionButtons = [
     {
+    label: "Edit",
+    icon: "✎",
+    action: button => editAssistantMessage(messageIndex, content)
+    },
+    {
       label: "Copy",
       icon: "⧉",
       action: button => copyAssistantMessage(messageIndex, button)
@@ -23835,6 +23840,99 @@ chatMessages.appendChild(messageRow);
   });
 
   chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+function openAssistantEditor(messageIndex, contentElement) {
+
+  const message = currentMessages[messageIndex];
+
+  if (!message || message.role !== "assistant") {
+    return;
+  }
+
+  // Prevent opening multiple editors for the same response
+  if (contentElement.querySelector(".makora-response-edit")) {
+    return;
+  }
+
+  const editor = document.createElement("div");
+  editor.className = "makora-response-edit";
+
+  const textarea = document.createElement("textarea");
+  textarea.value = message.content;
+  textarea.setAttribute("aria-label", "Edit AI response");
+
+  const actions = document.createElement("div");
+  actions.className = "makora-response-edit-actions";
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "makora-edit-save";
+  saveButton.textContent = "Save changes";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.type = "button";
+  cancelButton.className = "makora-edit-cancel";
+  cancelButton.textContent = "Cancel";
+
+  const status = document.createElement("p");
+  status.className = "makora-edit-status";
+  status.textContent = "Your changes will be saved to chat history.";
+
+  cancelButton.addEventListener("click", () => {
+    editor.remove();
+  });
+
+  saveButton.addEventListener("click", async () => {
+
+    const editedContent = textarea.value.trim();
+
+    if (!editedContent) {
+      status.textContent = "The response cannot be empty.";
+      return;
+    }
+
+    const originalContent = currentMessages[messageIndex].content;
+
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+    saveButton.textContent = "Saving...";
+    status.textContent = "Saving your edited response...";
+
+    // Update the existing message in conversation memory
+    currentMessages[messageIndex].content = editedContent;
+
+    try {
+
+      // Persist the complete updated conversation in Supabase
+      await saveCurrentChat();
+
+      // Re-render using the saved content
+      renderMessages();
+
+    } catch (error) {
+
+      // Restore the original response if saving fails
+      currentMessages[messageIndex].content = originalContent;
+
+      renderMessages();
+
+      alert(
+        "Your edited response could not be saved: " +
+        error.message
+      );
+    }
+  });
+
+  actions.appendChild(saveButton);
+  actions.appendChild(cancelButton);
+
+  editor.appendChild(textarea);
+  editor.appendChild(actions);
+  editor.appendChild(status);
+
+  contentElement.appendChild(editor);
+
+  textarea.focus();
 }
 
 showChatInput(true);

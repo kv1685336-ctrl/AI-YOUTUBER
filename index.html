@@ -42024,6 +42024,31 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   font-size: 14px;
 }
 
+.studio-adjust-control {
+  margin: 17px 0;
+}
+
+.studio-adjust-control label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--studio-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.studio-adjust-control input {
+  width: 100%;
+  accent-color: #ff354d;
+}
+
+.studio-adjust-control span {
+  color: #ff5969;
+  font-variant-numeric: tabular-nums;
+}
+
+
 
 
 
@@ -42249,6 +42274,11 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
     <button type="button" data-tool="filters">
       <span class="mk-tool-icon">✧</span>
       <span>Effects</span>
+    </button>
+    
+    <button type="button" data-tool="adjust">
+      <span class="mk-tool-icon">☼</span>
+      <span>Adjust</span>
     </button>
 
     <button type="button" data-tool="media">
@@ -42658,8 +42688,20 @@ clipAudioNode.connect(audioDestination);
         ctx.fillStyle = "black";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.save();
-        ctx.filter = "none"
+        
+ctx.save();
+
+const a = clip.adjustments || {};
+
+ctx.filter = [
+  `brightness(${(a.brightness ?? 100) * Math.pow(2, (a.exposure ?? 0) / 100) / 100})`,
+  `contrast(${(a.contrast ?? 100) / 100})`,
+  `saturate(${(a.saturation ?? 100) / 100})`,
+  `blur(${a.blur ?? 0}px)`
+].join(" ");
+
+ctx.globalAlpha = (a.opacity ?? 100) / 100;
+
 
         const scale = Math.min(
           canvas.width / player.videoWidth,
@@ -42875,7 +42917,19 @@ clipAudioNode.connect(audioDestination);
     warm: "sepia(25%) saturate(140%)"
   };
 
-  video.style.filter = filters[clip.filter || "none"];
+  
+const a = clip.adjustments || {};
+
+video.style.filter = [
+  filters[clip.filter || "none"],
+  `brightness(${(a.brightness ?? 100) * Math.pow(2, (a.exposure ?? 0) / 100) / 100})`,
+  `contrast(${(a.contrast ?? 100) / 100})`,
+  `saturate(${(a.saturation ?? 100) / 100})`,
+  `blur(${a.blur ?? 0}px)`
+].join(" ");
+
+video.style.opacity = (a.opacity ?? 100) / 100;
+
 
   // Playback speed
   video.playbackRate = Number(clip.speed) || 1;
@@ -43572,6 +43626,123 @@ video.addEventListener("pause", () => {
       status.textContent = "Filter applied to selected clip.";
     });
 }
+    
+if (tool === "adjust") {
+  const clip = getClip(selectedClipId);
+
+  if (!clip) {
+    panel.innerHTML = `
+      <h3>Visual Adjustments</h3>
+      <p class="studio-muted">Select a video clip first.</p>
+    `;
+    return;
+  }
+
+  clip.adjustments ||= {
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+    exposure: 0,
+    blur: 0,
+    opacity: 100,
+    temperature: 0
+  };
+
+  const a = clip.adjustments;
+
+  panel.innerHTML = `
+    <h3>Visual Adjustments</h3>
+    <p class="studio-muted">Fine-tune the appearance of your video.</p>
+
+    <div class="studio-adjust-control">
+      <label>Brightness: <span id="adjBrightnessValue">${a.brightness}%</span></label>
+      <input id="adjBrightness" type="range" min="0" max="200" value="${a.brightness}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Contrast: <span id="adjContrastValue">${a.contrast}%</span></label>
+      <input id="adjContrast" type="range" min="0" max="200" value="${a.contrast}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Saturation: <span id="adjSaturationValue">${a.saturation}%</span></label>
+      <input id="adjSaturation" type="range" min="0" max="200" value="${a.saturation}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Exposure: <span id="adjExposureValue">${a.exposure}</span></label>
+      <input id="adjExposure" type="range" min="-100" max="100" value="${a.exposure}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Blur: <span id="adjBlurValue">${a.blur}px</span></label>
+      <input id="adjBlur" type="range" min="0" max="15" value="${a.blur}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Opacity: <span id="adjOpacityValue">${a.opacity}%</span></label>
+      <input id="adjOpacity" type="range" min="0" max="100" value="${a.opacity}">
+    </div>
+
+    <div class="studio-adjust-control">
+      <label>Temperature: <span id="adjTemperatureValue">${a.temperature}</span></label>
+      <input id="adjTemperature" type="range" min="-100" max="100" value="${a.temperature}">
+    </div>
+
+    <div class="studio-row">
+      <button id="studioResetAdjustments">Reset</button>
+      <button id="studioApplyAdjustments" class="primary">Apply Changes</button>
+    </div>
+  `;
+
+  const controls = [
+    ["Brightness", "brightness", "%"],
+    ["Contrast", "contrast", "%"],
+    ["Saturation", "saturation", "%"],
+    ["Exposure", "exposure", ""],
+    ["Blur", "blur", "px"],
+    ["Opacity", "opacity", "%"],
+    ["Temperature", "temperature", ""]
+  ];
+
+  controls.forEach(([label, key, suffix]) => {
+    const input = document.getElementById("adj" + label);
+    const output = document.getElementById("adj" + label + "Value");
+
+    input.addEventListener("input", () => {
+      a[key] = Number(input.value);
+      output.textContent = input.value + suffix;
+      applyClipEffects(clip);
+    });
+  });
+
+  document.getElementById("studioApplyAdjustments")
+    .addEventListener("click", () => {
+      clip.adjustments = {...a};
+      applyClipEffects(clip);
+      saveEdit();
+      status.textContent = "Visual adjustments saved.";
+    });
+
+  document.getElementById("studioResetAdjustments")
+    .addEventListener("click", () => {
+      Object.assign(a, {
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        exposure: 0,
+        blur: 0,
+        opacity: 100,
+        temperature: 0
+      });
+
+      openTool("adjust");
+      applyClipEffects(clip);
+      saveEdit();
+      status.textContent = "Adjustments reset.";
+    });
+}
+
     if (tool === "speed") {
   const clip = getClip(selectedClipId);
 

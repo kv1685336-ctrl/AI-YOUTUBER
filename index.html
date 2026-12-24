@@ -24289,6 +24289,12 @@ window.makoraHistoryState = {
 ========================================= */
 
 async function showChatHistory() {
+    // Hide the main message composer while viewing Chat History.
+  const mainComposer = document.querySelector(".chat-input-area");
+
+  if (mainComposer) {
+    mainComposer.style.display = "none";
+  }
   const chatMessages = document.getElementById("chatMessages");
 
   chatMessages.innerHTML =
@@ -24946,6 +24952,7 @@ async function deleteChat(chatId) {
   }
 
   await showChatHistory();
+  
 }
 
 

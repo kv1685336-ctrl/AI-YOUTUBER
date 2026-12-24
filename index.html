@@ -19740,6 +19740,313 @@ body.light-theme #settingsPage-profile .profile-picture-actions button {
   }
 }
 
+/* ==========================================
+   MAKORA PROFILE — ACCOUNT DETAILS V2
+   ========================================== */
+
+#settingsPage-profile .settings-section {
+  position: relative;
+  overflow: hidden;
+  gap: 17px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid rgba(255,48,72,.18);
+  border-radius: 23px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255,48,72,.075),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.035),
+      rgba(255,255,255,.012)
+    );
+  box-shadow: 0 18px 55px rgba(0,0,0,.13);
+}
+
+#settingsPage-profile .settings-section::before {
+  content: "ACCOUNT CONFIGURATION";
+  display: block;
+  width: fit-content;
+  margin: 0 0 5px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,48,72,.25);
+  border-radius: 30px;
+  color: #ff5268;
+  background: rgba(255,48,72,.07);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+/* Individual information panels */
+#settingsPage-profile .settings-row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  padding: 21px;
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 17px;
+  background: linear-gradient(
+    125deg,
+    rgba(255,255,255,.045),
+    rgba(255,255,255,.015)
+  );
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+#settingsPage-profile .settings-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    #ff3048,
+    rgba(255,48,72,.05)
+  );
+  opacity: .8;
+  transition: width .3s ease;
+}
+
+#settingsPage-profile .settings-row:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,48,72,.4);
+  box-shadow: 0 12px 30px rgba(255,30,55,.07);
+}
+
+#settingsPage-profile .settings-row:hover::before {
+  width: 5px;
+}
+
+/* Labels */
+#settingsPage-profile .settings-row strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  letter-spacing: -.2px;
+}
+
+#settingsPage-profile .settings-row > div > p {
+  margin-top: 7px;
+  line-height: 1.65;
+}
+
+/* Display values */
+#settingsPage-profile .settings-row > p {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 11px 14px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 11px;
+  background: rgba(0,0,0,.15);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Personal information section */
+#settingsPage-profile .settings-row:nth-child(2) {
+  border-color: rgba(255,48,72,.22);
+}
+
+#settingsPage-profile .settings-row:nth-child(2) strong::before {
+  content: "01";
+  color: #ff5268;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#settingsPage-profile .settings-row:nth-child(3) strong::before {
+  content: "02";
+  color: #ff5268;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* Email section */
+#settingsPage-profile .settings-row:nth-child(6) {
+  margin-top: 14px;
+  border-color: rgba(255,48,72,.22);
+}
+
+#settingsPage-profile .settings-row:nth-child(6)::after {
+  content: "EMAIL MANAGEMENT";
+  position: absolute;
+  top: -31px;
+  left: 0;
+  color: #ff5268;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+#settingsPage-profile .settings-row:nth-child(6) strong::before {
+  content: "03";
+  color: #ff5268;
+  font-size: 11px;
+}
+
+#settingsPage-profile .settings-row:nth-child(7) strong::before {
+  content: "04";
+  color: #ff5268;
+  font-size: 11px;
+}
+
+/* Account status section */
+#settingsPage-profile .settings-row:nth-child(10) {
+  margin-top: 14px;
+  border-color: rgba(255,48,72,.22);
+}
+
+#settingsPage-profile .settings-row:nth-child(10)::after {
+  content: "ACCOUNT STATUS";
+  position: absolute;
+  top: -31px;
+  left: 0;
+  color: #ff5268;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+#settingsPage-profile .settings-row:nth-child(10) strong::before {
+  content: "05";
+  color: #ff5268;
+  font-size: 11px;
+}
+
+#settingsPage-profile .settings-row:nth-child(11) strong::before {
+  content: "06";
+  color: #ff5268;
+  font-size: 11px;
+}
+
+/* Input focus treatment */
+#settingsPage-profile input {
+  min-height: 52px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.2);
+  font-size: 14px;
+}
+
+#settingsPage-profile input:focus {
+  border-color: #ff3048;
+  box-shadow:
+    0 0 0 3px rgba(255,48,72,.12),
+    0 0 22px rgba(255,48,72,.08);
+}
+
+/* Action buttons */
+#settingsPage-profile button.primary {
+  position: relative;
+  overflow: hidden;
+  min-height: 52px;
+  letter-spacing: .3px;
+  box-shadow: 0 5px 18px rgba(255,48,72,.12);
+}
+
+#settingsPage-profile button.primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255,255,255,.2),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+
+#settingsPage-profile button.primary:hover::after {
+  left: 150%;
+}
+
+/* Status messages */
+#settingsPage-profile #profileSaveStatus,
+#settingsPage-profile #emailChangeStatus,
+#settingsPage-profile #profilePictureStatus {
+  padding: 0 5px;
+  line-height: 1.6;
+}
+
+/* Light mode */
+body.light-theme #settingsPage-profile .settings-section {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(255,48,72,.055),
+      transparent 45%
+    ),
+    #fff;
+  border-color: #ececf0;
+}
+
+body.light-theme #settingsPage-profile .settings-row {
+  background: linear-gradient(
+    125deg,
+    #fff,
+    #fafafa
+  );
+  border-color: #e9e9ed;
+  box-shadow: 0 5px 18px rgba(0,0,0,.025);
+}
+
+body.light-theme #settingsPage-profile .settings-row > p {
+  background: #f5f5f7;
+  border-color: #e9e9ed;
+  color: #25252b;
+}
+
+body.light-theme #settingsPage-profile input {
+  background: #fff;
+  border-color: #dedee4;
+}
+
+/* Desktop refinement */
+@media (min-width: 850px) {
+  #settingsPage-profile .settings-row {
+    grid-template-columns: minmax(190px, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 25px;
+    padding: 23px 25px;
+  }
+
+  #settingsPage-profile .settings-row > p,
+  #settingsPage-profile .settings-row input {
+    margin: 0;
+  }
+
+  #settingsPage-profile .settings-row:nth-child(6),
+  #settingsPage-profile .settings-row:nth-child(10) {
+    margin-top: 25px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #settingsPage-profile .settings-row,
+  #settingsPage-profile .settings-row::before,
+  #settingsPage-profile button.primary::after {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

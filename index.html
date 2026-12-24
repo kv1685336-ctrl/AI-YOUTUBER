@@ -19296,6 +19296,450 @@ body.light-theme #settingsHome::after {
     animation: none !important;
   }
 }
+
+/* ==========================================
+   MAKORA — PROFILE & ACCOUNT ELITE REDESIGN
+   ========================================== */
+
+#settingsPage-profile {
+  --profile-red: #ff3048;
+  --profile-red-soft: rgba(255, 48, 72, .12);
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 22px;
+  box-sizing: border-box;
+  color: var(--text-color, #f5f5f5);
+  animation: mkProfileEnter .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes mkProfileEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mkAvatarPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(255,48,72,.13),
+                0 0 18px rgba(255,48,72,.16);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255,48,72,.2),
+                0 0 32px rgba(255,48,72,.3);
+  }
+}
+
+@keyframes mkProfileLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Back navigation */
+#settingsPage-profile > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 17px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,48,72,.2);
+  border-radius: 12px;
+  background: rgba(255,48,72,.055);
+  color: inherit;
+  transition: .25s ease;
+}
+
+#settingsPage-profile > button:first-child:hover {
+  border-color: var(--profile-red);
+  background: var(--profile-red-soft);
+  transform: translateX(-3px);
+}
+
+/* Main heading */
+#settingsPage-profile > h1 {
+  position: relative;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  margin: 0 0 25px;
+  padding-bottom: 17px;
+}
+
+#settingsPage-profile > h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 105px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff3048, transparent);
+  transform-origin: left;
+  animation: mkProfileLine .8s ease both .2s;
+}
+
+/* Identity card */
+#settingsPage-profile .profile-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 35px 24px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(255,48,72,.22);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(255,48,72,.16), transparent 65%),
+    linear-gradient(145deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.012));
+  box-shadow: 0 15px 45px rgba(0,0,0,.16);
+}
+
+#settingsPage-profile .profile-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent, #ff3048, transparent);
+  opacity: .8;
+}
+
+#settingsPage-profile .profile-avatar-container {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: 0 0 auto;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff3048, #8e001b);
+  animation: mkAvatarPulse 3s ease-in-out infinite;
+}
+
+#settingsPage-profile .profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #151515;
+  box-sizing: border-box;
+}
+
+#settingsPage-profile .profile-avatar-default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #202024;
+  font-size: 48px;
+}
+
+#settingsPage-profile .profile-header-info {
+  width: 100%;
+  min-width: 0;
+}
+
+#settingsPage-profile .profile-header-info h2 {
+  margin: 0 0 7px;
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#settingsPage-profile .profile-header-info > p {
+  color: #ff6678;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Photo controls */
+#settingsPage-profile .profile-picture-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+#settingsPage-profile .profile-picture-actions label,
+#settingsPage-profile .profile-picture-actions button {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 19px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+#settingsPage-profile .profile-picture-actions label {
+  background: #ff3048;
+  color: white;
+  border: 1px solid #ff3048;
+}
+
+#settingsPage-profile .profile-picture-actions button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.17);
+  color: inherit;
+}
+
+#settingsPage-profile .profile-picture-actions label:hover,
+#settingsPage-profile .profile-picture-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,48,72,.2);
+}
+
+/* Profile information panel */
+#settingsPage-profile .settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 22px;
+  border-radius: 21px;
+  border: 1px solid rgba(255,255,255,.09);
+  background: rgba(255,255,255,.025);
+  box-sizing: border-box;
+}
+
+/* Individual information cards */
+#settingsPage-profile .settings-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 15px;
+  background: rgba(255,255,255,.025);
+  box-sizing: border-box;
+  transition: .25s ease;
+}
+
+#settingsPage-profile .settings-row:hover {
+  border-color: rgba(255,48,72,.32);
+  background: rgba(255,48,72,.035);
+  transform: translateY(-2px);
+}
+
+#settingsPage-profile .settings-row strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+#settingsPage-profile .settings-row > div > p {
+  margin: 0;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+#settingsPage-profile .settings-row > p {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.045);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+/* Inputs */
+#settingsPage-profile input {
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(0,0,0,.2);
+  color: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: .25s ease;
+}
+
+#settingsPage-profile input:focus {
+  border-color: #ff3048;
+  box-shadow: 0 0 0 3px rgba(255,48,72,.12);
+}
+
+/* Save and confirmation buttons */
+#settingsPage-profile button.primary {
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid #ff3048;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #e71936, #ff4057);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#settingsPage-profile button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,48,72,.23);
+  filter: brightness(1.08);
+}
+
+#settingsPage-profile [role="status"] {
+  min-height: 18px;
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Light theme */
+body.light-theme #settingsPage-profile {
+  color: #202027;
+}
+
+body.light-theme #settingsPage-profile .profile-header {
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(255,48,72,.1), transparent 65%),
+    #fff;
+  box-shadow: 0 12px 35px rgba(0,0,0,.055);
+}
+
+body.light-theme #settingsPage-profile .profile-avatar {
+  border-color: white;
+}
+
+body.light-theme #settingsPage-profile .profile-avatar-default {
+  background: #f0f0f2;
+}
+
+body.light-theme #settingsPage-profile .settings-section {
+  background: #fff;
+  border-color: #e9e9ed;
+}
+
+body.light-theme #settingsPage-profile .settings-row {
+  background: #fafafa;
+  border-color: #e9e9ed;
+}
+
+body.light-theme #settingsPage-profile .settings-row:hover {
+  background: #fff5f6;
+  border-color: rgba(255,48,72,.35);
+}
+
+body.light-theme #settingsPage-profile .settings-row > p {
+  background: #f1f1f3;
+}
+
+body.light-theme #settingsPage-profile .settings-row > div > p {
+  color: #73737c;
+}
+
+body.light-theme #settingsPage-profile input {
+  background: #fff;
+  color: #202027;
+  border-color: #dedee4;
+}
+
+body.light-theme #settingsPage-profile .profile-picture-actions button {
+  border-color: #dedee4;
+  color: #25252b;
+}
+
+/* Larger screens: keep the one-column structure */
+@media (min-width: 900px) {
+  #settingsPage-profile {
+    max-width: 1250px;
+    padding: 32px 40px;
+  }
+
+  #settingsPage-profile .profile-header {
+    padding: 45px;
+  }
+
+  #settingsPage-profile .profile-avatar-container {
+    width: 148px;
+    height: 148px;
+  }
+
+  #settingsPage-profile .settings-section {
+    padding: 28px;
+    gap: 17px;
+  }
+
+  #settingsPage-profile .settings-row {
+    padding: 23px;
+  }
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  #settingsPage-profile {
+    padding: 13px;
+  }
+
+  #settingsPage-profile .profile-header {
+    padding: 27px 16px;
+  }
+
+  #settingsPage-profile .profile-avatar-container {
+    width: 112px;
+    height: 112px;
+  }
+
+  #settingsPage-profile .settings-section {
+    padding: 12px;
+  }
+
+  #settingsPage-profile .settings-row {
+    padding: 15px;
+  }
+
+  #settingsPage-profile .profile-picture-actions {
+    flex-direction: column;
+  }
+
+  #settingsPage-profile .profile-picture-actions label,
+  #settingsPage-profile .profile-picture-actions button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #settingsPage-profile,
+  #settingsPage-profile *,
+  #settingsPage-profile *::before,
+  #settingsPage-profile *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

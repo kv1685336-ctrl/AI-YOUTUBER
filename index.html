@@ -22661,6 +22661,293 @@ body.light-theme .activity-page .activity-stat {
   background: #ffffff !important;
   border-color: #e5e5e5 !important;
 }
+/* =========================================
+   MAKORA — AUDIO HISTORY PAGE
+========================================= */
+
+.mk-audio-history-page {
+  position: relative;
+  width: 100%;
+  min-height: 75vh;
+  padding: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5f5f5;
+  background:
+    radial-gradient(
+      ellipse at 85% 5%,
+      rgba(255, 35, 55, 0.12),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #090909, #101010 55%, #080808);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 22px;
+  animation: mkAudioHistoryEnter .55s ease both;
+}
+
+.mk-audio-history-page::before,
+.mk-audio-history-page::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.mk-audio-history-page::before {
+  width: 340px;
+  height: 340px;
+  top: -190px;
+  right: -100px;
+  background: rgba(255, 35, 55, 0.13);
+  filter: blur(90px);
+  animation: mkAudioHistoryGlow 7s ease-in-out infinite alternate;
+}
+
+.mk-audio-history-page::after {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 45, 65, .8),
+    transparent
+  );
+}
+
+/* BACK BUTTON */
+
+.mk-audio-history-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  margin-bottom: 42px;
+  color: #bdbdbd;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.mk-audio-history-back:hover {
+  color: #fff;
+  background: rgba(255,40,60,.12);
+  border-color: rgba(255,45,65,.45);
+  transform: translateX(-3px);
+}
+
+/* PAGE HEADING */
+
+.mk-audio-history-heading {
+  margin-bottom: 34px;
+}
+
+.mk-audio-history-heading > span {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #ff4658;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.mk-audio-history-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1.4px;
+}
+
+.mk-audio-history-heading p {
+  margin-top: 11px;
+  color: #929292;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* HISTORY CONTENT PANEL */
+
+.mk-audio-history-empty {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 45px 24px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 18px;
+}
+
+.mk-audio-history-empty::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  top: -130px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 35, 55, .12);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.mk-audio-history-empty-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 23px;
+  color: #ff4355;
+  background: rgba(255,40,60,.09);
+  border: 1px solid rgba(255,55,75,.28);
+  border-radius: 20px;
+  font-size: 36px;
+  box-shadow: 0 0 35px rgba(255,35,55,.12);
+  animation: mkAudioHistoryFloat 3s ease-in-out infinite;
+}
+
+.mk-audio-history-empty h3 {
+  margin: 0 0 10px;
+  color: #f7f7f7;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.mk-audio-history-empty p {
+  max-width: 430px;
+  margin: 0;
+  color: #929292;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mk-audio-history-empty button {
+  margin-top: 25px;
+  padding: 13px 22px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff3048, #c91630);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255,30,55,.18);
+  transition: .25s ease;
+}
+
+.mk-audio-history-empty button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255,30,55,.3);
+}
+
+/* ANIMATIONS */
+
+@keyframes mkAudioHistoryEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mkAudioHistoryGlow {
+  from { opacity: .45; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(25px); }
+}
+
+@keyframes mkAudioHistoryFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* LIGHT THEME */
+
+body.light-theme .mk-audio-history-page {
+  color: #171717;
+  background:
+    radial-gradient(ellipse at 85% 5%, rgba(255,40,60,.07), transparent 38%),
+    linear-gradient(145deg, #fff, #f7f7f8);
+  border-color: #e8e8e8;
+}
+
+body.light-theme .mk-audio-history-back {
+  color: #555;
+  background: #fff;
+  border-color: #e5e5e5;
+}
+
+body.light-theme .mk-audio-history-heading h1 {
+  color: #171717;
+}
+
+body.light-theme .mk-audio-history-heading p {
+  color: #707070;
+}
+
+body.light-theme .mk-audio-history-empty {
+  background: linear-gradient(145deg, #fff, #fafafa);
+  border-color: #e7e7e7;
+}
+
+body.light-theme .mk-audio-history-empty h3 {
+  color: #202020;
+}
+
+body.light-theme .mk-audio-history-empty p {
+  color: #707070;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .mk-audio-history-page {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .mk-audio-history-back {
+    margin-bottom: 32px;
+  }
+
+  .mk-audio-history-empty {
+    min-height: 300px;
+    padding: 35px 18px;
+  }
+
+  .mk-audio-history-heading h1 {
+    font-size: 28px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-audio-history-page,
+  .mk-audio-history-empty-icon,
+  .mk-audio-history-page::before {
+    animation: none !important;
+  }
+
+  .mk-audio-history-back,
+  .mk-audio-history-empty button {
+    transition: none !important;
+  }
+}
 </style>
 </head>
 <body>

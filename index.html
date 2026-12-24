@@ -17708,7 +17708,75 @@ body.light-theme #workspace .makora-message-action.is-success {
     transition: none !important;
   }
 }
+/* Makora AI response editor */
+.makora-response-edit {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #353540;
+  border-radius: 14px;
+  background: #121218;
+}
 
+.makora-response-edit textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 14px;
+  margin: 0 0 12px;
+  border: 1px solid #393943;
+  border-radius: 10px;
+  background: #09090e;
+  color: #f7f7fa;
+  font: inherit;
+  line-height: 1.6;
+}
+
+.makora-response-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.makora-response-edit-actions button {
+  padding: 10px 15px;
+  font-size: 12px;
+}
+
+.makora-edit-save {
+  background: #e52e45;
+  color: white;
+  border: none;
+}
+
+.makora-edit-cancel {
+  background: transparent;
+  color: #c5c5ce;
+  border: 1px solid #41414c;
+}
+
+.makora-edit-status {
+  margin-top: 10px;
+  color: #a5a5b0;
+  font-size: 12px;
+}
+
+body.light-theme .makora-response-edit {
+  background: #fff;
+  border-color: #dedee5;
+}
+
+body.light-theme .makora-response-edit textarea {
+  background: #fafafa;
+  color: #181820;
+  border-color: #d5d5de;
+}
+
+body.light-theme .makora-edit-cancel {
+  color: #333;
+  border-color: #ccc;
+}
 </style>
 </head>
 <body>

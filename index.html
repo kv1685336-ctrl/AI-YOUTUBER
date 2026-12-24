@@ -21144,6 +21144,97 @@ body.light-theme #settingsPage-ai .notification-footer {
   }
 }
 
+/* MAKORA — RECTANGULAR PILL TOGGLE FIX */
+
+#settingsPage-general .notification-switch,
+#settingsPage-ai .notification-switch {
+  position: relative !important;
+  display: inline-block !important;
+  flex: 0 0 52px !important;
+  width: 52px !important;
+  min-width: 52px !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  border-radius: 30px !important;
+  overflow: hidden !important;
+  cursor: pointer;
+}
+
+/* Hide the native checkbox appearance */
+#settingsPage-general .notification-switch input,
+#settingsPage-ai .notification-switch input {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Switch track */
+#settingsPage-general .notification-slider,
+#settingsPage-ai .notification-slider {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 30px !important;
+  background: #34343e !important;
+  border: 1px solid #ffffff20 !important;
+  transition: background .25s ease, box-shadow .25s ease !important;
+}
+
+/* Sliding circular thumb */
+#settingsPage-general .notification-slider::before,
+#settingsPage-ai .notification-slider::before {
+  content: "" !important;
+  position: absolute !important;
+  width: 21px !important;
+  height: 21px !important;
+  top: 3px !important;
+  left: 3px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 7px #0005 !important;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1) !important;
+}
+
+/* ON state */
+#settingsPage-general .notification-switch input:checked + .notification-slider,
+#settingsPage-ai .notification-switch input:checked + .notification-slider {
+  background: #ed3048 !important;
+  border-color: #ff6879 !important;
+  box-shadow: 0 0 14px #ff354d44 !important;
+}
+
+/* Move thumb to the right */
+#settingsPage-general .notification-switch input:checked + .notification-slider::before,
+#settingsPage-ai .notification-switch input:checked + .notification-slider::before {
+  transform: translateX(23px) !important;
+}
+
+/* Keyboard accessibility */
+#settingsPage-general .notification-switch input:focus-visible + .notification-slider,
+#settingsPage-ai .notification-switch input:focus-visible + .notification-slider {
+  outline: 2px solid #ff6477;
+  outline-offset: 3px;
+}
+
+/* Light theme */
+body.light-theme #settingsPage-general .notification-slider,
+body.light-theme #settingsPage-ai .notification-slider {
+  background: #d5d5df !important;
+  border-color: #c5c5d0 !important;
+}
+
+body.light-theme #settingsPage-general .notification-switch input:checked + .notification-slider,
+body.light-theme #settingsPage-ai .notification-switch input:checked + .notification-slider {
+  background: #ed3048 !important;
+  border-color: #ff6879 !important;
+}
+
 </style>
 </head>
 <body>

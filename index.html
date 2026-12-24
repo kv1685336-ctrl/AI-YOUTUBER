@@ -19158,7 +19158,144 @@ body.light-theme #settingsHome::after {
     transform: none;
   }
 }
+/* ==========================================
+   MAKORA SETTINGS — RED SIGNATURE + OPENING
+   ========================================== */
 
+/* Remove violet tones from ambient lighting */
+#settingsHome::before {
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 25, 45, 0.24),
+      rgba(255, 25, 45, 0.08) 42%,
+      transparent 72%
+    ) !important;
+}
+
+#settingsHome::after {
+  background:
+    radial-gradient(
+      circle,
+      rgba(190, 0, 25, 0.18),
+      rgba(255, 45, 55, 0.06) 45%,
+      transparent 72%
+    ) !important;
+}
+
+/* Red animated section borders */
+#settingsHome .settings-section::before {
+  background: conic-gradient(
+    from var(--mk-settings-angle, 0deg),
+    transparent 0deg,
+    #ff263b 70deg,
+    #ff5363 130deg,
+    transparent 190deg,
+    #d90025 270deg,
+    transparent 360deg
+  ) !important;
+}
+
+/* Red section heading accents */
+#settingsHome .settings-section h2::before {
+  background: linear-gradient(
+    180deg,
+    #ff5363,
+    #d90025
+  ) !important;
+  box-shadow: 0 0 12px rgba(255, 35, 55, 0.55);
+}
+
+/* Red hover glow on settings buttons */
+#settingsHome .settings-section button.secondary:hover {
+  border-color: rgba(255, 45, 65, 0.65) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 45, 65, 0.12),
+    0 8px 28px rgba(220, 0, 35, 0.16) !important;
+}
+
+/* Red icon lighting */
+#settingsHome .settings-section button.secondary:hover i {
+  color: #ff4055 !important;
+  filter: drop-shadow(0 0 6px rgba(255, 45, 65, 0.65));
+}
+
+/* ==========================================
+   OPENING TRANSITION
+   ========================================== */
+
+@keyframes mkSettingsPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+    filter: blur(8px);
+  }
+
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes mkSettingsSectionEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Play whenever Settings Home becomes visible */
+#settingsHome:not(.hidden) {
+  animation: mkSettingsPageEnter 650ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* Stagger the section entrances */
+#settingsHome:not(.hidden) .settings-section {
+  animation: mkSettingsSectionEnter 650ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(1) {
+  animation-delay: 100ms;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(2) {
+  animation-delay: 170ms;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(3) {
+  animation-delay: 240ms;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(4) {
+  animation-delay: 310ms;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(5) {
+  animation-delay: 380ms;
+}
+
+#settingsHome:not(.hidden) .settings-section:nth-of-type(6) {
+  animation-delay: 450ms;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #settingsHome:not(.hidden),
+  #settingsHome:not(.hidden) .settings-section {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>

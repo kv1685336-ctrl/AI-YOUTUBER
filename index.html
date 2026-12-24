@@ -23449,7 +23449,7 @@ function renderMessages() {
       : "You";
 
   // Render conversation messages
-  currentMessages.forEach(message => {
+  currentMessages.forEach((message, messageIndex) => {
     const isUser = message.role === "user";
 
     const messageRow = document.createElement("div");
@@ -23483,13 +23483,70 @@ function renderMessages() {
       bubble.innerHTML = formatMessage(message.content);
     }
 
-    content.appendChild(name);
-    content.appendChild(bubble);
+    
+content.appendChild(name);
+content.appendChild(bubble);
 
-    messageRow.appendChild(avatar);
-    messageRow.appendChild(content);
+// Actions appear only under completed Makora AI responses.
+if (!isUser && message.content !== "Thinking...") {
+  const actions = document.createElement("div");
+  actions.className = "makora-message-actions";
 
-    chatMessages.appendChild(messageRow);
+  const actionButtons = [
+    {
+      label: "Copy",
+      icon: "⧉",
+      action: button => copyAssistantMessage(messageIndex, button)
+    },
+    {
+      label: "Speak aloud",
+      icon: "◖))",
+      action: button => speakAssistantMessage(messageIndex, button)
+    },
+    {
+      label: "Export",
+      icon: "↓",
+      action: button => exportAssistantMessage(messageIndex, button)
+    },
+    {
+      label: "Regenerate",
+      icon: "↻",
+      action: button => regenerateAssistantMessage(messageIndex)
+    }
+  ];
+
+  actionButtons.forEach(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "makora-message-action";
+    button.setAttribute("aria-label", item.label);
+    button.title = item.label;
+
+    const icon = document.createElement("span");
+    icon.className = "makora-action-icon";
+    icon.textContent = item.icon;
+
+    const label = document.createElement("span");
+    label.textContent = item.label;
+
+    button.appendChild(icon);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => item.action(button));
+
+    actions.appendChild(button);
+  });
+
+  content.appendChild(actions);
+}
+
+messageRow.appendChild(avatar);
+messageRow.appendChild(content);
+
+chatMessages.appendChild(messageRow);
+
+
+    
   });
 
   chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -32183,6 +32240,199 @@ function stopAudio() {
     status.textContent = "Audio stopped.";
   }
   showChatInput(false);
+}
+
+// =====================================
+// MAKORA MESSAGE ACTIONS
+// =====================================
+
+// COPY AI RESPONSE
+async function copyAssistantMessage(index, button) {
+  const message = currentMessages[index];
+
+  if (!message || message.role !== "assistant") return;
+
+  const text = message.content;
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  }
+
+  const original = button.innerHTML;
+  button.textContent = "✓ Copied";
+
+  setTimeout(() => {
+    button.innerHTML = original;
+  }, 1500);
+}
+
+
+// SPEAK AI RESPONSE
+function speakAssistantMessage(index, button) {
+  const message = currentMessages[index];
+
+  if (!message || message.role !== "assistant") return;
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported by this browser.");
+    return;
+  }
+
+  // Clicking again stops the current speech.
+  if (
+    window.speechSynthesis.speaking &&
+    window.makoraSpeakingMessageIndex === index
+  ) {
+    window.speechSynthesis.cancel();
+    window.makoraSpeakingMessageIndex = null;
+    button.textContent = "◖)) Speak aloud";
+    return;
+  }
+
+  // Stop any previous response before starting another.
+  window.speechSynthesis.cancel();
+
+  const plainText = message.content
+    .replace(/```[\s\S]*?```/g, " Code block. ")
+    .replace(/[#*_`~]/g, "")
+    .replace(/\n+/g, ". ");
+
+  const utterance = new SpeechSynthesisUtterance(plainText);
+
+  utterance.lang = navigator.language || "en-IN";
+  utterance.rate = 1;
+  utterance.pitch = 1;
+
+  window.makoraSpeakingMessageIndex = index;
+
+  utterance.onend = () => {
+    window.makoraSpeakingMessageIndex = null;
+    button.textContent = "◖)) Speak aloud";
+  };
+
+  utterance.onerror = () => {
+    window.makoraSpeakingMessageIndex = null;
+    button.textContent = "◖)) Speak aloud";
+  };
+
+  button.textContent = "■ Stop";
+
+  window.speechSynthesis.speak(utterance);
+}
+
+
+// EXPORT INDIVIDUAL AI RESPONSE
+function exportAssistantMessage(index) {
+  const message = currentMessages[index];
+
+  if (!message || message.role !== "assistant") return;
+
+  const blob = new Blob(
+    [message.content],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download =
+    "makora-ai-response-" + (index + 1) + ".txt";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+// REGENERATE INDIVIDUAL AI RESPONSE
+async function regenerateAssistantMessage(index) {
+  const message = currentMessages[index];
+
+  if (!message || message.role !== "assistant") return;
+  if (message.content === "Thinking...") return;
+
+  // Find the original user prompt immediately before this response.
+  let prompt = "";
+
+  for (let i = index - 1; i >= 0; i--) {
+    if (currentMessages[i].role === "user") {
+      prompt = currentMessages[i].content;
+      break;
+    }
+  }
+
+  if (!prompt) {
+    alert("Could not find the original user message.");
+    return;
+  }
+
+  const previousContent = message.content;
+
+  message.content = "Thinking...";
+  renderMessages();
+
+  try {
+    const { data: { session } } =
+      await supabaseClient.auth.getSession();
+
+    if (!session) {
+      throw new Error("Please log in again.");
+    }
+
+    const response = await fetch(
+      "https://black-boat-3f22ai-youtuber-api.kapil20122504.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ message: prompt })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.reply || "Regeneration failed.");
+    }
+
+    message.content =
+      data.reply || "I couldn't generate a reply.";
+
+    await logMakoraActivity({
+      action: "AI Chat Response Regenerated",
+      category: "ai",
+      status: "success",
+      description: "An AI chat response was regenerated."
+    });
+
+  } catch (error) {
+    message.content = previousContent;
+
+    console.error("Makora regeneration error:", error);
+    alert(error.message || "Could not regenerate this response.");
+  }
+
+  renderMessages();
+
+  try {
+    await saveCurrentChat();
+  } catch (error) {
+    alert("The response was generated, but could not be saved: " + error.message);
+  }
 }
 
 async function sendMessage() {

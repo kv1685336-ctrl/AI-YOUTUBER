@@ -20565,6 +20565,585 @@ body.light-theme #settingsPage-security #deleteAccountConfirmation {
   }
 }
 
+/* =====================================================
+   MAKORA — GENERAL & AI PREFERENCES
+   ELITE RED CONTROL CENTRE
+===================================================== */
+
+#settingsPage-general,
+#settingsPage-ai {
+  --pref-red: #ff354d;
+  --pref-red-soft: #ff6477;
+  --pref-border: rgba(255,255,255,.09);
+  --pref-muted: #a3a3b1;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 16px 12px 55px;
+  overflow: hidden;
+  animation: mkPrefEntrance .75s cubic-bezier(.2,.8,.2,1) both;
+}
+
+#settingsPage-general *,
+#settingsPage-ai * {
+  box-sizing: border-box;
+}
+
+/* Ambient red lighting */
+
+#settingsPage-general::before,
+#settingsPage-general::after,
+#settingsPage-ai::before,
+#settingsPage-ai::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(70px);
+}
+
+#settingsPage-general::before,
+#settingsPage-ai::before {
+  width: 270px;
+  height: 270px;
+  top: 90px;
+  right: -150px;
+  background: #ff26351c;
+  animation: mkPrefGlow 10s ease-in-out infinite alternate;
+}
+
+#settingsPage-general::after,
+#settingsPage-ai::after {
+  width: 230px;
+  height: 230px;
+  top: 650px;
+  left: -140px;
+  background: #ff263518;
+  animation: mkPrefGlow 13s ease-in-out infinite alternate-reverse;
+}
+
+/* Keep content above the lighting */
+
+#settingsPage-general > *,
+#settingsPage-ai > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Back navigation */
+
+#settingsPage-general > button.secondary:first-child,
+#settingsPage-ai > button.secondary:first-child {
+  width: auto;
+  min-height: 43px;
+  padding: 10px 16px;
+  border: 1px solid var(--pref-border);
+  border-radius: 12px;
+  background: #ffffff08;
+  color: #d0d0d9;
+  transition: .25s ease;
+}
+
+#settingsPage-general > button.secondary:first-child:hover,
+#settingsPage-ai > button.secondary:first-child:hover {
+  color: var(--pref-red-soft);
+  border-color: #ff405566;
+  transform: translateX(-3px);
+}
+
+/* Main headings */
+
+#settingsPage-general > h1,
+#settingsPage-ai > h1 {
+  margin-top: 35px;
+  margin-bottom: 12px;
+  font-size: clamp(31px, 5vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.7px;
+  line-height: 1.12;
+}
+
+#settingsPage-general > h1::before,
+#settingsPage-ai > h1::before {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--pref-red-soft);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2.8px;
+}
+
+#settingsPage-general > h1::before {
+  content: "MAKORA / SYSTEM CONFIGURATION";
+}
+
+#settingsPage-ai > h1::before {
+  content: "MAKORA / INTELLIGENCE CONFIGURATION";
+}
+
+#settingsPage-general > h1::after,
+#settingsPage-ai > h1::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #ff3048,
+    #ff8994,
+    transparent
+  );
+  box-shadow: 0 0 20px #ff304866;
+  animation: mkPrefLine 1s ease both;
+}
+
+/* Introductory text */
+
+#settingsPage-general > .settings-description,
+#settingsPage-ai > .settings-description {
+  max-width: 700px;
+  margin: 0 0 28px;
+  color: var(--pref-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Preference sections */
+
+#settingsPage-general > .settings-section,
+#settingsPage-ai > .settings-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 24px 0;
+  padding: clamp(19px, 3vw, 30px);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--pref-border);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, #202027f5, #131318fa);
+  box-shadow:
+    0 18px 50px #00000030,
+    inset 0 1px 0 #ffffff0a;
+  transition:
+    border-color .35s ease,
+    box-shadow .35s ease,
+    transform .35s ease;
+  animation: mkPrefCardEnter .7s ease both;
+}
+
+#settingsPage-general > .settings-section:nth-of-type(2),
+#settingsPage-ai > .settings-section:nth-of-type(2) {
+  animation-delay: .08s;
+}
+
+#settingsPage-general > .settings-section:nth-of-type(3),
+#settingsPage-ai > .settings-section:nth-of-type(3) {
+  animation-delay: .16s;
+}
+
+#settingsPage-general > .settings-section:nth-of-type(4),
+#settingsPage-ai > .settings-section:nth-of-type(4) {
+  animation-delay: .24s;
+}
+
+#settingsPage-general > .settings-section:nth-of-type(5),
+#settingsPage-ai > .settings-section:nth-of-type(5) {
+  animation-delay: .32s;
+}
+
+#settingsPage-general > .settings-section:hover,
+#settingsPage-ai > .settings-section:hover {
+  border-color: #ff40554d;
+  box-shadow:
+    0 23px 60px #00000042,
+    0 0 30px #ff26350c,
+    inset 0 1px 0 #ffffff12;
+  transform: translateY(-2px);
+}
+
+/* Animated red edge */
+
+#settingsPage-general > .settings-section::before,
+#settingsPage-ai > .settings-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 84%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff354d,
+    #ff9aa4,
+    transparent
+  );
+  opacity: .75;
+  transform-origin: center;
+  animation: mkPrefScan 5s ease-in-out infinite;
+}
+
+/* Section heading */
+
+#settingsPage-general .settings-section h2,
+#settingsPage-ai .settings-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 15px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ffffff12;
+  color: #f7f7fa;
+  font-size: 19px;
+  font-weight: 820;
+  letter-spacing: -.4px;
+}
+
+#settingsPage-general .settings-section h2::before,
+#settingsPage-ai .settings-section h2::before {
+  content: "";
+  display: block;
+  flex: 0 0 4px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--pref-red);
+  box-shadow: 0 0 15px #ff405577;
+}
+
+/* Individual preference rows */
+
+#settingsPage-general .settings-row,
+#settingsPage-ai .settings-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  gap: 20px;
+  padding: 20px 2px;
+  border-bottom: 1px solid #ffffff0d;
+  transition:
+    padding .25s ease,
+    background .25s ease;
+}
+
+#settingsPage-general .settings-row:last-child,
+#settingsPage-ai .settings-row:last-child {
+  border-bottom: none;
+}
+
+#settingsPage-general .settings-row:hover,
+#settingsPage-ai .settings-row:hover {
+  padding-left: 9px;
+  padding-right: 9px;
+  background: linear-gradient(
+    90deg,
+    #ff354d0b,
+    transparent
+  );
+}
+
+#settingsPage-general .settings-row > div,
+#settingsPage-ai .settings-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+#settingsPage-general .settings-row strong,
+#settingsPage-ai .settings-row strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #f1f1f6;
+  font-size: 14px;
+  font-weight: 780;
+  letter-spacing: .1px;
+  overflow-wrap: anywhere;
+}
+
+#settingsPage-general .settings-row p,
+#settingsPage-ai .settings-row p {
+  margin: 0;
+  color: #9999a7;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Dropdown controls */
+
+#settingsPage-general .settings-row select,
+#settingsPage-ai .settings-row select {
+  flex: 0 1 230px;
+  width: 230px;
+  max-width: 45%;
+  min-width: 145px;
+  min-height: 47px;
+  padding: 11px 37px 11px 14px;
+  border: 1px solid #ffffff1b;
+  border-radius: 12px;
+  outline: none;
+  background-color: #111116;
+  color: #f4f4f8;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#settingsPage-general .settings-row select:hover,
+#settingsPage-ai .settings-row select:hover {
+  border-color: #ff405577;
+}
+
+#settingsPage-general .settings-row select:focus,
+#settingsPage-ai .settings-row select:focus {
+  border-color: #ff4055;
+  box-shadow: 0 0 0 3px #ff40551c;
+}
+
+/* Switch controls */
+
+#settingsPage-general .notification-switch,
+#settingsPage-ai .notification-switch {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 28px;
+  cursor: pointer;
+}
+
+#settingsPage-general .notification-switch input,
+#settingsPage-ai .notification-switch input {
+  accent-color: #ff4055;
+}
+
+#settingsPage-general .notification-slider,
+#settingsPage-ai .notification-slider {
+  transition: .3s ease;
+}
+
+#settingsPage-general .notification-switch input:checked + .notification-slider,
+#settingsPage-ai .notification-switch input:checked + .notification-slider {
+  box-shadow: 0 0 16px #ff405544;
+}
+
+/* Coming soon labels */
+
+#settingsPage-general .settings-coming-soon,
+#settingsPage-ai .settings-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border: 1px solid #ff405533;
+  border-radius: 9px;
+  background: #ff405510;
+  color: #ff7b89;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+/* Footer note */
+
+#settingsPage-general .notification-footer,
+#settingsPage-ai .notification-footer {
+  margin: 22px 0;
+  padding: 17px 19px;
+  border-left: 3px solid #ff4055;
+  border-radius: 0 12px 12px 0;
+  background: #ff40550c;
+  color: #a9a9b5;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* Light theme */
+
+body.light-theme #settingsPage-general,
+body.light-theme #settingsPage-ai {
+  color: #25252e;
+}
+
+body.light-theme #settingsPage-general > .settings-section,
+body.light-theme #settingsPage-ai > .settings-section {
+  border-color: #e5e5eb;
+  background: linear-gradient(145deg, #ffffff, #f8f8fb);
+  box-shadow:
+    0 15px 40px #15151d0c,
+    inset 0 1px 0 #ffffff;
+}
+
+body.light-theme #settingsPage-general .settings-section h2,
+body.light-theme #settingsPage-ai .settings-section h2 {
+  color: #25252e;
+  border-bottom-color: #e9e9ef;
+}
+
+body.light-theme #settingsPage-general .settings-row,
+body.light-theme #settingsPage-ai .settings-row {
+  border-bottom-color: #eaeaf0;
+}
+
+body.light-theme #settingsPage-general .settings-row strong,
+body.light-theme #settingsPage-ai .settings-row strong {
+  color: #292933;
+}
+
+body.light-theme #settingsPage-general .settings-row p,
+body.light-theme #settingsPage-ai .settings-row p {
+  color: #737380;
+}
+
+body.light-theme #settingsPage-general .settings-row select,
+body.light-theme #settingsPage-ai .settings-row select {
+  border-color: #dedee6;
+  background-color: #f5f5f8;
+  color: #292933;
+}
+
+body.light-theme #settingsPage-general .settings-row:hover,
+body.light-theme #settingsPage-ai .settings-row:hover {
+  background: #ff354d08;
+}
+
+body.light-theme #settingsPage-general .notification-footer,
+body.light-theme #settingsPage-ai .notification-footer {
+  color: #666675;
+  background: #ff354d09;
+}
+
+/* Entrance and motion */
+
+@keyframes mkPrefEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mkPrefCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mkPrefGlow {
+  from {
+    transform: translate3d(0,0,0) scale(.85);
+    opacity: .5;
+  }
+  to {
+    transform: translate3d(-28px,25px,0) scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes mkPrefLine {
+  from { width: 0; opacity: 0; }
+  to { width: 90px; opacity: 1; }
+}
+
+@keyframes mkPrefScan {
+  0%, 100% {
+    opacity: .3;
+    transform: scaleX(.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 650px) {
+  #settingsPage-general,
+  #settingsPage-ai {
+    padding: 12px 4px 35px;
+  }
+
+  #settingsPage-general > h1,
+  #settingsPage-ai > h1 {
+    margin-top: 27px;
+    font-size: 32px;
+  }
+
+  #settingsPage-general > .settings-section,
+  #settingsPage-ai > .settings-section {
+    margin: 18px 0;
+    padding: 19px 15px;
+    border-radius: 18px;
+  }
+
+  #settingsPage-general .settings-row,
+  #settingsPage-ai .settings-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    padding: 18px 0;
+  }
+
+  #settingsPage-general .settings-row select,
+  #settingsPage-ai .settings-row select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+    min-height: 49px;
+    font-size: 16px;
+  }
+
+  #settingsPage-general .notification-switch,
+  #settingsPage-ai .notification-switch {
+    align-self: flex-start;
+  }
+
+  #settingsPage-general > .settings-section:hover,
+  #settingsPage-ai > .settings-section:hover {
+    transform: none;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #settingsPage-general,
+  #settingsPage-ai,
+  #settingsPage-general *,
+  #settingsPage-ai *,
+  #settingsPage-general::before,
+  #settingsPage-general::after,
+  #settingsPage-ai::before,
+  #settingsPage-ai::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 <body>

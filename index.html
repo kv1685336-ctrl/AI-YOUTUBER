@@ -18898,8 +18898,9 @@ body.light-theme #settingsHome > button {
   }
 }
 
+
 /* ==========================================
-   MAKORA MOTION SYSTEM — SETTINGS V1
+   MAKORA SETTINGS — VISIBLE MOTION V2
 ========================================== */
 
 #settingsPanel {
@@ -18907,334 +18908,254 @@ body.light-theme #settingsHome > button {
   isolation: isolate;
 }
 
-/* Ambient lighting */
 #settingsHome {
   position: relative;
   isolation: isolate;
 }
 
+/* Large animated ambient light */
 #settingsHome::before {
   content: "";
-  position: absolute;
-  inset: -100px -50px;
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  top: 15%;
+  left: -180px;
   z-index: -1;
   pointer-events: none;
 
-  background:
-    radial-gradient(
-      ellipse at 12% 12%,
-      rgba(255, 45, 75, .15),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 88% 45%,
-      rgba(115, 55, 180, .10),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 50% 90%,
-      rgba(255, 35, 65, .07),
-      transparent 45%
-    );
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 35, 70, .24),
+    rgba(255, 35, 70, .08) 45%,
+    transparent 72%
+  );
 
-  background-size: 150% 150%;
-  animation: mkAmbientFlow 18s ease-in-out infinite alternate;
+  filter: blur(28px);
+  animation: mkRedOrb 9s ease-in-out infinite alternate;
 }
 
-/* Floating light particles */
+/* Second moving light */
 #settingsHome::after {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  width: 330px;
+  height: 330px;
+  right: -170px;
+  bottom: 8%;
   z-index: -1;
   pointer-events: none;
 
-  background-image:
-    radial-gradient(circle, rgba(255, 90, 110, .55) 1px, transparent 2px),
-    radial-gradient(circle, rgba(180, 120, 255, .4) 1px, transparent 2px),
-    radial-gradient(circle, rgba(255, 255, 255, .25) 1px, transparent 2px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(130, 65, 255, .19),
+    rgba(130, 65, 255, .06) 45%,
+    transparent 72%
+  );
 
-  background-size: 130px 150px, 190px 210px, 240px 190px;
-  background-position: 0 0, 70px 90px, 120px 30px;
-
-  opacity: .32;
-  animation: mkParticleDrift 32s linear infinite;
+  filter: blur(30px);
+  animation: mkPurpleOrb 12s ease-in-out infinite alternate;
 }
 
-/* Category cards */
+/* Animated card border glow */
 #settingsHome .settings-section {
   position: relative;
-  overflow: hidden;
   isolation: isolate;
-
-  border: 1px solid rgba(255, 255, 255, .075);
-  border-radius: 18px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, .045),
-      rgba(255, 255, 255, .012)
-    );
-
-  box-shadow:
-    0 12px 35px rgba(0, 0, 0, .16),
-    inset 0 1px rgba(255, 255, 255, .035);
+  overflow: hidden;
 
   transition:
-    transform .4s cubic-bezier(.2,.8,.2,1),
-    border-color .4s ease,
-    box-shadow .4s ease,
-    background .4s ease;
-
-  animation: mkSettingsEnter .7s both;
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
 }
 
-#settingsHome .settings-section:nth-of-type(1) {
-  animation-delay: .05s;
-}
-
-#settingsHome .settings-section:nth-of-type(2) {
-  animation-delay: .12s;
-}
-
-#settingsHome .settings-section:nth-of-type(3) {
-  animation-delay: .19s;
-}
-
-#settingsHome .settings-section:nth-of-type(4) {
-  animation-delay: .26s;
-}
-
-#settingsHome .settings-section:nth-of-type(5) {
-  animation-delay: .33s;
-}
-
-#settingsHome .settings-section:nth-of-type(6) {
-  animation-delay: .40s;
-}
-
-/* Moving highlight inside each card */
 #settingsHome .settings-section::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  top: -40%;
+  left: -40%;
+  z-index: -1;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 275deg,
+    rgba(255, 55, 85, .75) 315deg,
+    rgba(150, 80, 255, .45) 340deg,
+    transparent 360deg
+  );
+
+  opacity: 0;
+  animation: mkCardOrbit 5s linear infinite;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+/* Keep the card interior readable */
+#settingsHome .settings-section::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bg, #111116);
+  pointer-events: none;
+}
+
+#settingsHome .settings-section:hover::before,
+#settingsHome .settings-section:focus-within::before {
+  opacity: 1;
+}
+
+#settingsHome .settings-section:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 65, 90, .65);
+
+  box-shadow:
+    0 15px 40px rgba(255, 40, 70, .13),
+    0 0 22px rgba(255, 40, 70, .09);
+}
+
+/* Navigation button highlight */
+#settingsHome .settings-section > button.secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+#settingsHome .settings-section > button.secondary::after {
   content: "";
   position: absolute;
   top: 0;
   left: -120%;
-  width: 65%;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 75, 100, .9),
-    transparent
-  );
-
-  transition: left .8s ease;
-  pointer-events: none;
-}
-
-#settingsHome .settings-section:hover::before {
-  left: 140%;
-}
-
-#settingsHome .settings-section:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 75, 100, .32);
-
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, .25),
-    0 0 25px rgba(255, 45, 75, .055);
-}
-
-/* Section headings */
-#settingsHome .settings-section h2 {
-  transition: color .3s ease;
-}
-
-#settingsHome .settings-section:hover h2 {
-  color: #ff7182;
-}
-
-/* Navigation buttons */
-#settingsHome .settings-section > button.secondary {
-  position: relative;
-  overflow: hidden;
-
-  transition:
-    transform .28s ease,
-    background .28s ease,
-    border-color .28s ease,
-    color .28s ease;
-}
-
-#settingsHome .settings-section > button.secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+  width: 60%;
+  height: 100%;
 
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(255, 65, 90, .09),
+    rgba(255, 70, 95, .18),
     transparent
   );
 
-  transform: translateX(-110%);
-  transition: transform .55s ease;
+  animation: mkButtonShimmer 4s ease-in-out infinite;
   pointer-events: none;
 }
 
-#settingsHome .settings-section > button.secondary:hover::before {
-  transform: translateX(110%);
-}
-
 #settingsHome .settings-section > button.secondary:hover {
-  transform: translateX(4px);
+  transform: translateX(5px);
+  border-color: rgba(255, 65, 90, .55);
 }
 
-/* Icon animation */
-#settingsHome .settings-section button > i:first-child {
-  transition:
-    transform .35s ease,
-    filter .35s ease;
+/* Moving red indicator */
+#settingsHome .settings-section h2 {
+  position: relative;
 }
 
-#settingsHome .settings-section button:hover > i:first-child {
-  transform: scale(1.13) rotate(-5deg);
-  filter: drop-shadow(0 0 7px rgba(255, 70, 95, .55));
+#settingsHome .settings-section h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-top: 9px;
+
+  background: linear-gradient(
+    90deg,
+    #ff354f,
+    #a45cff,
+    transparent
+  );
+
+  background-size: 200% 100%;
+  animation: mkHeadingGlow 3s ease infinite;
 }
 
-/* Arrow movement */
-#settingsHome .settings-section button > i:last-child {
-  transition: transform .3s ease, color .3s ease;
-}
-
-#settingsHome .settings-section button:hover > i:last-child {
-  transform: translateX(4px);
-  color: #ff596f;
-}
-
-/* Settings title */
-#settingsHome > h1 {
-  animation: mkSettingsTitle .8s both;
-}
-
-#settingsHome > .settings-intro {
-  animation: mkSettingsTitle .9s .08s both;
-}
-
-/* Logout button */
-#settingsHome > button.secondary {
-  transition:
-    background .3s ease,
-    border-color .3s ease,
-    transform .3s ease;
-}
-
-#settingsHome > button.secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 75, 95, .5);
-}
-
-/* Animations */
-@keyframes mkAmbientFlow {
+/* Motion */
+@keyframes mkRedOrb {
   0% {
-    background-position: 0% 20%;
-    transform: translate3d(-1%, 0, 0);
+    transform: translate(0, 0) scale(.85);
+  }
+  50% {
+    transform: translate(100px, 100px) scale(1.2);
   }
   100% {
-    background-position: 100% 80%;
-    transform: translate3d(1%, 1%, 0);
+    transform: translate(210px, 40px) scale(.95);
   }
 }
 
-@keyframes mkParticleDrift {
-  from {
-    background-position: 0 0, 70px 90px, 120px 30px;
+@keyframes mkPurpleOrb {
+  0% {
+    transform: translate(0, 0) scale(.9);
   }
-  to {
-    background-position: 0 -500px, 70px -650px, 120px -400px;
+  50% {
+    transform: translate(-110px, -90px) scale(1.2);
   }
-}
-
-@keyframes mkSettingsEnter {
-  from {
-    opacity: 0;
-    transform: translateY(17px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  100% {
+    transform: translate(-180px, 30px) scale(.85);
   }
 }
 
-@keyframes mkSettingsTitle {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
+@keyframes mkCardOrbit {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mkButtonShimmer {
+  0%, 65% {
+    left: -120%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes mkHeadingGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
 
 /* Light theme */
+body.light-theme #settingsHome .settings-section::after {
+  background: #fff;
+}
+
 body.light-theme #settingsHome::before {
-  background:
-    radial-gradient(ellipse at 12% 12%, rgba(255, 45, 75, .09), transparent 38%),
-    radial-gradient(ellipse at 88% 45%, rgba(115, 55, 180, .055), transparent 38%);
+  opacity: .55;
 }
 
 body.light-theme #settingsHome::after {
-  opacity: .14;
+  opacity: .45;
 }
 
-body.light-theme #settingsHome .settings-section {
-  background: linear-gradient(145deg, #fff, #fafafd);
-  border-color: rgba(30, 30, 45, .09);
-  box-shadow:
-    0 12px 35px rgba(30, 30, 45, .055),
-    inset 0 1px rgba(255, 255, 255, .9);
-}
-
-body.light-theme #settingsHome .settings-section:hover {
-  border-color: rgba(220, 45, 70, .3);
-  box-shadow: 0 18px 40px rgba(30, 30, 45, .09);
-}
-
-body.light-theme #settingsHome .settings-section:hover h2 {
-  color: #d9364a;
-}
-
-/* Touch devices */
-@media (hover: none) {
-  #settingsHome .settings-section:hover {
-    transform: none;
-  }
-
-  #settingsHome .settings-section > button.secondary:hover {
-    transform: none;
-  }
-}
-
-/* Reduced motion accessibility */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   #settingsHome::before,
   #settingsHome::after,
-  #settingsHome .settings-section,
-  #settingsHome > h1,
-  #settingsHome > .settings-intro {
+  #settingsHome .settings-section::before,
+  #settingsHome .settings-section h2::after,
+  #settingsHome .settings-section button::after {
     animation: none !important;
   }
+}
 
-  #settingsHome *,
-  #settingsHome *::before,
-  #settingsHome *::after {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+/* Mobile performance */
+@media (max-width: 650px) {
+  #settingsHome::before,
+  #settingsHome::after {
+    filter: blur(20px);
+    opacity: .7;
+  }
+
+  #settingsHome .settings-section:hover {
+    transform: none;
   }
 }
 

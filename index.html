@@ -37999,6 +37999,114 @@ body.light-theme .mk-audio-stop {
   color: #33333a;
   border-color: #dedee3;
 }
+/* AUDIO HISTORY — FULL WIDTH */
+
+.mk-audio-history-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 16px 20px;
+
+  border: 1px solid #383838;
+  border-radius: 13px;
+
+  background:
+    linear-gradient(100deg,
+      rgba(255,48,48,.12),
+      rgba(255,48,48,.025) 55%,
+      transparent
+    ),
+    #151515;
+
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.mk-audio-history-button:hover {
+  border-color: #ff4545;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,48,48,.10);
+}
+
+.mk-audio-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,69,69,.35);
+  border-radius: 11px;
+  background: rgba(255,48,48,.12);
+  color: #ff4545;
+  font-size: 24px;
+}
+
+.mk-audio-history-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mk-audio-history-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mk-audio-history-text small {
+  display: block;
+  margin-top: 5px;
+  color: #888;
+  font-size: 11px;
+}
+
+.mk-audio-history-arrow {
+  color: #ff4545;
+  font-size: 22px;
+  transition: transform .2s ease;
+}
+
+.mk-audio-history-button:hover .mk-audio-history-arrow {
+  transform: translateX(5px);
+}
+
+/* LIGHT THEME */
+
+body.light-theme .mk-audio-history-button {
+  background: linear-gradient(100deg,#fff0f0,#fff);
+  border-color: #e5d5d5;
+  color: #202020;
+}
+
+body.light-theme .mk-audio-history-text small {
+  color: #777;
+}
+
+body.light-theme .mk-audio-history-button:hover {
+  border-color: #ff4545;
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+  .mk-audio-history-button {
+    padding: 13px;
+    gap: 11px;
+  }
+
+  .mk-audio-history-text strong {
+    font-size: 12px;
+  }
+
+  .mk-audio-history-text small {
+    font-size: 10px;
+  }
+}
 
 
     `;
@@ -38259,6 +38367,21 @@ body.light-theme .mk-audio-stop {
         </p>
 
       </section>
+      <!-- AUDIO HISTORY BUTTON -->
+<button
+  type="button"
+  class="mk-audio-history-button"
+  onclick="showAudioHistory()"
+>
+  <span class="mk-audio-history-icon">◷</span>
+
+  <span class="mk-audio-history-text">
+    <strong>Audio Generation History</strong>
+    <small>View your previously generated audio files</small>
+  </span>
+
+  <span class="mk-audio-history-arrow">→</span>
+</button>
       
 
     </div>
@@ -38621,7 +38744,47 @@ async function regenerateAssistantMessage(index) {
     alert("The response was generated, but could not be saved: " + error.message);
   }
 }
+function showAudioHistory() {
+  const chatMessages = document.getElementById("chatMessages");
 
+  chatMessages.innerHTML = `
+    <div class="mk-audio-history-page">
+
+      <button
+        class="mk-audio-history-back"
+        onclick="showAudioGenerator()"
+      >
+        ← Back to Audio Generator
+      </button>
+
+      <div class="mk-audio-history-heading">
+        <span>MAKORA AUDIO STUDIO</span>
+        <h1>Generation History</h1>
+        <p>Manage and revisit your generated audio.</p>
+      </div>
+
+      <div class="mk-audio-history-empty">
+
+        <div class="mk-audio-history-empty-icon">◷</div>
+
+        <h3>No audio history yet</h3>
+
+        <p>
+          Your generated audio files will appear here
+          once audio generation and history storage are connected.
+        </p>
+
+        <button onclick="showAudioGenerator()">
+          Create Your First Audio
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+  showChatInput(false);
+}
 async function sendMessage() {
   const input = document.getElementById("chatInput");
   const message = input.value.trim();

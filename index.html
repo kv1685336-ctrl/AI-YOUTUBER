@@ -42164,6 +42164,265 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   text-overflow: ellipsis;
 }
 
+/* MAKORA — CLEAN CAPCUT-STYLE MOBILE LAYOUT */
+
+.makora-mobile-editor {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #090909;
+  overflow-x: hidden;
+}
+
+/* Compact top bar */
+.mk-editor-header {
+  min-height: 52px;
+  padding: 5px 10px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  background: #111;
+  border-bottom: 1px solid #292929;
+}
+
+.mk-header-left,
+.mk-header-right {
+  gap: 6px;
+}
+
+#studioHelpButton {
+  display: none;
+}
+
+.mk-editor-header button,
+.mk-editor-header select {
+  min-height: 36px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.mk-editor-header select {
+  padding: 0 6px;
+  max-width: 75px;
+}
+
+.mk-editor-header .mk-export-button {
+  min-height: 36px;
+  padding: 0 13px;
+  background: #e6323d;
+  border: 0;
+  border-radius: 7px;
+}
+
+/* Preview */
+.mk-preview-section {
+  margin: 0;
+  padding: 8px 0;
+  background: #090909;
+}
+
+.mk-video-stage {
+  width: 100%;
+  height: min(34vh, 245px);
+  min-height: 190px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+/* Playback */
+.mk-playback-bar {
+  min-height: 45px;
+  padding: 4px 12px;
+  background: #111;
+  border: 0;
+}
+
+#studioTime {
+  font-size: 12px;
+}
+
+.mk-playback-actions {
+  gap: 5px;
+}
+
+.mk-playback-actions button {
+  min-height: 34px;
+  min-width: 34px;
+}
+
+/* Timeline */
+.mk-timeline-section {
+  margin: 0;
+  padding: 5px 0 8px;
+  background: #171717;
+  border-top: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+}
+
+.mk-time-ruler {
+  height: 25px;
+  font-size: 10px;
+}
+
+.mk-track-area {
+  padding: 9px 0 5px;
+}
+
+.mk-track-row {
+  min-height: 62px;
+  margin-bottom: 5px;
+}
+
+.mk-track-label {
+  flex-basis: 34px;
+  font-size: 8px;
+}
+
+.mk-track-row .studio-track-content {
+  min-height: 58px;
+  background: #252525;
+  border-radius: 4px;
+}
+
+.mk-video-track .studio-clip {
+  height: 52px;
+  min-width: 75px;
+  flex-basis: 75px;
+  border-color: #555;
+  background: #343434;
+}
+
+.mk-video-track .studio-clip.selected {
+  border: 2px solid #f04444;
+  background: #482326;
+}
+
+.mk-audio-track {
+  min-height: 58px !important;
+  border-bottom: 2px solid #e04444 !important;
+}
+
+.mk-audio-clip {
+  height: 52px;
+  border-color: #b83b43;
+  background: #482126;
+}
+
+.mk-audio-clip canvas {
+  height: 32px;
+}
+
+.mk-audio-clip-name {
+  color: #ffdadd;
+  font-size: 8px;
+}
+
+.mk-playhead-control {
+  padding: 0 8px 0 34px;
+}
+
+#studioPlayhead {
+  height: 18px;
+  accent-color: #f04444;
+}
+
+.mk-timeline-footer {
+  padding: 3px 10px;
+  font-size: 10px;
+}
+
+/* Bottom tools */
+.mk-bottom-toolbar {
+  position: sticky;
+  bottom: 0;
+  min-height: 70px;
+  padding: 4px 3px;
+  background: #111;
+  border-top: 1px solid #303030;
+  justify-content: flex-start;
+}
+
+.mk-bottom-toolbar button {
+  flex: 0 0 64px;
+  min-width: 64px;
+  min-height: 60px;
+  gap: 4px;
+  font-size: 10px;
+}
+
+.mk-tool-icon {
+  font-size: 23px;
+}
+
+.mk-bottom-toolbar button.active {
+  color: #ff555f;
+  background: #e6323d18;
+}
+
+/* Remove the permanently visible import cards */
+.mk-import-media {
+  display: none !important;
+}
+
+/* Tool workspace */
+.makora-mobile-editor.tool-mode #studioToolPanel {
+  min-height: 40vh;
+  background: #151515;
+}
+
+.mk-tool-panel-header {
+  min-height: 48px;
+  background: #151515;
+}
+
+.mk-tool-close {
+  border-radius: 8px !important;
+  border-color: #444 !important;
+  background: #292929 !important;
+}
+
+#studioToolContent {
+  padding: 12px;
+}
+
+.mk-editor-status {
+  padding: 4px 10px;
+  font-size: 10px;
+  background: #090909;
+}
+
+@media (max-width: 380px) {
+  .mk-editor-header select {
+    max-width: 64px;
+    font-size: 11px;
+  }
+
+  .mk-bottom-toolbar button {
+    flex-basis: 59px;
+    min-width: 59px;
+  }
+}
+.mk-media-import-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mk-media-import-options .mk-import-button {
+  min-height: 90px;
+  background: #242424;
+  border: 1px solid #414141;
+}
+
+.mk-media-import-options .mk-import-button span {
+  color: #ff4a55;
+}
 
 
 
@@ -43656,13 +43915,22 @@ toolTitle.textContent = activeButton
     });
 
     if (tool === "media") {
-      panel.innerHTML = `
-        <h3>Media Library</h3>
-        <p class="studio-muted">
-          Import multiple videos using the file picker below.
-        </p>
-      `;
-    }
+  panel.innerHTML = `
+    <h3>Media</h3>
+
+    <div class="mk-media-import-options">
+      <label for="studioVideoInput" class="mk-import-button">
+        <span>＋</span>
+        <strong>Import video</strong>
+      </label>
+
+      <label for="studioAudioInput" class="mk-import-button">
+        <span>＋</span>
+        <strong>Import audio</strong>
+      </label>
+    </div>
+  `;
+}
 
     if (tool === "split") {
       panel.innerHTML = `

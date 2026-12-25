@@ -42161,23 +42161,25 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   font-variant-numeric: tabular-nums;
 }
 
-/* MAKORA AUDIO TIMELINE CLIPS */
+/* MAKORA RED AUDIO TIMELINE */
 
 .mk-audio-track {
   min-height: 76px !important;
   align-items: stretch !important;
+  background: #292929 !important;
   border-bottom: 0 !important;
+  gap: 0 !important;
 }
 
 .mk-audio-clip {
   position: relative;
   flex: 0 0 auto;
   height: 68px;
-  min-width: 90px;
+  min-width: 180px;
   overflow: hidden;
-  border: 1px solid #087f89;
+  border: 1px solid #393939;
   border-radius: 5px;
-  background: #12383c;
+  background: #292929;
 }
 
 .mk-audio-clip canvas {
@@ -42188,16 +42190,37 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
 .mk-audio-clip-name {
   position: absolute;
-  left: 6px;
-  bottom: 3px;
-  right: 6px;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(180px, 38%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
   overflow: hidden;
-  color: #d9ffff;
-  font-size: 9px;
+  background: linear-gradient(
+    90deg,
+    #292929 88%,
+    rgba(41, 41, 41, 0.92)
+  );
+  color: #eeeeee;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mk-audio-music-icon {
+  flex-shrink: 0;
+  color: #ff3048;
+  font-size: 22px;
+}
+
+.mk-audio-name-text {
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-
 /* MAKORA — CLEAN CAPCUT-STYLE MOBILE LAYOUT */
 
 .makora-mobile-editor {
@@ -43855,41 +43878,60 @@ function renderAudioTimeline() {
   }
 
   audioSources.forEach((audio, index) => {
-    const width = Math.max(90, audio.duration * 18);
+    const width = Math.max(180, audio.duration * 18);
 
     const clip = document.createElement("div");
     clip.className = "mk-audio-clip";
     clip.style.width = width + "px";
 
     const canvas = document.createElement("canvas");
-    canvas.width = Math.max(90, Math.round(width));
+    canvas.width = Math.round(width);
     canvas.height = 66;
 
     const ctx = canvas.getContext("2d");
 
+    // Reserve space on the left for the audio name.
+    const labelSpace = Math.min(180, canvas.width * 0.38);
+    const waveformWidth = canvas.width - labelSpace;
+
     if (audio.waveform && audio.waveform.length) {
-      const barWidth = canvas.width / audio.waveform.length;
+      const barWidth = waveformWidth / audio.waveform.length;
 
       audio.waveform.forEach((value, i) => {
         const barHeight = Math.max(2, value * 58);
 
-        ctx.fillStyle = "#00c5d5";
+        ctx.fillStyle = "#ff3048";
 
         ctx.fillRect(
-          i * barWidth,
+          labelSpace + i * barWidth,
           (canvas.height - barHeight) / 2,
           Math.max(1, barWidth - 1),
           barHeight
         );
       });
     } else {
-      ctx.fillStyle = "#00c5d5";
-      ctx.fillRect(0, 20, canvas.width, 2);
+      ctx.fillStyle = "#ff3048";
+      ctx.fillRect(
+        labelSpace,
+        32,
+        waveformWidth,
+        2
+      );
     }
 
     const name = document.createElement("div");
     name.className = "mk-audio-clip-name";
-    name.textContent = audio.name;
+
+    const musicIcon = document.createElement("span");
+    musicIcon.className = "mk-audio-music-icon";
+    musicIcon.textContent = "♫";
+
+    const nameText = document.createElement("span");
+    nameText.className = "mk-audio-name-text";
+    nameText.textContent = audio.name;
+
+    name.appendChild(musicIcon);
+    name.appendChild(nameText);
 
     clip.appendChild(canvas);
     clip.appendChild(name);

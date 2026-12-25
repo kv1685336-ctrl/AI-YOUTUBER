@@ -42423,7 +42423,37 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 .mk-media-import-options .mk-import-button span {
   color: #ff4a55;
 }
+/* SHARED VERTICAL TIMELINE PLAYHEAD */
 
+.mk-timeline-playhead {
+  position: absolute;
+  z-index: 20;
+  top: 8px;
+  bottom: 12px;
+  left: 40px;
+  width: 2px;
+  background: #ff3030;
+  pointer-events: none;
+  transform: translateX(-1px);
+}
+
+.mk-playhead-line {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  background: #ff3030;
+  box-shadow: 0 0 5px rgba(255, 48, 48, .6);
+}
+
+.mk-playhead-handle {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff3030;
+}
 
 
     </style>
@@ -42749,6 +42779,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
 
   const playhead = document.getElementById("studioPlayhead");
+  const visualPlayhead = document.getElementById("studioTimelinePlayhead");
   const status = document.getElementById("studioStatus");
   const panel = document.getElementById("studioToolContent");
 
@@ -43337,6 +43368,12 @@ ctx.globalAlpha = (a.opacity ?? 100) / 100;
     const total = totalDuration();
 
     playhead.value = position;
+    if (visualPlayhead) {
+  const progress = total > 0 ? position / total : 0;
+
+  visualPlayhead.style.left =
+    `calc(40px + (100% - 40px) * ${progress})`;
+}
 
     document.getElementById("studioPosition").textContent =
       position.toFixed(1) + "s";

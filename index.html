@@ -42454,7 +42454,28 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   border-radius: 50%;
   background: #ff3030;
 }
+.mk-video-track .studio-clip {
+  position: relative;
+  flex: 0 0 auto;
+  height: 64px;
+  min-width: 2px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #222;
+}
 
+.mk-video-track .studio-clip.selected {
+  border: 2px solid #ff3030;
+}
+
+.mk-video-track .studio-clip canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
     </style>
 
@@ -43294,46 +43315,121 @@ ctx.globalAlpha = (a.opacity ?? 100) / 100;
 
     updateHistoryButtons();
   }
+  async function createVideoFilmstrip(source, clip, canvas) {
+  if (!source || !source.url) return;
+
+  const player = document.createElement("video");
+
+  player.preload = "auto";
+  player.muted = true;
+  player.playsInline = true;
+  player.src = source.url;
+
+  try {
+    await new Promise((resolve, reject) => {
+      player.onloadedmetadata = resolve;
+      player.onerror = reject;
+      player.load();
+    });
+
+    const duration = clip.end - clip.start;
+
+    const frameCount = Math.max(
+      2,
+      Math.min(20, Math.ceil(duration * 2))
+    );
+
+    canvas.width = frameCount * 80;
+    canvas.height = 64;
+
+    const ctx = canvas.getContext("2d");
+
+    for (let i = 0; i < frameCount; i++) {
+      const time = Math.min(
+        clip.end - 0.05,
+        clip.start + (duration * i / frameCount)
+      );
+
+      player.currentTime = Math.max(0, time);
+
+      await new Promise(resolve => {
+        player.onseeked = resolve;
+      });
+
+      ctx.drawImage(
+        player,
+        i * 80,
+        0,
+        80,
+        64
+      );
+    }
+  } catch (error) {
+    console.warn("Filmstrip generation failed:", error);
+  } finally {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
+}
 
   function updateTimeline() {
-    const total = totalDuration();
+  const total = totalDuration();
 
-    document.getElementById("studioDuration").textContent =
-      clips.length + " clips · " + formatTime(total);
+  document.getElementById("studioDuration").textContent =
+    clips.length + " clips · " + formatTime(total);
 
-    playhead.max = total;
-    playhead.disabled = clips.length === 0;
+  playhead.max = total;
+  playhead.disabled = clips.length === 0;
 
-    if (clips.length === 0) {
-      videoTrack.innerHTML =
-        '<span class="studio-muted">No clips</span>';
-
-      return;
-    }
-
-    videoTrack.innerHTML = clips.map((clip, index) => {
-      const source = sources[clip.sourceId];
-
-      const name = source ? source.name : "Video";
-
-      return `
-        <button class="studio-clip
-          ${clip.id === selectedClipId ? "selected" : ""}"
-          data-clip-id="${clip.id}"
-          style="width:${Math.max(100, clipDuration(clip) * 18)}px;">
-          ${index + 1}. ${escapeHTML(name)}
-          <br>
-          ${clipDuration(clip).toFixed(1)}s
-        </button>
-      `;
-    }).join("");
-
-    videoTrack.querySelectorAll("[data-clip-id]").forEach(button => {
-      button.addEventListener("click", () => {
-        selectClip(button.dataset.clipId);
-      });
-    });
+  if (clips.length === 0) {
+    videoTrack.innerHTML =
+      '<span class="studio-muted">No clips</span>';
+    return;
   }
+
+  videoTrack.innerHTML = "";
+
+  clips.forEach((clip, index) => {
+    const source = sources[clip.sourceId];
+
+    const durationMs = Math.round(
+      clipDuration(clip) * 1000
+    );
+
+    const clipBox = document.createElement("button");
+
+    clipBox.type = "button";
+    clipBox.className = "studio-clip" +
+      (clip.id === selectedClipId ? " selected" : "");
+
+    clipBox.dataset.clipId = clip.id;
+
+    // 18 pixels per second, calculated using milliseconds.
+    clipBox.style.width =
+      Math.max(2, durationMs * 18 / 1000) + "px";
+
+    const filmstrip = document.createElement("canvas");
+
+    clipBox.appendChild(filmstrip);
+
+    clipBox.title =
+      (source ? source.name : "Video") +
+      " · " + durationMs + " ms";
+
+    clipBox.addEventListener("click", () => {
+      selectClip(clip.id);
+    });
+
+    videoTrack.appendChild(clipBox);
+
+    createVideoFilmstrip(
+      source,
+      clip,
+      filmstrip
+    );
+  });
+}
 
   function updateMediaList() {
     const list = document.getElementById("studioMediaList");

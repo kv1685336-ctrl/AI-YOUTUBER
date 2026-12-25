@@ -42537,42 +42537,67 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   height: 100%;
   object-fit: cover;
 }
-/* ONE SHARED MAKORA TIMELINE */
+/* MAKORA — SINGLE SHARED TIMELINE */
 
 .mk-track-area {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   overflow-x: auto !important;
   overflow-y: hidden !important;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
-  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+  touch-action: pan-x;
 }
 
-/* Both tracks move inside the same scrolling area */
+/* Video and audio rows share one scrolling surface */
 .mk-track-row {
   display: flex;
+  align-items: stretch;
   width: max-content;
   min-width: 100%;
+  flex: 0 0 auto;
+  margin-bottom: 8px;
 }
 
-/* Keep track labels fixed at the left */
+/* Fixed track labels */
 .mk-track-label {
   position: sticky;
   left: 0;
-  z-index: 10;
-  flex: 0 0 54px;
+  z-index: 12;
+  flex: 0 0 40px;
+  min-width: 40px;
+  background: #1b1b1b;
 }
 
-/* Individual tracks must NOT scroll independently */
+/* No independent scrolling inside either track */
 .mk-track-row .studio-track-content {
+  display: flex;
   flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: max-content;
+  min-width: calc(100vw - 40px);
+  min-height: 70px;
+  gap: 3px;
   overflow: visible !important;
-  overflow-x: visible !important;
-  overflow-y: visible !important;
-  min-height: 58px;
-  background: #252525;
-  border-radius: 4px;
+  box-sizing: border-box;
+  background: #292929;
+}
+
+/* Video clips */
+.mk-video-track .studio-clip {
+  flex: 0 0 auto;
+  min-width: 2px;
+  box-sizing: border-box;
+}
+
+/* Audio clips */
+.mk-audio-track .mk-audio-clip {
+  flex: 0 0 auto;
+  box-sizing: border-box;
 }
     </style>
 

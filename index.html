@@ -42051,7 +42051,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
 .mk-import-button span {
   font-size: 25px;
-  color: #00c5d5;
+  color: #FF0000;
 }
 
 .mk-import-button strong {
@@ -42352,8 +42352,9 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
 .mk-video-track .studio-clip {
   height: 52px;
-  min-width: 75px;
-  flex-basis: 75px;
+  min-width: 0;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   border-color: #555;
   background: #343434;
 }
@@ -42361,6 +42362,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 .mk-video-track .studio-clip.selected {
   border: 2px solid #f04444;
   background: #482326;
+  box-sizing: border-box;
 }
 
 .mk-audio-track {

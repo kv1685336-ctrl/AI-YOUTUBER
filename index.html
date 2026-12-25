@@ -42967,6 +42967,7 @@ const toolClose = document.getElementById("studioToolClose");
 
   // Each timeline segment refers to an imported source.
   let clips = [];
+  const TIMELINE_PX_PER_SECOND = 18;
 
   let selectedClipId = null;
   let currentClipId = null;
@@ -43516,6 +43517,26 @@ ctx.globalAlpha = (a.opacity ?? 100) / 100;
 
   function updateTimeline() {
   const total = totalDuration();
+  const timelineWidth =
+  Math.max(0, total * TIMELINE_PX_PER_SECOND);
+
+const trackArea = document.querySelector(".mk-track-area");
+
+const viewportWidth = trackArea
+  ? trackArea.clientWidth - 40
+  : 300;
+
+const contentWidth = Math.max(
+  timelineWidth,
+  viewportWidth
+);
+
+// Give both tracks exactly the same width.
+[videoTrack, audioTrack].forEach(track => {
+  track.style.width = contentWidth + "px";
+  track.style.minWidth = contentWidth + "px";
+  track.style.flex = "0 0 " + contentWidth + "px";
+});
   // Generate ruler markings using the shared timeline scale.
 const rulerStep = total > 180 ? 10 : total > 60 ? 5 : 2;
 
@@ -43568,12 +43589,23 @@ for (let seconds = 0; seconds <= total; seconds += rulerStep) {
     clipBox.dataset.clipId = clip.id;
 
     // 18 pixels per second, calculated using milliseconds.
-    clipBox.style.width =
-      Math.max(2, durationMs * 18 / 1000) + "px";
+    const clipWidth =
+  durationMs * TIMELINE_PX_PER_SECOND / 1000;
+
+clipBox.style.width = clipWidth + "px";
+clipBox.style.minWidth = "0";
+clipBox.style.maxWidth = "none";
+clipBox.style.flex = "0 0 " + clipWidth + "px";
+clipBox.style.boxSizing = "border-box";
 
     const filmstrip = document.createElement("canvas");
 
+    
     clipBox.appendChild(filmstrip);
+    filmstrip.style.width = "100%";
+filmstrip.style.height = "100%";
+filmstrip.style.display = "block";
+filmstrip.style.objectFit = "cover";
 
     clipBox.title =
       (source ? source.name : "Video") +

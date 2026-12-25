@@ -42169,314 +42169,601 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
     </style>
 
-    
-<div class="studio makora-mobile-editor">
 
-  <!-- TOP BAR -->
-  <header class="mk-editor-header">
+<div class="studio makora-mobile-editor mk-pro-editor">
 
-    <div class="mk-header-left">
-      <button type="button" id="studioMenuButton" aria-label="Open menu">
-        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
+<style>
+.mk-pro-editor {
+  --mk-red:#f0444f;
+  --mk-red-soft:#ff6872;
+  --mk-bg:#101014;
+  --mk-panel:#18181e;
+  --mk-panel2:#202027;
+  --mk-line:#303039;
+  --mk-text:#f4f4f6;
+  --mk-muted:#92929e;
+  display:grid!important;
+  grid-template-columns:76px minmax(0,1fr) 270px;
+  grid-template-rows:58px minmax(320px,1fr) auto auto auto;
+  grid-template-areas:
+    "top top top"
+    "tools preview properties"
+    "timeline timeline timeline"
+    "audio audio audio"
+    "status status status";
+  min-height:100vh;
+  padding:0!important;
+  gap:0!important;
+  background:var(--mk-bg)!important;
+  color:var(--mk-text);
+  font-family:Inter,Arial,sans-serif;
+}
+.mk-pro-editor *{box-sizing:border-box}
+.mk-pro-editor button,.mk-pro-editor select,.mk-pro-editor input{font:inherit}
+.mk-pro-editor button{
+  color:var(--mk-text);
+  background:var(--mk-panel2);
+  border:1px solid var(--mk-line);
+  border-radius:8px;
+  cursor:pointer;
+}
+.mk-pro-header{
+  grid-area:top;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 16px;
+  background:#17171d;
+  border-bottom:1px solid var(--mk-line);
+}
+.mk-pro-brand{display:flex;align-items:center;gap:12px}
+.mk-pro-logo{
+  width:32px;height:32px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:var(--mk-red);
+  color:white;font-weight:900;
+}
+.mk-pro-project{display:flex;flex-direction:column;gap:2px}
+.mk-pro-project strong{font-size:13px}
+.mk-pro-project small{font-size:10px;color:var(--mk-muted)}
+.mk-pro-header-actions{display:flex;align-items:center;gap:7px}
+.mk-pro-header-actions button{
+  min-height:36px;padding:0 11px;font-size:12px;
+}
+.mk-pro-header-actions .mk-export-button{
+  background:var(--mk-red)!important;
+  border-color:var(--mk-red)!important;
+  color:white!important;font-weight:800;
+}
+.mk-pro-header select{
+  min-height:34px;padding:0 8px;
+  background:var(--mk-panel2);color:white;
+  border:1px solid var(--mk-line);border-radius:7px;
+}
+.mk-pro-tools{
+  grid-area:tools;
+  display:flex;flex-direction:column;
+  align-items:stretch;gap:5px;
+  padding:12px 7px;
+  background:#15151a;
+  border-right:1px solid var(--mk-line);
+}
+.mk-pro-tools button{
+  min-height:61px;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  gap:5px;padding:5px 2px;
+  background:transparent;border-color:transparent;
+  color:#aaaab4;font-size:10px;
+}
+.mk-pro-tools button span:first-child{
+  font-size:21px;color:#dedee4;
+}
+.mk-pro-tools button.active{
+  color:white;background:#3a2025;
+  border-color:#693038;
+}
+.mk-pro-tools button.active span:first-child{color:var(--mk-red-soft)}
+.mk-pro-preview{
+  grid-area:preview;
+  min-width:0;min-height:0;
+  display:flex;flex-direction:column;
+  background:#0b0b0e;
+}
+.mk-pro-preview-head{
+  height:43px;flex:0 0 43px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 13px;
+  border-bottom:1px solid var(--mk-line);
+  color:var(--mk-muted);font-size:11px;
+}
+.mk-pro-preview-head strong{color:#ddd;font-size:12px}
+.mk-pro-monitor{
+  position:relative;
+  flex:1;min-height:230px;
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;background:#09090c;overflow:hidden;
+}
+.mk-pro-monitor #studioPreview{
+  width:100%;height:100%;
+  max-width:900px;max-height:100%;
+  aspect-ratio:16/9;
+  min-height:0;
+  background:#050507;
+  border:1px solid #292930;
+  border-radius:4px;
+  overflow:hidden;
+}
+.mk-pro-monitor #studioVideo{
+  width:100%;height:100%;object-fit:contain;
+}
+.mk-pro-monitor #studioPlaceholder{
+  color:#777;font-size:13px;
+}
+.mk-pro-playback{
+  min-height:55px;
+  display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  border-top:1px solid var(--mk-line);
+  background:#15151a;
+}
+.mk-pro-playback button{
+  width:34px;height:34px;padding:0;
+  font-size:15px;
+}
+.mk-pro-playback #studioPlay{
+  background:var(--mk-red);border-color:var(--mk-red);
+}
+.mk-pro-time{font-size:11px;color:#c4c4cd;min-width:105px;text-align:center}
+.mk-pro-properties{
+  grid-area:properties;
+  min-width:0;
+  background:#17171d;
+  border-left:1px solid var(--mk-line);
+  display:flex;flex-direction:column;
+}
+.mk-pro-properties-head{
+  min-height:43px;padding:0 13px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--mk-line);
+}
+.mk-pro-properties-head strong{font-size:12px}
+.mk-pro-properties-content{padding:14px;overflow:auto}
+.mk-pro-property-group{margin-bottom:20px}
+.mk-pro-property-group h4{
+  margin:0 0 10px;
+  color:#ddd;font-size:11px;
+  text-transform:uppercase;letter-spacing:.09em;
+}
+.mk-pro-property-placeholder{
+  padding:13px;border:1px dashed #41414b;
+  border-radius:8px;color:var(--mk-muted);
+  font-size:11px;line-height:1.6;
+}
+.mk-pro-property-row{
+  display:flex;justify-content:space-between;
+  gap:8px;padding:10px 0;
+  border-bottom:1px solid #292932;
+  color:#aaa;font-size:11px;
+}
+.mk-pro-property-row span:last-child{color:#eee}
+.mk-pro-timeline{
+  grid-area:timeline;
+  min-width:0;
+  padding:12px 14px;
+  background:#17171d;
+  border-top:1px solid var(--mk-line);
+}
+.mk-pro-timeline-head{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:10px;
+  margin-bottom:10px;
+}
+.mk-pro-timeline-head strong{font-size:12px}
+.mk-pro-timeline-actions{display:flex;gap:5px}
+.mk-pro-timeline-actions button{
+  min-height:29px;padding:0 9px;font-size:10px;
+}
+.mk-pro-ruler{
+  height:25px;display:flex;
+  justify-content:space-between;align-items:center;
+  padding:0 8px 0 48px;
+  color:#858590;font-size:9px;
+  border-bottom:1px solid #303039;
+}
+.mk-pro-track-row{
+  display:flex;align-items:stretch;
+  min-height:67px;margin-top:8px;
+}
+.mk-pro-track-label{
+  width:48px;flex:0 0 48px;
+  display:flex;flex-direction:column;
+  justify-content:center;gap:4px;
+  color:#aaa;font-size:9px;font-weight:800;
+}
+.mk-pro-track-label small{color:#777;font-size:8px}
+.mk-pro-track-content{
+  flex:1;min-width:0;min-height:64px;
+  display:flex;align-items:center;gap:4px;
+  padding:5px;overflow-x:auto;
+  background:#101015;
+  border:1px solid #303039;border-radius:5px;
+}
+.mk-pro-track-content .studio-clip{
+  height:52px;min-width:100px;
+  background:linear-gradient(135deg,#752a32,#bd3944);
+  border:1px solid #d94b56;
+  border-radius:4px;
+}
+.mk-pro-track-content .studio-clip.selected{
+  outline:2px solid #ff7b83;
+}
+.mk-pro-track-content.mk-audio-track{
+  background:#101015!important;
+  border-color:#303039!important;
+  border-bottom:1px solid #303039!important;
+}
+.mk-pro-track-content .mk-audio-clip{
+  border-color:#a13c47;
+  background:#46242a;
+}
+.mk-pro-track-content .mk-audio-clip canvas{opacity:.9}
+.mk-pro-track-content .mk-audio-clip-name{color:#ffe0e2}
+.mk-pro-playhead{
+  margin:8px 0 0 48px;
+}
+.mk-pro-playhead input{width:100%;accent-color:var(--mk-red)}
+.mk-pro-timeline-footer{
+  display:flex;justify-content:space-between;
+  padding:6px 0 0;color:#858590;font-size:10px;
+}
+.mk-pro-audio{
+  grid-area:audio;
+  padding:12px 14px;
+  background:#141419;
+  border-top:1px solid var(--mk-line);
+}
+.mk-pro-audio-head{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:9px;
+}
+.mk-pro-audio-head strong{font-size:12px}
+.mk-pro-audio-head span{font-size:10px;color:var(--mk-muted)}
+.mk-pro-audio-ruler{
+  height:22px;padding-left:48px;
+  display:flex;justify-content:space-between;
+  color:#858590;font-size:9px;
+}
+.mk-pro-audio-track-row{
+  display:flex;min-height:67px;
+}
+.mk-pro-audio-track-row .mk-pro-track-content{min-height:64px}
+.mk-pro-status{
+  grid-area:status;
+  padding:7px 12px;
+  color:#aaa;font-size:10px;
+  background:#101014;
+  border-top:1px solid var(--mk-line);
+}
+.mk-pro-imports{
+  display:flex;gap:8px;padding:10px 14px;
+  background:#17171d;border-top:1px solid var(--mk-line);
+}
+.mk-pro-imports label{
+  flex:1;min-height:43px;
+  display:flex;align-items:center;
+  justify-content:center;gap:8px;
+  border:1px solid #41414b;border-radius:7px;
+  background:#222229;color:#eee;font-size:11px;
+  cursor:pointer;
+}
+.mk-pro-imports label b{color:var(--mk-red-soft);font-size:17px}
+.mk-pro-editor-drawer,.mk-pro-editor-help{
+  grid-column:1/-1;padding:12px;
+  background:#222229;border-bottom:1px solid var(--mk-line);
+}
+.mk-pro-editor-drawer button{padding:9px;margin:3px}
+.mk-pro-editor-help p{font-size:12px;color:#bbb}
+.mk-pro-editor #studioToolPanel{
+  grid-column:1/-1;
+  max-height:none!important;
+  min-height:0;
+  margin:0!important;
+  padding:0!important;
+  background:#1a1a20;
+  border:0;
+}
+.mk-pro-editor #studioToolContent{padding:16px;max-height:260px;overflow:auto}
+.mk-pro-editor .mk-tool-panel-header{
+  padding:9px 14px;border-bottom:1px solid var(--mk-line);
+}
+.mk-pro-editor .mk-tool-panel-title{color:white}
+.mk-pro-editor .mk-tool-close{border-radius:7px!important}
+.mk-pro-editor .mk-hidden-file{
+  position:absolute!important;width:1px!important;height:1px!important;
+  opacity:0!important;overflow:hidden!important;
+}
+.mk-pro-editor .studio-muted{color:#92929e}
+.mk-pro-editor .mk-pro-timeline .mk-track-area{padding:0;overflow:hidden}
+.mk-pro-editor .mk-pro-timeline .mk-track-row{min-width:0}
+.mk-pro-editor .mk-pro-timeline .mk-track-row .studio-track-content{min-width:0}
+.mk-pro-editor .mk-pro-audio .mk-track-row{min-width:0}
+.mk-pro-editor.tool-mode .mk-pro-timeline,
+.mk-pro-editor.tool-mode .mk-pro-audio{display:none!important}
+.mk-pro-editor.tool-mode #studioToolPanel{
+  display:flex;flex-direction:column;flex:1;min-height:40vh;
+}
+@media(max-width:850px){
+  .mk-pro-editor{
+    grid-template-columns:62px minmax(0,1fr);
+    grid-template-rows:54px minmax(300px,1fr) auto auto auto auto;
+    grid-template-areas:
+      "top top"
+      "tools preview"
+      "properties properties"
+      "timeline timeline"
+      "audio audio"
+      "status status";
+  }
+  .mk-pro-properties{
+    border-left:0;border-top:1px solid var(--mk-line);
+  }
+  .mk-pro-properties-content{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  }
+  .mk-pro-property-group{margin:0}
+}
+@media(max-width:520px){
+  .mk-pro-editor{
+    grid-template-columns:52px minmax(0,1fr);
+    grid-template-rows:52px minmax(230px,52vh) auto auto auto auto;
+  }
+  .mk-pro-header{padding:6px 8px;gap:5px}
+  .mk-pro-logo{width:27px;height:27px}
+  .mk-pro-project strong{font-size:11px}
+  .mk-pro-project small{font-size:9px}
+  .mk-pro-header-actions{gap:3px}
+  .mk-pro-header-actions button{min-height:31px;padding:0 6px;font-size:10px}
+  .mk-pro-header select{max-width:65px;min-height:30px;font-size:10px}
+  .mk-pro-tools{padding:7px 3px;gap:3px}
+  .mk-pro-tools button{min-height:55px;font-size:8px}
+  .mk-pro-tools button span:first-child{font-size:18px}
+  .mk-pro-monitor{padding:6px;min-height:0}
+  .mk-pro-monitor #studioPreview{min-height:0}
+  .mk-pro-preview-head{height:34px;flex-basis:34px;padding:0 7px}
+  .mk-pro-playback{min-height:45px;gap:5px}
+  .mk-pro-playback button{width:29px;height:29px}
+  .mk-pro-time{font-size:9px;min-width:80px}
+  .mk-pro-timeline,.mk-pro-audio{padding:9px 7px}
+  .mk-pro-timeline-head{flex-wrap:wrap}
+  .mk-pro-timeline-actions button{padding:0 6px;font-size:9px}
+  .mk-pro-track-label{width:38px;flex-basis:38px}
+  .mk-pro-ruler,.mk-pro-audio-ruler{padding-left:38px}
+  .mk-pro-playhead{margin-left:38px}
+  .mk-pro-properties-content{padding:9px;gap:7px}
+  .mk-pro-imports{padding:8px;gap:6px}
+  .mk-pro-imports label{font-size:10px}
+}
+body.light-theme .mk-pro-editor{
+  --mk-bg:#f0f0f4;
+  --mk-panel:#fff;
+  --mk-panel2:#f7f7fa;
+  --mk-line:#dedee5;
+  --mk-text:#22222a;
+  --mk-muted:#70707c;
+}
+body.light-theme .mk-pro-editor .mk-pro-header,
+body.light-theme .mk-pro-editor .mk-pro-tools,
+body.light-theme .mk-pro-editor .mk-pro-properties,
+body.light-theme .mk-pro-editor .mk-pro-timeline,
+body.light-theme .mk-pro-editor .mk-pro-audio,
+body.light-theme .mk-pro-editor .mk-pro-status{
+  background:#fff;
+}
+body.light-theme .mk-pro-editor .mk-pro-project strong,
+body.light-theme .mk-pro-editor .mk-pro-properties-head strong,
+body.light-theme .mk-pro-editor .mk-pro-timeline-head strong,
+body.light-theme .mk-pro-editor .mk-pro-audio-head strong{color:#222}
+body.light-theme .mk-pro-editor .mk-pro-header select{color:#222;background:#f7f7fa}
+</style>
 
-      <button type="button" id="studioHelpButton" aria-label="Help">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>
-          <path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.2 1.1-1.9 1.4-1.9 3"/>
-          <path d="M12 17.5h.01"/>
-        </svg>
-      </button>
+<!-- TOP PROJECT BAR -->
+<header class="mk-pro-header">
+  <div class="mk-pro-brand">
+    <button type="button" id="studioMenuButton" aria-label="Open editor menu">☰</button>
+    <div class="mk-pro-logo">M</div>
+    <div class="mk-pro-project">
+      <strong>Untitled Project</strong>
+      <small>MAKORA EDITOR STUDIO</small>
     </div>
+  </div>
+  <div class="mk-pro-header-actions">
+    <button type="button" id="studioUndo" aria-label="Undo" disabled>↶</button>
+    <button type="button" id="studioRedo" aria-label="Redo" disabled>↷</button>
+    <button type="button" id="studioHelpButton" aria-label="Help">?</button>
+    <select id="studioRatio" aria-label="Aspect ratio">
+      <option value="16:9" selected>16:9</option>
+      <option value="9:16">9:16</option>
+      <option value="1:1">1:1</option>
+    </select>
+    <select id="studioResolution" aria-label="Export resolution">
+      <option value="720">720P</option>
+      <option value="1080" selected>1080P</option>
+      <option value="1440">1440P</option>
+    </select>
+    <button type="button" id="studioExport" class="mk-export-button">Export</button>
+  </div>
+</header>
 
-    <div class="mk-header-right">
-      <select id="studioRatio" aria-label="Aspect ratio">
-
-  <option value="16:9" selected>16:9</option>
-
-  <option value="9:16">9:16</option>
-
-  <option value="1:1">1:1</option>
-
-</select>
-      
-      <select id="studioResolution" aria-label="Export resolution">
-        <option value="720">720P</option>
-        <option value="1080" selected>1080P</option>
-        <option value="1440">1440P</option>
-      </select>
-
-      <button type="button" id="studioExport" class="mk-export-button">
-        Export
-      </button>
-    </div>
-  </header>
-
-  <!-- MENU DRAWER -->
-  <div id="studioMenuDrawer" class="mk-editor-drawer" hidden>
-
-  <button type="button"
-          data-editor-menu="choose">
-    Choose Editor
-  </button>
-
-  <button type="button"
-          data-editor-menu="manual">
-    Manual Editor
-  </button>
-
-  <button type="button"
-          data-editor-menu="ai">
-    AI Editor
-  </button>
-
-  <hr>
-
-  <button type="button"
-          data-editor-menu="manual-history">
-    Manual Editing History
-  </button>
-
-  <button type="button"
-          data-editor-menu="ai-history">
-    AI Editing History
-  </button>
-
-  <hr>
-
-  <button type="button"
-          data-editor-menu="media">
-    Media Library
-  </button>
-
-  <button type="button"
-          data-editor-menu="settings">
-    Editor Settings
-  </button>
-
+<!-- MENU -->
+<div id="studioMenuDrawer" class="mk-pro-editor-drawer" hidden>
+  <button type="button" data-editor-menu="choose">Choose Editor</button>
+  <button type="button" data-editor-menu="manual">Manual Editor</button>
+  <button type="button" data-editor-menu="ai">AI Editor</button>
+  <button type="button" data-editor-menu="manual-history">Manual Editing History</button>
+  <button type="button" data-editor-menu="ai-history">AI Editing History</button>
+  <button type="button" data-editor-menu="media">Media Library</button>
+  <button type="button" data-editor-menu="settings">Editor Settings</button>
 </div>
 
-  <!-- HELP PANEL -->
-  <div id="studioHelpPanel" class="mk-editor-help" hidden>
-    <button type="button" id="studioCloseHelp">✕</button>
-    <h3>Editor Help</h3>
-    <p>Select a clip on the timeline, move the playhead, and choose an editing tool.</p>
-    <p>Use the Media tool to import videos and audio.</p>
-    <p>Use Export to render your edited video.</p>
+<!-- HELP -->
+<div id="studioHelpPanel" class="mk-pro-editor-help" hidden>
+  <button type="button" id="studioCloseHelp">Close ×</button>
+  <h3>Makora Editor Help</h3>
+  <p>Import your media, arrange clips on the timelines, and use the editing tools to create your video.</p>
+</div>
+
+<!-- LEFT TOOLBAR -->
+<nav class="mk-pro-tools">
+  <button type="button" data-tool="media"><span>▧</span><span>Media</span></button>
+  <button type="button" data-tool="audio"><span>♫</span><span>Audio</span></button>
+  <button type="button" data-tool="text"><span>T</span><span>Text</span></button>
+  <button type="button" data-tool="trim"><span>✂</span><span>Edit</span></button>
+  <button type="button" data-tool="split"><span>⫽</span><span>Split</span></button>
+  <button type="button" data-tool="filters"><span>◈</span><span>Filters</span></button>
+  <button type="button" data-tool="adjust"><span>☼</span><span>Adjust</span></button>
+  <button type="button" data-tool="speed"><span>↗</span><span>Speed</span></button>
+  <button type="button" data-tool="transitions"><span>⇄</span><span>Transitions</span></button>
+  <button type="button" data-tool="captions"><span>CC</span><span>Captions</span></button>
+  <button type="button" data-tool="effects"><span>✧</span><span>Effects</span></button>
+  <button type="button" data-tool="layers"><span>▤</span><span>Layers</span></button>
+</nav>
+
+<!-- PREVIEW MONITOR -->
+<main class="mk-pro-preview">
+  <div class="mk-pro-preview-head">
+    <strong>PREVIEW MONITOR</strong>
+    <span>Canvas · 100%</span>
   </div>
-
-  <!-- PREVIEW -->
-  <section class="mk-preview-section">
-
-    <div class="mk-video-stage" id="studioPreview">
-
-      <span id="studioPlaceholder">
-        Import a video to start editing
-      </span>
-
-      <video id="studioVideo" playsinline style="display:none;"></video>
-
+  <div class="mk-pro-monitor">
+    <div id="studioPreview">
+      <span id="studioPlaceholder">Import media to begin your project</span>
+      <video id="studioVideo" playsinline style="display:none"></video>
       <div id="studioTextOverlay"></div>
-
     </div>
-
-    <!-- Existing aspect ratio support -->
-   
-
-  </section>
-
-  <!-- PLAYBACK BAR -->
-  <section class="mk-playback-bar">
-
-    <span id="studioTime">00:00 / 00:00</span>
-
-    <div class="mk-playback-actions">
-
-      <button type="button" id="studioPlay" aria-label="Play">
-        <svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg>
-      </button>
-
-      <button type="button" id="studioPause" aria-label="Pause">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
-      </button>
-
-      <button type="button" id="studioUndo" aria-label="Undo" disabled>
-        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>
-      </button>
-
-      <button type="button" id="studioRedo" aria-label="Redo" disabled>
-        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg>
-      </button>
-
-      
-
-    </div>
-  </section>
-
-  <!-- TIMELINE -->
-  <section class="mk-timeline-section">
-
-    <div class="mk-time-ruler">
-      <span>00:00</span>
-      <span>00:02</span>
-      <span>00:04</span>
-      <span>00:06</span>
-      <span>00:08</span>
-      <span>00:10</span>
-    </div>
-
-    <div class="mk-track-area">
-
-      <!-- VIDEO TRACK -->
-      <div class="mk-track-row">
-        <div class="mk-track-label">VIDEO</div>
-        <div class="studio-track-content mk-video-track" id="videoTrack">
-          <span class="studio-muted">Import video clips</span>
-        </div>
-      </div>
-
-      <!-- AUDIO TRACK -->
-      <div class="mk-track-row">
-        <div class="mk-track-label">AUDIO</div>
-        <div class="studio-track-content mk-audio-track" id="audioTrack">
-          <span class="studio-muted">Import audio</span>
-        </div>
-      </div>
-
-      <!-- PLAYHEAD -->
-      <div class="mk-playhead-control">
-        <input id="studioPlayhead"
-          type="range"
-          min="0"
-          max="0"
-          value="0"
-          step="0.1"
-          disabled>
-      </div>
-
-    </div>
-
-    <div class="mk-timeline-footer">
-      <span id="studioDuration">No clips</span>
-      <span>Position: <span id="studioPosition">0.0s</span></span>
-    </div>
-
-  </section>
-
-  <!-- SELECTED TOOL SETTINGS -->
-  <section id="studioToolPanel" class="mk-tool-settings">
-
-  <div class="mk-tool-panel-header" id="studioToolHeader" hidden>
-    <span class="mk-tool-panel-title" id="studioToolTitle">
-      TOOL WORKSPACE
-    </span>
-
-    <button
-      type="button"
-      id="studioToolClose"
-      class="mk-tool-close"
-      aria-label="Return to timeline">
-      ×
-    </button>
   </div>
-
-  <div id="studioToolContent">
-    <span class="studio-muted">
-      Select a tool below to begin.
-    </span>
+  <div class="mk-pro-playback">
+    <span id="studioTime" class="mk-pro-time">00:00 / 00:00</span>
+    <button type="button" id="studioPause" aria-label="Pause">Ⅱ</button>
+    <button type="button" id="studioPlay" aria-label="Play">▶</button>
+    <button type="button" aria-label="Previous frame">|◀</button>
+    <button type="button" aria-label="Next frame">▶|</button>
   </div>
+</main>
 
+<!-- PROPERTIES PANEL -->
+<aside class="mk-pro-properties">
+  <div class="mk-pro-properties-head">
+    <strong>PROPERTIES</strong>
+    <span style="font-size:10px;color:#999">Inspector</span>
+  </div>
+  <div class="mk-pro-properties-content">
+    <section class="mk-pro-property-group">
+      <h4>Selection</h4>
+      <div class="mk-pro-property-placeholder">Select a clip or layer to view its properties.</div>
+    </section>
+    <section class="mk-pro-property-group">
+      <h4>Transform</h4>
+      <div class="mk-pro-property-row"><span>Position X</span><span>0</span></div>
+      <div class="mk-pro-property-row"><span>Position Y</span><span>0</span></div>
+      <div class="mk-pro-property-row"><span>Scale</span><span>100%</span></div>
+      <div class="mk-pro-property-row"><span>Rotation</span><span>0°</span></div>
+    </section>
+    <section class="mk-pro-property-group">
+      <h4>Appearance</h4>
+      <div class="mk-pro-property-row"><span>Opacity</span><span>100%</span></div>
+      <div class="mk-pro-property-row"><span>Blend mode</span><span>Normal</span></div>
+    </section>
+    <section class="mk-pro-property-group">
+      <h4>Audio</h4>
+      <div class="mk-pro-property-row"><span>Volume</span><span>100%</span></div>
+      <div class="mk-pro-property-row"><span>Fade in</span><span>0.0s</span></div>
+      <div class="mk-pro-property-row"><span>Fade out</span><span>0.0s</span></div>
+    </section>
+  </div>
+</aside>
+
+<!-- VIDEO TIMELINE -->
+<section class="mk-pro-timeline mk-timeline-section">
+  <div class="mk-pro-timeline-head">
+    <strong>VIDEO TIMELINE</strong>
+    <div class="mk-pro-timeline-actions">
+      <button type="button">＋ Track</button>
+      <button type="button">− Track</button>
+      <button type="button">Fit</button>
+      <button type="button">⋯</button>
+    </div>
+  </div>
+  <div class="mk-pro-ruler">
+    <span>00:00</span><span>00:05</span><span>00:10</span>
+    <span>00:15</span><span>00:20</span><span>00:25</span>
+  </div>
+  <div class="mk-track-area">
+    <div class="mk-pro-track-row">
+      <div class="mk-pro-track-label">VIDEO<small>V1</small></div>
+      <div class="studio-track-content mk-video-track" id="videoTrack">
+        <span class="studio-muted">Import video clips</span>
+      </div>
+    </div>
+  </div>
+  <div class="mk-pro-playhead">
+    <input id="studioPlayhead" type="range" min="0" max="0" value="0" step="0.1" disabled>
+  </div>
+  <div class="mk-pro-timeline-footer">
+    <span id="studioDuration">No clips</span>
+    <span>Position: <span id="studioPosition">0.0s</span></span>
+  </div>
 </section>
 
-  <!-- BOTTOM TOOLBAR -->
-  <nav class="mk-bottom-toolbar">
+<!-- SEPARATE AUDIO TIMELINE -->
+<section class="mk-pro-audio">
+  <div class="mk-pro-audio-head">
+    <strong>AUDIO TIMELINE</strong>
+    <span>Independent audio track area</span>
+  </div>
+  <div class="mk-pro-audio-ruler">
+    <span>00:00</span><span>00:05</span><span>00:10</span>
+    <span>00:15</span><span>00:20</span><span>00:25</span>
+  </div>
+  <div class="mk-pro-audio-track-row">
+    <div class="mk-pro-track-label">AUDIO<small>A1</small></div>
+    <div class="studio-track-content mk-audio-track" id="audioTrack">
+      <span class="studio-muted">Import audio files</span>
+    </div>
+  </div>
+</section>
 
-    <button type="button" data-tool="trim">
-      <span class="mk-tool-icon">✂</span>
-      <span>Edit</span>
-    </button>
+<!-- TOOL WORKSPACE -->
+<section id="studioToolPanel">
+  <div class="mk-tool-panel-header" id="studioToolHeader" hidden>
+    <span class="mk-tool-panel-title" id="studioToolTitle">TOOL WORKSPACE</span>
+    <button type="button" id="studioToolClose" class="mk-tool-close" aria-label="Close tool">×</button>
+  </div>
+  <div id="studioToolContent">
+    <span class="studio-muted">Select a tool to open its workspace.</span>
+  </div>
+</section>
 
-    <button type="button" data-tool="audio">
-      <span class="mk-tool-icon">♫</span>
-      <span>Audio</span>
-    </button>
-
-    <button type="button" data-tool="text">
-      <span class="mk-tool-icon">T</span>
-      <span>Text</span>
-    </button>
-
-    <button type="button" data-tool="filters">
-      <span class="mk-tool-icon">✧</span>
-      <span>Effects</span>
-    </button>
-    
-    <button type="button" data-tool="adjust">
-      <span class="mk-tool-icon">☼</span>
-      <span>Adjust</span>
-    </button>
-
-    <button type="button" data-tool="media">
-      <span class="mk-tool-icon">▧</span>
-      <span>Media</span>
-    </button>
-
-    <button type="button" data-tool="filters">
-      <span class="mk-tool-icon">◉</span>
-      <span>Filters</span>
-    </button>
-
-    <button type="button" data-tool="speed">
-      <span class="mk-tool-icon">⏩</span>
-      <span>Speed</span>
-    </button>
-
-    <button type="button" data-tool="split">
-      <span class="mk-tool-icon">⫽</span>
-      <span>Split</span>
-    </button>
-
-  </nav>
-  <div class="mk-import-media">
-
-  <label for="studioVideoInput" class="mk-import-button">
-    <span>＋</span>
-    <strong>Add Video</strong>
-  </label>
-
-  <label for="studioAudioInput" class="mk-import-button">
-    <span>＋</span>
-    <strong>Add Audio</strong>
-  </label>
-
+<!-- IMPORT BUTTONS -->
+<div class="mk-pro-imports">
+  <label for="studioVideoInput"><b>＋</b> Add Video</label>
+  <label for="studioAudioInput"><b>＋</b> Add Audio</label>
 </div>
 
-  <!-- HIDDEN FILE INPUTS: KEEP EXISTING IDs -->
-  <input id="studioVideoInput"
-    class="mk-hidden-file"
-    type="file"
-    accept="video/*"
-    multiple>
-  <input id="studioAudioInput"
-  class="mk-hidden-file"
-  type="file"
-  accept="audio/*,.mp3,.m4a,.wav,.aac,.aiff,.flac,.ogg,.opus"
-  multiple>
+<input id="studioVideoInput" class="mk-hidden-file" type="file" accept="video/*" multiple>
+<input id="studioAudioInput" class="mk-hidden-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.aiff,.flac,.ogg,.opus" multiple>
 
-  
-
-  <div id="studioMediaList" hidden></div>
-
-  <p id="studioStatus" class="mk-editor-status">
-    Ready to edit.
-  </p>
+<div id="studioMediaList" hidden></div>
+<p id="studioStatus" class="mk-pro-status">Ready to edit.</p>
 
 </div>
-
     
 
-      
-
-     
 `;
 
   const video = document.getElementById("studioVideo");

@@ -23586,6 +23586,365 @@ body.light-theme:has(#workspace:not(.hidden)) #navLogout {
 }
 
 
+/* ==========================================
+   MAKORA — COMMAND SIDEBAR V2
+========================================== */
+
+#workspace #sideMenu {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 0% 8%,
+      rgba(255, 35, 65, .15),
+      transparent 48%
+    ),
+    linear-gradient(165deg, #111015, #0b0b10 75%);
+  border-right: 1px solid rgba(255, 55, 75, .28);
+  box-shadow:
+    18px 0 45px rgba(0, 0, 0, .25),
+    inset -1px 0 rgba(255, 255, 255, .025);
+  padding: 24px 15px 18px;
+  gap: 9px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 55, 75, .35) transparent;
+}
+
+/* Ambient lighting */
+
+#workspace #sideMenu::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -100px;
+  left: -110px;
+  width: 260px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 35, 65, .10);
+  filter: blur(75px);
+  pointer-events: none;
+  animation: mkSidebarAmbient 7s ease-in-out infinite alternate;
+}
+
+@keyframes mkSidebarAmbient {
+  from {
+    transform: translate(0, 0);
+    opacity: .45;
+  }
+  to {
+    transform: translate(65px, 90px);
+    opacity: .9;
+  }
+}
+
+/* Moving red edge */
+
+#workspace #sideMenu::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  right: 0;
+  width: 2px;
+  height: 22%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #ff304f,
+    #ff9aa5,
+    transparent
+  );
+  box-shadow: 0 0 13px #ff304f;
+  pointer-events: none;
+  animation: mkSidebarEdge 8s linear infinite;
+}
+
+@keyframes mkSidebarEdge {
+  from { top: -25%; }
+  to { top: 110%; }
+}
+
+/* ==========================================
+   BRAND ROW — MAKORA
+========================================== */
+
+#workspace #sideMenu > .menu-item:first-of-type {
+  position: relative;
+  min-height: 70px;
+  margin: 0 0 15px;
+  padding: 14px 17px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 45, 70, .10),
+    rgba(255, 255, 255, .015)
+  );
+  border: 1px solid rgba(255, 55, 75, .20);
+  border-radius: 17px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+#workspace #sideMenu > .menu-item:first-of-type i {
+  color: #ff4059;
+  width: 25px;
+  height: 25px;
+  filter: drop-shadow(0 0 7px rgba(255, 45, 70, .7));
+}
+
+/* ==========================================
+   NAVIGATION CARDS
+========================================== */
+
+#workspace #sideMenu > .menu-item:not(:first-of-type) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  min-height: 64px;
+  padding: 13px 17px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .012);
+  color: #aaa9b5;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    color .28s ease,
+    background .28s ease,
+    border-color .28s ease,
+    transform .28s ease,
+    box-shadow .28s ease;
+}
+
+/* Icon design */
+
+#workspace #sideMenu .menu-item i {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: #ff4059;
+  stroke-width: 2;
+  transition:
+    transform .3s ease,
+    filter .3s ease;
+}
+
+#workspace #sideMenu > .menu-item:not(:first-of-type):hover {
+  color: #fff;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 45, 70, .17),
+    rgba(255, 255, 255, .025)
+  );
+  border-color: rgba(255, 55, 75, .35);
+  transform: translateX(4px);
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .18);
+}
+
+#workspace #sideMenu .menu-item:hover i {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 7px rgba(255, 45, 70, .7));
+}
+
+/* Active navigation item */
+
+#workspace #sideMenu > .menu-item.active {
+  color: #fff;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 42, 68, .23),
+    rgba(90, 18, 34, .19)
+  );
+  border: 1px solid rgba(255, 65, 85, .55);
+  box-shadow:
+    inset 4px 0 #ff354f,
+    0 0 22px rgba(255, 35, 65, .09);
+}
+
+#workspace #sideMenu > .menu-item.active i {
+  color: #ff5268;
+  filter: drop-shadow(0 0 8px rgba(255, 45, 70, .75));
+}
+
+/* Animated shine on active item */
+
+#workspace #sideMenu > .menu-item.active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, .055),
+    transparent
+  );
+  animation: mkSidebarActiveShine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mkSidebarActiveShine {
+  0%, 60% { left: -100%; }
+  100% { left: 150%; }
+}
+
+/* ==========================================
+   SEPARATE LOGOUT AREA
+========================================== */
+
+#workspace #sideMenu > .menu-spacer {
+  flex: 1 0 25px;
+  min-height: 25px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  margin-bottom: 7px;
+}
+
+#workspace #sideMenu > .menu-spacer + .menu-item {
+  min-height: 58px;
+  margin-top: 3px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .025);
+  color: #c0aeb3;
+}
+
+#workspace #sideMenu > .menu-spacer + .menu-item i {
+  color: #ff5368;
+}
+
+#workspace #sideMenu > .menu-spacer + .menu-item:hover {
+  background: rgba(255, 45, 65, .12);
+  border-color: rgba(255, 55, 75, .35);
+  color: #fff;
+}
+
+/* ==========================================
+   LIGHT THEME
+========================================== */
+
+body.light-theme #workspace #sideMenu {
+  background:
+    radial-gradient(
+      ellipse at 0% 8%,
+      rgba(255, 45, 65, .08),
+      transparent 50%
+    ),
+    linear-gradient(165deg, #fff, #f7f6f8);
+  border-right-color: #e7dce0;
+  box-shadow: 12px 0 35px rgba(0, 0, 0, .06);
+}
+
+body.light-theme #workspace #sideMenu > .menu-item:first-of-type {
+  color: #19171d;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 45, 65, .09),
+    #fff
+  );
+  border-color: rgba(255, 55, 75, .20);
+}
+
+body.light-theme #workspace #sideMenu > .menu-item:not(:first-of-type) {
+  color: #55515c;
+  background: rgba(0, 0, 0, .015);
+}
+
+body.light-theme #workspace #sideMenu > .menu-item:not(:first-of-type):hover {
+  color: #211b20;
+  background: rgba(255, 45, 65, .07);
+  border-color: rgba(255, 55, 75, .24);
+}
+
+body.light-theme #workspace #sideMenu > .menu-item.active {
+  color: #a91d34;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 45, 65, .13),
+    rgba(255, 45, 65, .045)
+  );
+  border-color: rgba(255, 55, 75, .35);
+}
+
+body.light-theme #workspace #sideMenu > .menu-spacer {
+  border-bottom-color: #e7e3e7;
+}
+
+body.light-theme #workspace #sideMenu > .menu-spacer + .menu-item {
+  color: #71616a;
+  border-color: #eee5e8;
+}
+
+/* ==========================================
+   MOBILE SIDEBAR
+========================================== */
+
+@media (max-width: 700px) {
+  #workspace #sideMenu {
+    width: min(340px, 84vw);
+    max-width: 84vw;
+    padding:
+      max(22px, env(safe-area-inset-top))
+      14px
+      max(18px, env(safe-area-inset-bottom));
+    gap: 8px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #workspace #sideMenu > .menu-item:first-of-type {
+    min-height: 68px;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  #workspace #sideMenu > .menu-item:not(:first-of-type) {
+    min-height: 62px;
+    font-size: 16px;
+    gap: 16px;
+  }
+
+  #workspace #sideMenu .menu-item i {
+    width: 24px;
+    height: 24px;
+  }
+
+  #workspace #sideMenu > .menu-spacer {
+    flex: 1 0 20px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #workspace #sideMenu::before,
+  #workspace #sideMenu::after,
+  #workspace #sideMenu .menu-item.active::after {
+    animation: none !important;
+  }
+
+  #workspace #sideMenu .menu-item {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>

@@ -44886,16 +44886,22 @@ video.style.opacity = (a.opacity ?? 100) / 100;
     return null;
   }
 
+  
+  let clipTransitionInProgress = false;
+  
   function playNextClip() {
-    const next = findNextClip();
+  if (clipTransitionInProgress) return;
 
-    if (next) {
-      loadClip(next.id, next.start, true);
-    } else {
-      video.pause();
-      status.textContent = "Timeline playback finished.";
-    }
+  const next = findNextClip();
+
+  if (next) {
+    clipTransitionInProgress = true;
+    loadClip(next.id, next.start, true);
+  } else {
+    video.pause();
+    status.textContent = "Timeline playback finished.";
   }
+}
 
   video.addEventListener("loadedmetadata", () => {
     if (!pendingLoad) return;
@@ -44908,6 +44914,7 @@ video.style.opacity = (a.opacity ?? 100) / 100;
     if (!clip) return;
 
     video.currentTime = request.time;
+    clipTransitionInProgress = false;
 
     updateClock();
 

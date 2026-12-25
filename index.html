@@ -43505,19 +43505,33 @@ video.addEventListener("pause", () => {
 
   // Tool panels.
   function openTool(tool) {
-        // Switch from timeline mode to tool workspace mode.
-    editorRoot.classList.add("tool-mode");
-    timelineSection.style.display = "none";
+        // Decide whether this tool needs the timeline.
+const timelineRequiredTools = [
+  "trim",
+  "split"
+];
 
-    toolHeader.hidden = false;
+const needsTimeline = timelineRequiredTools.includes(tool);
 
-    const activeButton = document.querySelector(
-      `[data-tool="${tool}"]`
-    );
+// Switch workspace intelligently.
+if (needsTimeline) {
+  editorRoot.classList.remove("tool-mode");
+  timelineSection.style.display = "";
+} else {
+  editorRoot.classList.add("tool-mode");
+  timelineSection.style.display = "none";
+}
 
-    toolTitle.textContent = activeButton
-      ? activeButton.innerText.trim().replace(/\s+/g, " ") + " WORKSPACE"
-      : "TOOL WORKSPACE";
+// Show tool header.
+toolHeader.hidden = false;
+
+const activeButton = document.querySelector(
+  `[data-tool="${tool}"]`
+);
+
+toolTitle.textContent = activeButton
+  ? activeButton.innerText.trim().replace(/\s+/g, " ") + " WORKSPACE"
+  : "TOOL WORKSPACE";
     document.querySelectorAll("[data-tool]").forEach(button => {
       button.classList.toggle(
         "active",

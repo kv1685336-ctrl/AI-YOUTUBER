@@ -42537,7 +42537,43 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   height: 100%;
   object-fit: cover;
 }
+/* ONE SHARED MAKORA TIMELINE */
 
+.mk-track-area {
+  position: relative;
+  width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+/* Both tracks move inside the same scrolling area */
+.mk-track-row {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Keep track labels fixed at the left */
+.mk-track-label {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  flex: 0 0 54px;
+}
+
+/* Individual tracks must NOT scroll independently */
+.mk-track-row .studio-track-content {
+  flex: 0 0 auto;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  min-height: 58px;
+  background: #252525;
+  border-radius: 4px;
+}
     </style>
 
     
@@ -42858,39 +42894,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   const videoTrack = document.getElementById("videoTrack");
   const audioInput = document.getElementById("studioAudioInput");
   const audioTrack = document.getElementById("audioTrack");
-  // Synchronise horizontal scrolling between video and audio.
-let syncingTimelineScroll = false;
-
-function syncTimelineScroll(source, target) {
-  if (syncingTimelineScroll) return;
-
-  syncingTimelineScroll = true;
-
-  const sourceMax =
-    source.scrollWidth - source.clientWidth;
-
-  const targetMax =
-    target.scrollWidth - target.clientWidth;
-
-  const progress = sourceMax > 0
-    ? source.scrollLeft / sourceMax
-    : 0;
-
-  target.scrollLeft = progress * Math.max(0, targetMax);
-
-  requestAnimationFrame(() => {
-    syncingTimelineScroll = false;
-  });
-}
-
-videoTrack.addEventListener("scroll", () => {
-  syncTimelineScroll(videoTrack, audioTrack);
-}, { passive: true });
-
-audioTrack.addEventListener("scroll", () => {
-  syncTimelineScroll(audioTrack, videoTrack);
-}, { passive: true });
-
+  
 
   const playhead = document.getElementById("studioPlayhead");
   const visualPlayhead = document.getElementById("studioTimelinePlayhead");

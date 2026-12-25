@@ -23945,6 +23945,55 @@ body.light-theme #workspace #sideMenu > .menu-spacer + .menu-item {
   }
 }
 
+/* MAKORA SIDEBAR — RESTORE ORIGINAL DIMENSIONS */
+
+/* Preserve original sidebar width */
+#workspace #sideMenu {
+  width: 250px;
+  max-width: none;
+  padding: 20px 14px;
+  gap: 8px;
+}
+
+/* Preserve original navigation item dimensions */
+#workspace #sideMenu > .menu-item {
+  min-height: unset;
+  padding: 14px;
+  margin: 0 0 4px;
+  gap: 14px;
+  font-size: inherit;
+}
+
+/* Restore original brand row dimensions */
+#workspace #sideMenu > .menu-item:first-of-type {
+  min-height: unset;
+  padding: 14px;
+  margin: 0 0 4px;
+  font-size: inherit;
+}
+
+/* Restore original logout dimensions */
+#workspace #sideMenu > .menu-spacer + .menu-item {
+  min-height: unset;
+  padding: 14px;
+  margin: 0 0 4px;
+}
+
+/* Keep original mobile sidebar width */
+@media (max-width: 650px) {
+  #workspace #sideMenu {
+    width: min(270px, 82vw);
+    max-width: min(270px, 82vw);
+    padding: 20px 14px;
+  }
+
+  #workspace #sideMenu > .menu-item {
+    min-height: unset;
+    padding: 14px;
+  }
+}
+
+
 </style>
 </head>
 <body>

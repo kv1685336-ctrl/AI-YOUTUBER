@@ -39243,7 +39243,20 @@ function toggleThemeQuick() {
 // =====================================
 // MAKORA EDITOR MODE SELECTION
 // =====================================
+function deleteRecentVideo(index) {
+  const recentVideos = JSON.parse(
+    localStorage.getItem("makoraRecentVideos") || "[]"
+  );
 
+  recentVideos.splice(index, 1);
+
+  localStorage.setItem(
+    "makoraRecentVideos",
+    JSON.stringify(recentVideos)
+  );
+
+  showEditor();
+}
 function showEditor() {
   const chatMessages = document.getElementById("chatMessages");
 
@@ -39577,6 +39590,21 @@ body.light-theme .mk-home-explanation {
 body.light-theme .mk-editor-preview {
   background: #f5f5f7;
 }
+.mk-home-video-delete {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid #71313b;
+  border-radius: 7px;
+  background: transparent;
+  color: #ff5264;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-home-video-delete:active {
+  background: rgba(255, 48, 64, 0.12);
+}
     </style>
 
     <div class="mk-editor-home">
@@ -39616,7 +39644,7 @@ body.light-theme .mk-editor-preview {
 
       ${
         recentVideos.length
-          ? recentVideos.map(item => `
+          ? recentVideos.map((item, index)=> `
               <div class="mk-home-video">
                 <div class="mk-home-video-icon">▶</div>
 
@@ -39627,6 +39655,12 @@ body.light-theme .mk-editor-preview {
                     · ${formatDuration(item.duration)}
                   </p>
                 </div>
+                <button
+                type="button"
+                class="mk-home-video-delete"
+                onclick="deleteRecentVideo(${index})">
+                Delete
+                </button>
               </div>
             `).join("")
           : `

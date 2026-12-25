@@ -42183,7 +42183,7 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 .mk-audio-clip canvas {
   display: block;
   width: 100%;
-  height: 42px;
+  height: 66px;
 }
 
 .mk-audio-clip-name {
@@ -43863,7 +43863,7 @@ function renderAudioTimeline() {
 
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(90, Math.round(width));
-    canvas.height = 42;
+    canvas.height = 66;
 
     const ctx = canvas.getContext("2d");
 
@@ -43871,7 +43871,7 @@ function renderAudioTimeline() {
       const barWidth = canvas.width / audio.waveform.length;
 
       audio.waveform.forEach((value, i) => {
-        const barHeight = Math.max(2, value * 34);
+        const barHeight = Math.max(2, value * 58);
 
         ctx.fillStyle = "#00c5d5";
 

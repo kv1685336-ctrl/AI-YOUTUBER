@@ -42599,6 +42599,27 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   flex: 0 0 auto;
   box-sizing: border-box;
 }
+.mk-time-ruler {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  height: 28px;
+  min-width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  white-space: nowrap;
+  border-bottom: 1px solid #383838;
+  background: #1b1b1b;
+}
+
+.mk-time-ruler span {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: #aaa;
+  font-size: 10px;
+  white-space: nowrap;
+}
     </style>
 
     
@@ -42747,17 +42768,9 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
   <!-- TIMELINE -->
   <section class="mk-timeline-section">
 
-    <div class="mk-time-ruler">
-      <span>00:00</span>
-      <span>00:02</span>
-      <span>00:04</span>
-      <span>00:06</span>
-      <span>00:08</span>
-      <span>00:10</span>
-    </div>
-
     <div class="mk-track-area">
 
+  <div class="mk-time-ruler" id="studioTimeRuler"></div>
       <!-- VIDEO TRACK -->
       <div class="mk-track-row">
         <div class="mk-track-label">VIDEO</div>
@@ -42923,6 +42936,10 @@ body.light-theme .studio .studio-panel input:not([type="range"]):not([type="file
 
   const playhead = document.getElementById("studioPlayhead");
   const visualPlayhead = document.getElementById("studioTimelinePlayhead");
+  const timelineRuler = document.getElementById("studioTimeRuler");
+
+const TIMELINE_PX_PER_SECOND = 18;
+const TIMELINE_LABEL_WIDTH = 40;
   const status = document.getElementById("studioStatus");
   const panel = document.getElementById("studioToolContent");
 
@@ -43497,6 +43514,27 @@ ctx.globalAlpha = (a.opacity ?? 100) / 100;
 
   function updateTimeline() {
   const total = totalDuration();
+  // Generate ruler markings using the shared timeline scale.
+const rulerStep = total > 180 ? 10 : total > 60 ? 5 : 2;
+
+const rulerWidth = Math.max(
+  document.querySelector(".mk-track-area").clientWidth,
+  TIMELINE_LABEL_WIDTH + total * TIMELINE_PX_PER_SECOND
+);
+
+timelineRuler.style.width = rulerWidth + "px";
+timelineRuler.innerHTML = "";
+
+for (let seconds = 0; seconds <= total; seconds += rulerStep) {
+  const tick = document.createElement("span");
+
+  tick.textContent = formatTime(seconds);
+  tick.style.position = "absolute";
+  tick.style.left =
+    (TIMELINE_LABEL_WIDTH + seconds * TIMELINE_PX_PER_SECOND) + "px";
+
+  timelineRuler.appendChild(tick);
+}
 
   document.getElementById("studioDuration").textContent =
     clips.length + " clips · " + formatTime(total);

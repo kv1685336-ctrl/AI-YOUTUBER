@@ -43659,17 +43659,28 @@ filmstrip.style.objectFit = "cover";
 
     playhead.value = position;
     if (visualPlayhead) {
-  const progress = total > 0 ? position / total : 0;
+  const trackLabel = document.querySelector(
+    ".mk-track-label"
+  );
+
+  const labelWidth = trackLabel
+    ? trackLabel.offsetWidth
+    : 40;
+
+  const pixelsPerSecond = 18;
+
+  const playheadPosition =
+    labelWidth + (position * pixelsPerSecond);
 
   visualPlayhead.style.left =
-    `calc(40px + (100% - 40px) * ${progress})`;
+    playheadPosition + "px";
 }
 
-    document.getElementById("studioPosition").textContent =
-      position.toFixed(1) + "s";
+document.getElementById("studioPosition").textContent =
+  position.toFixed(1) + "s";
 
-    document.getElementById("studioTime").textContent =
-      formatTime(position) + " / " + formatTime(total);
+document.getElementById("studioTime").textContent =
+  formatTime(position) + " / " + formatTime(total);
   }
   function applyClipEffects(clip) {
   if (!clip) return;

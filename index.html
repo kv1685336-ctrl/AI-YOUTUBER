@@ -41168,6 +41168,128 @@ function showPhotoEditor() {
   line-height: 1;
 }
 
+.mk-pe-panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.mk-pe-panel-title > span {
+  color: #ef4444;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.mk-pe-section {
+  padding: 15px 0;
+  border-top: 1px solid var(--pe-border);
+}
+
+.mk-pe-section h4 {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.mk-pe-control {
+  margin: 17px 0;
+}
+
+.mk-pe-control-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--pe-muted);
+}
+
+.mk-pe-control input[type="range"] {
+  width: 100%;
+  accent-color: #ef4444;
+}
+
+.mk-pe-action,
+.mk-pe-filter-option {
+  padding: 11px 13px;
+  margin: 4px;
+  border: 1px solid var(--pe-border);
+  border-radius: 8px;
+  background: var(--pe-panel);
+  color: var(--pe-text);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mk-pe-action:active,
+.mk-pe-filter-option:active {
+  border-color: #ef4444;
+}
+
+.mk-pe-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 7px;
+}
+
+.mk-pe-filter-option {
+  margin: 0;
+  min-height: 55px;
+}
+
+.mk-pe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+  color: var(--pe-muted);
+  font-size: 11px;
+}
+
+.mk-pe-field select,
+.mk-pe-text-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--pe-border);
+  border-radius: 8px;
+  background: var(--pe-panel);
+  color: var(--pe-text);
+  font-size: 12px;
+}
+
+.mk-pe-layer-placeholder,
+.mk-pe-history-placeholder {
+  padding: 22px 12px;
+  text-align: center;
+  border: 1px dashed var(--pe-border);
+  border-radius: 10px;
+  color: var(--pe-muted);
+  font-size: 11px;
+}
+
+.mk-pe-history-placeholder span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.mk-pe-history-placeholder p {
+  margin-bottom: 0;
+}
+
+.mk-pe-note {
+  color: var(--pe-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mk-pe-control-panel {
+  max-height: 55vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
   </style>
 
   <div class="mk-photo-editor">

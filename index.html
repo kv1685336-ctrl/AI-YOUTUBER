@@ -41290,6 +41290,112 @@ function showPhotoEditor() {
   overscroll-behavior: contain;
 }
 
+#mkPeExportOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #08080c;
+  color: #f5f5f7;
+  overflow-y: auto;
+}
+
+.mk-pe-export-screen {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100%;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mk-pe-export-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mk-pe-export-header button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #303039;
+  border-radius: 9px;
+  background: #17171e;
+  color: white;
+  font-size: 20px;
+}
+
+.mk-pe-export-header strong {
+  flex: 1;
+  font-size: 17px;
+}
+
+.mk-pe-export-header span {
+  color: #ef4444;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mk-pe-export-preview {
+  height: 35vh;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  background: #15151b;
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.mk-pe-export-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.mk-pe-export-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mk-pe-export-settings h3 {
+  font-size: 15px;
+}
+
+.mk-pe-export-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #aaaab5;
+}
+
+.mk-pe-export-settings select {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #17171e;
+  border: 1px solid #303039;
+  border-radius: 8px;
+}
+
+.mk-pe-export-settings input {
+  width: 100%;
+  accent-color: #ef4444;
+}
+
+.mk-pe-export-final {
+  width: 100%;
+  margin-top: auto;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #e63849;
+  color: white;
+  font-weight: 750;
+}
+
   </style>
 
   <div class="mk-photo-editor">
@@ -41315,7 +41421,10 @@ function showPhotoEditor() {
           title="Redo">↷</button>
 
         <button class="mk-pe-export"
-          type="button">Export</button>
+  type="button"
+  onclick="mkPhotoOpenExport()">
+  Export
+</button>
       </div>
     </header>
 
@@ -41403,9 +41512,7 @@ function showPhotoEditor() {
     <span>↶</span>History
   </button>
 
-  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Export')">
-    <span>⇧</span>Export
-  </button>
+  
 
 </nav>
 
@@ -41751,6 +41858,132 @@ function mkPhotoSelectTool(button, tool) {
     tool + " workspace";
 }
 
+
+function mkPhotoOpenExport() {
+  const existing = document.getElementById("mkPeExportOverlay");
+  if (existing) existing.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "mkPeExportOverlay";
+
+  overlay.innerHTML = `
+    <div class="mk-pe-export-screen">
+
+      <div class="mk-pe-export-header">
+        <button type="button" onclick="mkPhotoCloseExport()">←</button>
+        <strong>Export Image</strong>
+        <span>MAKORA</span>
+      </div>
+
+      <div class="mk-pe-export-preview">
+        <img src="${document.getElementById("mkPeImage").src}"
+          alt="Export preview">
+      </div>
+
+      <div class="mk-pe-export-settings">
+        <h3>Export Settings</h3>
+
+        <label>
+          File Format
+          <select id="mkPeExportFormat">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WEBP</option>
+          </select>
+        </label>
+
+        <label>
+          Quality
+          <input type="range" id="mkPeExportQuality"
+            min="10" max="100" value="90">
+          <span id="mkPeExportQualityValue">90%</span>
+        </label>
+
+        <label>
+          Resolution
+          <select id="mkPeExportResolution">
+            <option value="original">Original</option>
+            <option value="1920">Full HD</option>
+            <option value="1280">HD</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="mk-pe-export-final"
+        type="button" onclick="mkPhotoDownloadExport()">
+        Download Image
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById("mkPeExportQuality").oninput = function() {
+    document.getElementById("mkPeExportQualityValue").textContent =
+      this.value + "%";
+  };
+}
+
+function mkPhotoCloseExport() {
+  document.getElementById("mkPeExportOverlay")?.remove();
+}
+
+function mkPhotoDownloadExport() {
+  const image = document.getElementById("mkPeImage");
+
+  if (!image.naturalWidth) {
+    alert("Import an image before exporting.");
+    return;
+  }
+
+  const format = document.getElementById("mkPeExportFormat").value;
+  const quality = Number(document.getElementById("mkPeExportQuality").value) / 100;
+  const resolution = document.getElementById("mkPeExportResolution").value;
+
+  let width = image.naturalWidth;
+  let height = image.naturalHeight;
+
+  if (resolution !== "original") {
+    const maxSide = Number(resolution);
+    const scale = Math.min(1, maxSide / Math.max(width, height));
+    width = Math.round(width * scale);
+    height = Math.round(height * scale);
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const context = canvas.getContext("2d");
+
+  if (format === "image/jpeg") {
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, width, height);
+  }
+
+  context.drawImage(image, 0, 0, width, height);
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      alert("Export failed. Please try again.");
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "makora-photo." +
+      (format === "image/jpeg" ? "jpg" :
+       format === "image/png" ? "png" : "webp");
+
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    mkPhotoCloseExport();
+  }, format, quality);
+}
 
 
 // =====================================

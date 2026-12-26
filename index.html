@@ -41122,6 +41122,52 @@ function showPhotoEditor() {
         flex: 0 0 67px;
       }
     }
+    
+/* FIX 1: Keep Export fully visible */
+.mk-pe-topbar {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 8px;
+  gap: 5px;
+}
+
+.mk-pe-top-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 5px;
+}
+
+.mk-pe-top-right {
+  flex: 0 0 auto;
+  gap: 5px;
+}
+
+.mk-pe-filename {
+  display: none;
+}
+
+.mk-pe-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 36px;
+  padding: 0;
+}
+
+.mk-pe-export {
+  flex: 0 0 auto;
+  padding: 9px 10px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+/* FIX 2: Centre the back arrow */
+.mk-pe-top-left > .mk-pe-icon {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  line-height: 1;
+}
+
   </style>
 
   <div class="mk-photo-editor">

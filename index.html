@@ -42003,11 +42003,11 @@ function mkPhotoDownloadExport() {
     context.fillRect(0, 0, width, height);
   }
 
-  context.filter = image.style.filter || "none";
+  context.filter = getComputedStyle(image).filter || "none";
 
-context.drawImage(image, 0, 0, width, height);
+  context.drawImage(image, 0, 0, width, height);
 
-context.filter = "none";
+  context.filter = "none";
 
   canvas.toBlob(blob => {
     if (!blob) {

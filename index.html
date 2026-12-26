@@ -41894,6 +41894,7 @@ function mkPhotoSelectTool(button, tool) {
     </div>
     ${panels[tool] || ""}
   `;
+    mkPhotoRestoreControls();
 
   document.getElementById("mkPeStatus").textContent =
     tool + " workspace";

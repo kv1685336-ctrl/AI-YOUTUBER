@@ -47958,6 +47958,8 @@ function mkPhotoApplyAdjustments() {
   const shadows = (Number(a.shadows) || 0) / 100;
   const whites = (Number(a.whites) || 0) / 100;
   const blacks = (Number(a.blacks) || 0) / 100;
+  const temperature = Number(a.temperature) || 0;
+  const tint = Number(a.tint) || 0;
 
   function smoothStep(edge0, edge1, value) {
     const t = Math.max(
@@ -47990,6 +47992,15 @@ function mkPhotoApplyAdjustments() {
     data[i] = Math.max(0, Math.min(255, r + adjustment));
     data[i + 1] = Math.max(0, Math.min(255, g + adjustment));
     data[i + 2] = Math.max(0, Math.min(255, b + adjustment));
+        // Temperature: warm or cool
+    data[i] += temperature * 0.55;
+    data[i + 1] += temperature * 0.12;
+    data[i + 2] -= temperature * 0.55;
+
+    // Tint: magenta or green
+    data[i] += tint * 0.35;
+    data[i + 1] -= tint * 0.55;
+    data[i + 2] += tint * 0.35;
   }
 
   ctx.putImageData(pixels, 0, 0);

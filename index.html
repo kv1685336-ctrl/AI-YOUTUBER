@@ -41337,21 +41337,62 @@ function showPhotoEditor() {
   font-weight: 800;
 }
 
+
 .mk-pe-export-preview {
-  height: 35vh;
+  width: 100%;
+  height: 190px;
   min-height: 190px;
-  display: grid;
-  place-items: center;
-  background: #15151b;
-  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px;
+  background: #191920;
+  border: 1px solid #303039;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .mk-pe-export-preview img {
+  display: block;
   max-width: 100%;
   max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  border-radius: 5px;
 }
+
+.mk-pe-export-header,
+.mk-pe-export-settings,
+.mk-pe-export-settings h3,
+.mk-pe-export-settings label {
+  color: #ffffff !important;
+}
+
+.mk-pe-export-header strong {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px #000000;
+}
+
+.mk-pe-export-header span {
+  color: #ff5264 !important;
+}
+
+.mk-pe-export-settings select,
+.mk-pe-export-settings input {
+  color: #ffffff;
+  background-color: #191920;
+}
+
+.mk-pe-export-settings select option {
+  background: #191920;
+  color: #ffffff;
+}
+
+.mk-pe-export-settings label {
+  font-weight: 600;
+}
+
 
 .mk-pe-export-settings {
   display: flex;

@@ -47880,13 +47880,16 @@ function mkPhotoKey(name) {
     .replace(/^_|_$/g, "");
 }
 
+
 function mkPhotoApplyAdjustments() {
   const image = document.getElementById("mkPeImage");
+  const stage = document.getElementById("mkPeStage");
 
-  if (!image || !image.naturalWidth) return;
+  if (!image || !stage || !image.naturalWidth) return;
 
   const a = window.mkPhotoAdjustments;
 
+  /* Keep existing Basic Light and Colour Intensity working */
   const brightness =
     (1 + (Number(a.brightness) || 0) / 100) *
     Math.pow(2, (Number(a.exposure) || 0) / 100);
@@ -47895,12 +47898,105 @@ function mkPhotoApplyAdjustments() {
   const saturation = 1 + (Number(a.saturation) || 0) / 100;
   const hue = Number(a.hue) || 0;
 
-  image.style.filter = `
+  const filter = `
     brightness(${Math.max(0.01, brightness)})
     contrast(${Math.max(0.01, contrast)})
     saturate(${Math.max(0, saturation)})
     hue-rotate(${hue}deg)
   `;
+
+  image.style.filter = filter;
+
+  /* Create the adjusted preview canvas */
+  let canvas = document.getElementById("mkPeAdjustedPreview");
+
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "mkPeAdjustedPreview";
+    canvas.style.maxWidth = "100%";
+    canvas.style.maxHeight = "100%";
+    canvas.style.objectFit = "contain";
+    canvas.style.display = "block";
+    canvas.style.borderRadius = "3px";
+
+    stage.appendChild(canvas);
+  }
+
+  /* Limit preview processing for mobile performance */
+  const maxSide = 900;
+  const scale = Math.min(
+    1,
+    maxSide / Math.max(image.naturalWidth, image.naturalHeight)
+  );
+
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+  const ctx = canvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.filter = filter;
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  ctx.filter = "none";
+
+  let pixels;
+
+  try {
+    pixels = ctx.getImageData(
+      0, 0, canvas.width, canvas.height
+    );
+  } catch (error) {
+    console.error("Makora preview processing failed:", error);
+    return;
+  }
+
+  const data = pixels.data;
+
+  const highlights = (Number(a.highlights) || 0) / 100;
+  const shadows = (Number(a.shadows) || 0) / 100;
+  const whites = (Number(a.whites) || 0) / 100;
+  const blacks = (Number(a.blacks) || 0) / 100;
+
+  function smoothStep(edge0, edge1, value) {
+    const t = Math.max(
+      0,
+      Math.min(1, (value - edge0) / (edge1 - edge0))
+    );
+
+    return t * t * (3 - 2 * t);
+  }
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+
+    const luminance =
+      (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+    const highlightMask = smoothStep(0.35, 0.95, luminance);
+    const shadowMask = 1 - smoothStep(0.05, 0.65, luminance);
+    const whiteMask = smoothStep(0.65, 1, luminance);
+    const blackMask = 1 - smoothStep(0, 0.35, luminance);
+
+    const adjustment =
+      highlights * highlightMask * 65 +
+      shadows * shadowMask * 65 +
+      whites * whiteMask * 45 +
+      blacks * blackMask * 45;
+
+    data[i] = Math.max(0, Math.min(255, r + adjustment));
+    data[i + 1] = Math.max(0, Math.min(255, g + adjustment));
+    data[i + 2] = Math.max(0, Math.min(255, b + adjustment));
+  }
+
+  ctx.putImageData(pixels, 0, 0);
+
+  /* Show processed preview instead of the original image */
+  image.style.display = "none";
+  canvas.style.display = "block";
 }
 
 /* Save slider values and update the preview */

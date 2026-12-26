@@ -41234,53 +41234,66 @@ function showPhotoEditor() {
 
     <section class="mk-pe-workspace">
 
-      <nav class="mk-pe-toolbar">
+      
+<nav class="mk-pe-toolbar" id="mkPeToolbar">
 
-        <button class="mk-pe-tool active"
-          onclick="mkPhotoSelectTool(this,'Adjust')">
-          <span>◐</span>Adjust
-        </button>
+  <button class="mk-pe-tool active" onclick="mkPhotoSelectTool(this,'Transform')">
+    <span>⌗</span>Transform
+  </button>
 
-        <button class="mk-pe-tool"
-          onclick="mkPhotoSelectTool(this,'Crop')">
-          <span>⌗</span>Crop
-        </button>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Light')">
+    <span>◐</span>Light
+  </button>
 
-        <button class="mk-pe-tool"
-          onclick="mkPhotoSelectTool(this,'Filters')">
-          <span>◈</span>Filters
-        </button>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Colour')">
+    <span>◉</span>Colour
+  </button>
 
-        <button class="mk-pe-tool"
-          onclick="mkPhotoSelectTool(this,'Retouch')">
-          <span>✧</span>Retouch
-        </button>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Filters')">
+    <span>◈</span>Filters
+  </button>
 
-        <button class="mk-pe-tool"
-          onclick="mkPhotoSelectTool(this,'Text')">
-          <span>T</span>Text
-        </button>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Retouch')">
+    <span>✧</span>Retouch
+  </button>
 
-        <button class="mk-pe-tool"
-          onclick="mkPhotoSelectTool(this,'Layers')">
-          <span>▱</span>Layers
-        </button>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Background')">
+    <span>▧</span>Background
+  </button>
 
-      </nav>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Text')">
+    <span>T</span>Text
+  </button>
 
-      <div class="mk-pe-control-panel"
-        id="mkPeControlPanel">
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Layers')">
+    <span>▱</span>Layers
+  </button>
 
-        <h3 class="mk-pe-panel-heading">
-          Adjust
-        </h3>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Draw')">
+    <span>✎</span>Draw
+  </button>
 
-        <p class="mk-pe-panel-description">
-          Import a photo to begin editing.
-          Your editing controls will appear here.
-        </p>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'AI Tools')">
+    <span>✦</span>AI Tools
+  </button>
 
-      </div>
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'History')">
+    <span>↶</span>History
+  </button>
+
+  <button class="mk-pe-tool" onclick="mkPhotoSelectTool(this,'Export')">
+    <span>⇧</span>Export
+  </button>
+
+</nav>
+
+<div class="mk-pe-control-panel" id="mkPeControlPanel">
+  <h3 class="mk-pe-panel-heading">Transform</h3>
+  <p class="mk-pe-panel-description">
+    Crop, rotate and resize your image.
+  </p>
+</div>
+
 
       <div class="mk-pe-status"
         id="mkPeStatus">
@@ -41340,7 +41353,9 @@ function mkPhotoLoadImage(input) {
   input.value = "";
 }
 
+
 function mkPhotoSelectTool(button, tool) {
+
   document.querySelectorAll(".mk-pe-tool").forEach(item => {
     item.classList.remove("active");
   });
@@ -41349,25 +41364,271 @@ function mkPhotoSelectTool(button, tool) {
 
   const panel = document.getElementById("mkPeControlPanel");
 
-  const descriptions = {
-    Adjust: "Control brightness, contrast, exposure, highlights and shadows.",
-    Crop: "Crop, rotate, straighten and change the image aspect ratio.",
-    Filters: "Apply visual styles and customise filter intensity.",
-    Retouch: "Clean up and refine selected areas of your photo.",
-    Text: "Add and customise text on your image.",
-    Layers: "Manage images, text and other elements in your composition."
+  const slider = (name, min = 0, max = 100, value = 50) => `
+    <div class="mk-pe-control">
+      <div class="mk-pe-control-label">
+        <span>${name}</span>
+        <span>${value}</span>
+      </div>
+      <input type="range" min="${min}" max="${max}" value="${value}">
+    </div>
+  `;
+
+  const action = (name) => `
+    <button type="button" class="mk-pe-action">${name}</button>
+  `;
+
+  const section = (heading, content) => `
+    <div class="mk-pe-section">
+      <h4>${heading}</h4>
+      ${content}
+    </div>
+  `;
+
+  const select = (name, options) => `
+    <label class="mk-pe-field">
+      <span>${name}</span>
+      <select>
+        ${options.map(o => `<option>${o}</option>`).join("")}
+      </select>
+    </label>
+  `;
+
+  const panels = {
+
+    "Transform": `
+      ${section("Crop & Composition", `
+        ${select("Aspect ratio", ["Original","Free","1:1","4:5","3:4","16:9","9:16"])}
+        ${action("Apply Crop")}
+        ${action("Reset Crop")}
+      `)}
+      ${section("Rotate & Flip", `
+        ${action("↶ Rotate Left")}
+        ${action("↷ Rotate Right")}
+        ${action("↔ Flip Horizontal")}
+        ${action("↕ Flip Vertical")}
+      `)}
+      ${section("Resize Image", `
+        ${select("Preset", ["Original","HD","Full HD","Custom"])}
+        ${slider("Width", 1, 4000, 1200)}
+        ${slider("Height", 1, 4000, 1200)}
+        ${action("Apply Resize")}
+      `)}
+      ${section("Perspective", `
+        ${action("Straighten")}
+        ${action("Perspective Correction")}
+      `)}
+    `,
+
+    "Light": `
+      ${section("Basic Light", `
+        ${slider("Brightness",-100,100,0)}
+        ${slider("Exposure",-100,100,0)}
+        ${slider("Contrast",-100,100,0)}
+      `)}
+      ${section("Light Details", `
+        ${slider("Highlights",-100,100,0)}
+        ${slider("Shadows",-100,100,0)}
+        ${slider("Whites",-100,100,0)}
+        ${slider("Blacks",-100,100,0)}
+      `)}
+      ${action("Reset Light Adjustments")}
+    `,
+
+    "Colour": `
+      ${section("Colour Intensity", `
+        ${slider("Saturation",-100,100,0)}
+        ${slider("Vibrance",-100,100,0)}
+        ${slider("Hue",-180,180,0)}
+      `)}
+      ${section("Colour Temperature", `
+        ${slider("Temperature",-100,100,0)}
+        ${slider("Tint",-100,100,0)}
+      `)}
+      ${section("Colour Balance", `
+        ${slider("Red",-100,100,0)}
+        ${slider("Green",-100,100,0)}
+        ${slider("Blue",-100,100,0)}
+      `)}
+      ${section("HSL Controls", `
+        ${select("Colour channel", ["Red","Orange","Yellow","Green","Cyan","Blue","Purple","Magenta"])}
+        ${slider("HSL Hue",-100,100,0)}
+        ${slider("HSL Saturation",-100,100,0)}
+        ${slider("HSL Lightness",-100,100,0)}
+      `)}
+    `,
+
+    "Filters": `
+      ${section("Filter Library", `
+        <div class="mk-pe-filter-grid">
+          ${["Original","Cinematic","Vintage","Noir","Warm","Cool","Portrait","Drama","Fade","Mono","Retro","Soft"].map(name => `
+            <button class="mk-pe-filter-option" type="button">${name}</button>
+          `).join("")}
+        </div>
+        ${slider("Filter Intensity",0,100,100)}
+      `)}
+      ${section("Effects", `
+        ${slider("Grain",0,100,0)}
+        ${slider("Blur",0,100,0)}
+        ${slider("Sharpen",0,100,0)}
+        ${slider("Vignette",0,100,0)}
+      `)}
+    `,
+
+    "Retouch": `
+      ${section("Retouch Tools", `
+        ${action("Healing Brush")}
+        ${action("Blemish Removal")}
+        ${action("Red-eye Correction")}
+        ${action("Object Cleanup")}
+        ${action("Skin Retouch")}
+      `)}
+      ${section("Brush Settings", `
+        ${slider("Brush Size",1,200,30)}
+        ${slider("Brush Softness",0,100,50)}
+        ${slider("Strength",0,100,50)}
+      `)}
+    `,
+
+    "Background": `
+      ${section("Background Tools", `
+        ${action("Remove Background")}
+        ${action("Blur Background")}
+        ${action("Replace Background")}
+      `)}
+      ${section("Background Options", `
+        ${action("Transparent")}
+        ${action("Choose Colour")}
+        ${action("Use Image Background")}
+      `)}
+      ${section("Refinement", `
+        ${slider("Edge Refinement",0,100,50)}
+        ${slider("Feather",0,100,0)}
+      `)}
+    `,
+
+    "Text": `
+      ${section("Add Text", `
+        <input class="mk-pe-text-input" type="text" placeholder="Enter your text">
+        ${action("Add Text")}
+      `)}
+      ${section("Typography", `
+        ${select("Font", ["Arial","Inter","Roboto","Georgia","Times New Roman","Courier New"])}
+        ${slider("Font Size",8,200,40)}
+        ${action("Text Colour")}
+        ${action("Text Alignment")}
+      `)}
+      ${section("Text Styling", `
+        ${action("Bold")}
+        ${action("Italic")}
+        ${action("Outline")}
+        ${action("Shadow")}
+        ${action("Curved Text")}
+      `)}
+    `,
+
+    "Layers": `
+      ${section("Composition", `
+        ${action("Add Image Layer")}
+        ${action("Add Text Layer")}
+        ${action("Add Shape")}
+        ${action("Add Sticker")}
+      `)}
+      ${section("Layer Properties", `
+        ${slider("Opacity",0,100,100)}
+        ${slider("Scale",10,200,100)}
+        ${slider("Rotation",-180,180,0)}
+      `)}
+      ${section("Layer Arrangement", `
+        ${action("Move Forward")}
+        ${action("Move Backward")}
+        ${action("Duplicate Layer")}
+        ${action("Delete Layer")}
+      `)}
+      ${section("Layer List", `
+        <div class="mk-pe-layer-placeholder">
+          No additional layers yet.
+        </div>
+      `)}
+    `,
+
+    "Draw": `
+      ${section("Drawing Tools", `
+        ${action("Brush")}
+        ${action("Eraser")}
+        ${action("Pen")}
+        ${action("Line")}
+        ${action("Rectangle")}
+        ${action("Circle")}
+      `)}
+      ${section("Brush Properties", `
+        ${slider("Brush Size",1,100,10)}
+        ${slider("Opacity",0,100,100)}
+        ${action("Choose Colour")}
+      `)}
+    `,
+
+    "AI Tools": `
+      ${section("AI Image Tools", `
+        ${action("AI Image Enhancement")}
+        ${action("AI Upscaling")}
+        ${action("AI Background Removal")}
+        ${action("AI Object Removal")}
+        ${action("AI Object Replacement")}
+        ${action("AI Image Expansion")}
+        ${action("AI Background Generation")}
+        ${action("AI Style Transformation")}
+      `)}
+      <p class="mk-pe-note">
+        AI processing will be connected to providers later.
+        These controls are currently interface previews.
+      </p>
+    `,
+
+    "History": `
+      ${section("Editing History", `
+        <div class="mk-pe-history-placeholder">
+          <span>◷</span>
+          <strong>No editing actions yet</strong>
+          <p>Your editing steps will appear here.</p>
+        </div>
+        ${action("Undo")}
+        ${action("Redo")}
+        ${action("Reset Image")}
+      `)}
+      ${section("Comparison", `
+        ${action("Before / After")}
+        ${action("Editing Preview")}
+      `)}
+    `,
+
+    "Export": `
+      ${section("Export Image", `
+        ${select("File Format", ["JPG","PNG","WEBP"])}
+        ${slider("Image Quality",1,100,90)}
+        ${select("Resolution", ["Original","HD","Full HD","Custom"])}
+        ${action("Export Image")}
+      `)}
+      ${section("Save Options", `
+        ${action("Save to Device")}
+        ${action("Save to Makora")}
+        ${action("Share Image")}
+      `)}
+    `
   };
 
   panel.innerHTML = `
-    <h3 class="mk-pe-panel-heading">${tool}</h3>
-    <p class="mk-pe-panel-description">
-      ${descriptions[tool]}
-    </p>
+    <div class="mk-pe-panel-title">
+      <h3 class="mk-pe-panel-heading">${tool}</h3>
+      <span>PHOTO WORKSPACE</span>
+    </div>
+    ${panels[tool] || ""}
   `;
 
   document.getElementById("mkPeStatus").textContent =
-    tool + " workspace selected";
+    tool + " workspace";
 }
+
 
 
 // =====================================

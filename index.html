@@ -40691,11 +40691,10 @@ body.light-theme .mk-editor-preview {
         </button>
 
         <button class="mk-home-action"
-                disabled
-                title="Photo editing is not available yet">
-          <span>＋</span>
-          New Photo
-        </button>
+        onclick="showPhotoEditor()">
+  <span>＋</span>
+  New Photo
+</button>
 
       </div>
       <div class="mk-home-lower">
@@ -40818,6 +40817,421 @@ body.light-theme .mk-editor-preview {
 
   showChatInput(false);
 }
+
+// =====================================
+// MAKORA PHOTO EDITOR
+// COMPLETE TOOL INTERFACE
+// =====================================
+
+function showPhotoEditor() {
+  const chatMessages = document.getElementById("chatMessages");
+
+  const groups = [
+    {
+      title: "01 · BASIC",
+      description: "Crop, resize and transform your image.",
+      tools: [
+        "Crop", "Resize", "Rotate Left", "Rotate Right",
+        "Flip Horizontal", "Flip Vertical", "Straighten",
+        "Aspect Ratio", "Perspective Correction"
+      ]
+    },
+    {
+      title: "02 · LIGHT & EXPOSURE",
+      description: "Control the lighting and tonal range.",
+      tools: [
+        "Brightness", "Exposure", "Contrast", "Highlights",
+        "Shadows", "Whites", "Blacks"
+      ]
+    },
+    {
+      title: "03 · COLOUR",
+      description: "Fine-tune the colours in your image.",
+      tools: [
+        "Saturation", "Vibrance", "Temperature", "Tint",
+        "Hue", "Colour Balance", "HSL"
+      ]
+    },
+    {
+      title: "04 · FILTERS & EFFECTS",
+      description: "Give your images a distinctive look.",
+      tools: [
+        "Cinematic", "Vintage", "Black & White",
+        "Film Grain", "Blur", "Sharpen", "Vignette"
+      ]
+    },
+    {
+      title: "05 · RETOUCHING",
+      description: "Clean up and refine image details.",
+      tools: [
+        "Blemish Removal", "Healing Brush", "Object Removal",
+        "Red-eye Correction", "Skin Retouch",
+        "Background Cleanup"
+      ]
+    },
+    {
+      title: "06 · BACKGROUND",
+      description: "Change or improve the image background.",
+      tools: [
+        "Remove Background", "Replace Background",
+        "Background Blur", "Background Colour",
+        "Background Image"
+      ]
+    },
+    {
+      title: "07 · TEXT & TYPOGRAPHY",
+      description: "Add and customise text.",
+      tools: [
+        "Add Text", "Font", "Text Colour", "Text Size",
+        "Text Outline", "Text Shadow", "Text Alignment",
+        "Curved Text"
+      ]
+    },
+    {
+      title: "08 · LAYERS & OVERLAYS",
+      description: "Combine images and graphic elements.",
+      tools: [
+        "Add Image Layer", "Stickers", "Shapes",
+        "Frames", "Borders", "Opacity",
+        "Layer Order", "Transform Layer"
+      ]
+    },
+    {
+      title: "09 · DRAWING",
+      description: "Draw and create directly on your image.",
+      tools: [
+        "Brush", "Eraser", "Pen", "Shapes",
+        "Colour Picker", "Freehand Drawing"
+      ]
+    },
+    {
+      title: "10 · AI TOOLS",
+      description: "AI-powered image editing tools.",
+      tools: [
+        "AI Background Removal", "AI Object Removal",
+        "AI Enhancement", "AI Upscaling",
+        "AI Background Generation", "AI Object Replacement",
+        "AI Image Expansion", "AI Style Transformation"
+      ]
+    },
+    {
+      title: "11 · EDITING CONTROLS",
+      description: "Manage your editing workflow.",
+      tools: [
+        "Undo", "Redo", "Before / After",
+        "Zoom In", "Zoom Out", "Reset",
+        "Save Progress", "Editing History"
+      ]
+    },
+    {
+      title: "12 · EXPORT & SHARING",
+      description: "Prepare and export your finished image.",
+      tools: [
+        "Export JPG", "Export PNG", "Export WebP",
+        "Image Quality", "Resolution",
+        "Download", "Save to Makora", "Share"
+      ]
+    }
+  ];
+
+  chatMessages.innerHTML = `
+    <style>
+      .mk-photo-editor {
+        width: 100%;
+        max-width: 1250px;
+        margin: auto;
+        padding: 18px;
+        box-sizing: border-box;
+        color: #f5f5f7;
+        font-family: inherit;
+      }
+
+      .mk-photo-editor * {
+        box-sizing: border-box;
+      }
+
+      .mk-photo-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .mk-photo-header h1 {
+        margin: 0;
+        font-size: clamp(23px, 4vw, 32px);
+        font-weight: 800;
+      }
+
+      .mk-photo-header p {
+        color: #9999a5;
+        font-size: 12px;
+        margin: 7px 0 0;
+      }
+
+      .mk-photo-back {
+        border: 1px solid #383842;
+        background: #19191f;
+        color: white;
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-size: 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .mk-photo-workspace {
+        min-height: 190px;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        margin-bottom: 22px;
+        background:
+          radial-gradient(circle at 50% 40%,
+            rgba(239, 55, 75, .10),
+            transparent 60%),
+          #101015;
+        border: 1px solid #30303a;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .mk-photo-workspace-icon {
+        font-size: 35px;
+        color: #ff4658;
+        margin-bottom: 10px;
+      }
+
+      .mk-photo-workspace h3 {
+        margin: 0 0 7px;
+        font-size: 16px;
+      }
+
+      .mk-photo-workspace p {
+        color: #92929e;
+        font-size: 12px;
+        margin: 0;
+      }
+
+      .mk-photo-groups {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .mk-photo-group {
+        min-width: 0;
+        padding: 15px;
+        background: #15151b;
+        border: 1px solid #30303a;
+        border-radius: 13px;
+      }
+
+      .mk-photo-group h3 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        color: #ff5969;
+        letter-spacing: .4px;
+      }
+
+      .mk-photo-group p {
+        margin: 0 0 13px;
+        color: #92929e;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .mk-photo-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .mk-photo-tool {
+        min-width: 0;
+        min-height: 39px;
+        padding: 8px 7px;
+        border: 1px solid #353540;
+        border-radius: 8px;
+        background: #1d1d25;
+        color: #e8e8ed;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s ease;
+        overflow-wrap: anywhere;
+      }
+
+      .mk-photo-tool:active,
+      .mk-photo-tool.active {
+        background: #351820;
+        border-color: #f04457;
+        color: #ff6575;
+      }
+
+      .mk-photo-tool-info {
+        margin-top: 18px;
+        padding: 14px;
+        border: 1px solid #71313b;
+        border-radius: 11px;
+        background: #211419;
+      }
+
+      .mk-photo-tool-info strong {
+        color: #ff5969;
+        font-size: 13px;
+      }
+
+      .mk-photo-tool-info p {
+        color: #c1b5b8;
+        font-size: 11px;
+        line-height: 1.6;
+        margin: 6px 0 0;
+      }
+
+      body.light-theme .mk-photo-editor {
+        color: #202027;
+      }
+
+      body.light-theme .mk-photo-workspace {
+        background: #f5f5f8;
+        border-color: #dedee5;
+      }
+
+      body.light-theme .mk-photo-group {
+        background: white;
+        border-color: #dedee5;
+      }
+
+      body.light-theme .mk-photo-tool {
+        background: #f6f6f8;
+        border-color: #dedee5;
+        color: #292932;
+      }
+
+      body.light-theme .mk-photo-tool.active {
+        background: #fff0f2;
+        border-color: #ed354b;
+        color: #d92740;
+      }
+
+      body.light-theme .mk-photo-back {
+        background: white;
+        color: #202027;
+        border-color: #dedee5;
+      }
+
+      body.light-theme .mk-photo-tool-info {
+        background: #fff0f2;
+      }
+
+      body.light-theme .mk-photo-tool-info p {
+        color: #65464b;
+      }
+
+      @media(max-width: 600px) {
+        .mk-photo-editor {
+          padding: 13px 10px;
+        }
+
+        .mk-photo-groups {
+          grid-template-columns: 1fr;
+        }
+
+        .mk-photo-workspace {
+          min-height: 155px;
+        }
+
+        .mk-photo-group {
+          padding: 13px;
+        }
+      }
+    </style>
+
+    <div class="mk-photo-editor">
+
+      <div class="mk-photo-header">
+        <div>
+          <h1>Photo Editor</h1>
+          <p>MAKORA CREATIVE STUDIO</p>
+        </div>
+
+        <button class="mk-photo-back"
+          onclick="showEditor()">
+          ← Back
+        </button>
+      </div>
+
+      <div class="mk-photo-workspace">
+        <div>
+          <div class="mk-photo-workspace-icon">▧</div>
+          <h3 id="mkPhotoSelectedTool">Your image workspace</h3>
+          <p id="mkPhotoToolDescription">
+            Select an editing tool below to explore the workspace.
+          </p>
+        </div>
+      </div>
+
+      <div class="mk-photo-groups">
+
+        ${groups.map(group => `
+          <section class="mk-photo-group">
+            <h3>${group.title}</h3>
+            <p>${group.description}</p>
+
+            <div class="mk-photo-tools">
+              ${group.tools.map(tool => `
+                <button
+                  type="button"
+                  class="mk-photo-tool"
+                  onclick="mkPhotoToolSelect(this)">
+                  ${tool}
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `).join("")}
+
+      </div>
+
+      <div class="mk-photo-tool-info">
+        <strong>TOOL INFORMATION</strong>
+        <p id="mkPhotoToolStatus">
+          No tool selected. Choose any button to see its name here.
+        </p>
+      </div>
+
+    </div>
+  `;
+
+  showChatInput(false);
+}
+
+
+// =====================================
+// PHOTO EDITOR TOOL SELECTION
+// =====================================
+
+function mkPhotoToolSelect(button) {
+  document.querySelectorAll(".mk-photo-tool").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const toolName = button.textContent.trim();
+
+  document.getElementById("mkPhotoSelectedTool").textContent =
+    toolName;
+
+  document.getElementById("mkPhotoToolDescription").textContent =
+    "Selected photo editing tool.";
+
+  document.getElementById("mkPhotoToolStatus").textContent =
+    toolName + " is selected. Its editing functionality will be connected in a later step.";
+}
+
 // =====================================
 // MAKORA AI EDITOR
 // FRONT-END PROTOTYPE

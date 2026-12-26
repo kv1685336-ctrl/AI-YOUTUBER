@@ -42003,7 +42003,11 @@ function mkPhotoDownloadExport() {
     context.fillRect(0, 0, width, height);
   }
 
-  context.drawImage(image, 0, 0, width, height);
+  context.filter = image.style.filter || "none";
+
+context.drawImage(image, 0, 0, width, height);
+
+context.filter = "none";
 
   canvas.toBlob(blob => {
     if (!blob) {
@@ -47858,6 +47862,130 @@ function showPublicInfoSection(section) {
 function openLegal() {
   openPublicInfo("terms");
 }
+
+/* =====================================
+   MAKORA PHOTO EDITING ENGINE
+   STEP 1: LIGHT AND COLOUR
+===================================== */
+
+window.mkPhotoAdjustments = {
+  brightness: 0,
+  exposure: 0,
+  contrast: 0,
+  saturation: 0,
+  hue: 0
+};
+
+function mkPhotoApplyAdjustments() {
+  const image = document.getElementById("mkPeImage");
+
+  if (!image || !image.naturalWidth) return;
+
+  const a = window.mkPhotoAdjustments;
+
+  const brightness =
+    (1 + a.brightness / 100) *
+    Math.pow(2, a.exposure / 100);
+
+  const contrast = 1 + a.contrast / 100;
+  const saturation = 1 + a.saturation / 100;
+
+  image.style.filter = `
+    brightness(${Math.max(0.01, brightness)})
+    contrast(${Math.max(0.01, contrast)})
+    saturate(${Math.max(0, saturation)})
+    hue-rotate(${a.hue}deg)
+  `;
+}
+
+/* Read slider changes */
+
+document.addEventListener("input", function(event) {
+  const input = event.target;
+
+  if (
+    !input.matches("#mkPeControlPanel input[type='range']")
+  ) return;
+
+  const control = input.closest(".mk-pe-control");
+
+  if (!control) return;
+
+  const label = control.querySelector(
+    ".mk-pe-control-label span"
+  );
+
+  if (!label) return;
+
+  const name = label.textContent.trim().toLowerCase();
+
+  const supported = [
+    "brightness",
+    "exposure",
+    "contrast",
+    "saturation",
+    "hue"
+  ];
+
+  if (!supported.includes(name)) return;
+
+  window.mkPhotoAdjustments[name] = Number(input.value);
+
+  const valueDisplay = control.querySelectorAll(
+    ".mk-pe-control-label span"
+  )[1];
+
+  if (valueDisplay) {
+    valueDisplay.textContent =
+      input.value + (name === "hue" ? "°" : "");
+  }
+
+  mkPhotoApplyAdjustments();
+});
+
+/* Reset light adjustments */
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (
+    button.textContent.trim() !==
+    "Reset Light Adjustments"
+  ) return;
+
+  ["brightness", "exposure", "contrast"].forEach(name => {
+    window.mkPhotoAdjustments[name] = 0;
+  });
+
+  document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-control"
+  ).forEach(control => {
+    const label = control.querySelector(
+      ".mk-pe-control-label span"
+    );
+
+    if (!label) return;
+
+    const name = label.textContent.trim().toLowerCase();
+
+    if (
+      ["brightness", "exposure", "contrast"].includes(name)
+    ) {
+      const slider = control.querySelector("input[type='range']");
+      const display = control.querySelectorAll(
+        ".mk-pe-control-label span"
+      )[1];
+
+      if (slider) slider.value = 0;
+      if (display) display.textContent = "0";
+    }
+  });
+
+  mkPhotoApplyAdjustments();
+});
+
 </script>
 
 </body>

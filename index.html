@@ -41941,6 +41941,7 @@ function mkPhotoSelectTool(button, tool) {
 /* =====================================
    MAKORA PHOTO EDITING ENGINE
    HSL SELECTIVE COLOUR ENGINE
+   IMPROVED VERSION
 ===================================== */
 
 function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
@@ -41998,7 +41999,7 @@ function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
     let s = 0;
     let l = (max + min) / 2;
 
-    if (delta !== 0) {
+    if (delta > 0) {
 
       s = delta / (1 - Math.abs(2 * l - 1));
 
@@ -42013,14 +42014,24 @@ function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
 
     if (h < 0) h += 360;
 
+    // Ignore grey and nearly colourless pixels
+    const saturationWeight = smoothStep(0.12, 0.35, s);
+
+    if (saturationWeight <= 0) continue;
+
+    // Calculate distance from selected colour
     let distance = Math.abs(h - targetHue);
     distance = Math.min(distance, 360 - distance);
 
-    const weight =
-      1 - smoothStep(18, 65, distance);
+    // Narrower colour selection
+    const colourWeight =
+      1 - smoothStep(12, 35, distance);
+
+    const weight = colourWeight * saturationWeight;
 
     if (weight <= 0) continue;
 
+    // Apply selective HSL adjustments
     h = (h + hueAdjustment * weight + 360) % 360;
 
     s = Math.max(
@@ -42033,6 +42044,7 @@ function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
       Math.min(1, l + lightnessAdjustment * weight)
     );
 
+    // Convert HSL back to RGB
     const c = (1 - Math.abs(2 * l - 1)) * s;
     const x = c * (1 - Math.abs((h / 60) % 2 - 1));
     const m = l - c / 2;
@@ -42042,17 +42054,23 @@ function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
     let nb = 0;
 
     if (h < 60) {
-      nr = c; ng = x;
+      nr = c;
+      ng = x;
     } else if (h < 120) {
-      nr = x; ng = c;
+      nr = x;
+      ng = c;
     } else if (h < 180) {
-      ng = c; nb = x;
+      ng = c;
+      nb = x;
     } else if (h < 240) {
-      ng = x; nb = c;
+      ng = x;
+      nb = c;
     } else if (h < 300) {
-      nr = x; nb = c;
+      nr = x;
+      nb = c;
     } else {
-      nr = c; nb = x;
+      nr = c;
+      nb = x;
     }
 
     data[i] = Math.round((nr + m) * 255);

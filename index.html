@@ -48288,6 +48288,7 @@ function mkPhotoApplyAdjustments() {
   }
 
   const data = pixels.data;
+  mkPhotoApplyVibrance(data, a.vibrance);
 
   const highlights = (Number(a.highlights) || 0) / 100;
   const shadows = (Number(a.shadows) || 0) / 100;

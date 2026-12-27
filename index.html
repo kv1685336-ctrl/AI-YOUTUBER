@@ -41577,6 +41577,43 @@ function showPhotoEditor() {
   showChatInput(false);
 }
 
+/* =====================================
+   RESET ADJUSTMENTS FOR NEW PHOTO
+===================================== */
+
+function mkPhotoResetForNewImage() {
+
+  // Clear all saved adjustment values.
+  window.mkPhotoAdjustments = {};
+
+  // Reset all adjustment sliders and displays.
+  document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-control"
+  ).forEach(control => {
+
+    const slider = control.querySelector(
+      "input[type='range']"
+    );
+
+    const labels = control.querySelectorAll(
+      ".mk-pe-control-label span"
+    );
+
+    if (slider) {
+      slider.value = 0;
+    }
+
+    if (labels[1]) {
+      labels[1].textContent =
+        labels[0]?.textContent.trim().toLowerCase() === "hue"
+          ? "0°"
+          : "0";
+    }
+
+  });
+
+}
+
 function mkPhotoOpenImage() {
   document.getElementById("mkPeFileInput").click();
 }
@@ -41585,6 +41622,7 @@ function mkPhotoLoadImage(input) {
   const file = input.files && input.files[0];
 
   if (!file) return;
+  mkPhotoResetForNewImage();
 
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     alert("Please choose a JPG, PNG, or WEBP image.");
@@ -41613,6 +41651,7 @@ function mkPhotoLoadImage(input) {
 
     document.getElementById("mkPeStatus").textContent =
       "Image loaded · " + file.name;
+    mkPhotoApplyAdjustments();
   };
 
   image.onerror = function() {

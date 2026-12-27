@@ -41900,6 +41900,89 @@ function mkPhotoSelectTool(button, tool) {
     tool + " workspace";
 }
 
+/* =====================================
+   MAKORA VIBRANCE ENGINE
+   Shared by Preview and Export
+===================================== */
+
+function mkPhotoApplyVibrance(data, amount) {
+
+  const vibrance = Math.max(
+    -100,
+    Math.min(100, Number(amount) || 0)
+  ) / 100;
+
+  if (vibrance === 0) return;
+
+  for (let i = 0; i < data.length; i += 4) {
+
+    let r = data[i] / 255;
+    let g = data[i + 1] / 255;
+    let b = data[i + 2] / 255;
+
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const delta = max - min;
+
+    if (delta === 0) continue;
+
+    const lightness = (max + min) / 2;
+
+    let saturation =
+      delta / (1 - Math.abs(2 * lightness - 1));
+
+    // Increase muted colours more than vivid colours.
+    if (vibrance > 0) {
+      saturation +=
+        (1 - saturation) * vibrance * 0.75;
+    } else {
+      saturation *= (1 + vibrance);
+    }
+
+    saturation = Math.max(0, Math.min(1, saturation));
+
+    let hue = 0;
+
+    if (max === r) {
+      hue = 60 * (((g - b) / delta) % 6);
+    } else if (max === g) {
+      hue = 60 * ((b - r) / delta + 2);
+    } else {
+      hue = 60 * ((r - g) / delta + 4);
+    }
+
+    if (hue < 0) hue += 360;
+
+    const chroma =
+      (1 - Math.abs(2 * lightness - 1)) * saturation;
+
+    const x =
+      chroma * (1 - Math.abs((hue / 60) % 2 - 1));
+
+    const m = lightness - chroma / 2;
+
+    let nr = 0, ng = 0, nb = 0;
+
+    if (hue < 60) {
+      nr = chroma; ng = x;
+    } else if (hue < 120) {
+      nr = x; ng = chroma;
+    } else if (hue < 180) {
+      ng = chroma; nb = x;
+    } else if (hue < 240) {
+      ng = x; nb = chroma;
+    } else if (hue < 300) {
+      nr = x; nb = chroma;
+    } else {
+      nr = chroma; nb = x;
+    }
+
+    data[i] = (nr + m) * 255;
+    data[i + 1] = (ng + m) * 255;
+    data[i + 2] = (nb + m) * 255;
+  }
+}
+
 
 function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   const image = document.getElementById("mkPeImage");
@@ -41937,6 +42020,7 @@ function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   );
 
   const data = pixels.data;
+  mkPhotoApplyVibrance(data, a.vibrance);
 
   // Basic Light
   const brightness =

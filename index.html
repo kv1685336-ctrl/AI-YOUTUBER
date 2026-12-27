@@ -41984,6 +41984,37 @@ function mkPhotoApplyVibrance(data, amount) {
 }
 
 
+/* =====================================
+   MAKORA RGB COLOUR ENGINE
+===================================== */
+
+function mkPhotoApplyRGB(data, adjustments) {
+
+  const red = Math.max(-100, Math.min(100,
+    Number(adjustments.red) || 0
+  ));
+
+  const green = Math.max(-100, Math.min(100,
+    Number(adjustments.green) || 0
+  ));
+
+  const blue = Math.max(-100, Math.min(100,
+    Number(adjustments.blue) || 0
+  ));
+
+  if (red === 0 && green === 0 && blue === 0) {
+    return;
+  }
+
+  for (let i = 0; i < data.length; i += 4) {
+
+    data[i]     += red * 1.5;
+    data[i + 1] += green * 1.5;
+    data[i + 2] += blue * 1.5;
+
+  }
+}
+
 function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   const image = document.getElementById("mkPeImage");
 
@@ -42021,6 +42052,7 @@ function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
 
   const data = pixels.data;
   mkPhotoApplyVibrance(data, a.vibrance);
+  mkPhotoApplyRGB(data, a);
 
   // Basic Light
   const brightness =
@@ -42366,6 +42398,273 @@ function mkPhotoDownloadExport() {
 
   }, format, quality);
 }
+/* =====================================
+   MAKORA PHOTO EDITING ENGINE
+   STEP 1: PERSISTENT ADJUSTMENT STATE
+===================================== */
+
+window.mkPhotoAdjustments = {};
+
+function mkPhotoKey(name) {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+}
+
+
+function mkPhotoApplyAdjustments() {
+  const image = document.getElementById("mkPeImage");
+  const stage = document.getElementById("mkPeStage");
+
+  if (!image || !stage || !image.naturalWidth) return;
+
+  const a = window.mkPhotoAdjustments;
+
+  /* Keep existing Basic Light and Colour Intensity working */
+  const brightness =
+    (1 + (Number(a.brightness) || 0) / 100) *
+    Math.pow(2, (Number(a.exposure) || 0) / 100);
+
+  const contrast = 1 + (Number(a.contrast) || 0) / 100;
+  const saturation = 1 + (Number(a.saturation) || 0) / 100;
+  const hue = Number(a.hue) || 0;
+
+  const filter = `
+    brightness(${Math.max(0.01, brightness)})
+    contrast(${Math.max(0.01, contrast)})
+    saturate(${Math.max(0, saturation)})
+    hue-rotate(${hue}deg)
+  `;
+
+  image.style.filter = filter;
+
+  /* Create the adjusted preview canvas */
+  let canvas = document.getElementById("mkPeAdjustedPreview");
+
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "mkPeAdjustedPreview";
+    canvas.style.maxWidth = "100%";
+    canvas.style.maxHeight = "100%";
+    canvas.style.objectFit = "contain";
+    canvas.style.display = "block";
+    canvas.style.borderRadius = "3px";
+
+    stage.appendChild(canvas);
+  }
+
+  /* Limit preview processing for mobile performance */
+  const maxSide = 900;
+  const scale = Math.min(
+    1,
+    maxSide / Math.max(image.naturalWidth, image.naturalHeight)
+  );
+
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+  const ctx = canvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.filter = filter;
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  ctx.filter = "none";
+
+  let pixels;
+
+  try {
+    pixels = ctx.getImageData(
+      0, 0, canvas.width, canvas.height
+    );
+  } catch (error) {
+    console.error("Makora preview processing failed:", error);
+    return;
+  }
+
+  const data = pixels.data;
+  mkPhotoApplyVibrance(data, a.vibrance);
+  mkPhotoApplyRGB(data, a);
+
+  const highlights = (Number(a.highlights) || 0) / 100;
+  const shadows = (Number(a.shadows) || 0) / 100;
+  const whites = (Number(a.whites) || 0) / 100;
+  const blacks = (Number(a.blacks) || 0) / 100;
+  const temperature = Number(a.temperature) || 0;
+  const tint = Number(a.tint) || 0;
+
+  function smoothStep(edge0, edge1, value) {
+    const t = Math.max(
+      0,
+      Math.min(1, (value - edge0) / (edge1 - edge0))
+    );
+
+    return t * t * (3 - 2 * t);
+  }
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+
+    const luminance =
+      (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+    const highlightMask = smoothStep(0.35, 0.95, luminance);
+    const shadowMask = 1 - smoothStep(0.05, 0.65, luminance);
+    const whiteMask = smoothStep(0.65, 1, luminance);
+    const blackMask = 1 - smoothStep(0, 0.35, luminance);
+
+    const adjustment =
+      highlights * highlightMask * 65 +
+      shadows * shadowMask * 65 +
+      whites * whiteMask * 45 +
+      blacks * blackMask * 45;
+
+    data[i] = Math.max(0, Math.min(255, r + adjustment));
+    data[i + 1] = Math.max(0, Math.min(255, g + adjustment));
+    data[i + 2] = Math.max(0, Math.min(255, b + adjustment));
+        // Temperature: warm or cool
+    data[i] += temperature * 0.55;
+    data[i + 1] += temperature * 0.12;
+    data[i + 2] -= temperature * 0.55;
+
+    // Tint: magenta or green
+    data[i] += tint * 0.35;
+    data[i + 1] -= tint * 0.55;
+    data[i + 2] += tint * 0.35;
+  }
+
+  ctx.putImageData(pixels, 0, 0);
+
+  /* Show processed preview instead of the original image */
+  image.style.display = "none";
+  canvas.style.display = "block";
+}
+
+/* Save slider values and update the preview */
+
+document.addEventListener("input", function(event) {
+  const input = event.target;
+
+  if (!input.matches("#mkPeControlPanel input[type='range']")) {
+    return;
+  }
+
+  const control = input.closest(".mk-pe-control");
+  if (!control) return;
+
+  const labels = control.querySelectorAll(
+    ".mk-pe-control-label span"
+  );
+
+  if (!labels.length) return;
+
+  const name = labels[0].textContent.trim();
+  const key = mkPhotoKey(name);
+
+  window.mkPhotoAdjustments[key] = Number(input.value);
+
+  if (labels[1]) {
+    labels[1].textContent =
+      input.value + (key.includes("hue") ? "°" : "");
+  }
+
+  mkPhotoApplyAdjustments();
+});
+
+/* Restore saved values whenever a tool is opened */
+
+function mkPhotoRestoreControls() {
+  const controls = document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-control"
+  );
+
+  controls.forEach(control => {
+    const labels = control.querySelectorAll(
+      ".mk-pe-control-label span"
+    );
+
+    const slider = control.querySelector(
+      "input[type='range']"
+    );
+
+    if (!labels.length || !slider) return;
+
+    const key = mkPhotoKey(labels[0].textContent);
+
+    if (
+      Object.prototype.hasOwnProperty.call(
+        window.mkPhotoAdjustments,
+        key
+      )
+    ) {
+      slider.value = window.mkPhotoAdjustments[key];
+
+      if (labels[1]) {
+        labels[1].textContent =
+          slider.value + (key.includes("hue") ? "°" : "");
+      }
+    } else {
+      window.mkPhotoAdjustments[key] = Number(slider.value);
+    }
+  });
+}
+
+/* Reset all Light adjustments */
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  if (
+    button.textContent.trim() !==
+    "Reset Light Adjustments"
+  ) return;
+
+  const resetNames = [
+    "brightness",
+    "exposure",
+    "contrast",
+    "highlights",
+    "shadows",
+    "whites",
+    "blacks"
+  ];
+
+  resetNames.forEach(name => {
+    window.mkPhotoAdjustments[name] = 0;
+  });
+
+  document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-control"
+  ).forEach(control => {
+    const labels = control.querySelectorAll(
+      ".mk-pe-control-label span"
+    );
+
+    const slider = control.querySelector(
+      "input[type='range']"
+    );
+
+    if (!labels.length || !slider) return;
+
+    const key = mkPhotoKey(labels[0].textContent);
+
+    if (resetNames.includes(key)) {
+      slider.value = 0;
+
+      if (labels[1]) {
+        labels[1].textContent = "0";
+      }
+    }
+  });
+
+  mkPhotoApplyAdjustments();
+});
 
 // =====================================
 // MAKORA AI EDITOR
@@ -48200,272 +48499,6 @@ function openLegal() {
 }
 
 
-/* =====================================
-   MAKORA PHOTO EDITING ENGINE
-   STEP 1: PERSISTENT ADJUSTMENT STATE
-===================================== */
-
-window.mkPhotoAdjustments = {};
-
-function mkPhotoKey(name) {
-  return name
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_|_$/g, "");
-}
-
-
-function mkPhotoApplyAdjustments() {
-  const image = document.getElementById("mkPeImage");
-  const stage = document.getElementById("mkPeStage");
-
-  if (!image || !stage || !image.naturalWidth) return;
-
-  const a = window.mkPhotoAdjustments;
-
-  /* Keep existing Basic Light and Colour Intensity working */
-  const brightness =
-    (1 + (Number(a.brightness) || 0) / 100) *
-    Math.pow(2, (Number(a.exposure) || 0) / 100);
-
-  const contrast = 1 + (Number(a.contrast) || 0) / 100;
-  const saturation = 1 + (Number(a.saturation) || 0) / 100;
-  const hue = Number(a.hue) || 0;
-
-  const filter = `
-    brightness(${Math.max(0.01, brightness)})
-    contrast(${Math.max(0.01, contrast)})
-    saturate(${Math.max(0, saturation)})
-    hue-rotate(${hue}deg)
-  `;
-
-  image.style.filter = filter;
-
-  /* Create the adjusted preview canvas */
-  let canvas = document.getElementById("mkPeAdjustedPreview");
-
-  if (!canvas) {
-    canvas = document.createElement("canvas");
-    canvas.id = "mkPeAdjustedPreview";
-    canvas.style.maxWidth = "100%";
-    canvas.style.maxHeight = "100%";
-    canvas.style.objectFit = "contain";
-    canvas.style.display = "block";
-    canvas.style.borderRadius = "3px";
-
-    stage.appendChild(canvas);
-  }
-
-  /* Limit preview processing for mobile performance */
-  const maxSide = 900;
-  const scale = Math.min(
-    1,
-    maxSide / Math.max(image.naturalWidth, image.naturalHeight)
-  );
-
-  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-
-  const ctx = canvas.getContext("2d", {
-    willReadFrequently: true
-  });
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.filter = filter;
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  ctx.filter = "none";
-
-  let pixels;
-
-  try {
-    pixels = ctx.getImageData(
-      0, 0, canvas.width, canvas.height
-    );
-  } catch (error) {
-    console.error("Makora preview processing failed:", error);
-    return;
-  }
-
-  const data = pixels.data;
-  mkPhotoApplyVibrance(data, a.vibrance);
-
-  const highlights = (Number(a.highlights) || 0) / 100;
-  const shadows = (Number(a.shadows) || 0) / 100;
-  const whites = (Number(a.whites) || 0) / 100;
-  const blacks = (Number(a.blacks) || 0) / 100;
-  const temperature = Number(a.temperature) || 0;
-  const tint = Number(a.tint) || 0;
-
-  function smoothStep(edge0, edge1, value) {
-    const t = Math.max(
-      0,
-      Math.min(1, (value - edge0) / (edge1 - edge0))
-    );
-
-    return t * t * (3 - 2 * t);
-  }
-
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
-
-    const luminance =
-      (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-
-    const highlightMask = smoothStep(0.35, 0.95, luminance);
-    const shadowMask = 1 - smoothStep(0.05, 0.65, luminance);
-    const whiteMask = smoothStep(0.65, 1, luminance);
-    const blackMask = 1 - smoothStep(0, 0.35, luminance);
-
-    const adjustment =
-      highlights * highlightMask * 65 +
-      shadows * shadowMask * 65 +
-      whites * whiteMask * 45 +
-      blacks * blackMask * 45;
-
-    data[i] = Math.max(0, Math.min(255, r + adjustment));
-    data[i + 1] = Math.max(0, Math.min(255, g + adjustment));
-    data[i + 2] = Math.max(0, Math.min(255, b + adjustment));
-        // Temperature: warm or cool
-    data[i] += temperature * 0.55;
-    data[i + 1] += temperature * 0.12;
-    data[i + 2] -= temperature * 0.55;
-
-    // Tint: magenta or green
-    data[i] += tint * 0.35;
-    data[i + 1] -= tint * 0.55;
-    data[i + 2] += tint * 0.35;
-  }
-
-  ctx.putImageData(pixels, 0, 0);
-
-  /* Show processed preview instead of the original image */
-  image.style.display = "none";
-  canvas.style.display = "block";
-}
-
-/* Save slider values and update the preview */
-
-document.addEventListener("input", function(event) {
-  const input = event.target;
-
-  if (!input.matches("#mkPeControlPanel input[type='range']")) {
-    return;
-  }
-
-  const control = input.closest(".mk-pe-control");
-  if (!control) return;
-
-  const labels = control.querySelectorAll(
-    ".mk-pe-control-label span"
-  );
-
-  if (!labels.length) return;
-
-  const name = labels[0].textContent.trim();
-  const key = mkPhotoKey(name);
-
-  window.mkPhotoAdjustments[key] = Number(input.value);
-
-  if (labels[1]) {
-    labels[1].textContent =
-      input.value + (key.includes("hue") ? "°" : "");
-  }
-
-  mkPhotoApplyAdjustments();
-});
-
-/* Restore saved values whenever a tool is opened */
-
-function mkPhotoRestoreControls() {
-  const controls = document.querySelectorAll(
-    "#mkPeControlPanel .mk-pe-control"
-  );
-
-  controls.forEach(control => {
-    const labels = control.querySelectorAll(
-      ".mk-pe-control-label span"
-    );
-
-    const slider = control.querySelector(
-      "input[type='range']"
-    );
-
-    if (!labels.length || !slider) return;
-
-    const key = mkPhotoKey(labels[0].textContent);
-
-    if (
-      Object.prototype.hasOwnProperty.call(
-        window.mkPhotoAdjustments,
-        key
-      )
-    ) {
-      slider.value = window.mkPhotoAdjustments[key];
-
-      if (labels[1]) {
-        labels[1].textContent =
-          slider.value + (key.includes("hue") ? "°" : "");
-      }
-    } else {
-      window.mkPhotoAdjustments[key] = Number(slider.value);
-    }
-  });
-}
-
-/* Reset all Light adjustments */
-
-document.addEventListener("click", function(event) {
-  const button = event.target.closest("button");
-  if (!button) return;
-
-  if (
-    button.textContent.trim() !==
-    "Reset Light Adjustments"
-  ) return;
-
-  const resetNames = [
-    "brightness",
-    "exposure",
-    "contrast",
-    "highlights",
-    "shadows",
-    "whites",
-    "blacks"
-  ];
-
-  resetNames.forEach(name => {
-    window.mkPhotoAdjustments[name] = 0;
-  });
-
-  document.querySelectorAll(
-    "#mkPeControlPanel .mk-pe-control"
-  ).forEach(control => {
-    const labels = control.querySelectorAll(
-      ".mk-pe-control-label span"
-    );
-
-    const slider = control.querySelector(
-      "input[type='range']"
-    );
-
-    if (!labels.length || !slider) return;
-
-    const key = mkPhotoKey(labels[0].textContent);
-
-    if (resetNames.includes(key)) {
-      slider.value = 0;
-
-      if (labels[1]) {
-        labels[1].textContent = "0";
-      }
-    }
-  });
-
-  mkPhotoApplyAdjustments();
-});
 
 
 </script>

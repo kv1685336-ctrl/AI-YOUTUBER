@@ -42229,13 +42229,15 @@ function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   );
 
   const data = pixels.data;
-  mkPhotoApplyVibrance(data, a.vibrance);
-  mkPhotoApplyRGB(data, a);
-  mkPhotoApplyHSL(
+
+mkPhotoApplyHSL(
   data,
   a,
   window.mkPhotoHSLChannel || "Red"
 );
+
+mkPhotoApplyVibrance(data, a.vibrance);
+mkPhotoApplyRGB(data, a);
 
   // Basic Light
   const brightness =

@@ -24019,35 +24019,42 @@ body.light-theme #workspace #sideMenu > .menu-spacer + .menu-item {
 .mk-rgb-channels {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
 }
 
 .mk-rgb-channel {
-  width: 42px;
-  height: 42px;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
   border-radius: 50%;
-  border: 1px solid #555;
-  background: #202020;
-  color: white;
-  font-weight: 700;
-}
-
-.mk-rgb-channel[data-rgb-channel="red"] {
-  color: #ff5555;
-}
-
-.mk-rgb-channel[data-rgb-channel="green"] {
-  color: #4bd878;
-}
-
-.mk-rgb-channel[data-rgb-channel="blue"] {
-  color: #559cff;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .mk-rgb-channel.active {
-  border: 2px solid white;
-  background: #393939;
+  outline: 2px solid white;
+  outline-offset: 4px;
+  transform: scale(1.08);
+}
+
+.rgb-ball {
+  background: #ffffff;
+}
+
+.red-ball {
+  background: #ff3030;
+}
+
+.blue-ball {
+  background: #347cff;
+}
+
+.green-ball {
+  background: #24c75a;
 }
 
 .mk-rgb-graph-wrap {

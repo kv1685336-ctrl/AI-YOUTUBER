@@ -42016,16 +42016,6 @@ function mkPhotoSelectTool(button, tool) {
 "Filters": `
     ${section("Filter Library", `
 
-  <div class="mk-filter-categories">
-    ${["All","Portrait","Cinema","Vintage","Classic"].map(category => `
-      <button
-        type="button"
-        class="mk-filter-category ${category === "All" ? "active" : ""}"
-        data-filter-category="${category}">
-        ${category}
-      </button>
-    `).join("")}
-  </div>
 
   <div class="mk-pe-filter-grid">
 
@@ -42051,7 +42041,7 @@ function mkPhotoSelectTool(button, tool) {
 
         <div class="mk-filter-thumbnail"
           data-filter-preview="${filter.name}">
-          <span class="mk-filter-thumbnail-placeholder">M</span>
+          <canvas class="mk-filter-preview-canvas"></canvas>
         </div>
 
         <span class="mk-filter-name">${filter.name}</span>
@@ -42450,7 +42440,53 @@ function mkPhotoApplyVibrance(data, amount) {
     data[i + 2] = (nb + m) * 255;
   }
 }
+function mkPhotoUpdateFilterThumbnails() {
+  const image = document.getElementById("mkPeImage");
 
+  if (!image || !image.complete || !image.naturalWidth) return;
+
+  const adjustments = window.mkPhotoAdjustments;
+
+  document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-filter-option"
+  ).forEach(button => {
+
+    const canvas = button.querySelector(
+      ".mk-filter-preview-canvas"
+    );
+
+    if (!canvas) return;
+
+    const name = button.dataset.filterName;
+    const ctx = canvas.getContext("2d");
+
+    const width = 120;
+    const height = Math.round(
+      width * image.naturalHeight / image.naturalWidth
+    );
+
+    canvas.width = width;
+    canvas.height = height;
+
+    ctx.drawImage(image, 0, 0, width, height);
+
+    const pixels = ctx.getImageData(
+      0, 0, width, height
+    );
+
+    const previewAdjustments = {
+      ...adjustments,
+      filterName: name
+    };
+
+    mkPhotoApplyFilters(
+      pixels,
+      previewAdjustments
+    );
+
+    ctx.putImageData(pixels, 0, 0);
+  });
+}
 /* MAKORA PHOTO FILTER ENGINE */
 
 function mkPhotoApplyFilters(data, adjustments) {
@@ -43405,6 +43441,7 @@ function mkPhotoApplyAdjustments() {
   "Magenta"
 ].forEach(channel => {
   mkPhotoApplyHSL(data, a, channel);
+mkPhotoUpdateFilterThumbnails();
 });
   /* Apply selected photo filter */
 mkPhotoApplyFilters(data, a);
@@ -43464,38 +43501,7 @@ mkPhotoApplyFilters(data, a);
   image.style.display = "none";
   canvas.style.display = "block";
 }
-/* FILTER CATEGORY SWITCHING */
 
-document.addEventListener("click", function(event) {
-
-  const button = event.target.closest(
-    ".mk-filter-category"
-  );
-
-  if (!button) return;
-
-  const category = button.dataset.filterCategory;
-
-  document.querySelectorAll(
-    ".mk-filter-category"
-  ).forEach(item => {
-    item.classList.toggle("active", item === button);
-  });
-
-  document.querySelectorAll(
-    ".mk-pe-filter-option"
-  ).forEach(filter => {
-
-    const filterCategory = filter.dataset.filterCategory;
-
-    filter.style.display =
-      category === "All" || filterCategory === category
-        ? ""
-        : "none";
-
-  });
-
-});
 /* MAKORA FILTER SELECTION */
 
 document.addEventListener("click", function(event) {

@@ -41863,11 +41863,18 @@ function mkPhotoSelectTool(button, tool) {
   <div class="mk-rgb-curves">
 
     <div class="mk-rgb-channels">
-      <button type="button" class="mk-rgb-channel active" data-rgb-channel="rgb">RGB</button>
-      <button type="button" class="mk-rgb-channel" data-rgb-channel="red">R</button>
-      <button type="button" class="mk-rgb-channel" data-rgb-channel="green">G</button>
-      <button type="button" class="mk-rgb-channel" data-rgb-channel="blue">B</button>
-    </div>
+  <button type="button" class="mk-rgb-channel active rgb-ball"
+    data-rgb-channel="rgb" aria-label="RGB" title="RGB"></button>
+
+  <button type="button" class="mk-rgb-channel red-ball"
+    data-rgb-channel="red" aria-label="Red" title="Red"></button>
+
+  <button type="button" class="mk-rgb-channel blue-ball"
+    data-rgb-channel="blue" aria-label="Blue" title="Blue"></button>
+
+  <button type="button" class="mk-rgb-channel green-ball"
+    data-rgb-channel="green" aria-label="Green" title="Green"></button>
+</div>
 
     <div class="mk-rgb-graph-wrap">
       <svg

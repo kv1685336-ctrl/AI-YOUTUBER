@@ -41754,11 +41754,52 @@ function mkPhotoSelectTool(button, tool) {
         ${slider("Temperature",-100,100,0)}
         ${slider("Tint",-100,100,0)}
       `)}
-      ${section("Colour Balance", `
-        ${slider("Red",-100,100,0)}
-        ${slider("Green",-100,100,0)}
-        ${slider("Blue",-100,100,0)}
-      `)}
+      ${section("RGB Curves", `
+  <div class="mk-rgb-curves">
+
+    <div class="mk-rgb-channels">
+      <button type="button" class="mk-rgb-channel active" data-rgb-channel="rgb">RGB</button>
+      <button type="button" class="mk-rgb-channel" data-rgb-channel="red">R</button>
+      <button type="button" class="mk-rgb-channel" data-rgb-channel="green">G</button>
+      <button type="button" class="mk-rgb-channel" data-rgb-channel="blue">B</button>
+    </div>
+
+    <div class="mk-rgb-graph-wrap">
+      <svg
+        id="mkRGBGraph"
+        viewBox="0 0 256 256"
+        preserveAspectRatio="none"
+        class="mk-rgb-graph"
+      >
+        <path class="mk-rgb-grid"
+          d="M0 64H256 M0 128H256 M0 192H256
+             M64 0V256 M128 0V256 M192 0V256"/>
+        <path id="mkRGBCurve" class="mk-rgb-curve"
+          d="M0 256 L256 0"/>
+        <g id="mkRGBPoints">
+          <circle cx="0" cy="256" r="5"/>
+          <circle cx="256" cy="0" r="5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="mk-rgb-graph-labels">
+      <span>Shadows</span>
+      <span>Midtones</span>
+      <span>Highlights</span>
+    </div>
+
+    <button type="button" id="mkRGBReset">
+      Reset channel
+    </button>
+
+    <p class="mk-rgb-help">
+      Tap to add a point. Drag points to adjust the curve.
+      Double-tap a point to remove it.
+    </p>
+
+  </div>
+`)}
       ${section("HSL Controls", `
   ${select("Colour channel", [
     "Red","Orange","Yellow","Green",
@@ -42173,31 +42214,284 @@ function mkPhotoApplyVibrance(data, amount) {
 
 function mkPhotoApplyRGB(data, adjustments) {
 
-  const red = Math.max(-100, Math.min(100,
-    Number(adjustments.red) || 0
-  ));
+  const channels = ["rgb", "red", "green", "blue"];
 
-  const green = Math.max(-100, Math.min(100,
-    Number(adjustments.green) || 0
-  ));
+  adjustments.rgbCurves = adjustments.rgbCurves || {};
 
-  const blue = Math.max(-100, Math.min(100,
-    Number(adjustments.blue) || 0
-  ));
+  channels.forEach(channel => {
+    if (!adjustments.rgbCurves[channel]) {
+      adjustments.rgbCurves[channel] = [
+        { x: 0, y: 0 },
+        { x: 255, y: 255 }
+      ];
+    }
+  });
 
-  if (red === 0 && green === 0 && blue === 0) {
-    return;
+  function createLUT(points) {
+
+    const sorted = [...points].sort((a, b) => a.x - b.x);
+    const lut = new Uint8ClampedArray(256);
+
+    for (let x = 0; x < 256; x++) {
+
+      let left = sorted[0];
+      let right = sorted[sorted.length - 1];
+
+      for (let j = 0; j < sorted.length - 1; j++) {
+        if (x >= sorted[j].x && x <= sorted[j + 1].x) {
+          left = sorted[j];
+          right = sorted[j + 1];
+          break;
+        }
+      }
+
+      const distance = right.x - left.x;
+
+      const t = distance === 0
+        ? 0
+        : (x - left.x) / distance;
+
+      lut[x] = Math.round(
+        left.y + (right.y - left.y) * t
+      );
+    }
+
+    return lut;
   }
+
+  const rgb = createLUT(adjustments.rgbCurves.rgb);
+  const red = createLUT(adjustments.rgbCurves.red);
+  const green = createLUT(adjustments.rgbCurves.green);
+  const blue = createLUT(adjustments.rgbCurves.blue);
 
   for (let i = 0; i < data.length; i += 4) {
 
-    data[i]     += red * 1.5;
-    data[i + 1] += green * 1.5;
-    data[i + 2] += blue * 1.5;
+    data[i] = red[rgb[data[i]]];
+    data[i + 1] = green[rgb[data[i + 1]]];
+    data[i + 2] = blue[rgb[data[i + 2]]];
 
   }
 }
+(function () {
 
+  if (window.mkRGBEventsInstalled) return;
+  window.mkRGBEventsInstalled = true;
+
+  window.mkPhotoRGBChannel = "rgb";
+  window.mkRGBActivePoint = null;
+
+  const defaults = () => [
+    { x: 0, y: 0 },
+    { x: 255, y: 255 }
+  ];
+
+  function getCurves() {
+
+    const adjustments = window.mkPhotoAdjustments;
+
+    adjustments.rgbCurves = adjustments.rgbCurves || {};
+
+    ["rgb", "red", "green", "blue"].forEach(channel => {
+      if (!adjustments.rgbCurves[channel]) {
+        adjustments.rgbCurves[channel] = defaults();
+      }
+    });
+
+    return adjustments.rgbCurves;
+  }
+
+  window.mkPhotoDrawRGBGraph = function () {
+
+    const svg = document.getElementById("mkRGBGraph");
+    const path = document.getElementById("mkRGBCurve");
+    const pointsGroup = document.getElementById("mkRGBPoints");
+
+    if (!svg || !path || !pointsGroup) return;
+
+    const channel = window.mkPhotoRGBChannel;
+    const points = getCurves()[channel];
+
+    const sorted = [...points].sort((a, b) => a.x - b.x);
+
+    path.setAttribute(
+      "d",
+      sorted.map((p, i) =>
+        `${i === 0 ? "M" : "L"} ${p.x} ${255 - p.y}`
+      ).join(" ")
+    );
+
+    const colours = {
+      rgb: "#ffffff",
+      red: "#ff5555",
+      green: "#4bd878",
+      blue: "#559cff"
+    };
+
+    path.style.stroke = colours[channel];
+
+    pointsGroup.innerHTML = sorted.map((p, i) => `
+      <circle
+        cx="${p.x}"
+        cy="${255 - p.y}"
+        r="5"
+        fill="${colours[channel]}"
+        data-point="${i}"
+      />
+    `).join("");
+
+    document.querySelectorAll(".mk-rgb-channel").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.rgbChannel === channel
+      );
+    });
+  };
+
+  function getPosition(event, svg) {
+
+    const rect = svg.getBoundingClientRect();
+
+    return {
+      x: Math.max(0, Math.min(255,
+        (event.clientX - rect.left) / rect.width * 255
+      )),
+
+      y: Math.max(0, Math.min(255,
+        255 - (event.clientY - rect.top) / rect.height * 255
+      ))
+    };
+  }
+
+  document.addEventListener("click", function (event) {
+
+    const button = event.target.closest(".mk-rgb-channel");
+
+    if (!button) return;
+
+    window.mkPhotoRGBChannel = button.dataset.rgbChannel;
+
+    window.mkPhotoDrawRGBGraph();
+  });
+
+  document.addEventListener("click", function (event) {
+
+    if (event.target.id !== "mkRGBReset") return;
+
+    getCurves()[window.mkPhotoRGBChannel] = defaults();
+
+    window.mkRGBActivePoint = null;
+
+    window.mkPhotoDrawRGBGraph();
+
+    mkPhotoApplyAdjustments();
+  });
+
+  document.addEventListener("pointerdown", function (event) {
+
+    const svg = event.target.closest("#mkRGBGraph");
+
+    if (!svg) return;
+
+    event.preventDefault();
+
+    const position = getPosition(event, svg);
+    const points = getCurves()[window.mkPhotoRGBChannel];
+
+    let nearest = -1;
+    let nearestDistance = 14;
+
+    points.forEach((point, index) => {
+
+      const dx = point.x - position.x;
+      const dy = point.y - position.y;
+
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < nearestDistance) {
+        nearest = index;
+        nearestDistance = distance;
+      }
+    });
+
+    if (nearest >= 0) {
+
+      if (event.detail >= 2 && nearest !== 0 &&
+          nearest !== points.length - 1) {
+
+        points.splice(nearest, 1);
+
+        window.mkRGBActivePoint = null;
+
+        window.mkPhotoDrawRGBGraph();
+
+        mkPhotoApplyAdjustments();
+
+        return;
+      }
+
+      window.mkRGBActivePoint = nearest;
+
+    } else {
+
+      points.push({
+        x: Math.round(position.x),
+        y: Math.round(position.y)
+      });
+
+      points.sort((a, b) => a.x - b.x);
+
+      window.mkRGBActivePoint = points.findIndex(p =>
+        p.x === Math.round(position.x) &&
+        p.y === Math.round(position.y)
+      );
+    }
+
+    svg.setPointerCapture(event.pointerId);
+
+    window.mkPhotoDrawRGBGraph();
+
+    mkPhotoApplyAdjustments();
+  });
+
+  document.addEventListener("pointermove", function (event) {
+
+    if (window.mkRGBActivePoint === null) return;
+
+    const svg = document.getElementById("mkRGBGraph");
+
+    if (!svg || !svg.hasPointerCapture(event.pointerId)) return;
+
+    event.preventDefault();
+
+    const points = getCurves()[window.mkPhotoRGBChannel];
+    const index = window.mkRGBActivePoint;
+
+    const position = getPosition(event, svg);
+
+    if (index === 0 || index === points.length - 1) return;
+
+    const minimum = points[index - 1].x + 1;
+    const maximum = points[index + 1].x - 1;
+
+    points[index].x = Math.round(
+      Math.max(minimum, Math.min(maximum, position.x))
+    );
+
+    points[index].y = Math.round(position.y);
+
+    window.mkPhotoDrawRGBGraph();
+
+    mkPhotoApplyAdjustments();
+  });
+
+  function finishDrag() {
+    window.mkRGBActivePoint = null;
+  }
+
+  document.addEventListener("pointerup", finishDrag);
+  document.addEventListener("pointercancel", finishDrag);
+
+})();
 function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   const image = document.getElementById("mkPeImage");
 

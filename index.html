@@ -42326,7 +42326,178 @@ function mkPhotoApplyVibrance(data, amount) {
   }
 }
 
+/* MAKORA PHOTO FILTER ENGINE */
 
+function mkPhotoApplyFilters(data, adjustments) {
+
+  const filterName = adjustments.filterName || "Original";
+
+  const intensity = Math.max(0, Math.min(100,
+    Number(adjustments.filter_intensity ?? 100)
+  )) / 100;
+
+  if (filterName === "Original" || intensity === 0) return;
+
+  const presets = {
+
+    Cinematic: {
+      contrast: 1.22,
+      saturation: 0.85,
+      red: 5,
+      green: -2,
+      blue: -8,
+      fade: 0
+    },
+
+    Vintage: {
+      contrast: 0.92,
+      saturation: 0.72,
+      red: 18,
+      green: 5,
+      blue: -15,
+      fade: 12
+    },
+
+    Noir: {
+      contrast: 1.3,
+      saturation: 0,
+      red: 0,
+      green: 0,
+      blue: 0,
+      fade: 0
+    },
+
+    Warm: {
+      contrast: 1.02,
+      saturation: 1.12,
+      red: 15,
+      green: 4,
+      blue: -12,
+      fade: 0
+    },
+
+    Cool: {
+      contrast: 1.04,
+      saturation: 1.05,
+      red: -12,
+      green: 2,
+      blue: 16,
+      fade: 0
+    },
+
+    Portrait: {
+      contrast: 0.96,
+      saturation: 0.92,
+      red: 7,
+      green: 2,
+      blue: -4,
+      fade: 3
+    },
+
+    Drama: {
+      contrast: 1.4,
+      saturation: 1.18,
+      red: 5,
+      green: -3,
+      blue: -5,
+      fade: 0
+    },
+
+    Fade: {
+      contrast: 0.82,
+      saturation: 0.85,
+      red: 5,
+      green: 5,
+      blue: 5,
+      fade: 25
+    },
+
+    Mono: {
+      contrast: 1.08,
+      saturation: 0,
+      red: 0,
+      green: 0,
+      blue: 0,
+      fade: 0
+    },
+
+    Retro: {
+      contrast: 0.95,
+      saturation: 0.8,
+      red: 20,
+      green: 8,
+      blue: -18,
+      fade: 15
+    },
+
+    Soft: {
+      contrast: 0.88,
+      saturation: 0.9,
+      red: 4,
+      green: 3,
+      blue: 1,
+      fade: 8
+    }
+
+  };
+
+  const preset = presets[filterName];
+
+  if (!preset) return;
+
+  function clamp(value) {
+    return Math.max(0, Math.min(255, value));
+  }
+
+  for (let i = 0; i < data.length; i += 4) {
+
+    const originalR = data[i];
+    const originalG = data[i + 1];
+    const originalB = data[i + 2];
+
+    let r = originalR;
+    let g = originalG;
+    let b = originalB;
+
+    const luminance =
+      0.2126 * r +
+      0.7152 * g +
+      0.0722 * b;
+
+    if (preset.saturation === 0) {
+
+      r = g = b = luminance;
+
+    } else {
+
+      r = luminance + (r - luminance) * preset.saturation;
+      g = luminance + (g - luminance) * preset.saturation;
+      b = luminance + (b - luminance) * preset.saturation;
+
+    }
+
+    r = (r - 128) * preset.contrast + 128 + preset.red;
+    g = (g - 128) * preset.contrast + 128 + preset.green;
+    b = (b - 128) * preset.contrast + 128 + preset.blue;
+
+    r = r * (1 - preset.fade / 255) + preset.fade;
+    g = g * (1 - preset.fade / 255) + preset.fade;
+    b = b * (1 - preset.fade / 255) + preset.fade;
+
+    data[i] = clamp(
+      originalR + (r - originalR) * intensity
+    );
+
+    data[i + 1] = clamp(
+      originalG + (g - originalG) * intensity
+    );
+
+    data[i + 2] = clamp(
+      originalB + (b - originalB) * intensity
+    );
+
+  }
+}
 /* =====================================
    MAKORA RGB COLOUR ENGINE
 ===================================== */
@@ -43110,6 +43281,8 @@ function mkPhotoApplyAdjustments() {
 ].forEach(channel => {
   mkPhotoApplyHSL(data, a, channel);
 });
+  /* Apply selected photo filter */
+mkPhotoApplyFilters(data, a);
 
   const highlights = (Number(a.highlights) || 0) / 100;
   const shadows = (Number(a.shadows) || 0) / 100;
@@ -43166,7 +43339,32 @@ function mkPhotoApplyAdjustments() {
   image.style.display = "none";
   canvas.style.display = "block";
 }
+/* MAKORA FILTER SELECTION */
 
+document.addEventListener("click", function(event) {
+
+  const button = event.target.closest(
+    "#mkPeControlPanel .mk-pe-filter-option"
+  );
+
+  if (!button) return;
+
+  const name = button.textContent.trim();
+
+  window.mkPhotoAdjustments.filterName = name;
+
+  document.querySelectorAll(
+    "#mkPeControlPanel .mk-pe-filter-option"
+  ).forEach(option => {
+    option.classList.toggle(
+      "active",
+      option === button
+    );
+  });
+
+  mkPhotoApplyAdjustments();
+
+});
 /* Save slider values and update the preview */
 
 document.addEventListener("input", function(event) {

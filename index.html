@@ -42494,6 +42494,9 @@ function mkPhotoUpdateFilterThumbnails() {
 
 function mkPhotoApplyFilters(data, adjustments) {
 
+  // FIX: Support both ImageData and direct pixel arrays
+  const pixels = data.data || data;
+
   const filterName = adjustments.filterName || "Original";
 
   const intensity = Math.max(0, Math.min(100,
@@ -42505,102 +42508,58 @@ function mkPhotoApplyFilters(data, adjustments) {
   const presets = {
 
     Cinematic: {
-      contrast: 1.22,
-      saturation: 0.85,
-      red: 5,
-      green: -2,
-      blue: -8,
-      fade: 0
+      contrast: 1.22, saturation: 0.85,
+      red: 5, green: -2, blue: -8, fade: 0
     },
 
     Vintage: {
-      contrast: 0.92,
-      saturation: 0.72,
-      red: 18,
-      green: 5,
-      blue: -15,
-      fade: 12
+      contrast: 0.92, saturation: 0.72,
+      red: 18, green: 5, blue: -15, fade: 12
     },
 
     Noir: {
-      contrast: 1.3,
-      saturation: 0,
-      red: 0,
-      green: 0,
-      blue: 0,
-      fade: 0
+      contrast: 1.3, saturation: 0,
+      red: 0, green: 0, blue: 0, fade: 0
     },
 
     Warm: {
-      contrast: 1.02,
-      saturation: 1.12,
-      red: 15,
-      green: 4,
-      blue: -12,
-      fade: 0
+      contrast: 1.02, saturation: 1.12,
+      red: 15, green: 4, blue: -12, fade: 0
     },
 
     Cool: {
-      contrast: 1.04,
-      saturation: 1.05,
-      red: -12,
-      green: 2,
-      blue: 16,
-      fade: 0
+      contrast: 1.04, saturation: 1.05,
+      red: -12, green: 2, blue: 16, fade: 0
     },
 
     Portrait: {
-      contrast: 0.96,
-      saturation: 0.92,
-      red: 7,
-      green: 2,
-      blue: -4,
-      fade: 3
+      contrast: 0.96, saturation: 0.92,
+      red: 7, green: 2, blue: -4, fade: 3
     },
 
     Drama: {
-      contrast: 1.4,
-      saturation: 1.18,
-      red: 5,
-      green: -3,
-      blue: -5,
-      fade: 0
+      contrast: 1.4, saturation: 1.18,
+      red: 5, green: -3, blue: -5, fade: 0
     },
 
     Fade: {
-      contrast: 0.82,
-      saturation: 0.85,
-      red: 5,
-      green: 5,
-      blue: 5,
-      fade: 25
+      contrast: 0.82, saturation: 0.85,
+      red: 5, green: 5, blue: 5, fade: 25
     },
 
     Mono: {
-      contrast: 1.08,
-      saturation: 0,
-      red: 0,
-      green: 0,
-      blue: 0,
-      fade: 0
+      contrast: 1.08, saturation: 0,
+      red: 0, green: 0, blue: 0, fade: 0
     },
 
     Retro: {
-      contrast: 0.95,
-      saturation: 0.8,
-      red: 20,
-      green: 8,
-      blue: -18,
-      fade: 15
+      contrast: 0.95, saturation: 0.8,
+      red: 20, green: 8, blue: -18, fade: 15
     },
 
     Soft: {
-      contrast: 0.88,
-      saturation: 0.9,
-      red: 4,
-      green: 3,
-      blue: 1,
-      fade: 8
+      contrast: 0.88, saturation: 0.9,
+      red: 4, green: 3, blue: 1, fade: 8
     }
 
   };
@@ -42613,11 +42572,11 @@ function mkPhotoApplyFilters(data, adjustments) {
     return Math.max(0, Math.min(255, value));
   }
 
-  for (let i = 0; i < data.length; i += 4) {
+  for (let i = 0; i < pixels.length; i += 4) {
 
-    const originalR = data[i];
-    const originalG = data[i + 1];
-    const originalB = data[i + 2];
+    const originalR = pixels[i];
+    const originalG = pixels[i + 1];
+    const originalB = pixels[i + 2];
 
     let r = originalR;
     let g = originalG;
@@ -42648,15 +42607,15 @@ function mkPhotoApplyFilters(data, adjustments) {
     g = g * (1 - preset.fade / 255) + preset.fade;
     b = b * (1 - preset.fade / 255) + preset.fade;
 
-    data[i] = clamp(
+    pixels[i] = clamp(
       originalR + (r - originalR) * intensity
     );
 
-    data[i + 1] = clamp(
+    pixels[i + 1] = clamp(
       originalG + (g - originalG) * intensity
     );
 
-    data[i + 2] = clamp(
+    pixels[i + 2] = clamp(
       originalB + (b - originalB) * intensity
     );
 

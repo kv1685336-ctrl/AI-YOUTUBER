@@ -41937,15 +41937,56 @@ function mkPhotoSelectTool(button, tool) {
 `)}
     `,
 
-    "Filters": `
-      ${section("Filter Library", `
-        <div class="mk-pe-filter-grid">
-          ${["Original","Cinematic","Vintage","Noir","Warm","Cool","Portrait","Drama","Fade","Mono","Retro","Soft"].map(name => `
-            <button class="mk-pe-filter-option" type="button">${name}</button>
-          `).join("")}
+    ${section("Filter Library", `
+
+  <div class="mk-filter-categories">
+    ${["All","Portrait","Cinema","Vintage","Classic"].map(category => `
+      <button
+        type="button"
+        class="mk-filter-category ${category === "All" ? "active" : ""}"
+        data-filter-category="${category}">
+        ${category}
+      </button>
+    `).join("")}
+  </div>
+
+  <div class="mk-pe-filter-grid">
+
+    ${[
+      {name:"Original",category:"All"},
+      {name:"Cinematic",category:"Cinema"},
+      {name:"Vintage",category:"Vintage"},
+      {name:"Noir",category:"Classic"},
+      {name:"Warm",category:"Portrait"},
+      {name:"Cool",category:"Cinema"},
+      {name:"Portrait",category:"Portrait"},
+      {name:"Drama",category:"Cinema"},
+      {name:"Fade",category:"Vintage"},
+      {name:"Mono",category:"Classic"},
+      {name:"Retro",category:"Vintage"},
+      {name:"Soft",category:"Portrait"}
+    ].map(filter => `
+      <button
+        class="mk-pe-filter-option"
+        type="button"
+        data-filter-name="${filter.name}"
+        data-filter-category="${filter.category}">
+
+        <div class="mk-filter-thumbnail"
+          data-filter-preview="${filter.name}">
+          <span class="mk-filter-thumbnail-placeholder">M</span>
         </div>
-        ${slider("Filter Intensity",0,100,100)}
-      `)}
+
+        <span class="mk-filter-name">${filter.name}</span>
+
+      </button>
+    `).join("")}
+
+  </div>
+
+  ${slider("Filter Intensity",0,100,100)}
+
+`)}
       ${section("Effects", `
         ${slider("Grain",0,100,0)}
         ${slider("Blur",0,100,0)}
@@ -43346,6 +43387,38 @@ mkPhotoApplyFilters(data, a);
   image.style.display = "none";
   canvas.style.display = "block";
 }
+/* FILTER CATEGORY SWITCHING */
+
+document.addEventListener("click", function(event) {
+
+  const button = event.target.closest(
+    ".mk-filter-category"
+  );
+
+  if (!button) return;
+
+  const category = button.dataset.filterCategory;
+
+  document.querySelectorAll(
+    ".mk-filter-category"
+  ).forEach(item => {
+    item.classList.toggle("active", item === button);
+  });
+
+  document.querySelectorAll(
+    ".mk-pe-filter-option"
+  ).forEach(filter => {
+
+    const filterCategory = filter.dataset.filterCategory;
+
+    filter.style.display =
+      category === "All" || filterCategory === category
+        ? ""
+        : "none";
+
+  });
+
+});
 /* MAKORA FILTER SELECTION */
 
 document.addEventListener("click", function(event) {
@@ -43356,7 +43429,7 @@ document.addEventListener("click", function(event) {
 
   if (!button) return;
 
-  const name = button.textContent.trim();
+  const name = button.dataset.filterName;
 
   window.mkPhotoAdjustments.filterName = name;
 

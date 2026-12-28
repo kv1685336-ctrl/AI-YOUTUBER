@@ -42775,14 +42775,8 @@ document.addEventListener("change", function(event) {
   if (!select.matches("#mkPeControlPanel select")) return;
 
   const validChannels = [
-    "Red",
-    "Orange",
-    "Yellow",
-    "Green",
-    "Cyan",
-    "Blue",
-    "Purple",
-    "Magenta"
+    "Red", "Orange", "Yellow", "Green",
+    "Cyan", "Blue", "Purple", "Magenta"
   ];
 
   const options = Array.from(select.options)
@@ -42794,12 +42788,11 @@ document.addEventListener("change", function(event) {
 
   if (!isHSLSelector) return;
 
-  window.mkPhotoHSLChannel = select.value;
+  window.mkPhotoHSLChannel =
+    select.value || select.options[select.selectedIndex].textContent.trim();
 
   mkPhotoApplyAdjustments();
 });
-});
-
 /* Restore saved values whenever a tool is opened */
 
 function mkPhotoRestoreControls() {

@@ -42452,8 +42452,6 @@ function mkPhotoUpdateFilterThumbnails() {
 
   if (!image || !image.complete || !image.naturalWidth) return;
 
-  const adjustments = window.mkPhotoAdjustments;
-
   document.querySelectorAll(
     "#mkPeControlPanel .mk-pe-filter-option"
   ).forEach(button => {
@@ -42465,15 +42463,16 @@ function mkPhotoUpdateFilterThumbnails() {
     if (!canvas) return;
 
     const name = button.dataset.filterName;
-    const ctx = canvas.getContext("2d");
 
-    const width = 120;
+    const width = 140;
     const height = Math.round(
       width * image.naturalHeight / image.naturalWidth
     );
 
     canvas.width = width;
     canvas.height = height;
+
+    const ctx = canvas.getContext("2d");
 
     ctx.drawImage(image, 0, 0, width, height);
 
@@ -42482,14 +42481,11 @@ function mkPhotoUpdateFilterThumbnails() {
     );
 
     const previewAdjustments = {
-      ...adjustments,
+      ...window.mkPhotoAdjustments,
       filterName: name
     };
 
-    mkPhotoApplyFilters(
-      pixels,
-      previewAdjustments
-    );
+    mkPhotoApplyFilters(pixels, previewAdjustments);
 
     ctx.putImageData(pixels, 0, 0);
   });

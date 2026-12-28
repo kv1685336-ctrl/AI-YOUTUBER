@@ -42834,9 +42834,48 @@ document.addEventListener("change", function(event) {
   if (!isHSLSelector) return;
 
   window.mkPhotoHSLChannel =
-    select.value || select.options[select.selectedIndex].textContent.trim();
+  select.value || select.options[select.selectedIndex].textContent.trim();
 
-  mkPhotoApplyAdjustments();
+const channelValues =
+  window.mkPhotoAdjustments.hslChannels?.[window.mkPhotoHSLChannel] || {};
+
+const hslKeys = [
+  "hsl_hue",
+  "hsl_saturation",
+  "hsl_lightness"
+];
+
+document.querySelectorAll(
+  "#mkPeControlPanel .mk-pe-control"
+).forEach(control => {
+
+  const label = control.querySelector(
+    ".mk-pe-control-label span"
+  );
+
+  const slider = control.querySelector("input[type='range]");
+
+  if (!label || !slider) return;
+
+  const key = mkPhotoKey(label.textContent.trim());
+
+  if (!hslKeys.includes(key)) return;
+
+  const value = Number(channelValues[key]) || 0;
+
+  slider.value = value;
+
+  const valueLabel = control.querySelectorAll(
+    ".mk-pe-control-label span"
+  )[1];
+
+  if (valueLabel) {
+    valueLabel.textContent =
+      value + (key.includes("hue") ? "°" : "");
+  }
+});
+
+mkPhotoApplyAdjustments();
 });
 /* Restore saved values whenever a tool is opened */
 

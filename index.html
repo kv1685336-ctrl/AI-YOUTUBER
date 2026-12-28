@@ -41760,11 +41760,14 @@ function mkPhotoSelectTool(button, tool) {
         ${slider("Blue",-100,100,0)}
       `)}
       ${section("HSL Controls", `
-        ${select("Colour channel", ["Red","Orange","Yellow","Green","Cyan","Blue","Purple","Magenta"])}
-        ${slider("HSL Hue",-100,100,0)}
-        ${slider("HSL Saturation",-100,100,0)}
-        ${slider("HSL Lightness",-100,100,0)}
-      `)}
+  ${select("Colour channel", [
+    "Red","Orange","Yellow","Green",
+    "Cyan","Blue","Purple","Magenta"
+  ])}
+  ${slider("HSL Hue",-100,100,0)}
+  ${slider("HSL Saturation",-100,100,0)}
+  ${slider("HSL Lightness",-100,100,0)}
+`)}
     `,
 
     "Filters": `
@@ -41961,15 +41964,17 @@ function mkPhotoApplyHSL(data, adjustments, selectedChannel) {
 
   if (targetHue === undefined) return;
 
-  const hueAdjustment =
-    (Number(adjustments.hsl_hue) || 0) * 1.8;
+  const channelAdjustments =
+  adjustments.hslChannels?.[selectedChannel] || {};
 
-  const saturationAdjustment =
-    (Number(adjustments.hsl_saturation) || 0) / 100;
+const hueAdjustment =
+  (Number(channelAdjustments.hsl_hue) || 0) * 1.8;
 
-  const lightnessAdjustment =
-    (Number(adjustments.hsl_lightness) || 0) / 100;
+const saturationAdjustment =
+  (Number(channelAdjustments.hsl_saturation) || 0) / 100;
 
+const lightnessAdjustment =
+  (Number(channelAdjustments.hsl_lightness) || 0) / 100;
   if (
     hueAdjustment === 0 &&
     saturationAdjustment === 0 &&
@@ -42230,11 +42235,18 @@ function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
 
   const data = pixels.data;
 
-mkPhotoApplyHSL(
-  data,
-  a,
-  window.mkPhotoHSLChannel || "Red"
-);
+[
+  "Red",
+  "Orange",
+  "Yellow",
+  "Green",
+  "Cyan",
+  "Blue",
+  "Purple",
+  "Magenta"
+].forEach(channel => {
+  mkPhotoApplyHSL(data, a, channel);
+});
 
 mkPhotoApplyVibrance(data, a.vibrance);
 mkPhotoApplyRGB(data, a);
@@ -42673,11 +42685,18 @@ function mkPhotoApplyAdjustments() {
   const data = pixels.data;
   mkPhotoApplyVibrance(data, a.vibrance);
   mkPhotoApplyRGB(data, a);
-  mkPhotoApplyHSL(
-  data,
-  a,
-  window.mkPhotoHSLChannel || "Red"
-);
+  [
+  "Red",
+  "Orange",
+  "Yellow",
+  "Green",
+  "Cyan",
+  "Blue",
+  "Purple",
+  "Magenta"
+].forEach(channel => {
+  mkPhotoApplyHSL(data, a, channel);
+});
 
   const highlights = (Number(a.highlights) || 0) / 100;
   const shadows = (Number(a.shadows) || 0) / 100;
@@ -42738,6 +42757,7 @@ function mkPhotoApplyAdjustments() {
 /* Save slider values and update the preview */
 
 document.addEventListener("input", function(event) {
+
   const input = event.target;
 
   if (!input.matches("#mkPeControlPanel input[type='range']")) {
@@ -42756,7 +42776,30 @@ document.addEventListener("input", function(event) {
   const name = labels[0].textContent.trim();
   const key = mkPhotoKey(name);
 
-  window.mkPhotoAdjustments[key] = Number(input.value);
+  const hslKeys = [
+    "hsl_hue",
+    "hsl_saturation",
+    "hsl_lightness"
+  ];
+
+  if (hslKeys.includes(key)) {
+
+    window.mkPhotoAdjustments.hslChannels =
+      window.mkPhotoAdjustments.hslChannels || {};
+
+    const channel = window.mkPhotoHSLChannel || "Red";
+
+    window.mkPhotoAdjustments.hslChannels[channel] =
+      window.mkPhotoAdjustments.hslChannels[channel] || {};
+
+    window.mkPhotoAdjustments.hslChannels[channel][key] =
+      Number(input.value);
+
+  } else {
+
+    window.mkPhotoAdjustments[key] = Number(input.value);
+
+  }
 
   if (labels[1]) {
     labels[1].textContent =
@@ -42764,6 +42807,7 @@ document.addEventListener("input", function(event) {
   }
 
   mkPhotoApplyAdjustments();
+
 });
   /* HSL selected colour channel */
 

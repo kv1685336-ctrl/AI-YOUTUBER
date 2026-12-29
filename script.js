@@ -13818,6 +13818,299 @@ body.light-theme .mk-photo-editor .mk-pe-tool.active span {
   }
 }
 
+/* ==========================================
+   MAKORA — CINEMATIC MOTION DESIGN
+   ========================================== */
+
+.mk-photo-editor {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Moving ambient light */
+
+.mk-photo-editor::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: -45%;
+  background:
+    radial-gradient(
+      ellipse at 20% 15%,
+      rgba(255,40,65,.13),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(180,20,50,.10),
+      transparent 30%
+    );
+  animation: mkStudioAmbient 16s ease-in-out infinite alternate;
+}
+
+.mk-photo-editor > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes mkStudioAmbient {
+  0% {
+    transform: translate3d(-3%, -2%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(5deg);
+  }
+  100% {
+    transform: translate3d(-1%, 4%, 0) rotate(-4deg);
+  }
+}
+
+/* Animated top-bar light trail */
+
+.mk-photo-editor .mk-pe-topbar {
+  position: relative;
+  overflow: hidden;
+}
+
+.mk-photo-editor .mk-pe-topbar::after {
+  content: "";
+  position: absolute;
+  left: -45%;
+  bottom: 0;
+  width: 45%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff334e,
+    #ff8791,
+    transparent
+  );
+  box-shadow: 0 0 15px #ff334e;
+  animation: mkRedTrail 7s linear infinite;
+}
+
+@keyframes mkRedTrail {
+  0% {
+    left: -45%;
+  }
+  100% {
+    left: 110%;
+  }
+}
+
+/* Cinematic canvas lighting */
+
+.mk-photo-editor .mk-pe-stage {
+  isolation: isolate;
+}
+
+.mk-photo-editor .mk-pe-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255,255,255,.035),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(240,45,65,.10),
+      transparent 35%
+    );
+  animation: mkCanvasGlow 9s ease-in-out infinite alternate;
+}
+
+.mk-photo-editor .mk-pe-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes mkCanvasGlow {
+  from {
+    opacity: .45;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Decorative canvas corner details */
+
+.mk-photo-editor .mk-pe-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 13px;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.035);
+  border-radius: 8px;
+}
+
+/* Premium floating tool surfaces */
+
+.mk-photo-editor .mk-pe-toolbar {
+  position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.025),
+      transparent
+    ),
+    var(--pe-panel);
+}
+
+.mk-photo-editor .mk-pe-tool {
+  overflow: hidden;
+  transform: translateY(0);
+}
+
+.mk-photo-editor .mk-pe-tool::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 15%,
+    rgba(255,255,255,.10) 50%,
+    transparent 85%
+  );
+  transform: translateX(-110%);
+}
+
+.mk-photo-editor .mk-pe-tool:hover::before {
+  opacity: 1;
+  animation: mkToolShine .7s ease;
+}
+
+@keyframes mkToolShine {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+.mk-photo-editor .mk-pe-tool.active {
+  box-shadow:
+    0 5px 22px rgba(240,50,75,.12),
+    inset 0 0 18px rgba(240,50,75,.045);
+}
+
+.mk-photo-editor .mk-pe-tool.active span {
+  text-shadow: 0 0 15px rgba(255,65,90,.55);
+}
+
+/* Editing panel entrance */
+
+.mk-photo-editor .mk-pe-control-panel {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(240,50,75,.045),
+      transparent 45%
+    ),
+    var(--pe-panel);
+  animation: mkPanelReveal .35s ease both;
+}
+
+@keyframes mkPanelReveal {
+  from {
+    opacity: .65;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Panel heading accent */
+
+.mk-photo-editor .mk-pe-panel-heading {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 9px;
+}
+
+.mk-photo-editor .mk-pe-panel-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg,#ff4058,transparent);
+}
+
+/* Smooth interaction */
+
+.mk-photo-editor button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-photo-editor .mk-pe-import:active,
+.mk-photo-editor .mk-pe-export:active {
+  transform: scale(.97);
+}
+
+/* Light theme adjustments */
+
+body.light-theme .mk-photo-editor::before {
+  opacity: .48;
+}
+
+body.light-theme .mk-photo-editor .mk-pe-stage::before {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255,255,255,.12),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(240,45,65,.055),
+      transparent 35%
+    );
+}
+
+body.light-theme .mk-photo-editor .mk-pe-stage::after {
+  border-color: rgba(0,0,0,.06);
+}
+
+body.light-theme .mk-photo-editor .mk-pe-control-panel {
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(240,50,75,.035),
+      transparent 45%
+    ),
+    #fff;
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-photo-editor::before,
+  .mk-photo-editor .mk-pe-topbar::after,
+  .mk-photo-editor .mk-pe-stage::before,
+  .mk-photo-editor .mk-pe-tool::before,
+  .mk-photo-editor .mk-pe-control-panel {
+    animation: none !important;
+  }
+}
+
   </style>
 
   <div class="mk-photo-editor">

@@ -42025,21 +42025,30 @@ function mkPhotoSelectTool(button, tool) {
 
 
   <div class="mk-pe-filter-grid">
+${[
+  {name:"Original",category:"All"},
+  {name:"Cinematic",category:"Cinema"},
+  {name:"Vintage",category:"Vintage"},
+  {name:"Noir",category:"Classic"},
+  {name:"Warm",category:"Portrait"},
+  {name:"Cool",category:"Cinema"},
+  {name:"Portrait",category:"Portrait"},
+  {name:"Drama",category:"Cinema"},
+  {name:"Fade",category:"Vintage"},
+  {name:"Mono",category:"Classic"},
+  {name:"Retro",category:"Vintage"},
+  {name:"Soft",category:"Portrait"},
 
-    ${[
-      {name:"Original",category:"All"},
-      {name:"Cinematic",category:"Cinema"},
-      {name:"Vintage",category:"Vintage"},
-      {name:"Noir",category:"Classic"},
-      {name:"Warm",category:"Portrait"},
-      {name:"Cool",category:"Cinema"},
-      {name:"Portrait",category:"Portrait"},
-      {name:"Drama",category:"Cinema"},
-      {name:"Fade",category:"Vintage"},
-      {name:"Mono",category:"Classic"},
-      {name:"Retro",category:"Vintage"},
-      {name:"Soft",category:"Portrait"}
-    ].map(filter => `
+  {name:"Vivid",category:"Classic"},
+  {name:"Vivid Warm",category:"Portrait"},
+  {name:"Vivid Cool",category:"Cinema"},
+  {name:"Dramatic Warm",category:"Cinema"},
+  {name:"Dramatic Cool",category:"Cinema"},
+  {name:"Silvertone",category:"Classic"},
+  {name:"Matte",category:"Vintage"},
+  {name:"Moody",category:"Cinema"},
+  {name:"Sepia",category:"Vintage"}
+].map(filter => `
       <button
         class="mk-pe-filter-option"
         type="button"
@@ -42507,62 +42516,107 @@ function mkPhotoApplyFilters(data, adjustments) {
 
   const presets = {
 
-    Cinematic: {
-      contrast: 1.22, saturation: 0.85,
-      red: 5, green: -2, blue: -8, fade: 0
-    },
+  Cinematic: {
+    contrast: 1.22, saturation: 0.85,
+    red: 5, green: -2, blue: -8, fade: 0
+  },
 
-    Vintage: {
-      contrast: 0.92, saturation: 0.72,
-      red: 18, green: 5, blue: -15, fade: 12
-    },
+  Vintage: {
+    contrast: 0.92, saturation: 0.72,
+    red: 18, green: 5, blue: -15, fade: 12
+  },
 
-    Noir: {
-      contrast: 1.3, saturation: 0,
-      red: 0, green: 0, blue: 0, fade: 0
-    },
+  Noir: {
+    contrast: 1.3, saturation: 0,
+    red: 0, green: 0, blue: 0, fade: 0
+  },
 
-    Warm: {
-      contrast: 1.02, saturation: 1.12,
-      red: 15, green: 4, blue: -12, fade: 0
-    },
+  Warm: {
+    contrast: 1.02, saturation: 1.12,
+    red: 15, green: 4, blue: -12, fade: 0
+  },
 
-    Cool: {
-      contrast: 1.04, saturation: 1.05,
-      red: -12, green: 2, blue: 16, fade: 0
-    },
+  Cool: {
+    contrast: 1.04, saturation: 1.05,
+    red: -12, green: 2, blue: 16, fade: 0
+  },
 
-    Portrait: {
-      contrast: 0.96, saturation: 0.92,
-      red: 7, green: 2, blue: -4, fade: 3
-    },
+  Portrait: {
+    contrast: 0.96, saturation: 0.92,
+    red: 7, green: 2, blue: -4, fade: 3
+  },
 
-    Drama: {
-      contrast: 1.4, saturation: 1.18,
-      red: 5, green: -3, blue: -5, fade: 0
-    },
+  Drama: {
+    contrast: 1.4, saturation: 1.18,
+    red: 5, green: -3, blue: -5, fade: 0
+  },
 
-    Fade: {
-      contrast: 0.82, saturation: 0.85,
-      red: 5, green: 5, blue: 5, fade: 25
-    },
+  Fade: {
+    contrast: 0.82, saturation: 0.85,
+    red: 5, green: 5, blue: 5, fade: 25
+  },
 
-    Mono: {
-      contrast: 1.08, saturation: 0,
-      red: 0, green: 0, blue: 0, fade: 0
-    },
+  Mono: {
+    contrast: 1.08, saturation: 0,
+    red: 0, green: 0, blue: 0, fade: 0
+  },
 
-    Retro: {
-      contrast: 0.95, saturation: 0.8,
-      red: 20, green: 8, blue: -18, fade: 15
-    },
+  Retro: {
+    contrast: 0.95, saturation: 0.8,
+    red: 20, green: 8, blue: -18, fade: 15
+  },
 
-    Soft: {
-      contrast: 0.88, saturation: 0.9,
-      red: 4, green: 3, blue: 1, fade: 8
-    }
+  Soft: {
+    contrast: 0.88, saturation: 0.9,
+    red: 4, green: 3, blue: 1, fade: 8
+  },
 
-  };
+  Vivid: {
+    contrast: 1.12, saturation: 1.4,
+    red: 2, green: 2, blue: 2, fade: 0
+  },
+
+  "Vivid Warm": {
+    contrast: 1.12, saturation: 1.35,
+    red: 17, green: 5, blue: -13, fade: 0
+  },
+
+  "Vivid Cool": {
+    contrast: 1.12, saturation: 1.35,
+    red: -13, green: 3, blue: 19, fade: 0
+  },
+
+  "Dramatic Warm": {
+    contrast: 1.48, saturation: 1.15,
+    red: 19, green: 4, blue: -14, fade: 0
+  },
+
+  "Dramatic Cool": {
+    contrast: 1.48, saturation: 1.12,
+    red: -16, green: 2, blue: 20, fade: 0
+  },
+
+  Silvertone: {
+    contrast: 1.2, saturation: 0,
+    red: 5, green: 3, blue: 2, fade: 5
+  },
+
+  Matte: {
+    contrast: 0.78, saturation: 0.82,
+    red: 8, green: 7, blue: 5, fade: 32
+  },
+
+  Moody: {
+    contrast: 1.32, saturation: 0.72,
+    red: -5, green: -3, blue: 8, fade: 3
+  },
+
+  Sepia: {
+    contrast: 0.95, saturation: 0.65,
+    red: 25, green: 10, blue: -18, fade: 18
+  }
+
+};
 
   const preset = presets[filterName];
 

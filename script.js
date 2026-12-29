@@ -14178,6 +14178,7 @@ function mkPhotoPositionTransformOverlay() {
   overlay.style.height = imageRect.height + "px";
 
   overlay.hidden = false;
+  mkPhotoEnableCropInteraction();
 }
 /* =====================================
    MAKORA PHOTO EDITING ENGINE
@@ -14921,6 +14922,182 @@ function mkPhotoApplyFilters(data, adjustments) {
     );
 
   }
+}
+function mkPhotoEnableCropInteraction() {
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  const frame = document.getElementById("mkTransformCropFrame");
+
+  if (!overlay || !frame) return;
+
+  // Prevent duplicate event listeners
+  if (frame.dataset.dragReady === "true") return;
+
+  frame.dataset.dragReady = "true";
+
+  let dragging = false;
+  let mode = "move";
+
+  let startX = 0;
+  let startY = 0;
+
+  let startLeft = 0;
+  let startTop = 0;
+  let startWidth = 0;
+  let startHeight = 0;
+
+  const minimumSize = 40;
+
+  frame.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+
+    const handle = e.target.closest(
+      ".mk-pe-crop-handle, .mk-pe-crop-edge"
+    );
+
+    mode = handle
+      ? handle.dataset.handle
+      : "move";
+
+    const overlayRect = overlay.getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    startLeft = frameRect.left - overlayRect.left;
+    startTop = frameRect.top - overlayRect.top;
+
+    startWidth = frameRect.width;
+    startHeight = frameRect.height;
+
+    frame.style.inset = "auto";
+    frame.style.left = startLeft + "px";
+    frame.style.top = startTop + "px";
+    frame.style.width = startWidth + "px";
+    frame.style.height = startHeight + "px";
+
+    dragging = true;
+
+    frame.setPointerCapture(e.pointerId);
+  });
+
+  frame.addEventListener("pointermove", function(e) {
+    if (!dragging) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    const maxWidth = overlay.clientWidth;
+    const maxHeight = overlay.clientHeight;
+
+    let left = startLeft;
+    let top = startTop;
+    let width = startWidth;
+    let height = startHeight;
+
+    if (mode === "move") {
+      left = Math.max(
+        0,
+        Math.min(maxWidth - width, startLeft + dx)
+      );
+
+      top = Math.max(
+        0,
+        Math.min(maxHeight - height, startTop + dy)
+      );
+    }
+
+    else {
+      if (mode.includes("l")) {
+        const change = Math.max(
+          -startLeft,
+          Math.min(startWidth - minimumSize, dx)
+        );
+
+        left = startLeft + change;
+        width = startWidth - change;
+      }
+
+      if (mode.includes("r")) {
+        width = Math.max(
+          minimumSize,
+          Math.min(
+            maxWidth - startLeft,
+            startWidth + dx
+          )
+        );
+      }
+
+      if (mode.includes("t")) {
+        const change = Math.max(
+          -startTop,
+          Math.min(startHeight - minimumSize, dy)
+        );
+
+        top = startTop + change;
+        height = startHeight - change;
+      }
+
+      if (mode.includes("b")) {
+        height = Math.max(
+          minimumSize,
+          Math.min(
+            maxHeight - startTop,
+            startHeight + dy
+          )
+        );
+      }
+
+      // Handle individual edge names
+      if (mode === "left") {
+        left = Math.max(0, Math.min(
+          startLeft + startWidth - minimumSize,
+          startLeft + dx
+        ));
+        width = startWidth + startLeft - left;
+      }
+
+      if (mode === "right") {
+        width = Math.max(
+          minimumSize,
+          Math.min(maxWidth - startLeft, startWidth + dx)
+        );
+      }
+
+      if (mode === "top") {
+        top = Math.max(0, Math.min(
+          startTop + startHeight - minimumSize,
+          startTop + dy
+        ));
+        height = startHeight + startTop - top;
+      }
+
+      if (mode === "bottom") {
+        height = Math.max(
+          minimumSize,
+          Math.min(maxHeight - startTop, startHeight + dy)
+        );
+      }
+    }
+
+    frame.style.left = left + "px";
+    frame.style.top = top + "px";
+    frame.style.width = width + "px";
+    frame.style.height = height + "px";
+  });
+
+  function stopDragging(e) {
+    if (!dragging) return;
+
+    dragging = false;
+
+    if (frame.hasPointerCapture(e.pointerId)) {
+      frame.releasePointerCapture(e.pointerId);
+    }
+  }
+
+  frame.addEventListener("pointerup", stopDragging);
+  frame.addEventListener("pointercancel", stopDragging);
 }
 /* =====================================
    MAKORA RGB COLOUR ENGINE

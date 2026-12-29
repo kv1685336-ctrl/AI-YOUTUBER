@@ -13660,12 +13660,29 @@ function mkPhotoSelectTool(button, tool) {
           <span></span>
           <span></span>
         </div>
-        <div class="mk-pe-crop-outline">
-          <i class="mk-pe-crop-handle tl"></i>
-          <i class="mk-pe-crop-handle tr"></i>
-          <i class="mk-pe-crop-handle bl"></i>
-          <i class="mk-pe-crop-handle br"></i>
-        </div>
+        <div class="mk-pe-crop-outline" id="mkTransformCropFrame">
+
+  <!-- Grid lines -->
+  <div class="mk-pe-crop-grid-lines">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Corner handles -->
+  <i class="mk-pe-crop-handle tl" data-handle="tl"></i>
+  <i class="mk-pe-crop-handle tr" data-handle="tr"></i>
+  <i class="mk-pe-crop-handle bl" data-handle="bl"></i>
+  <i class="mk-pe-crop-handle br" data-handle="br"></i>
+
+  <!-- Edge handles -->
+  <i class="mk-pe-crop-edge top" data-handle="top"></i>
+  <i class="mk-pe-crop-edge bottom" data-handle="bottom"></i>
+  <i class="mk-pe-crop-edge left" data-handle="left"></i>
+  <i class="mk-pe-crop-edge right" data-handle="right"></i>
+
+</div>
       </div>
     </div>
 

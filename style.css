@@ -24206,3 +24206,148 @@ body.light-theme #workspace #sideMenu > .menu-spacer + .menu-item {
   object-fit: cover;
   border-radius: inherit;
 }
+/* =================================
+   MAKORA TRANSFORM CROP WORKSPACE
+================================= */
+
+.mk-pe-transform-preview {
+  width: 100%;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.mk-pe-crop-stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#mkTransformImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mk-pe-crop-outline {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 80%;
+  height: 80%;
+  border: 1px solid #fff;
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.48);
+  box-sizing: border-box;
+  z-index: 5;
+  touch-action: none;
+}
+
+.mk-pe-crop-grid-lines {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.mk-pe-crop-grid-lines span {
+  border-right: 1px solid rgba(255,255,255,0.55);
+  border-bottom: 1px solid rgba(255,255,255,0.55);
+}
+
+.mk-pe-crop-grid-lines span:nth-child(3),
+.mk-pe-crop-grid-lines span:nth-child(4) {
+  border-bottom: none;
+}
+
+.mk-pe-crop-handle,
+.mk-pe-crop-edge {
+  position: absolute;
+  display: block;
+  background: #fff;
+  z-index: 10;
+}
+
+.mk-pe-crop-handle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #222;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mk-pe-crop-handle.tl {
+  left: 0;
+  top: 0;
+}
+
+.mk-pe-crop-handle.tr {
+  left: 100%;
+  top: 0;
+}
+
+.mk-pe-crop-handle.bl {
+  left: 0;
+  top: 100%;
+}
+
+.mk-pe-crop-handle.br {
+  left: 100%;
+  top: 100%;
+}
+
+.mk-pe-crop-edge {
+  border-radius: 5px;
+}
+
+.mk-pe-crop-edge.top,
+.mk-pe-crop-edge.bottom {
+  width: 42px;
+  height: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mk-pe-crop-edge.top {
+  top: -2px;
+}
+
+.mk-pe-crop-edge.bottom {
+  bottom: -2px;
+}
+
+.mk-pe-crop-edge.left,
+.mk-pe-crop-edge.right {
+  width: 5px;
+  height: 42px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mk-pe-crop-edge.left {
+  left: -2px;
+}
+
+.mk-pe-crop-edge.right {
+  right: -2px;
+}
+
+.mk-pe-crop-handle,
+.mk-pe-crop-edge {
+  touch-action: none;
+  cursor: grab;
+}

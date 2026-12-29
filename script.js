@@ -13641,28 +13641,155 @@ function mkPhotoSelectTool(button, tool) {
   const panels = {
 
     "Transform": `
-      ${section("Crop & Composition", `
-        ${select("Aspect ratio", ["Original","Free","1:1","4:5","3:4","16:9","9:16"])}
-        ${action("Apply Crop")}
-        ${action("Reset Crop")}
-      `)}
-      ${section("Rotate & Flip", `
-        ${action("↶ Rotate Left")}
-        ${action("↷ Rotate Right")}
-        ${action("↔ Flip Horizontal")}
-        ${action("↕ Flip Vertical")}
-      `)}
-      ${section("Resize Image", `
-        ${select("Preset", ["Original","HD","Full HD","Custom"])}
-        ${slider("Width", 1, 4000, 1200)}
-        ${slider("Height", 1, 4000, 1200)}
-        ${action("Apply Resize")}
-      `)}
-      ${section("Perspective", `
-        ${action("Straighten")}
-        ${action("Perspective Correction")}
-      `)}
-    `,
+  <div class="mk-pe-transform">
+
+    <div class="mk-pe-transform-header">
+      <div>
+        <h3>Transform</h3>
+        <p>Crop, rotate and adjust perspective</p>
+      </div>
+      <button class="mk-pe-transform-reset" onclick="mkTransformReset()">
+        Reset
+      </button>
+    </div>
+
+    <div class="mk-pe-transform-preview">
+      <div class="mk-pe-crop-stage" id="mkTransformCropStage">
+        <img id="mkTransformImage" alt="Transform preview">
+        <div class="mk-pe-crop-grid" id="mkTransformGrid">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="mk-pe-crop-outline">
+          <i class="mk-pe-crop-handle tl"></i>
+          <i class="mk-pe-crop-handle tr"></i>
+          <i class="mk-pe-crop-handle bl"></i>
+          <i class="mk-pe-crop-handle br"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="mk-pe-transform-toolbar">
+
+      <button onclick="mkTransformSetMode('crop')" class="active" id="mkTransformCropTab">
+        <span>▣</span>
+        Crop
+      </button>
+
+      <button onclick="mkTransformSetMode('straighten')" id="mkTransformStraightenTab">
+        <span>↗</span>
+        Straighten
+      </button>
+
+      <button onclick="mkTransformSetMode('perspective')" id="mkTransformPerspectiveTab">
+        <span>◇</span>
+        Perspective
+      </button>
+
+    </div>
+
+    <div class="mk-pe-transform-controls" id="mkTransformControls">
+
+      <div class="mk-pe-transform-control-group">
+
+        <div class="mk-pe-transform-control-heading">
+          <span>Aspect Ratio</span>
+        </div>
+
+        <div class="mk-pe-aspect-ratios">
+
+          <button onclick="mkTransformSetRatio('original')" class="active">Original</button>
+          <button onclick="mkTransformSetRatio('free')">Free</button>
+          <button onclick="mkTransformSetRatio('1:1')">1:1</button>
+          <button onclick="mkTransformSetRatio('4:5')">4:5</button>
+          <button onclick="mkTransformSetRatio('3:4')">3:4</button>
+          <button onclick="mkTransformSetRatio('16:9')">16:9</button>
+          <button onclick="mkTransformSetRatio('9:16')">9:16</button>
+
+        </div>
+
+      </div>
+
+      <div class="mk-pe-transform-control-group">
+
+        <div class="mk-pe-transform-control-heading">
+          <span>Rotate</span>
+          <span id="mkTransformRotationValue">0°</span>
+        </div>
+
+        <div class="mk-pe-transform-buttons">
+          <button onclick="mkTransformRotate(-90)">↶ Rotate Left</button>
+          <button onclick="mkTransformRotate(90)">↷ Rotate Right</button>
+          <button onclick="mkTransformFlip('horizontal')">↔ Flip</button>
+          <button onclick="mkTransformFlip('vertical')">↕ Flip</button>
+        </div>
+
+      </div>
+
+      <div class="mk-pe-transform-control-group">
+
+        <div class="mk-pe-transform-control-heading">
+          <span>Straighten</span>
+          <span id="mkTransformStraightenValue">0°</span>
+        </div>
+
+        <input
+          type="range"
+          id="mkTransformStraighten"
+          min="-45"
+          max="45"
+          value="0"
+          step="0.1"
+          oninput="mkTransformUpdateStraighten(this.value)"
+        >
+
+      </div>
+
+      <div class="mk-pe-transform-control-group">
+
+        <div class="mk-pe-transform-control-heading">
+          <span>Vertical Perspective</span>
+          <span id="mkTransformVerticalValue">0</span>
+        </div>
+
+        <input
+          type="range"
+          id="mkTransformVertical"
+          min="-100"
+          max="100"
+          value="0"
+          oninput="mkTransformUpdatePerspective()"
+        >
+
+      </div>
+
+      <div class="mk-pe-transform-control-group">
+
+        <div class="mk-pe-transform-control-heading">
+          <span>Horizontal Perspective</span>
+          <span id="mkTransformHorizontalValue">0</span>
+        </div>
+
+        <input
+          type="range"
+          id="mkTransformHorizontal"
+          min="-100"
+          max="100"
+          value="0"
+          oninput="mkTransformUpdatePerspective()"
+        >
+
+      </div>
+
+    </div>
+
+    <div class="mk-pe-transform-footer">
+      <button onclick="mkTransformCancel()">Cancel</button>
+      <button onclick="mkTransformApply()">Done</button>
+    </div>
+
+  </div>
+`,
 
     "Light": `
       ${section("Basic Light", `

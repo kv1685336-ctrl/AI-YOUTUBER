@@ -13371,7 +13371,26 @@ function showPhotoEditor() {
   color: white;
   font-weight: 750;
 }
+/* Main photo crop overlay */
+.mk-pe-main-crop-overlay {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  pointer-events: none;
+}
 
+.mk-pe-main-crop-overlay[hidden] {
+  display: none !important;
+}
+
+.mk-pe-main-crop-overlay #mkTransformCropFrame {
+  position: absolute;
+  inset: 8%;
+  box-sizing: border-box;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48);
+  pointer-events: auto;
+}
   </style>
 
   <div class="mk-photo-editor">
@@ -13425,6 +13444,32 @@ function showPhotoEditor() {
       <img id="mkPeImage"
         class="mk-pe-image"
         alt="Photo editing preview">
+      <div
+  class="mk-pe-main-crop-overlay"
+  id="mkPeMainCropOverlay"
+  hidden
+>
+  <div class="mk-pe-crop-outline" id="mkTransformCropFrame">
+
+    <div class="mk-pe-crop-grid-lines">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <i class="mk-pe-crop-handle tl" data-handle="tl"></i>
+    <i class="mk-pe-crop-handle tr" data-handle="tr"></i>
+    <i class="mk-pe-crop-handle bl" data-handle="bl"></i>
+    <i class="mk-pe-crop-handle br" data-handle="br"></i>
+
+    <i class="mk-pe-crop-edge top" data-handle="top"></i>
+    <i class="mk-pe-crop-edge bottom" data-handle="bottom"></i>
+    <i class="mk-pe-crop-edge left" data-handle="left"></i>
+    <i class="mk-pe-crop-edge right" data-handle="right"></i>
+
+  </div>
+</div>
 
       <div class="mk-pe-stage-info"
         id="mkPeDimensions">
@@ -13653,38 +13698,7 @@ function mkPhotoSelectTool(button, tool) {
       </button>
     </div>
 
-    <div class="mk-pe-transform-preview">
-      <div class="mk-pe-crop-stage" id="mkTransformCropStage">
-        <img id="mkTransformImage" alt="Transform preview">
-        <div class="mk-pe-crop-grid" id="mkTransformGrid">
-          <span></span>
-          <span></span>
-        </div>
-        <div class="mk-pe-crop-outline" id="mkTransformCropFrame">
-
-  <!-- Grid lines -->
-  <div class="mk-pe-crop-grid-lines">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <!-- Corner handles -->
-  <i class="mk-pe-crop-handle tl" data-handle="tl"></i>
-  <i class="mk-pe-crop-handle tr" data-handle="tr"></i>
-  <i class="mk-pe-crop-handle bl" data-handle="bl"></i>
-  <i class="mk-pe-crop-handle br" data-handle="br"></i>
-
-  <!-- Edge handles -->
-  <i class="mk-pe-crop-edge top" data-handle="top"></i>
-  <i class="mk-pe-crop-edge bottom" data-handle="bottom"></i>
-  <i class="mk-pe-crop-edge left" data-handle="left"></i>
-  <i class="mk-pe-crop-edge right" data-handle="right"></i>
-
-</div>
-      </div>
-    </div>
+    
 
     <div class="mk-pe-transform-toolbar">
 
@@ -14114,24 +14128,16 @@ ${[
     ${panels[tool] || ""}
   `;
     mkPhotoRestoreControls();
-// Load imported photo into Transform preview
-
-if (tool === "Transform") {
-
+  if (tool === "Transform") {
   requestAnimationFrame(() => {
-
-    const source = document.getElementById("mkPeImage");
-
-    const preview = document.getElementById("mkTransformImage");
-
-    if (source && preview && source.src) {
-
-      preview.src = source.src;
-
-    }
-
+    mkPhotoPositionTransformOverlay();
   });
+} else {
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  if (overlay) overlay.hidden = true;
 }
+
+
 
 // Generate filter previews when Filters is opened
 if (tool === "Filters") {
@@ -14142,6 +14148,36 @@ if (tool === "Filters") {
 
 document.getElementById("mkPeStatus").textContent =
   tool + " workspace";
+}
+function mkPhotoPositionTransformOverlay() {
+  const stage = document.getElementById("mkPeStage");
+  const image = document.getElementById("mkPeImage");
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+
+  if (!stage || !image || !overlay) return;
+
+  if (
+    !stage.classList.contains("has-image") ||
+    !image.complete ||
+    !image.naturalWidth
+  ) {
+    overlay.hidden = true;
+    return;
+  }
+
+  const stageRect = stage.getBoundingClientRect();
+  const imageRect = image.getBoundingClientRect();
+
+  overlay.style.left =
+    (imageRect.left - stageRect.left) + "px";
+
+  overlay.style.top =
+    (imageRect.top - stageRect.top) + "px";
+
+  overlay.style.width = imageRect.width + "px";
+  overlay.style.height = imageRect.height + "px";
+
+  overlay.hidden = false;
 }
 /* =====================================
    MAKORA PHOTO EDITING ENGINE

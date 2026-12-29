@@ -12905,21 +12905,34 @@ function showPhotoEditor() {
     }
 
     .mk-pe-image {
-      display: none;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 3px;
-      box-shadow: 0 12px 45px #0008;
-    }
+  display: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 1 auto;
+  align-self: center;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: 0 12px 45px #0008;
+}
 
-    .mk-pe-stage.has-image .mk-pe-empty {
-      display: none;
-    }
+.mk-pe-stage.has-image {
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+}
 
-    .mk-pe-stage.has-image .mk-pe-image {
-      display: block;
-    }
+.mk-pe-stage.has-image .mk-pe-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
 
     .mk-pe-stage-info {
       position: absolute;

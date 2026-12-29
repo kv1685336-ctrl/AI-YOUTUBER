@@ -42391,6 +42391,7 @@ const lightnessAdjustment =
     data[i + 2] = Math.round((nb + m) * 255);
   }
 }
+
 function mkPhotoApplyEffects(pixels, adjustments, width, height) {
 
   const data = pixels.data;
@@ -42410,10 +42411,18 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
   ) return;
 
   const original = new Uint8ClampedArray(data);
+  const length = data.length;
 
-  // Create a simple neighbouring-pixel average.
+  // Smooth Gaussian-like blur.
   function makeBlurred(source) {
+
     const result = new Uint8ClampedArray(source.length);
+
+    const weights = [
+      1, 2, 1,
+      2, 4, 2,
+      1, 2, 1
+    ];
 
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -42421,8 +42430,10 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
         const index = (y * width + x) * 4;
 
         for (let c = 0; c < 3; c++) {
+
           let total = 0;
-          let count = 0;
+          let weightTotal = 0;
+          let w = 0;
 
           for (let oy = -1; oy <= 1; oy++) {
             for (let ox = -1; ox <= 1; ox++) {
@@ -42430,12 +42441,14 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
               const nx = Math.max(0, Math.min(width - 1, x + ox));
               const ny = Math.max(0, Math.min(height - 1, y + oy));
 
-              total += source[(ny * width + nx) * 4 + c];
-              count++;
+              const weight = weights[w++];
+
+              total += source[(ny * width + nx) * 4 + c] * weight;
+              weightTotal += weight;
             }
           }
 
-          result[index + c] = total / count;
+          result[index + c] = total / weightTotal;
         }
 
         result[index + 3] = source[index + 3];
@@ -42445,18 +42458,27 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
     return result;
   }
 
-  // Noise reduction and blur.
-  if (noiseReduction || blur) {
+  // Calculate local detail.
+  function getDetail(source, softened, index, channel) {
+    return source[index + channel] - softened[index + channel];
+  }
+
+  // 1. Blur and noise reduction.
+  if (blur || noiseReduction) {
 
     const softened = makeBlurred(original);
 
-    const amount = Math.min(
-      1,
-      noiseReduction / 100 * 0.8 + blur / 100 * 0.65
-    );
+    for (let i = 0; i < length; i += 4) {
 
-    for (let i = 0; i < data.length; i += 4) {
+      let amount = Math.min(1, blur / 100);
+
+      // Noise reduction uses a gentler blend.
+      amount += Math.min(1, noiseReduction / 100) * 0.35;
+
+      amount = Math.min(1, amount);
+
       for (let c = 0; c < 3; c++) {
+
         data[i + c] = clamp(
           original[i + c] +
           (softened[i + c] - original[i + c]) * amount
@@ -42465,51 +42487,56 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
     }
   }
 
-  // Clarity and sharpening.
+  // 2. Clarity and sharpening.
   if (clarity || sharpen) {
 
     const source = new Uint8ClampedArray(data);
     const softened = makeBlurred(source);
 
-    for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; i < length; i += 4) {
 
       for (let c = 0; c < 3; c++) {
 
-        const detail = source[i + c] - softened[i + c];
+        const detail = getDetail(source, softened, i, c);
+
+        const clarityAmount = clarity / 100 * 1.1;
+        const sharpenAmount = sharpen / 100 * 1.4;
 
         data[i + c] = clamp(
           source[i + c] +
-          detail * (
-            clarity / 100 * 1.5 +
-            sharpen / 100 * 2
-          )
+          detail * (clarityAmount + sharpenAmount)
         );
       }
     }
   }
 
-  // Fade: lift darker tones and soften contrast.
+  // 3. Natural fade.
   if (fade) {
 
     const amount = fade / 100;
 
-    for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; i < length; i += 4) {
+
       for (let c = 0; c < 3; c++) {
 
+        const value = data[i + c];
+
         data[i + c] = clamp(
-          data[i + c] * (1 - amount * 0.25) +
-          255 * amount * 0.12
+          value * (1 - amount * 0.22) +
+          255 * amount * 0.10 +
+          128 * amount * 0.04
         );
       }
     }
   }
 
-  // Vignette: gently darken the outer edges.
+  // 4. Soft vignette.
   if (vignette) {
 
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const maxDistance = Math.sqrt(
+    const centerX = (width - 1) / 2;
+    const centerY = (height - 1) / 2;
+
+    const radius = Math.sqrt(
       centerX * centerX + centerY * centerY
     );
 
@@ -42518,17 +42545,20 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
 
-        const distance = Math.sqrt(
-          (x - centerX) ** 2 +
-          (y - centerY) ** 2
-        ) / maxDistance;
+        const dx = (x - centerX) / Math.max(1, centerX);
+        const dy = (y - centerY) / Math.max(1, centerY);
 
-        const strength = Math.max(
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        const edge = Math.max(
           0,
-          Math.min(1, (distance - 0.35) / 0.65)
+          Math.min(1, (distance - 0.45) / 0.55)
         );
 
-        const factor = 1 - strength * amount * 0.7;
+        const smoothEdge = edge * edge * (3 - 2 * edge);
+
+        const factor = 1 - smoothEdge * amount * 0.55;
+
         const index = (y * width + x) * 4;
 
         for (let c = 0; c < 3; c++) {
@@ -42538,15 +42568,15 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
     }
   }
 
-  // Grain: add subtle, consistent pixel variation.
+  // 5. Film-like grain.
   if (grain) {
 
-    const amount = grain / 100 * 35;
+    const amount = grain / 100 * 24;
 
-    for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; i < length; i += 4) {
 
-      const seed = Math.sin(i * 12.9898) * 43758.5453;
-      const noise = ((seed - Math.floor(seed)) - 0.5) * amount;
+      const seed = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      const noise = (seed - Math.floor(seed) - 0.5) * amount;
 
       for (let c = 0; c < 3; c++) {
         data[i + c] = clamp(data[i + c] + noise);
@@ -42554,6 +42584,7 @@ function mkPhotoApplyEffects(pixels, adjustments, width, height) {
     }
   }
 }
+
 /* =====================================
    MAKORA VIBRANCE ENGINE
    Shared by Preview and Export

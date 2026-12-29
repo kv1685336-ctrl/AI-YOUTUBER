@@ -42027,27 +42027,32 @@ function mkPhotoSelectTool(button, tool) {
   <div class="mk-pe-filter-grid">
 ${[
   {name:"Original",category:"All"},
-  {name:"Cinematic",category:"Cinema"},
-  {name:"Vintage",category:"Vintage"},
-  {name:"Noir",category:"Classic"},
   {name:"Warm",category:"Portrait"},
   {name:"Cool",category:"Cinema"},
-  {name:"Portrait",category:"Portrait"},
-  {name:"Drama",category:"Cinema"},
-  {name:"Fade",category:"Vintage"},
-  {name:"Mono",category:"Classic"},
-  {name:"Retro",category:"Vintage"},
-  {name:"Soft",category:"Portrait"},
-
+  
+  {name:"Matte",category:"Vintage"},
+  {name:"Moody",category:"Cinema"},
+  {name:"Sepia",category:"Vintage"},
+  
   {name:"Vivid",category:"Classic"},
   {name:"Vivid Warm",category:"Portrait"},
   {name:"Vivid Cool",category:"Cinema"},
+  
+  {name:"Drama",category:"Cinema"},
   {name:"Dramatic Warm",category:"Cinema"},
   {name:"Dramatic Cool",category:"Cinema"},
+  
+  {name:"Fade",category:"Vintage"},
+  {name:"Cinematic",category:"Cinema"},
+  {name:"Vintage",category:"Vintage"},
+  
+  {name:"Noir",category:"Classic"},
+  {name:"Mono",category:"Classic"},
   {name:"Silvertone",category:"Classic"},
-  {name:"Matte",category:"Vintage"},
-  {name:"Moody",category:"Cinema"},
-  {name:"Sepia",category:"Vintage"}
+  
+  {name:"Soft",category:"Portrait"},
+  {name:"Portrait",category:"Portrait"},
+  {name:"Retro",category:"Vintage"} 
 ].map(filter => `
       <button
         class="mk-pe-filter-option"
@@ -42457,13 +42462,28 @@ function mkPhotoApplyVibrance(data, amount) {
   }
 }
 function mkPhotoUpdateFilterThumbnails() {
+
   const image = document.getElementById("mkPeImage");
 
-  if (!image || !image.complete || !image.naturalWidth) return;
+  if (!image) return;
 
-  document.querySelectorAll(
+  // Wait until the imported image is ready
+  if (!image.complete || !image.naturalWidth) {
+
+    image.addEventListener(
+      "load",
+      mkPhotoUpdateFilterThumbnails,
+      { once: true }
+    );
+
+    return;
+  }
+
+  const buttons = document.querySelectorAll(
     "#mkPeControlPanel .mk-pe-filter-option"
-  ).forEach(button => {
+  );
+
+  buttons.forEach(button => {
 
     const canvas = button.querySelector(
       ".mk-filter-preview-canvas"
@@ -42474,14 +42494,20 @@ function mkPhotoUpdateFilterThumbnails() {
     const name = button.dataset.filterName;
 
     const width = 140;
-    const height = Math.round(
-      width * image.naturalHeight / image.naturalWidth
+
+    const height = Math.max(
+      1,
+      Math.round(width * image.naturalHeight / image.naturalWidth)
     );
 
     canvas.width = width;
     canvas.height = height;
 
     const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, width, height);
 
     ctx.drawImage(image, 0, 0, width, height);
 
@@ -42491,12 +42517,17 @@ function mkPhotoUpdateFilterThumbnails() {
 
     const previewAdjustments = {
       ...window.mkPhotoAdjustments,
-      filterName: name
+      filterName: name,
+      filter_intensity: 100
     };
 
-    mkPhotoApplyFilters(pixels, previewAdjustments);
+    mkPhotoApplyFilters(
+      pixels,
+      previewAdjustments
+    );
 
     ctx.putImageData(pixels, 0, 0);
+
   });
 }
 /* MAKORA PHOTO FILTER ENGINE */

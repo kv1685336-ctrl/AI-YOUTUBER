@@ -42234,8 +42234,15 @@ ${[
   `;
     mkPhotoRestoreControls();
 
-  document.getElementById("mkPeStatus").textContent =
-    tool + " workspace";
+// Generate filter previews when Filters is opened
+if (tool === "Filters") {
+  requestAnimationFrame(() => {
+    mkPhotoUpdateFilterThumbnails();
+  });
+}
+
+document.getElementById("mkPeStatus").textContent =
+  tool + " workspace";
 }
 /* =====================================
    MAKORA PHOTO EDITING ENGINE

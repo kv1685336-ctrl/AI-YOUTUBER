@@ -42078,11 +42078,14 @@ ${[
 
 `)}
       ${section("Effects", `
-        ${slider("Grain",0,100,0)}
-        ${slider("Blur",0,100,0)}
-        ${slider("Sharpen",0,100,0)}
-        ${slider("Vignette",0,100,0)}
-      `)}
+  ${slider("Grain",0,100,0)}
+  ${slider("Blur",0,100,0)}
+  ${slider("Sharpen",0,100,0)}
+  ${slider("Vignette",0,100,0)}
+  ${slider("Clarity",-100,100,0)}
+  ${slider("Noise Reduction",0,100,0)}
+  ${slider("Fade",0,100,0)}
+`)}
     `,
 
     "Retouch": `
@@ -42386,6 +42389,169 @@ const lightnessAdjustment =
     data[i] = Math.round((nr + m) * 255);
     data[i + 1] = Math.round((ng + m) * 255);
     data[i + 2] = Math.round((nb + m) * 255);
+  }
+}
+function mkPhotoApplyEffects(pixels, adjustments, width, height) {
+
+  const data = pixels.data;
+  const clamp = value => Math.max(0, Math.min(255, value));
+
+  const grain = Number(adjustments.grain) || 0;
+  const blur = Number(adjustments.blur) || 0;
+  const sharpen = Number(adjustments.sharpen) || 0;
+  const vignette = Number(adjustments.vignette) || 0;
+  const clarity = Number(adjustments.clarity) || 0;
+  const noiseReduction = Number(adjustments.noise_reduction) || 0;
+  const fade = Number(adjustments.fade) || 0;
+
+  if (
+    !grain && !blur && !sharpen && !vignette &&
+    !clarity && !noiseReduction && !fade
+  ) return;
+
+  const original = new Uint8ClampedArray(data);
+
+  // Create a simple neighbouring-pixel average.
+  function makeBlurred(source) {
+    const result = new Uint8ClampedArray(source.length);
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+
+        const index = (y * width + x) * 4;
+
+        for (let c = 0; c < 3; c++) {
+          let total = 0;
+          let count = 0;
+
+          for (let oy = -1; oy <= 1; oy++) {
+            for (let ox = -1; ox <= 1; ox++) {
+
+              const nx = Math.max(0, Math.min(width - 1, x + ox));
+              const ny = Math.max(0, Math.min(height - 1, y + oy));
+
+              total += source[(ny * width + nx) * 4 + c];
+              count++;
+            }
+          }
+
+          result[index + c] = total / count;
+        }
+
+        result[index + 3] = source[index + 3];
+      }
+    }
+
+    return result;
+  }
+
+  // Noise reduction and blur.
+  if (noiseReduction || blur) {
+
+    const softened = makeBlurred(original);
+
+    const amount = Math.min(
+      1,
+      noiseReduction / 100 * 0.8 + blur / 100 * 0.65
+    );
+
+    for (let i = 0; i < data.length; i += 4) {
+      for (let c = 0; c < 3; c++) {
+        data[i + c] = clamp(
+          original[i + c] +
+          (softened[i + c] - original[i + c]) * amount
+        );
+      }
+    }
+  }
+
+  // Clarity and sharpening.
+  if (clarity || sharpen) {
+
+    const source = new Uint8ClampedArray(data);
+    const softened = makeBlurred(source);
+
+    for (let i = 0; i < data.length; i += 4) {
+
+      for (let c = 0; c < 3; c++) {
+
+        const detail = source[i + c] - softened[i + c];
+
+        data[i + c] = clamp(
+          source[i + c] +
+          detail * (
+            clarity / 100 * 1.5 +
+            sharpen / 100 * 2
+          )
+        );
+      }
+    }
+  }
+
+  // Fade: lift darker tones and soften contrast.
+  if (fade) {
+
+    const amount = fade / 100;
+
+    for (let i = 0; i < data.length; i += 4) {
+      for (let c = 0; c < 3; c++) {
+
+        data[i + c] = clamp(
+          data[i + c] * (1 - amount * 0.25) +
+          255 * amount * 0.12
+        );
+      }
+    }
+  }
+
+  // Vignette: gently darken the outer edges.
+  if (vignette) {
+
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const maxDistance = Math.sqrt(
+      centerX * centerX + centerY * centerY
+    );
+
+    const amount = vignette / 100;
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+
+        const distance = Math.sqrt(
+          (x - centerX) ** 2 +
+          (y - centerY) ** 2
+        ) / maxDistance;
+
+        const strength = Math.max(
+          0,
+          Math.min(1, (distance - 0.35) / 0.65)
+        );
+
+        const factor = 1 - strength * amount * 0.7;
+        const index = (y * width + x) * 4;
+
+        for (let c = 0; c < 3; c++) {
+          data[index + c] = clamp(data[index + c] * factor);
+        }
+      }
+    }
+  }
+
+  // Grain: add subtle, consistent pixel variation.
+  if (grain) {
+
+    const amount = grain / 100 * 35;
+
+    for (let i = 0; i < data.length; i += 4) {
+
+      const seed = Math.sin(i * 12.9898) * 43758.5453;
+      const noise = ((seed - Math.floor(seed)) - 0.5) * amount;
+
+      for (let c = 0; c < 3; c++) {
+        data[i + c] = clamp(data[i + c] + noise);
+      }
+    }
   }
 }
 /* =====================================
@@ -43550,6 +43716,14 @@ mkPhotoApplyFilters(data, a);
     data[i + 1] -= tint * 0.55;
     data[i + 2] += tint * 0.35;
   }
+  
+
+  mkPhotoApplyEffects(
+    pixels,
+    a,
+    canvas.width,
+    canvas.height
+  );
 
   ctx.putImageData(pixels, 0, 0);
 

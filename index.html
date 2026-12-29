@@ -43387,11 +43387,18 @@ mkPhotoApplyRGB(data, a);
     data[i + 2] = Math.max(0, Math.min(255, b));
   }
 
+    // Apply Effects before exporting
+  mkPhotoApplyEffects(
+    pixels,
+    a,
+    width,
+    height
+  );
+
   ctx.putImageData(pixels, 0, 0);
 
   return canvas;
 }
-
 function mkPhotoOpenExport() {
   const existing = document.getElementById("mkPeExportOverlay");
   if (existing) existing.remove();

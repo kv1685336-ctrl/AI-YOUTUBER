@@ -14114,6 +14114,24 @@ ${[
     ${panels[tool] || ""}
   `;
     mkPhotoRestoreControls();
+// Load imported photo into Transform preview
+
+if (tool === "Transform") {
+
+  requestAnimationFrame(() => {
+
+    const source = document.getElementById("mkPeImage");
+
+    const preview = document.getElementById("mkTransformImage");
+
+    if (source && preview && source.src) {
+
+      preview.src = source.src;
+
+    }
+
+  });
+}
 
 // Generate filter previews when Filters is opened
 if (tool === "Filters") {

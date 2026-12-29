@@ -1,0 +1,4065 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAKORA</title> 
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">MΛKORΛ</div>
+
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button id="welcomeSettingsButton" class="secondary"
+      onclick="openWelcomeSettings()" data-i18n="settings">
+      Settings
+    </button>
+
+    <button id="navLogin" class="login-btn"
+      onclick="showPage('login')" data-i18n="login">
+      Log in
+    </button>
+    <button id="headerCredits"
+  class="header-credits hidden"
+  onclick="openCreditsFromHeader()"
+  title="Makora Credits">
+  
+<svg viewBox="0 0 40 40"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-label="Makora Credits"
+     role="img">
+  <path
+    d="M20 2.5 L35 11.25 L35 28.75 L20 37.5 L5 28.75 L5 11.25 Z"
+    fill="none"
+    stroke="#ff303f"
+    stroke-width="3"
+    stroke-linejoin="round"/>
+  <path
+    d="M11 27 V14 L20 22 L29 14 V27"
+    fill="none"
+    stroke="#ff4657"
+    stroke-width="3.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"/>
+</svg>
+
+  <span id="headerCreditBalance">—</span>
+</button>
+
+    <button id="navLogout" class="login-btn hidden"
+      onclick="logout()" data-i18n="logout">
+      Log out
+    </button>
+  </div>
+</header>
+
+  
+<!-- WELCOME PAGE -->
+
+<!-- WELCOME PAGE -->
+
+<section id="welcome" class="hero">
+
+  
+
+
+<div class="welcome-logo">
+
+  <img
+    src="app-logo-animated-transparent.webp"
+    alt="welcome logo" >
+    
+</div>
+
+ 
+
+
+    
+
+  <div class="tagline" data-i18n="tagline">
+    YOUR CONTENT. YOUR AI CREATOR.
+  </div>
+
+  <h1>
+    <span data-i18n="welcomeTitle">Your creative studio,</span><br>
+    <span class="red" data-i18n="welcomeSubtitle">powered by AI.</span>
+  </h1>
+
+  <p data-i18n="welcomeDescription">
+    Research, create, edit, publish and improve. Let Makora manage your content journey across platforms while you stay in control.
+    </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="showPage('signup')"
+      data-i18n="getStarted">
+      Get Started
+    </button>
+
+    <button class="secondary" onclick="showPage('login')"
+      data-i18n="login">
+      Log in
+    </button>
+  </div>
+
+
+<button
+  class="makora-scroll-indicator"
+  onclick="document.getElementById('welcomeShowcase').scrollIntoView({behavior:'smooth'})"
+  aria-label="Explore Makora">
+
+  <span class="scroll-label">EXPLORE MAKORA</span>
+
+  <span class="scroll-line"></span>
+
+  <span class="scroll-arrow">↓</span>
+
+</button>
+  
+</section>
+
+<!-- =====================================
+     MAKORA PREMIUM INTRODUCTION
+===================================== -->
+
+<section id="welcomeShowcase" class="hidden">
+
+  <div class="showcase-container">
+
+    <div class="showcase-eyebrow">
+      <span class="showcase-dot"></span>
+      THE MAKORA EXPERIENCE
+    </div>
+
+    <h2 class="showcase-heading">
+      Everything your content needs.
+      <span>One intelligent workspace.</span>
+    </h2>
+
+    <p class="showcase-description">
+      From your first idea to your final publication,
+      Makora brings your entire content journey
+      together in one creative environment.
+    </p>
+
+    <!-- FEATURE CARDS -->
+
+    <div class="makora-feature-grid">
+
+      <!-- CREATE -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">01 / CREATE</span>
+          <span class="feature-symbol">✳</span>
+        </div>
+
+        <div class="feature-visual create-visual">
+          <div class="visual-glow"></div>
+
+          <div class="visual-content">
+            <span class="visual-icon">✦</span>
+            <span>YOUR IDEAS</span>
+            <span class="visual-arrow">↓</span>
+            <strong>AI CREATION</strong>
+          </div>
+        </div>
+
+        <h3>Create without limits.</h3>
+
+        <p>
+          Turn your ideas into content with AI-powered
+          generation tools for your creative workflow.
+        </p>
+
+        <span class="feature-bottom">
+          AI CONTENT GENERATION
+        </span>
+
+      </article>
+
+      <!-- EDIT -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">02 / EDIT</span>
+          <span class="feature-symbol">◈</span>
+        </div>
+
+        <div class="feature-visual edit-visual">
+
+          <div class="editor-preview">
+
+            <div class="editor-preview-top">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="editor-preview-screen">
+              <span>MAKORA STUDIO</span>
+              <strong>CREATE YOUR STORY</strong>
+            </div>
+
+            <div class="editor-timeline">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <h3>Make every frame count.</h3>
+
+        <p>
+          Bring your videos together with creative
+          editing tools and AI-assisted improvements.
+        </p>
+
+        <span class="feature-bottom">
+          CREATIVE VIDEO EDITING
+        </span>
+
+      </article>
+
+      <!-- MANAGE -->
+
+      <article class="makora-feature-card">
+
+        <div class="feature-top">
+          <span class="feature-number">03 / MANAGE</span>
+          <span class="feature-symbol">◎</span>
+        </div>
+
+        <div class="feature-visual manage-visual">
+
+          <div class="manage-orbit orbit-one"></div>
+          <div class="manage-orbit orbit-two"></div>
+
+          <div class="manage-center">
+            M
+          </div>
+
+          <span class="manage-node node-one">AI</span>
+          <span class="manage-node node-two">↗</span>
+          <span class="manage-node node-three">●</span>
+
+        </div>
+
+        <h3>Manage your journey.</h3>
+
+        <p>
+          Organise your content workflow and manage
+          your connected social media activities
+          with greater control.
+        </p>
+
+        <span class="feature-bottom">
+          SOCIAL MEDIA MANAGEMENT
+        </span>
+
+      </article>
+
+    </div>
+
+    <!-- FINAL STATEMENT -->
+
+    <div class="showcase-bottom">
+
+      <div class="showcase-bottom-line"></div>
+
+      <p>
+        YOUR CONTENT.
+        <span>YOUR CREATIVE CONTROL.</span>
+      </p>
+
+      <span class="showcase-brand">
+        MΛKORΛ
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ==========================================
+     PUBLIC INFORMATION CENTRE
+========================================== -->
+<main id="publicInfo" class="hidden public-info-page">
+  <div class="public-info-shell">
+
+    <div class="public-info-topbar">
+      <button type="button" class="public-info-back" onclick="showPage('welcome')">
+        ← Back to Makora
+      </button>
+      <span class="public-info-brand">MΛKORΛ <i>INFORMATION CENTRE</i></span>
+    </div>
+
+    <section class="public-info-hero">
+      <span class="public-info-eyebrow">THE MAKORA EXPERIENCE</span>
+      <h1>Everything you need to <em>know.</em></h1>
+      <p>Learn about Makora, find answers, understand how your information is handled, and contact our team.</p>
+    </section>
+
+    <nav class="public-info-nav" aria-label="Information pages">
+      <button type="button" data-public-tab="about" onclick="showPublicInfoSection('about')">About Makora</button>
+      <button type="button" data-public-tab="help" onclick="showPublicInfoSection('help')">Help &amp; Support</button>
+      <button type="button" data-public-tab="privacy" onclick="showPublicInfoSection('privacy')">Privacy Policy</button>
+      <button type="button" data-public-tab="terms" onclick="showPublicInfoSection('terms')">Terms of Use</button>
+    </nav>
+
+    <!-- ABOUT -->
+    <section id="publicInfo-about" class="public-info-section">
+      <div class="public-info-section-heading">
+        <span>01 / ABOUT</span>
+        <h2>Your creative work. <em>One intelligent workspace.</em></h2>
+        <p>Makora is being developed to help creators bring content creation, editing, and social media workflows together.</p>
+      </div>
+
+      <div class="public-about-brand-card">
+        <div class="public-about-orbit orbit-a"></div>
+        <div class="public-about-orbit orbit-b"></div>
+        <div class="public-about-mark">M</div>
+        <div>
+          <span class="public-about-kicker">YOUR CREATIVE STUDIO</span>
+          <h3>MΛKORΛ</h3>
+          <p>Your creative studio, powered by AI.</p>
+        </div>
+      </div>
+
+      <div class="public-info-card-grid">
+        <article class="public-info-card">
+          <span class="public-card-index">OUR PURPOSE</span>
+          <h3>Make creating simpler.</h3>
+          <p>Creators often have to move between tools to plan ideas, make content, edit media, and manage their online presence. Makora aims to bring more of that workflow into one place.</p>
+        </article>
+
+        <article class="public-info-card">
+          <span class="public-card-index">OUR MISSION</span>
+          <h3>More time for creativity.</h3>
+          <p>Build useful, accessible tools that reduce repetitive work and help creators stay in control of their content decisions.</p>
+        </article>
+
+        <article class="public-info-card">
+          <span class="public-card-index">OUR VISION</span>
+          <h3>One connected workspace.</h3>
+          <p>A future where creators can plan, create, manage, and understand their social media activity through one connected platform.</p>
+        </article>
+      </div>
+
+      <div class="public-info-card public-capabilities-card">
+        <span class="public-card-index">THE PLATFORM</span>
+        <h3>What Makora is building</h3>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">✦</span>
+          <div><strong>AI content assistance</strong><p>Support for ideas, scripts, titles, descriptions, and creative workflows.</p></div>
+          <small class="status-building">In development</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">◈</span>
+          <div><strong>Video and audio tools</strong><p>Tools to create, edit, and prepare media for publishing.</p></div>
+          <small class="status-building">In development</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">◎</span>
+          <div><strong>Social media management</strong><p>A workspace for organising social media tasks and connected accounts.</p></div>
+          <small class="status-planned">Planned / evolving</small>
+        </div>
+
+        <div class="public-capability-row">
+          <span class="public-capability-icon">↗</span>
+          <div><strong>Insights and automation</strong><p>Future tools to help creators understand performance and automate selected workflows with control.</p></div>
+          <small class="status-planned">Future vision</small>
+        </div>
+
+        <p class="public-info-disclaimer">Makora is actively being developed. Availability can vary by feature, account, and release.</p>
+      </div>
+    </section>
+
+    <!-- HELP & SUPPORT -->
+    <section id="publicInfo-help" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>02 / SUPPORT</span>
+        <h2>How can we <em>help?</em></h2>
+        <p>Find quick answers to common questions. If you still need help, contact the Makora team by email.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Getting started</h3>
+        <details class="public-faq">
+          <summary>What is Makora?</summary>
+          <p>Makora is an AI-powered creative and social media management workspace being built to help creators plan, create, edit, and manage content.</p>
+        </details>
+        <details class="public-faq">
+          <summary>Do I need an account?</summary>
+          <p>You can explore the public information pages without an account. An account is required for features that save personal settings, conversations, or account-related data.</p>
+        </details>
+        <details class="public-faq">
+          <summary>Are all features available now?</summary>
+          <p>No. Makora is under active development. Some tools may be available, some may be limited, and others are still planned.</p>
+        </details>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Account and privacy</h3>
+        <details class="public-faq">
+          <summary>I cannot log in. What should I do?</summary>
+          <p>Check your email address and password, confirm your internet connection, and use the password-reset option on the login page if needed.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How can I request a copy of my data?</summary>
+          <p>Sign in and open Settings → Privacy &amp; Data to use the available data-export control.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How can I request account deletion?</summary>
+          <p>Sign in and open Settings → Security to use the account-deletion controls. If the process does not complete, email us from the address associated with your account.</p>
+        </details>
+        <details class="public-faq">
+          <summary>How do I connect social media accounts?</summary>
+          <p>Open Settings → Social Media. Only use integrations that are visibly enabled in your current Makora account.</p>
+        </details>
+      </div>
+
+      <div class="public-info-card">
+        <h3>Troubleshooting</h3>
+        <details class="public-faq">
+          <summary>Makora is not responding</summary>
+          <p>Check your internet connection, refresh the page, and try again. If the problem continues, contact support with the feature name and a description of the issue.</p>
+        </details>
+        <details class="public-faq">
+          <summary>A generated result looks incorrect</summary>
+          <p>AI-generated content can be inaccurate or incomplete. Review and verify it before using or publishing it.</p>
+        </details>
+        <details class="public-faq">
+          <summary>My media upload is not working</summary>
+          <p>Check that the file format and size are supported by the specific tool, then try again with a stable internet connection.</p>
+        </details>
+      </div>
+
+      <div class="public-contact-card">
+        <div>
+          <span class="public-card-index">WE'RE HERE TO HELP</span>
+          <h3>Talk to the Makora team.</h3>
+          <p>For account issues, technical problems, privacy requests, or general questions, send us an email.</p>
+          <a class="public-contact-email" href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">kv1685336@gmail.com</a>
+        </div>
+        <a class="public-contact-button" href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">Contact Support ↗</a>
+      </div>
+
+      <div class="public-info-card public-feedback-card">
+        <div>
+          <h3>Have an idea or suggestion?</h3>
+          <p>Tell us what would make Makora more useful.</p>
+        </div>
+        <a href="mailto:kv1685336@gmail.com?subject=Makora%20Feedback%20and%20Suggestion">Send Feedback ↗</a>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="publicInfo-privacy" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>03 / PRIVACY</span>
+        <h2>Your information. <em>Your understanding.</em></h2>
+        <p>This notice explains the main categories of information the current Makora app may handle and the controls currently available.</p>
+        <small class="public-policy-date">Last updated: 23 December 2026</small>
+      </div>
+
+      <div class="public-info-card">
+        <h3>1. Information we handle</h3>
+        <p>Depending on the features you use, Makora may process account information, chat messages, prompts, uploaded content, activity records, wallet and transaction records, and browser preferences.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>2. How information is used</h3>
+        <p>Information may be used to provide account access, operate features, save conversations, manage credits, respond to support requests, troubleshoot errors, and protect the service.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>3. Service providers</h3>
+        <p><strong>Supabase:</strong> provides authentication and database services used by the current app.</p>
+        <p><strong>Google Gemini API:</strong> when a feature routes a request to Gemini, the prompt and included content are sent to Google for processing. The Free Tier may have different data-use terms from paid tiers. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms ↗</a></p>
+        <p><strong>Cloudflare Workers AI:</strong> when a feature routes a request to Workers AI, Cloudflare processes the input and output under its service terms. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener noreferrer">Cloudflare data usage ↗</a></p>
+        <p>Different features may use different providers. Not every request is sent to every provider; routing depends on the live backend configuration.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>4. Storage and retention</h3>
+        <p>The current app stores chat history and activity records in its Supabase project. Wallet and transaction information is handled by Makora's backend. Interface preferences may remain in your browser storage.</p>
+        <p>Information may remain while your account or the relevant feature is active and may persist in backups or operational records.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>5. Your controls and requests</h3>
+        <ul>
+          <li>Use Privacy &amp; Data settings to download account records Makora can retrieve.</li>
+          <li>Review or delete conversations through Chat History.</li>
+          <li>Use Settings → Security for account security and deletion controls.</li>
+          <li>Change interface preferences through Settings.</li>
+        </ul>
+        <p>Data exports may not include provider-side data, backups, or records unavailable through the current backend.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>6. Security</h3>
+        <p>Makora uses authenticated sessions for protected account operations. No website, database, or internet transmission can be guaranteed completely secure. Keep your password private and avoid entering confidential information into AI prompts.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>7. Contact</h3>
+        <p>For privacy questions or data requests, contact <a href="mailto:kv1685336@gmail.com?subject=Makora%20Privacy%20Request">kv1685336@gmail.com</a>.</p>
+      </div>
+
+      <div class="public-policy-footnote">
+        This policy should be checked against the live backend, provider agreements, and applicable law before public commercial launch.
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section id="publicInfo-terms" class="public-info-section hidden">
+      <div class="public-info-section-heading">
+        <span>04 / TERMS</span>
+        <h2>Clear expectations. <em>Responsible creation.</em></h2>
+        <p>These terms explain the basic expectations for using the current Makora service.</p>
+        <small class="public-policy-date">Last updated: 23 December 2026</small>
+      </div>
+
+      <div class="public-info-card">
+        <h3>1. About the service</h3>
+        <p>Makora is an evolving AI-powered creative and social media management platform. Features may be added, changed, limited, paused, or removed while the service is being developed.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>2. Your account</h3>
+        <p>You are responsible for keeping your sign-in details secure and for activity carried out through your account.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>3. Acceptable use</h3>
+        <p>Do not use Makora to break the law, violate another person's rights, interfere with the service, attempt unauthorised access, or misuse connected third-party platforms.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>4. Your content and permissions</h3>
+        <p>You remain responsible for content you submit, generate, edit, or publish using Makora. You must have the rights and permissions needed to use uploaded text, images, audio, video, and other materials.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>5. AI-generated results</h3>
+        <p>AI outputs can be inaccurate or incomplete. Review important claims and respect copyright and platform rules before publishing.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>6. Third-party services</h3>
+        <p>Features that connect to external platforms or AI providers may also be subject to those providers' terms, privacy policies, and usage limits.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>7. Availability and changes</h3>
+        <p>Makora is under development. We do not guarantee uninterrupted availability or that every feature will remain available.</p>
+      </div>
+
+      <div class="public-info-card">
+        <h3>8. Contact</h3>
+        <p>Questions about these terms can be sent to <a href="mailto:kv1685336@gmail.com?subject=Makora%20Terms%20Question">kv1685336@gmail.com</a>.</p>
+      </div>
+
+      <div class="public-policy-footnote">
+        These terms should receive a legal review before Makora's public commercial launch.
+      </div>
+    </section>
+
+    <footer class="public-info-footer">
+      <div>
+        <strong>MΛKORΛ</strong>
+        <span>Your creative studio, powered by AI.</span>
+      </div>
+      <div class="public-info-footer-links">
+        <button onclick="showPublicInfoSection('about')">About</button>
+        <button onclick="showPublicInfoSection('help')">Help &amp; Support</button>
+        <button onclick="showPublicInfoSection('privacy')">Privacy</button>
+        <button onclick="showPublicInfoSection('terms')">Terms</button>
+        <a href="mailto:kv1685336@gmail.com">Contact</a>
+      </div>
+      <small>© 2026 Makora. All rights reserved.</small>
+    </footer>
+
+  </div>
+</main>
+
+<!-- WELCOME PAGE FOOTER -->
+<footer id="welcomeFooter" class="welcome-footer hidden">
+  <div class="welcome-footer-main">
+    <div class="welcome-footer-brand">
+      <strong>MΛKORΛ</strong>
+      <span>Your creative studio, powered by AI.</span>
+      <p>One workspace for your creative journey.</p>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>EXPLORE</strong>
+      <button onclick="openPublicInfo('about')">About Makora</button>
+      <button onclick="openPublicInfo('help')">Help &amp; Support</button>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>INFORMATION</strong>
+      <button onclick="openPublicInfo('privacy')">Privacy Policy</button>
+      <button onclick="openPublicInfo('terms')">Terms of Use</button>
+    </div>
+
+    <div class="welcome-footer-column">
+      <strong>CONTACT</strong>
+      <a href="mailto:kv1685336@gmail.com">kv1685336@gmail.com</a>
+      <a href="mailto:kv1685336@gmail.com?subject=Makora%20Support%20Request">Contact Support ↗</a>
+    </div>
+  </div>
+
+  <div class="welcome-footer-bottom">
+    <span>© 2026 Makora. All rights reserved.</span>
+    <span>Built for creators.</span>
+  </div>
+</footer>
+
+<!-- ==========================================
+     MAKORA — WELCOME SETTINGS
+========================================== -->
+
+<main id="welcomeSettings" class="hidden makora-welcome-settings">
+
+  <div class="welcome-settings-shell">
+
+    <!-- INTRODUCTION -->
+
+    <section class="welcome-settings-intro">
+
+      <div class="welcome-settings-eyebrow">
+        <span class="welcome-settings-dot"></span>
+        MAKE MAKORA YOURS
+      </div>
+
+      <h1>
+        Your space.
+        <span>Your preferences.</span>
+      </h1>
+
+      <p>
+        Set up your creative environment before
+        entering Makora. Choose how you want
+        your workspace to look and feel.
+      </p>
+
+      <div class="welcome-settings-decoration">
+
+        <div class="settings-decoration-orbit orbit-one"></div>
+        <div class="settings-decoration-orbit orbit-two"></div>
+
+        <div class="settings-decoration-center">
+          M<span>✦</span>
+        </div>
+
+      </div>
+
+      <div class="welcome-settings-caption">
+        YOUR CREATIVE ENVIRONMENT
+      </div>
+
+    </section>
+
+
+    <!-- SETTINGS CARD -->
+
+    <section class="welcome-settings-panel">
+
+      <div class="welcome-settings-panel-heading">
+
+        <div>
+          <div class="settings-section-eyebrow">
+            PERSONALISATION
+          </div>
+
+          <h2>Preferences</h2>
+
+          <p>
+            Configure your Makora experience.
+          </p>
+        </div>
+
+        <div class="settings-gear-icon">
+          ⚙
+        </div>
+
+      </div>
+
+
+      <!-- LANGUAGE -->
+
+      <div class="welcome-setting-block">
+
+        <div class="welcome-setting-heading">
+
+          <div class="welcome-setting-icon">
+            文
+          </div>
+
+          <div>
+            <h3>App language</h3>
+
+            <p>
+              Choose the language used across Makora.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="welcome-select-wrap">
+
+          <select
+            id="welcomeLanguage"
+            class="welcome-setting-select"
+            aria-label="Choose app language">
+
+            <option value="English">English</option>
+            <option value="Tamil">தமிழ் (Tamil)</option>
+            <option value="Hindi">हिन्दी (Hindi)</option>
+            <option value="Telugu">తెలుగు (Telugu)</option>
+
+          </select>
+
+          <span class="welcome-select-arrow">⌄</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="welcome-setting-separator"></div>
+
+
+      <!-- THEME -->
+
+      <div class="welcome-setting-block">
+
+        <div class="welcome-setting-heading">
+
+          <div class="welcome-setting-icon">
+            ◐
+          </div>
+
+          <div>
+            <h3>Appearance</h3>
+
+            <p>
+              Select the visual theme for your workspace.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="welcome-theme-options">
+
+          <button
+            type="button"
+            class="welcome-theme-option"
+            data-theme-choice="dark"
+            onclick="setWelcomeTheme('dark')">
+
+            <div class="welcome-theme-preview dark-preview">
+
+              <div class="preview-top"></div>
+
+              <div class="preview-content">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+            </div>
+
+            <div class="welcome-theme-label">
+              <span>Dark</span>
+              <span class="welcome-theme-check">✓</span>
+            </div>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="welcome-theme-option"
+            data-theme-choice="light"
+            onclick="setWelcomeTheme('light')">
+
+            <div class="welcome-theme-preview light-preview">
+
+              <div class="preview-top"></div>
+
+              <div class="preview-content">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+            </div>
+
+            <div class="welcome-theme-label">
+              <span>Light</span>
+              <span class="welcome-theme-check">✓</span>
+            </div>
+
+          </button>
+
+        </div>
+
+        <!-- Keeps compatibility with your existing save function -->
+
+        <select
+          id="welcomeTheme"
+          class="welcome-theme-storage"
+          aria-hidden="true"
+          tabindex="-1">
+
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+
+        </select>
+
+      </div>
+
+
+      <div class="welcome-setting-separator"></div>
+
+
+      <!-- SAVE -->
+
+      <div class="welcome-settings-actions">
+
+        <button
+          type="button"
+          class="welcome-settings-save"
+          onclick="saveWelcomeSettings()">
+
+          <span>Save preferences</span>
+          <span>→</span>
+
+        </button>
+
+        <button
+          type="button"
+          class="welcome-settings-back"
+          onclick="showPage('welcome')">
+
+          ← Back to Makora
+
+        </button>
+
+      </div>
+
+
+      <p
+        id="welcomeSettingsMessage"
+        class="welcome-settings-message"
+        role="status"
+        aria-live="polite">
+      </p>
+
+
+      <div class="welcome-settings-footer">
+        <span>◇</span>
+        Your preferences are saved on this device.
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- ==========================================
+     MAKORA — ELITE SIGNUP EXPERIENCE
+========================================== -->
+
+<main id="signup" class="hidden makora-signup">
+
+  <div class="signup-layout">
+
+    <!-- LEFT: BRAND EXPERIENCE -->
+
+    <section class="signup-brand-panel">
+
+      <div class="signup-brand-content">
+
+        <div class="signup-brand-eyebrow">
+          <span class="signup-live-dot"></span>
+          THE NEXT GENERATION OF CONTENT CREATION
+        </div>
+
+        <h1>
+          Your ideas deserve
+          <span>a bigger stage.</span>
+        </h1>
+
+        <p class="signup-brand-description">
+          Create, edit and manage your content journey
+          with an intelligent workspace designed
+          to bring your creative vision together.
+        </p>
+
+        <div class="signup-brand-visual">
+
+          <div class="signup-visual-orbit orbit-a"></div>
+          <div class="signup-visual-orbit orbit-b"></div>
+
+          <div class="signup-visual-logo">
+            M
+            <span class="signup-logo-star">✦</span>
+          </div>
+
+          <div class="signup-visual-caption">
+            <span>YOUR CREATIVE WORKSPACE</span>
+            <span>POWERED BY MAKORA</span>
+          </div>
+
+        </div>
+
+        <div class="signup-brand-bottom">
+          <span>CREATE</span>
+          <span class="brand-separator">/</span>
+          <span>EDIT</span>
+          <span class="brand-separator">/</span>
+          <span>MANAGE</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT: REGISTRATION FORM -->
+
+    <section class="signup-form-panel">
+
+      <div class="signup-form-container">
+        
+<button
+  type="button"
+  class="auth-back-button"
+  onclick="showPage('welcome')">
+  <span>←</span> Back
+</button>
+
+
+        <div class="signup-form-eyebrow">
+          GET STARTED WITH MAKORA
+        </div>
+
+        <h2 data-i18n="createAccountTitle">
+          Create your account
+        </h2>
+
+        <p class="signup-form-description">
+          Your creative journey starts here.
+          Set up your account to get started.
+        </p>
+
+
+        <form id="signupForm">
+
+          <div class="signup-field">
+
+            <label for="signupEmail"
+              data-i18n="emailAddress">
+              Email address
+            </label>
+
+            <div class="signup-input-wrap">
+
+              <input
+                id="signupEmail"
+                type="email"
+                placeholder="Enter your email"
+                data-i18n-placeholder="enterEmail"
+                autocomplete="email"
+                required>
+
+            </div>
+
+          </div>
+
+
+          <div class="signup-field">
+
+            <label for="signupPassword"
+              data-i18n="password">
+              Password
+            </label>
+
+            <div class="signup-input-wrap">
+
+              <input
+                id="signupPassword"
+                type="password"
+                placeholder="At least 8 characters"
+                data-i18n-placeholder="passwordLength"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+
+            </div>
+
+            <div class="signup-password-note">
+              Use at least 8 characters.
+            </div>
+
+          </div>
+
+
+          <button
+            class="primary full signup-submit"
+            type="submit"
+            data-i18n="createAccount">
+
+            Create account
+
+            <span class="signup-submit-arrow">→</span>
+
+          </button>
+
+        </form>
+
+
+        <!-- EXISTING AUTHENTICATION STATUS -->
+
+        <div id="signupMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+
+
+        <!-- EXISTING EMAIL VERIFICATION -->
+
+        <div id="signupResendArea" class="hidden">
+
+          <button
+            id="signupResendVerificationButton"
+            class="primary full"
+            type="button"
+            onclick="resendSignupVerificationEmail()">
+
+            Resend Verification Email
+
+          </button>
+
+          <div
+            id="signupResendVerificationStatus"
+            class="message"
+            role="status">
+          </div>
+
+        </div>
+
+
+        <div class="signup-login-switch">
+
+          <span data-i18n="alreadyAccount">
+            Already have an account?
+          </span>
+
+          <span
+            class="link"
+            onclick="showPage('login')"
+            data-i18n="login">
+
+            Log in
+
+          </span>
+
+        </div>
+
+
+        <div class="signup-form-divider"></div>
+
+
+        <div class="signup-privacy-note">
+
+          <span class="signup-privacy-symbol">◇</span>
+
+          <span>
+            Your account information is handled
+            according to Makora's privacy policy.
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<!-- ==========================================
+     MAKORA — ELITE LOGIN EXPERIENCE
+========================================== -->
+
+<main id="login" class="hidden makora-login">
+
+  <div class="login-layout">
+
+    <!-- LEFT BRAND EXPERIENCE -->
+
+    <section class="login-brand-panel">
+
+      <div class="login-brand-content">
+
+        <div class="login-brand-eyebrow">
+          <span class="login-live-dot"></span>
+          WELCOME TO YOUR CREATIVE SPACE
+        </div>
+
+        <h1>
+          Your creativity
+          <span>continues here.</span>
+        </h1>
+
+        <p class="login-brand-description">
+          Your ideas, tools and creative workflow
+          are waiting. Return to your Makora
+          workspace and keep creating.
+        </p>
+
+        <div class="login-brand-visual">
+
+          <div class="login-visual-orbit login-orbit-a"></div>
+          <div class="login-visual-orbit login-orbit-b"></div>
+
+          <div class="login-visual-logo">
+            M
+            <span>✦</span>
+          </div>
+
+          <div class="login-visual-caption">
+            <span>YOUR CREATIVE WORKSPACE</span>
+            <span>POWERED BY MAKORA</span>
+          </div>
+
+        </div>
+
+        <div class="login-brand-bottom">
+          <span>CREATE</span>
+          <span>/</span>
+          <span>EDIT</span>
+          <span>/</span>
+          <span>MANAGE</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN FORM -->
+
+    <section class="login-form-panel">
+
+      <div class="login-form-container">
+        
+<button
+  type="button"
+  class="auth-back-button"
+  onclick="showPage('welcome')">
+  <span>←</span> Back
+</button>
+
+
+        <div class="login-form-eyebrow">
+          YOUR WORKSPACE AWAITS
+        </div>
+
+        <h2 data-i18n="welcomeBack">
+          Welcome back.
+        </h2>
+
+        <p class="login-form-description">
+          Sign in to continue your creative journey.
+        </p>
+
+
+        <form id="loginForm">
+
+          <div class="login-field">
+
+            <label for="loginEmail" data-i18n="emailAddress">
+              Email address
+            </label>
+
+            <div class="login-input-wrap">
+
+              <input
+                id="loginEmail"
+                type="email"
+                placeholder="Enter your email"
+                data-i18n-placeholder="enterEmail"
+                autocomplete="email"
+                required>
+
+            </div>
+
+          </div>
+
+
+          <div class="login-field">
+
+            <label for="loginPassword" data-i18n="password">
+              Password
+            </label>
+
+            <div class="login-input-wrap">
+
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter your password"
+                data-i18n-placeholder="enterPassword"
+                autocomplete="current-password"
+                required>
+
+            </div>
+
+          </div>
+
+
+          <div class="login-forgot-row">
+
+            <span
+              class="link"
+              onclick="sendPasswordReset()">
+              Forgot your password?
+            </span>
+
+          </div>
+
+
+          <button
+            class="primary full login-submit"
+            type="submit"
+            data-i18n="login">
+
+            Log in
+
+            <span class="login-submit-arrow">→</span>
+
+          </button>
+
+        </form>
+
+
+        <!-- EXISTING LOGIN STATUS -->
+
+        <div
+          id="loginMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+
+
+        <!-- EXISTING PASSWORD RESET STATUS -->
+
+        <p
+          id="passwordResetRequestStatus"
+          class="login-reset-status"
+          role="status"
+          aria-live="polite">
+        </p>
+
+
+        <div class="login-account-switch">
+
+          <span data-i18n="newHere">
+            New here?
+          </span>
+
+          <span
+            class="link"
+            onclick="showPage('signup')"
+            data-i18n="createAccount">
+            Create account
+          </span>
+
+        </div>
+
+
+        <div class="login-form-divider"></div>
+
+
+        <div class="login-privacy-note">
+          <span>◇</span>
+          Your creative workspace, ready when you are.
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- ==========================================
+     MAKORA — ELITE PASSWORD RESET EXPERIENCE
+========================================== -->
+
+<main id="passwordReset" class="hidden makora-reset">
+
+  <div class="reset-layout">
+
+    <!-- BRAND PANEL -->
+
+    <section class="reset-brand-panel">
+
+      <div class="reset-eyebrow">
+        <span class="reset-live-dot"></span>
+        YOUR ACCOUNT. YOUR CONTROL.
+      </div>
+
+      <h1>
+        A fresh start
+        <span>begins here.</span>
+      </h1>
+
+      <p class="reset-brand-description">
+        Create a new password and return to
+        everything you're building with Makora.
+        Your creative workspace is waiting.
+      </p>
+
+      <div class="reset-brand-visual">
+
+        <div class="reset-orbit reset-orbit-one"></div>
+        <div class="reset-orbit reset-orbit-two"></div>
+
+        <div class="reset-shield">
+          <span>✓</span>
+        </div>
+
+        <div class="reset-visual-label">
+          ACCOUNT SECURITY
+        </div>
+
+      </div>
+
+      <div class="reset-brand-footer">
+        SECURE <span>/</span> SIMPLE <span>/</span> MAKORA
+      </div>
+
+    </section>
+
+
+    <!-- RESET FORM -->
+
+    <section class="reset-form-panel">
+
+      <div class="reset-form-inner">
+
+        <div class="reset-icon">
+          <span>↻</span>
+        </div>
+
+        <div class="reset-form-eyebrow">
+          ACCOUNT RECOVERY
+        </div>
+
+        <h2>Reset your password.</h2>
+
+        <p class="reset-description">
+          Choose a new password to securely
+          access your Makora account.
+        </p>
+
+
+        <form id="passwordResetForm">
+
+          <div class="reset-field">
+
+            <label for="recoveryNewPassword">
+              New password
+            </label>
+
+            <div class="reset-input-wrap">
+
+              <input
+                id="recoveryNewPassword"
+                type="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Create a new password"
+                required
+              >
+
+              
+
+            </div>
+
+          </div>
+
+
+          <div class="reset-password-guidance">
+            <span class="reset-guidance-dot"></span>
+            Use at least 8 characters.
+          </div>
+
+
+          <div class="reset-field">
+
+            <label for="recoveryConfirmPassword">
+              Confirm new password
+            </label>
+
+            <div class="reset-input-wrap">
+
+              <input
+                id="recoveryConfirmPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Enter your password again"
+                required
+              >
+
+              
+
+            </div>
+
+          </div>
+
+
+          <button
+            class="reset-save-button"
+            type="submit">
+
+            <span>Save new password</span>
+            <span class="reset-button-arrow">→</span>
+
+          </button>
+
+        </form>
+
+
+        <!-- EXISTING SUPABASE STATUS -->
+
+        <p
+          id="passwordResetCompleteStatus"
+          class="reset-status"
+          role="status"
+          aria-live="polite">
+        </p>
+
+
+        <div class="reset-divider"></div>
+
+
+        <div class="reset-back-link">
+
+          <span>Remember your password?</span>
+
+          <span
+            class="link"
+            onclick="showPage('login')">
+            Back to login
+          </span>
+
+        </div>
+
+
+        <div class="reset-security-note">
+          <span>◇</span>
+          Your account security matters to us.
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- MAIN WORKSPACE -->
+
+<main id="workspace" class="hidden">
+
+  <header class="chat-header">
+
+    <button class="icon-btn"
+      onclick="toggleMenu()"
+      aria-label="Open menu"
+      data-i18n-aria="openMenu">
+      ☰
+    </button>
+
+    <h2>MAKORA AI</h2>
+
+    <button class="secondary" onclick="toggleThemeQuick()">
+      ◐ <span data-i18n="theme">Theme</span>
+    </button>
+
+    <button class="secondary" onclick="newChat()"
+      data-i18n="newChat">
+      New Chat
+    </button>
+    <!-- TOP BAR PROFILE BUTTON -->
+
+    <button
+
+      type="button"
+
+      id="headerProfileButton"
+
+      class="header-profile-button"
+
+      onclick="openSettingsFromProfile()"
+
+      aria-label="Open profile settings">
+
+      <img
+
+        id="headerProfilePicture"
+
+        alt="Profile picture"
+
+        style="display: none;">
+
+      <span id="headerProfileFallback">👤</span>
+    </button>
+
+  </header>
+
+  <div class="chat-layout">
+
+    <aside id="sideMenu" class="side-menu">
+      
+
+      <button class="menu-item"
+        
+        onclick="selectTool('MAKORA', this)">
+        <i data-lucide="bot"></i>
+        <span>MAKORA</span>
+        </button>
+      <button class="menu-item"
+        onclick="selectTool('Chat', this)">
+        <i data-lucide="message-circle"></i>
+        <span>Chat</span>
+      </button>
+
+      <button class="menu-item"
+        onclick="selectTool('Editor', this)">
+        <i data-lucide="scissors"></i>
+        <span data-i18n="editor">Editor</span>
+      </button>
+      <button class="menu-item"
+        onclick="selectTool('Script Generator', this)">
+        <i data-lucide="scroll-text"></i>
+        <span>Script Generator</span>
+      </button>
+
+      <button class="menu-item"
+        onclick="selectTool('Video Generator', this)">
+        <i data-lucide="video"></i>
+        <span data-i18n="videoGenerator">Video Generator</span>
+      </button>
+
+      <button class="menu-item"
+        
+        onclick="selectTool('Audio Generator', this)">
+        <i data-lucide="audio-waveform"></i>
+        <span data-i18n="audioGenerator">Audio Generator</span>
+      </button>
+      
+
+      <button class="menu-item"
+        
+        onclick="selectTool('Chat History', this)">
+        <i data-lucide="messages-square"></i>
+        <span data-i18n="chatHistory">Chat History</span>
+      </button>
+
+      <button class="menu-item"
+        onclick="selectTool('Settings', this)">
+        <i data-lucide="settings"></i>
+        <span data-i18n="settings">Settings</span>
+      </button>
+
+      <div class="menu-spacer"></div>
+
+      <button class="menu-item" onclick="logout()">
+        <i data-lucide="log-out"></i>
+        <span data-i18n="logout">Log out</span>
+     </button>
+
+</aside>
+
+    
+   <!-- CHAT AREA -->
+
+    <section class="chat-main">
+
+      <div id="chatMessages" class="chat-messages">
+
+        <div class="chat-logo">
+          <img src="CCE9A38F-166C-49FF-B9EA-A6189CE86977.png" alt="makora Logo">
+        </div>
+
+        <p id="chatAnswer" class="chat-answer"
+          data-i18n="chatGreeting">
+          Hi! I’m your MAKORA AI assistant.
+          What would you like to ask?
+        </p>
+
+        <button class="icon-btn"
+          onclick="toggleMute()"
+          id="muteButton"
+          data-i18n="mute">
+          🔊 Mute
+        </button>
+
+      </div>
+
+      <!-- CHAT INPUT -->
+
+      <div class="chat-input-area">
+
+        <div class="chat-input-row">
+
+          <button class="icon-btn"
+            onclick="document.getElementById('uploadImage').click()"
+            aria-label="Upload image"
+            data-i18n-aria="uploadImage">
+            ＋
+          </button>
+
+          <input id="chatInput"
+            type="text"
+            data-i18n-placeholder="chatPlaceholder"
+            placeholder="Message MAKORA AI…">
+
+          <input id="uploadImage"
+            type="file"
+            accept="image/*"
+            class="hidden">
+
+          <button class="icon-btn"
+            onclick="startVoice()"
+            aria-label="Voice input"
+            data-i18n-aria="voiceInput">
+            🎙
+          </button>
+
+          <button class="primary"
+            onclick="sendMessage()"
+            aria-label="Send"
+            data-i18n-aria="send">
+            ➤
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+<!-- SETTINGS PANEL -->
+<section id="settingsPanel" class="settings-panel hidden">
+
+  <!-- SETTINGS HOME -->
+  <div id="settingsHome">
+    <h1>Settings</h1>
+    <p class="settings-intro">
+      Manage your Makora account, preferences and social media experience.
+    </p>
+
+    <div class="settings-section">
+      <h2>Account</h2>
+      <button class="secondary" onclick="openSettingsSection('profile')">
+        <i data-lucide="user-round"></i>
+        <span>Profile & Account</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="secondary" onclick="openSettingsSection('security')">
+        <i data-lucide="shield-check"></i>
+        <span>Security</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+     
+
+    <div class="settings-section">
+      <h2>Preferences</h2>
+      <button class="secondary" onclick="openSettingsSection('general')"> 
+        <i data-lucide="sliders-horizontal"></i>
+        <span>General Preferences</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="secondary" onclick="openSettingsSection('ai')">
+        <i data-lucide="sparkles"></i>
+        <span>AI Preferences</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="secondary" onclick="openSettingsSection('notifications')">
+        <i data-lucide="bell"></i>
+        <span>Notifications</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="settings-section">
+      <h2>Social Media</h2>
+      <button class="secondary" onclick="openSettingsSection('social')">
+        <i data-lucide="share-2"></i>
+        <span>Social Media Accounts</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="settings-section">
+      <h2>Payments & Usage</h2>
+      <button class="secondary" onclick="openSettingsSection('credits')">
+        <i data-lucide="coins"></i>
+        <span>Makora Credits & Wallet</span>
+        <i data-lucide="chevron-right"></i>
+        
+      </button>
+      <button class="secondary" onclick="openSettingsSection('billing')">
+        <i data-lucide="credit-card"></i>
+        <span>Subscription & Billing</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+    
+<!-- ACTIVITY -->
+<div class="settings-section">
+  <h2>Activity</h2>
+
+  <button class="secondary"
+    onclick="openSettingsSection('activity')">
+
+    <i data-lucide="activity"></i>
+    <span>Activity & Automation Logs</span>
+    <i data-lucide="chevron-right"></i>
+
+  </button>
+</div>
+
+
+    <div class="settings-section">
+      <h2>More</h2>
+      <button class="secondary" onclick="openSettingsSection('privacy')">
+        <i data-lucide="lock-keyhole"></i>
+        <span>Privacy & Data</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="secondary" onclick="openSettingsSection('help')">
+        <i data-lucide="life-buoy"></i>
+        <span>Help & Support</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button class="secondary" onclick="openSettingsSection('about')">
+        <i data-lucide="info"></i>
+        <span>About Makora</span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+
+    <button class="secondary" onclick="logout()">Log out</button>
+  </div>
+
+  
+
+
+
+  
+  
+<!-- PROFILE & ACCOUNT -->
+<div id="settingsPage-profile" class="hidden">
+  <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
+  <h1>Profile & Account</h1>
+
+<!-- PROFILE HEADER -->
+<div class="profile-header">
+
+  <div class="profile-avatar-container">
+
+    <img
+      id="makoraProfilePicture"
+      class="profile-avatar"
+      src=""
+      alt="Profile picture"
+      style="display:none;"
+    >
+
+    <div
+      id="makoraDefaultAvatar"
+      class="profile-avatar profile-avatar-default">
+      <span>👤</span>
+    </div>
+
+  </div>
+
+  <div class="profile-header-info">
+
+    <h2 id="profileHeaderName">Loading...</h2>
+
+    <p>Makora Creator</p>
+
+    <div class="profile-picture-actions">
+
+      <label for="profilePictureInput" class="secondary">
+        Change Photo
+      </label>
+
+      <button
+        type="button"
+        class="secondary"
+        onclick="removeMakoraProfilePicture()">
+        Remove
+      </button>
+
+    </div>
+
+    <input
+      type="file"
+      id="profilePictureInput"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    >
+
+    <p id="profilePictureStatus" role="status"></p>
+
+  </div>
+
+</div>
+
+<div class="settings-section">
+
+    <div class="settings-row">
+      <div>
+        <strong>Current display name</strong>
+        <p>Your account name.</p>
+      </div>
+      <p id="settingsDisplayName">Loading...</p>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Change display name</strong>
+        <p>Choose the name Makora should display.</p>
+      </div>
+      <input
+        id="newDisplayName"
+        type="text"
+        maxlength="40"
+        placeholder="Enter your display name"
+      >
+    </div>
+
+    <button class="primary" type="button" onclick="saveProfileDisplayName()">
+      Save Changes
+    </button>
+
+    <p id="profileSaveStatus" role="status"></p>
+
+    <div class="settings-row">
+      <div><strong>Email address</strong><p>Your registered email address.</p></div>
+      <p id="settingsEmail">Loading...</p>
+    </div>
+    <div class="settings-row">
+  <div>
+    <strong>Change email address</strong>
+    <p>Enter your new email address.</p>
+  </div>
+  <input
+    id="newEmailAddress"
+    type="email"
+    maxlength="254"
+    autocomplete="email"
+    placeholder="New email address"
+  >
+</div>
+
+<button
+  class="primary"
+  type="button"
+  id="changeEmailButton"
+  onclick="requestEmailChange()"
+>
+  Send Confirmation
+</button>
+
+<p id="emailChangeStatus" role="status"></p>
+
+    <div class="settings-row">
+      <div><strong>Email verification</strong><p>Your account verification status.</p></div>
+      <p id="settingsVerification">Loading...</p>
+    </div>
+    
+
+    <div class="settings-row">
+      <div><strong>Account created</strong><p>When you joined Makora.</p></div>
+      <p id="settingsCreatedAt">Loading...</p>
+    </div>
+
+  </div>
+</div>
+
+  
+<!-- GENERAL PREFERENCES -->
+<div id="settingsPage-general" class="hidden general-preferences-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>General Preferences</h1>
+  <p class="settings-description">
+    Customize your Makora app experience.
+  </p>
+
+  <!-- LANGUAGE -->
+  <div class="settings-section">
+    <h2>Language & Region</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Interface Language</strong>
+        <p>Choose your preferred app language.</p>
+      </div>
+      <select id="settingsLanguage">
+        <option>English</option>
+        <option>Tamil</option>
+        <option>Hindi</option>
+        <option>Telugu</option>
+        <option>Malayalam</option>
+        <option>Kannada</option>
+        <option>Spanish</option>
+        <option>French</option>
+        <option>German</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Country or Region</strong>
+        <p>Set your preferred regional settings.</p>
+      </div>
+      <select id="settingsCountry">
+        <option value="IN" selected>India</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+        <option value="CA">Canada</option>
+        <option value="AU">Australia</option>
+        <option value="SG">Singapore</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Time Format</strong>
+        <p>Choose how times are displayed.</p>
+      </div>
+      <select id="settingsTimeFormat">
+        <option value="12">12-hour format</option>
+        <option value="24">24-hour format</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Date Format</strong>
+        <p>Choose how dates are displayed.</p>
+      </div>
+      <select id="settingsDateFormat">
+        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- APPEARANCE -->
+  <div class="settings-section">
+    <h2>Appearance</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Theme</strong>
+        <p>Choose how Makora looks.</p>
+      </div>
+      <select id="settingsTheme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="system">System Default</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Reduce Animations</strong>
+        <p>Reduce interface animations and transitions.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="settingsReduceAnimations">
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- CHAT PREFERENCES -->
+  <div class="settings-section">
+    <h2>Chat Preferences</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Enter to Send</strong>
+        <p>Press Enter to send messages in Makora chat.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="settingsEnterToSend" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Show Message Timestamps</strong>
+        <p>Display timestamps beside chat messages.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="settingsMessageTimestamps" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- DEFAULT SOCIAL PLATFORM -->
+  <div class="settings-section">
+    <h2>Social Media Preferences</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Default Social Platform</strong>
+        <p>Choose the platform Makora should prioritize.</p>
+      </div>
+      <select id="settingsDefaultPlatform">
+        <option value="instagram">Instagram</option>
+        <option value="youtube">YouTube</option>
+        <option value="facebook">Facebook</option>
+        <option value="automatic">Let Makora Decide</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- DATA & STORAGE -->
+  <div class="settings-section">
+    <h2>Data & Storage</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Automatic Media Downloads</strong>
+        <p>Allow Makora to automatically download generated media when supported.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="settingsAutoDownload">
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Storage Information</strong>
+        <p>Storage usage details will be available in a future update.</p>
+      </div>
+      <span class="settings-coming-soon">Coming Soon</span>
+    </div>
+  </div>
+
+  <p class="notification-footer">
+    Some preferences require future implementation before they
+    can affect the app.
+  </p>
+
+</div>
+
+
+  
+<!-- AI PREFERENCES -->
+<div id="settingsPage-ai" class="hidden ai-preferences-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>AI Preferences</h1>
+  <p class="settings-description">
+    Customize how Makora understands your brand and creates content.
+  </p>
+
+  <!-- CONTENT CREATION -->
+  <div class="settings-section">
+    <h2>Content Creation</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Default Content Language</strong>
+        <p>The language Makora should use when creating content.</p>
+      </div>
+      <select id="settingsVideoLanguage">
+        <option>English</option>
+        <option>Tamil</option>
+        <option>Hindi</option>
+        <option>Spanish</option>
+        <option>French</option>
+        <option>German</option>
+        <option>Portuguese</option>
+        <option>Japanese</option>
+        <option>Arabic</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Content Style</strong>
+        <p>Your preferred style for generated content.</p>
+      </div>
+      <select id="settingsStyle">
+        <option>Professional</option>
+        <option>Informative</option>
+        <option>Educational</option>
+        <option>Entertaining</option>
+        <option>Funny</option>
+        <option>Inspirational</option>
+        <option>Minimalist</option>
+        <option>Creative</option>
+        <option>Storytelling</option>
+        <option>Makora's Choice</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Content Length</strong>
+        <p>Choose the usual length of generated captions and text.</p>
+      </div>
+      <select id="settingsContentLength">
+        <option>Short</option>
+        <option selected>Medium</option>
+        <option>Detailed</option>
+        <option>Adapt to Platform</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Creativity Level</strong>
+        <p>How creative should Makora be with content ideas?</p>
+      </div>
+      <select id="settingsCreativity">
+        <option>Balanced</option>
+        <option>Highly Creative</option>
+        <option>Conservative</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- BRAND VOICE -->
+  <div class="settings-section">
+    <h2>Brand Voice</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Communication Tone</strong>
+        <p>How your brand should sound to its audience.</p>
+      </div>
+      <select id="settingsBrandTone">
+        <option>Friendly</option>
+        <option>Professional</option>
+        <option>Casual</option>
+        <option>Confident</option>
+        <option>Humorous</option>
+        <option>Motivational</option>
+        <option>Formal</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Emoji Usage</strong>
+        <p>How often Makora should include emojis.</p>
+      </div>
+      <select id="settingsEmojiUsage">
+        <option>Never</option>
+        <option>Minimal</option>
+        <option selected>Moderate</option>
+        <option>Frequent</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Hashtag Preference</strong>
+        <p>How Makora should use hashtags in content.</p>
+      </div>
+      <select id="settingsHashtags">
+        <option>Don't use hashtags</option>
+        <option>Use a few relevant hashtags</option>
+        <option>Use more relevant hashtags</option>
+        <option>Let Makora decide</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- AUDIENCE -->
+  <div class="settings-section">
+    <h2>Audience Preferences</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Target Audience</strong>
+        <p>Who should Makora primarily create content for?</p>
+      </div>
+      <select id="settingsTargetAudience">
+        <option>General Audience</option>
+        <option>Students</option>
+        <option>Business Owners</option>
+        <option>Professionals</option>
+        <option>Creators</option>
+        <option>Customers</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Call to Action</strong>
+        <p>How should Makora encourage audience interaction?</p>
+      </div>
+      <select id="settingsCTA">
+        <option>Use when relevant</option>
+        <option>Frequently</option>
+        <option>Occasionally</option>
+        <option>Never</option>
+        <option>Let Makora decide</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- AI CONTROL -->
+  <div class="settings-section">
+    <h2>AI Control</h2>
+
+    <div class="settings-row">
+      <div>
+        <strong>Content Review</strong>
+        <p>Choose whether Makora should ask for approval before publishing.</p>
+      </div>
+      <select id="settingsContentApproval">
+        <option>Always ask for approval</option>
+        <option>Ask before each new campaign</option>
+        <option>Follow my approved publishing rules</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <strong>Trend Usage</strong>
+        <p>Should Makora consider relevant social media trends?</p>
+      </div>
+      <select id="settingsTrendUsage">
+        <option>Use relevant trends</option>
+        <option>Use trends occasionally</option>
+        <option>Avoid trends</option>
+        <option>Let Makora decide</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="notification-footer">
+    These preferences will guide Makora's AI once preference saving
+    and AI personalization are implemented.
+  </div>
+
+</div>
+
+<!-- SOCIAL MEDIA ACCOUNTS -->
+<div id="settingsPage-social" class="hidden">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>Social Media Accounts</h1>
+
+  <div class="settings-section">
+
+    <p>Connect the platforms you want Makora to manage.</p>
+
+    <!-- INSTAGRAM -->
+    <div class="social-account-card">
+
+      <div class="social-account-info">
+
+        <img
+          class="social-brand-logo"
+          src="https://cdn.simpleicons.org/instagram/E4405F"
+          alt="Instagram">
+
+        <div>
+          <h3 id="instagram">Instagram</h3>
+          <p id="instagramStatus">Not connected</p>
+        </div>
+
+      </div>
+
+      <button class="secondary"
+        onclick="connectSocialAccount('instagram')">
+        Connect
+      </button>
+
+    </div>
+
+    <!-- FACEBOOK -->
+    <div class="social-account-card">
+
+      <div class="social-account-info">
+
+        <img
+          class="social-brand-logo"
+          src="https://cdn.simpleicons.org/facebook/0866FF"
+          alt="Facebook">
+
+        <div>
+          <h3 id="facebook">Facebook</h3>
+          <p id="facebookStatus">Not connected</p>
+        </div>
+
+      </div>
+
+      <button class="secondary"
+        onclick="connectSocialAccount('facebook')">
+        Connect
+      </button>
+
+    </div>
+
+    <!-- YOUTUBE -->
+    <div class="social-account-card">
+
+      <div class="social-account-info">
+
+        <img
+          class="social-brand-logo"
+          src="https://cdn.simpleicons.org/youtube/FF0000"
+          alt="YouTube">
+
+        <div>
+          <h3 id="youtube">YouTube</h3>
+          <p id="youtubeStatus">Not connected</p>
+        </div>
+
+      </div>
+
+      <button class="secondary"
+        onclick="connectSocialAccount('youtube')">
+        Connect
+      </button>
+
+    </div>
+
+    <p class="settings-description">
+      Secure account authorization will be available after the
+      official platform integrations are implemented.
+    </p>
+
+  </div>
+</div>
+
+
+  
+<!-- MAKORA CREDITS -->
+<div id="settingsPage-credits" class="hidden makora-wallet-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <div class="wallet-heading">
+    <div class="wallet-brand">
+      <svg viewBox="0 0 40 40" aria-label="Makora Hex">
+        <path d="M20 2.5 L35 11.25 L35 28.75 L20 37.5 L5 28.75 L5 11.25 Z"
+          fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M11 27 V14 L20 22 L29 14 V27"
+          fill="none" stroke="currentColor" stroke-width="3.5"/>
+      </svg>
+      <span>MAKORA CREDITS</span>
+    </div>
+    <h1>Your Credits</h1>
+    <p>Your universal balance for Makora AI tools.</p>
+  </div>
+
+  <div class="wallet-balance-card">
+    <span class="wallet-eyebrow">AVAILABLE BALANCE</span>
+    <h2 id="creditBalance">Loading...</h2>
+    <span class="wallet-balance-caption">Makora Credits</span>
+
+    <button type="button" class="wallet-refresh"
+      onclick="loadCreditWallet()">
+      ↻ Refresh Balance
+    </button>
+  </div>
+
+  <div class="wallet-buy-card">
+  <div class="wallet-buy-icon">+</div>
+
+  <div class="wallet-buy-content">
+    <h3>Need more credits?</h3>
+    <p>Top up your balance and keep creating with Makora.</p>
+  </div>
+
+  <button
+    type="button"
+    class="wallet-buy-button"
+    onclick="showCreditPurchase()"
+  >
+    <span>Buy More Credits</span>
+    <span class="wallet-buy-arrow">→</span>
+  </button>
+</div>
+
+
+
+<div id="creditPurchasePanel" class="wallet-info-card hidden">
+  <h3>Choose Your Credits</h3>
+
+  <label for="creditPurchaseAmount">
+    Number of credits
+  </label>
+
+  <input
+    type="number"
+    id="creditPurchaseAmount"
+    min="1"
+    max="100000"
+    step="1"
+    value="100"
+    oninput="updateCreditPurchaseTotal()"
+  >
+
+  <p>Price per credit: ₹0.60</p>
+
+  <h3 id="creditPurchaseTotal">Total: ₹60.00</h3>
+
+  <p>
+    Payment features are not active yet.
+    This is a purchase preview only.
+  </p>
+
+  <button type="button" disabled>
+    Continue to Payment
+  </button>
+
+  <button type="button" class="secondary"
+    onclick="hideCreditPurchase()">
+    Cancel
+  </button>
+</div>
+
+  <div class="wallet-info-card">
+    <h3>How Makora Credits work</h3>
+    <p>Credits are used when you access supported AI tools across Makora.</p>
+    <div class="wallet-tool-list">
+      <div>✦ AI Chat</div>
+      <div>✦ AI Video Generation</div>
+      <div>✦ AI Audio Generation</div>
+      <div>✦ AI Editing Tools</div>
+    </div>
+  </div>
+
+    <div class="wallet-history-card">
+    <div class="wallet-history-heading">
+      <div>
+        <h3>Transaction History</h3>
+        <p>Track credits added and used.</p>
+      </div>
+    </div>
+
+    <div id="creditTransactions">
+      Loading transactions...
+    </div>
+
+    <p id="creditWalletStatus"></p>
+  </div>
+
+
+
+</div>
+<!-- END MAKORA CREDITS -->
+
+  <!-- SUBSCRIPTION & BILLING -->
+
+<div id="settingsPage-billing" class="hidden billing-page">
+
+  <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
+
+  <div class="billing-heading">
+
+    <h1>Subscription & Billing</h1>
+
+    <p>Manage your Makora plan, credits and billing information.</p>
+
+  </div>
+
+  <div class="billing-preview-notice">
+
+    <span>ⓘ</span>
+
+    This is a preview of the Subscription & Billing interface. Payment features are not active yet.
+
+  </div>
+
+  <!-- CURRENT PLAN -->
+
+  <div class="billing-card billing-current-plan">
+
+    <div class="billing-card-header">
+
+      <div>
+
+        <span class="billing-label">CURRENT PLAN</span>
+
+        <h2>Free Plan</h2>
+
+        <p>Your current Makora subscription</p>
+
+      </div>
+
+      <span class="billing-status">ACTIVE</span>
+
+    </div>
+
+    <div class="billing-plan-details">
+
+      <div>
+
+        <span>Plan type</span>
+
+        <strong>Free</strong>
+
+      </div>
+
+      <div>
+
+        <span>Billing cycle</span>
+
+        <strong>Free</strong>
+
+      </div>
+
+      <div>
+
+        <span>Next payment</span>
+
+        <strong>Not applicable</strong>
+
+      </div>
+
+    </div>
+
+    <button class="billing-outline-button" disabled>
+
+      Manage Subscription
+
+    </button>
+
+  </div>
+
+  <!-- AVAILABLE PLANS -->
+
+  <div class="billing-section">
+
+    <h2>Available Plans</h2>
+
+    <p>Choose a plan that matches your social media goals.</p>
+
+    <div class="billing-plans-grid">
+
+      <div class="billing-card billing-plan-card">
+
+        <span class="billing-plan-tag">STARTER</span>
+
+        <h3>Free</h3>
+
+        <p>Explore Makora's basic features.</p>
+
+        <ul>
+
+          <li>Basic AI assistance</li>
+
+          <li>Social media guidance</li>
+
+          <li>Limited AI tools</li>
+
+          <li>Basic content planning</li>
+
+        </ul>
+
+        <button class="billing-plan-button" disabled>
+
+          Current Plan
+
+        </button>
+
+      </div>
+
+      <div class="billing-card billing-plan-card billing-featured-plan">
+
+        <span class="billing-plan-tag">POPULAR</span>
+
+        <h3>Pro</h3>
+
+        <p>More tools for growing creators.</p>
+
+        <ul>
+
+          <li>Advanced AI tools</li>
+
+          <li>More content creation</li>
+
+          <li>Advanced planning</li>
+
+          <li>Expanded credit allowance</li>
+
+        </ul>
+
+        <button class="billing-plan-button" disabled>
+
+          Coming Soon
+
+        </button>
+
+      </div>
+
+      <div class="billing-card billing-plan-card">
+
+        <span class="billing-plan-tag">ADVANCED</span>
+
+        <h3>Max</h3>
+
+        <p>More capabilities for ambitious creators.</p>
+
+        <ul>
+
+          <li>Advanced automation tools</li>
+
+          <li>Higher usage allowance</li>
+
+          <li>Advanced analytics</li>
+
+          <li>Priority feature access</li>
+
+        </ul>
+
+        <button class="billing-plan-button" disabled>
+
+          Coming Soon
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+  
+<!-- NOTIFICATIONS -->
+<div id="settingsPage-notifications" class="hidden notifications-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>Notifications</h1>
+  <p class="settings-description">
+    Manage how and when Makora keeps you informed.
+  </p>
+
+  <!-- GENERAL PREFERENCES -->
+  <div class="settings-section">
+    <h2>General Preferences</h2>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">All Notifications</h3>
+        <p>Enable or disable all notification preferences.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="allNotifications" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">In-App Notifications</h3>
+        <p>Receive notifications inside Makora.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="inAppNotifications" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Email Notifications</h3>
+        <p>Receive important updates through email.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="emailNotifications">
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ACTIVITY NOTIFICATIONS -->
+  <div class="settings-section">
+    <h2 id="notificationst">Activity Notifications</h2>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Post Published</h3>
+        <p>When your content is successfully published.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Scheduled Post Reminders</h3>
+        <p>Reminders before scheduled content is published.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Publishing Failures</h3>
+        <p>When a scheduled post fails to publish.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Comments and Messages</h3>
+        <p>Updates about audience interactions.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Account Connection Issues</h3>
+        <p>When a connected social account needs attention.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE NOTIFICATIONS -->
+  <div class="settings-section">
+    <h2 id="notificationst">Performance Notifications</h2>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Weekly Performance Summary</h3>
+        <p>Receive a weekly summary of your social media performance.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Engagement Updates</h3>
+        <p>Important changes in likes, comments and engagement.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Content Performance</h3>
+        <p>Updates about how your published content performs.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" checked>
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- QUIET HOURS -->
+  <div class="settings-section">
+    <h2>Quiet Hours</h2>
+    <p>Choose when Makora should pause non-essential notifications.</p>
+
+    <div class="notification-setting">
+      <div>
+        <h3 id="notificationst">Enable Quiet Hours</h3>
+        <p>Pause non-essential notifications during selected hours.</p>
+      </div>
+      <label class="notification-switch">
+        <input type="checkbox" id="quietHoursEnabled">
+        <span class="notification-slider"></span>
+      </label>
+    </div>
+
+    <div class="quiet-hours-times">
+      <div>
+        <label for="quietStart">Start Time</label>
+        <input type="time" id="quietStart" value="22:00">
+      </div>
+
+      <div>
+        <label for="quietEnd">End Time</label>
+        <input type="time" id="quietEnd" value="07:00">
+      </div>
+    </div>
+
+    <p class="notification-note">
+      Important account and security alerts may still be delivered.
+    </p>
+  </div>
+
+  <!-- NOTIFICATION MANAGEMENT -->
+  <div class="settings-section">
+    <h2>Notification Management</h2>
+
+    <div class="notification-management-item">
+      <div>
+        <h3 id="notificationst">Mark All as Read</h3>
+        <p>Mark all notifications as read.</p>
+      </div>
+      <button class="secondary" disabled>Coming Soon</button>
+    </div>
+
+    <div class="notification-management-item">
+      <div>
+        <h3 id="notificationst">Clear Notification History</h3>
+        <p>Remove your previous notification history.</p>
+      </div>
+      <button class="secondary" disabled>Coming Soon</button>
+    </div>
+  </div>
+
+  <p class="notification-footer">
+    Notification delivery and preference saving will be available
+    when Makora's notification system is implemented.
+  </p>
+
+</div>
+
+<!-- ACTIVITY & AUTOMATION LOGS -->
+<div id="settingsPage-activity" class="hidden activity-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>Activity & Automation Logs</h1>
+
+  <p class="settings-description">
+    Track Makora's actions and monitor your social media activities.
+  </p>
+ 
+  <!-- ACTIVITY OVERVIEW -->
+  <div class="activity-overview">
+
+    <div class="activity-stat">
+      <span>Total Activities</span>
+      <strong id="totalact">--</strong>
+    </div>
+
+    <div class="activity-stat">
+      <span>Successful</span>
+      <strong id="successact">--</strong>
+    </div>
+
+    <div class="activity-stat">
+      <span>Failed</span>
+      <strong id="failedact">--</strong>
+    </div>
+
+    <div class="activity-stat">
+      <span>Needs Attention</span>
+      <strong id="attact">--</strong>
+    </div>
+
+  </div>
+
+  <!-- FILTERS -->
+  <div class="settings-section">
+    <h2>Activity History</h2>
+
+    <div class="activity-filters">
+
+      <div>
+        <label for="activityTypeFilter">Activity Type</label>
+        <select id="activityTypeFilter">
+          <option value="all">All Activities</option>
+          <option value="publishing">Publishing</option>
+          <option value="content">Content Creation</option>
+          <option value="scheduling">Scheduling</option>
+          <option value="account">Account Activity</option>
+          <option value="ai">AI Actions</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="activityStatusFilter">Status</label>
+        <select id="activityStatusFilter">
+          <option value="all">All Statuses</option>
+          <option value="success">Successful</option>
+          <option value="failed">Failed</option>
+          <option value="pending">Pending</option>
+          <option value="attention">Needs Attention</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- ACTIVITY LIST -->
+    <div id="activityLogList" class="activity-log-list">
+
+      <div class="activity-empty-state">
+
+        <div class="activity-empty-icon">◷</div>
+
+        <h3>No Activity Yet</h3>
+
+        <p>
+          Makora's actions will appear here when its automation
+          and activity logging systems are implemented.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- AUTOMATION TRANSPARENCY -->
+  <div class="settings-section">
+
+    <h2>Automation Transparency</h2>
+
+    <div class="activity-info-item">
+      <strong>AI Actions</strong>
+      <p>See tasks performed by Makora's AI.</p>
+    </div>
+
+    <div class="activity-info-item">
+      <strong>Publishing History</strong>
+      <p>Track successful and unsuccessful publishing attempts.</p>
+    </div>
+
+    <div class="activity-info-item">
+      <strong>Attention Required</strong>
+      <p>Identify failed tasks and actions requiring your review.</p>
+    </div>
+
+  </div>
+
+  <p class="notification-footer">
+    Activity records will become available when Makora's
+    logging system is connected.
+  </p>
+
+</div>
+
+<!-- PRIVACY & DATA -->
+<div id="settingsPage-privacy" class="hidden">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>Privacy &amp; Data</h1>
+
+  <p class="privacy-page-intro">
+    Understand what information Makora handles, how it is used,
+    which service providers process it, and the privacy controls
+    currently available in your account.
+  </p>
+
+  <div class="privacy-notice">
+    <strong>Important AI privacy notice</strong>
+    Makora currently uses the Google Gemini API Free Tier for
+    some AI features. Google states that content submitted through
+    the Free Tier may be used to improve its products.
+
+    Do not submit passwords, payment details, confidential business
+    information, or sensitive personal information to those AI features.
+
+    <p class="privacy-small">
+      <a href="https://ai.google.dev/gemini-api/docs/pricing"
+         target="_blank" rel="noopener noreferrer">
+        Google Gemini API data-use information
+      </a>
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>At a glance</h3>
+
+    <p>
+      Makora processes information to sign you in, provide AI features,
+      save conversations, maintain account and credit records, and
+      protect the service.
+    </p>
+
+    <span class="privacy-pill">Account information</span>
+    <span class="privacy-pill">Chat history</span>
+    <span class="privacy-pill">Activity records</span>
+    <span class="privacy-pill">Credit transactions</span>
+    <span class="privacy-pill">Browser preferences</span>
+  </div>
+
+  <div class="privacy-card">
+    <h3>1. Information Makora handles</h3>
+
+    <div class="privacy-grid">
+
+      <div class="privacy-data-item">
+        <strong>Account information</strong>
+        <p>
+          Your account identifier, email address, authentication
+          and session information, and account metadata needed
+          to sign in. Authentication is provided through Supabase.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Chat and prompts</strong>
+        <p>
+          Messages you send, AI replies, chat titles, and timestamps.
+          The current app saves conversations in its Supabase
+          chat_history table.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Activity records</strong>
+        <p>
+          Logged app actions may include action, category, platform,
+          status, description, error message, and timestamp.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Credits and transactions</strong>
+        <p>
+          Your wallet balance and credit transaction history are
+          requested from Makora's authenticated backend.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Preferences</strong>
+        <p>
+          Interface preferences, such as theme and language,
+          may be stored in your browser.
+        </p>
+      </div>
+
+      <div class="privacy-data-item">
+        <strong>Submitted content</strong>
+        <p>
+          Text, images, audio, or other files you provide to an
+          enabled feature may be processed to complete your request.
+        </p>
+      </div>
+
+    </div>
+
+    <h4>Social media accounts</h4>
+    <p>
+      Social-platform connections and publishing integrations should
+      only be described as active when they are actually enabled.
+      If these features are introduced, this notice must be updated
+      to explain the information and permissions involved.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>2. How information is used</h3>
+
+    <ul>
+      <li>To create and authenticate your account.</li>
+      <li>To process prompts and return AI-generated responses.</li>
+      <li>To save, display, rename, and delete chat history.</li>
+      <li>To show wallet balances and credit transactions.</li>
+      <li>To record app activity and diagnose errors.</li>
+      <li>To help protect and maintain the service.</li>
+      <li>To remember preferences stored in your browser.</li>
+    </ul>
+  </div>
+
+  <div class="privacy-card">
+    <h3>3. AI providers and third-party services</h3>
+
+    <h4>Google Gemini API — Free Tier</h4>
+    <p>
+      When a Makora feature routes a request to Gemini, the prompt
+      and included content are sent to Google to generate a response.
+      Google's published Gemini API information says Free Tier
+      content may be used to improve Google products.
+    </p>
+
+    <p>
+      <a href="https://ai.google.dev/gemini-api/docs/pricing"
+         target="_blank" rel="noopener noreferrer">
+        Gemini API tier and data-use information
+      </a>
+      ·
+      <a href="https://ai.google.dev/gemini-api/terms"
+         target="_blank" rel="noopener noreferrer">
+        Gemini API terms
+      </a>
+    </p>
+
+    <h4>Cloudflare Workers AI</h4>
+    <p>
+      When a Makora feature routes a request to Workers AI,
+      Cloudflare processes the input and generated output.
+      Cloudflare says it does not use Workers AI Customer Content
+      to train AI models. Standard stateless inference requests
+      have zero data retention after processing, subject to
+      stated exceptions.
+    </p>
+
+    <p>
+      This provider-level policy does not remove information
+      that Makora separately saves in its own database or logs.
+    </p>
+
+    <p>
+      <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+         target="_blank" rel="noopener noreferrer">
+        Cloudflare Workers AI data usage
+      </a>
+    </p>
+
+    <h4>Supabase</h4>
+    <p>
+      Supabase provides authentication and database services
+      used by the current app, including chat history and
+      activity records.
+    </p>
+
+    <p>
+      <a href="https://supabase.com/privacy"
+         target="_blank" rel="noopener noreferrer">
+        Supabase Privacy Policy
+      </a>
+    </p>
+
+    <h4>Provider routing</h4>
+    <p>
+      Different Makora features may use different providers.
+      This does not mean every request is sent to every provider.
+      The provider used depends on the live backend configuration.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>4. Storage and retention</h3>
+
+    <p>
+      Makora currently stores chat history and activity records
+      in its Supabase project. Wallet and transaction information
+      is handled by Makora's backend. Interface preferences may
+      remain in your browser storage.
+    </p>
+
+    <p>
+      Makora has not yet established a verified retention period
+      for every data category. Information may remain while your
+      account or the relevant feature is active and may persist
+      for a period in backups or operational records.
+    </p>
+
+    <p>
+      Third-party providers may process information under their
+      own retention, security, and legal requirements.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>5. Your privacy controls</h3>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Download available account data</strong>
+        <p>
+          Download a JSON copy of the account, chat, activity,
+          wallet, transaction, and browser preference data
+          this version of Makora can retrieve.
+        </p>
+      </div>
+
+      <button id="privacyExportButton"
+              class="privacy-primary-action"
+              onclick="downloadMakoraPrivacyData()">
+        Download data
+      </button>
+    </div>
+
+    <p id="privacyExportStatus"
+       class="privacy-status"
+       role="status"
+       aria-live="polite"></p>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Manage chat history</strong>
+        <p>
+          Open Chat History to review, rename, or delete
+          individual saved conversations.
+        </p>
+      </div>
+
+      <button class="privacy-secondary-action"
+              onclick="openPrivacyChatHistory()">
+        Open Chat History
+      </button>
+    </div>
+
+    <div class="privacy-action-row">
+      <div class="privacy-action-copy">
+        <strong>Account deletion</strong>
+        <p>
+          Account deletion controls are located in Security.
+          Review the confirmation and status messages there.
+        </p>
+      </div>
+
+      <button class="privacy-secondary-action"
+              onclick="openPrivacySecurity()">
+        Open Security
+      </button>
+    </div>
+
+    <p class="privacy-small">
+      The export includes only records the current app can retrieve.
+      It may not include provider-side data, backups, or records
+      unavailable through the current backend.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>6. Security</h3>
+
+    <p>
+      Makora uses authenticated account sessions and sends
+      the signed-in session token to its backend when requesting
+      wallet information. Database access should be restricted
+      to the correct account through verified authorization
+      and database policies.
+    </p>
+
+    <p>
+      No website, database, or internet transmission can be
+      guaranteed completely secure. Keep your password private,
+      sign out on shared devices, and avoid entering confidential
+      information into AI prompts.
+    </p>
+
+    <p>
+      Provider secrets must remain on the server and must never
+      be placed in public frontend code.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>7. Your choices and requests</h3>
+
+    <ul>
+      <li>You can delete individual saved conversations.</li>
+      <li>You can download available account data.</li>
+      <li>You can use account controls in Security.</li>
+      <li>You can change browser preferences through Settings.</li>
+    </ul>
+
+    <p>
+      For a privacy question, access request, correction request,
+      or deletion request that the available controls do not
+      complete, contact Makora using the privacy contact below.
+    </p>
+  </div>
+
+  <div class="privacy-card">
+    <h3>8. Contact and policy updates</h3>
+
+    <p>
+      <strong>Privacy contact:</strong>
+      kv1685336@gmail.com
+    </p>
+
+    <p>
+      Update this notice whenever data collection, providers,
+      storage, integrations, or retention practices change.
+      Replace the contact placeholder with a monitored email
+      address before public launch.
+    </p>
+
+    <p class="privacy-small">
+      Last updated: 29 November 2026
+    </p>
+  </div>
+
+</div> 
+
+
+  <!-- SECURITY -->
+  
+<!-- SECURITY -->
+<div id="settingsPage-security" class="hidden">
+  <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
+  <h1>Security</h1>
+
+  <div class="settings-section">
+
+    <h3>Change Password</h3>
+    <p>Update the password used to access your Makora account.</p>
+
+    <div class="settings-row">
+      <label for="currentPassword">Current password</label>
+      <input
+        id="currentPassword"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter current password"
+      >
+    </div>
+
+    <div class="settings-row">
+      <label for="newPassword">New password</label>
+      <input
+        id="newPassword"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        placeholder="Enter new password"
+      >
+    </div>
+
+    <div class="settings-row">
+      <label for="confirmNewPassword">Confirm new password</label>
+      <input
+        id="confirmNewPassword"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Confirm new password"
+      >
+    </div>
+
+    <button
+      class="primary"
+      id="changePasswordButton"
+      type="button"
+      onclick="changeMakoraPassword()"
+    >
+      Update Password
+    </button>
+
+    <p id="passwordChangeStatus" role="status"></p>
+
+    <hr>
+
+    <h3>Active Sessions</h3>
+    <p>
+      Sign out of other devices where your Makora account is currently signed in.
+      This device will remain signed in.
+    </p>
+
+    <button
+      class="secondary"
+      id="signOutOtherSessionsButton"
+      type="button"
+      onclick="signOutOtherSessions()"
+    >
+      Sign Out Other Sessions
+    </button>
+
+    <p id="sessionSecurityStatus" role="status"></p>
+
+  </div>
+  <div class="settings-section">
+  <h3>Delete Account</h3>
+
+  <p>
+    Permanently delete your Makora account.
+    This action cannot be undone.
+  </p>
+
+  <button
+    type="button"
+    class="secondary"
+    onclick="showDeleteAccountConfirmation()">
+    Delete My Account
+  </button>
+
+  <div id="deleteAccountConfirmation" class="hidden">
+
+    <p>
+      Are you sure? Your account and associated data
+      may be permanently deleted.
+    </p>
+
+    <label for="deleteAccountText">
+      Type DELETE to confirm
+    </label>
+
+    <input
+      id="deleteAccountText"
+      type="text"
+      placeholder="Type DELETE">
+
+    <label for="deleteAccountPassword">
+      Enter your current password
+    </label>
+
+    <input
+      id="deleteAccountPassword"
+      type="password"
+      placeholder="Current password"
+      autocomplete="current-password">
+
+    <button
+      type="button"
+      class="secondary"
+      onclick="cancelDeleteAccount()">
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      class="primary"
+      onclick="deleteMakoraAccount()">
+      Permanently Delete Account
+    </button>
+
+    <p id="deleteAccountStatus" role="status"></p>
+
+  </div>
+</div>
+  <div class="settings-section">
+
+  <h3>Password Verification</h3>
+
+  <p>
+    Enter your password in the Delete Account section to check whether it is correct.
+  </p>
+
+  <button
+    type="button"
+    class="secondary"
+    id="testPasswordButton">
+    Test Password Verification
+  </button>
+
+</div>
+ 
+  
+
+  
+</div>
+
+
+  
+<!-- HELP & SUPPORT -->
+<div id="settingsPage-help" class="hidden">
+  <button class="secondary" onclick="showSettingsHome()">← Back to Settings</button>
+
+  <h1>Help & Support</h1>
+
+  <p class="settings-description">
+    Find answers, solve common problems, and learn how to use Makora.
+  </p>
+
+  <!-- GETTING STARTED -->
+  <div class="help-card">
+    <h3>Getting Started</h3>
+    <p>New to Makora? Start here to understand the main features.</p>
+
+    <details class="help-item">
+      <summary>What is Makora?</summary>
+      <p>
+        Makora is an AI-powered social media management platform
+        designed to help creators manage their social media activities,
+        create content, and understand their performance.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>What can I do with Makora?</summary>
+      <p>
+        Depending on the features available in your plan, you may be able
+        to create content, generate captions, plan posts, manage social
+        media activities, and analyze performance.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>How do I connect my social media accounts?</summary>
+      <p>
+        Open Settings → Social Media Accounts. Follow the connection
+        instructions when official platform integrations become available.
+      </p>
+    </details>
+  </div>
+
+  <!-- ACCOUNT HELP -->
+  <div class="help-card">
+    <h3>Account & Login</h3>
+
+    <details class="help-item">
+      <summary>I cannot log in. What should I do?</summary>
+      <p>
+        Check your email address and password, make sure your internet
+        connection is working, and try again. If the problem continues,
+        contact support.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>How do I change my profile picture?</summary>
+      <p>
+        Open Settings → Profile and use the profile picture option
+        to upload a new image.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>How do I manage my subscription?</summary>
+      <p>
+        Subscription management options will be available in the
+        appropriate account or billing section.
+      </p>
+    </details>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="help-card">
+    <h3>Troubleshooting</h3>
+
+    <details class="help-item">
+      <summary>Makora is not responding</summary>
+      <p>
+        Check your internet connection and try refreshing the page.
+        If the issue continues, contact support.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>A feature is not working</summary>
+      <p>
+        Refresh Makora and try again. Some features may not be available
+        yet or may require an active subscription or connected account.
+      </p>
+    </details>
+
+    <details class="help-item">
+      <summary>My social media account is not connecting</summary>
+      <p>
+        Make sure the platform integration is available and that you
+        have the required account permissions. Contact support if
+        the problem continues.
+      </p>
+    </details>
+  </div>
+
+  <!-- CONTACT SUPPORT -->
+  <div class="help-card">
+    <h3>Contact Support</h3>
+    <p>
+      Need additional help? Contact the Makora support team.
+    </p>
+
+    <div class="help-support-notice">
+      <strong>Support contact coming soon</strong>
+      <p>
+        Official support contact details will be published before
+        public launch.
+      </p>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="help-card">
+    <h3>Feedback & Suggestions</h3>
+    <p>
+      Your feedback can help improve Makora.
+    </p>
+
+    <div class="help-support-notice">
+      <strong>Feedback submission coming soon</strong>
+      <p>
+        Bug reports, feature requests, and feedback submission
+        will be available after the feedback system is implemented.
+      </p>
+    </div>
+  </div>
+
+  <p class="help-footer">
+    Makora Help Center · We're working to make your experience better.
+  </p>
+</div>
+
+
+ 
+<!-- ABOUT MAKORA -->
+<div id="settingsPage-about" class="hidden about-page">
+
+  <button class="secondary" onclick="showSettingsHome()">
+    ← Back to Settings
+  </button>
+
+  <h1>About Makora</h1>
+
+  <p class="about-intro">
+    Discover the platform, the purpose, and the vision behind Makora.
+  </p>
+
+  <!-- BRAND HERO -->
+  <div class="about-brand-card">
+
+    <div class="about-logo">M</div>
+
+    <h2>MAKORA</h2>
+
+    <p class="about-tagline">
+      Your creative studio, powered by AI.
+    </p>
+
+    <span class="about-version">
+      Version 1.0.0 · Under Development
+    </span>
+
+  </div>
+
+  <!-- OUR STORY -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">THE STORY</span>
+
+    <h3>Why Makora?</h3>
+
+    <p>
+      Managing social media involves more than publishing posts.
+      Creators have to plan content, develop ideas, create videos,
+      edit media, and understand their audience.
+    </p>
+
+    <p>
+      Makora is being developed to bring these activities together
+      in one AI-powered workspace, helping creators simplify
+      their social media workflow.
+    </p>
+
+  </div>
+
+  <!-- MISSION -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">OUR MISSION</span>
+
+    <h3>Make social media management simpler.</h3>
+
+    <p>
+      Our mission is to make useful AI-powered creative and
+      management tools accessible to creators, reducing the
+      complexity of managing their online presence.
+    </p>
+
+  </div>
+
+  <!-- VISION -->
+  <div class="about-card about-vision-card">
+
+    <span class="about-eyebrow">OUR VISION</span>
+
+    <h3>One workspace. More creative possibilities.</h3>
+
+    <p>
+      We envision a platform where creators can plan, create,
+      manage, and understand their social media activities
+      through one connected workspace.
+    </p>
+
+  </div>
+
+  <!-- PLATFORM CAPABILITIES -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">THE PLATFORM</span>
+
+    <h3>What Makora is building</h3>
+
+    <div class="about-feature">
+
+      <span>✦</span>
+
+      <div>
+        <strong>AI Content Creation</strong>
+        <p>
+          AI assistance for content ideas, captions, descriptions,
+          and creative workflows.
+        </p>
+        <small class="about-feature-status">In development</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
+      <span>▣</span>
+
+      <div>
+        <strong>AI Editing & Creation Tools</strong>
+        <p>
+          Tools designed to help creators produce and edit
+          social media content.
+        </p>
+        <small class="about-feature-status">In development</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
+      <span>◷</span>
+
+      <div>
+        <strong>Content Planning</strong>
+        <p>
+          Organize ideas and plan social media activities
+          from one workspace.
+        </p>
+        <small class="about-feature-status">Planned capabilities</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
+      <span>↗</span>
+
+      <div>
+        <strong>Social Media Management</strong>
+        <p>
+          Bring multiple social media workflows together
+          in one platform.
+        </p>
+        <small class="about-feature-status">In development</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
+      <span>▥</span>
+
+      <div>
+        <strong>Performance Insights</strong>
+        <p>
+          Help creators understand content performance
+          and make informed decisions.
+        </p>
+        <small class="about-feature-status">Planned capabilities</small>
+      </div>
+
+    </div>
+
+    <div class="about-feature">
+
+      <span>⚡</span>
+
+      <div>
+        <strong>Autonomous Workflows</strong>
+        <p>
+          Workflows intended to automate selected social media
+          tasks with creator control.
+        </p>
+        <small class="about-feature-status">Future vision</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- DEVELOPMENT -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">CURRENT STATUS</span>
+
+    <h3>Building Makora</h3>
+
+    <p>
+      Makora is currently under active development.
+      Features, integrations, and workflows are being
+      developed and tested.
+    </p>
+
+    <div class="about-development-notice">
+      Some features described on this page are planned
+      and may not be available in the current version.
+    </div>
+
+  </div>
+
+  <!-- COMPANY INFORMATION -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">PLATFORM INFORMATION</span>
+
+    <h3>Makora at a glance</h3>
+
+    <div class="about-info-row">
+      <span>Product name</span>
+      <strong>Makora</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Category</span>
+      <strong>AI Social Media Manager</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Version</span>
+      <strong>1.0.0</strong>
+    </div>
+
+    <div class="about-info-row">
+      <span>Platform status</span>
+      <strong>Under Development</strong>
+    </div>
+
+  </div>
+
+  <!-- LEGAL -->
+  <div class="about-card">
+
+    <span class="about-eyebrow">IMPORTANT INFORMATION</span>
+
+    <h3>Legal & Privacy</h3>
+
+    <p>
+      Learn about the terms, policies, and information
+      related to using Makora.
+    </p>
+
+    <button
+      class="about-legal-button"
+      onclick="openLegal()">
+      Terms & Legal Information →
+    </button>
+
+    <button
+      class="about-legal-button"
+      onclick="openSettingsSection('privacy')">
+      Privacy & Data →
+    </button>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="about-footer">
+
+    <p>MAKORA</p>
+
+    <span>Your creative studio, powered by AI.</span>
+
+    <small>© 2026 Makora. All rights reserved.</small>
+
+  </div>
+
+</div>
+ 
+
+<!-- FOOTER -->
+
+<footer id="siteFooter" class="site-footer">
+
+  <div>
+    © 2026 MAKORA.
+    <span data-i18n="prototype">Prototype.</span>
+  </div>
+
+  <div style="margin-top: 10px;">
+
+    <a href="#"
+      onclick="openLegal(); return false;"
+      data-i18n="legalPrivacy">
+      Legal &amp; Privacy
+    </a>
+
+    <a onclick="showPage('welcome')"
+      data-i18n="home">
+      Home
+    </a>
+
+  </div>
+
+</footer>
+</main>
+
+<!-- LEGAL PAGE -->
+
+<main id="legal" class="legal-page hidden">
+
+  <h1 data-i18n="legalPrivacy">
+    Legal &amp; Privacy
+  </h1>
+
+  <p>
+    <strong data-i18n="lastUpdated">Last updated:</strong>
+    October 2026
+  </p>
+
+  <p data-i18n="prototypeDescription">
+    MAKORA is currently a prototype. Features may be incomplete,
+    and generated content may be inaccurate. Please review all content
+    before using or publishing it.
+  </p>
+
+  <h2 data-i18n="prototypeFeatures">
+    What the prototype does
+  </h2>
+
+  <p data-i18n="prototypeFeaturesDescription">
+    MAKORA is intended to help users plan and create YouTube content.
+    The current prototype includes account access and a chat interface.
+    Some displayed features are not yet connected or available.
+  </p>
+
+  <h2 data-i18n="accountData">
+    Information and account data
+  </h2>
+
+  <p data-i18n="accountDataDescription">
+    The prototype uses Supabase for account authentication. If you create
+    an account, your email address and authentication data are processed
+    by Supabase to provide that service. Do not enter passwords, private
+    information, or confidential material into the chat.
+  </p>
+
+  <h2 data-i18n="generatedContent">
+    AI-generated content
+  </h2>
+
+  <p data-i18n="generatedContentDescription">
+    AI-generated ideas, text, audio, or other content may be incorrect,
+    incomplete, or unsuitable. You are responsible for checking content,
+    permissions, and accuracy before publishing.
+  </p>
+
+  <h2 data-i18n="thirdPartyServices">
+    YouTube and third-party services
+  </h2>
+
+  <p data-i18n="thirdPartyDescription">
+    YouTube features and integrations are not currently connected in this
+    prototype. If they are added, their use will be subject to applicable
+    third-party terms and policies.
+  </p>
+
+  <h2 data-i18n="privacyControls">
+    Privacy and data controls
+  </h2>
+
+  <p data-i18n="privacyDescription">
+    This prototype does not yet provide a complete in-app process for
+    exporting or deleting all account data. Avoid using it for sensitive
+    information. Before public launch, the service needs a reviewed privacy
+    policy and a clear way to request data access or deletion.
+  </p>
+
+  <h2 data-i18n="contact">
+    Contact
+  </h2>
+
+  <p data-i18n="contactDescription">
+    For questions about this prototype, contact the project owner through
+    the contact method provided when the service is publicly launched.
+  </p>
+
+  <button class="secondary"
+    onclick="backFromLegal()"
+    data-i18n="back">
+    Back
+  </button>
+
+</main>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

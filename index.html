@@ -45064,6 +45064,9 @@ function mkPhotoEnableCropInteraction() {
 /* =========================================
    MAKORA TRANSFORM — SLIDER ENGINE
 ========================================= */
+/* =========================================
+   MAKORA TRANSFORM — SLIDER ENGINE
+========================================= */
 
 window.mkTransformValues = {
   rotation: 0,
@@ -45087,15 +45090,19 @@ function mkTransformRenderPreview() {
   const values = window.mkTransformValues;
 
   const totalRotation =
-    values.rotation + values.straighten;
+    (Number(values.rotation) || 0) +
+    (Number(values.straighten) || 0);
 
-  preview.style.transform = `
-    rotate(${totalRotation}deg)
-    skewY(${values.vertical * 0.25}deg)
-    skewX(${-values.horizontal * 0.25}deg)
-  `;
+  preview.style.transform =
+    `rotate(${totalRotation}deg)
+     skewY(${values.vertical * 0.25}deg)
+     skewX(${-values.horizontal * 0.25}deg)`;
 
   preview.style.transformOrigin = "center center";
+
+  requestAnimationFrame(() => {
+    mkPhotoPositionTransformOverlay();
+  });
 }
 
 /* Rotate left or right */
@@ -45103,7 +45110,7 @@ function mkTransformRotate(degrees) {
   const values = window.mkTransformValues;
 
   values.rotation =
-    ((values.rotation + Number(degrees)) % 360 + 360) % 360;
+    ((values.rotation + degrees) % 360 + 360) % 360;
 
   const label = document.getElementById(
     "mkTransformRotationValue"
@@ -45159,13 +45166,8 @@ function mkTransformUpdatePerspective() {
     "mkTransformHorizontalValue"
   );
 
-  if (verticalLabel) {
-    verticalLabel.textContent = v;
-  }
-
-  if (horizontalLabel) {
-    horizontalLabel.textContent = h;
-  }
+  if (verticalLabel) verticalLabel.textContent = v;
+  if (horizontalLabel) horizontalLabel.textContent = h;
 
   mkTransformRenderPreview();
 }
@@ -45458,21 +45460,22 @@ function mkTransformApplyToCanvas(sourceCanvas) {
 
   const values = window.mkTransformValues || {};
 
-  const totalDegrees =
-    (Number(values.rotation) || 0) +
-    (Number(values.straighten) || 0);
-
   const rotation =
-    totalDegrees * Math.PI / 180;
+    (
+      (Number(values.rotation) || 0) +
+      (Number(values.straighten) || 0)
+    ) * Math.PI / 180;
 
   const vertical =
     Math.tan(
-      (Number(values.vertical) || 0) * 0.25 * Math.PI / 180
+      (Number(values.vertical) || 0) *
+      0.25 * Math.PI / 180
     );
 
   const horizontal =
     Math.tan(
-      -(Number(values.horizontal) || 0) * 0.25 * Math.PI / 180
+      -(Number(values.horizontal) || 0) *
+      0.25 * Math.PI / 180
     );
 
   if (
@@ -45892,8 +45895,12 @@ function mkPhotoDownloadExport() {
   }
 
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+
+canvas.width = adjustedCanvas.width;
+canvas.height = adjustedCanvas.height;
+
+width = canvas.width;
+height = canvas.height;
 
   const context = canvas.getContext("2d");
 

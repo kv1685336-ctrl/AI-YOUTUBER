@@ -45068,6 +45068,113 @@ function mkTransformApplyCustomRatio() {
   frame.style.left = (overlay.clientWidth - frameWidth) / 2 + "px";
   frame.style.top = (overlay.clientHeight - frameHeight) / 2 + "px";
 }
+/* =====================================
+   MAKORA — SAVE CROP SELECTION
+===================================== */
+
+window.mkPhotoCropState = {
+  x: 0,
+  y: 0,
+  width: 1,
+  height: 1
+};
+
+function mkPhotoStoreCropSelection() {
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  const frame = document.getElementById("mkTransformCropFrame");
+
+  if (!overlay || !frame || !overlay.clientWidth || !overlay.clientHeight) {
+    return;
+  }
+
+  const x = frame.offsetLeft / overlay.clientWidth;
+  const y = frame.offsetTop / overlay.clientHeight;
+
+  const width = frame.offsetWidth / overlay.clientWidth;
+  const height = frame.offsetHeight / overlay.clientHeight;
+
+  window.mkPhotoCropState = {
+    x: Math.max(0, Math.min(1, x)),
+    y: Math.max(0, Math.min(1, y)),
+    width: Math.max(0.001, Math.min(1 - x, width)),
+    height: Math.max(0.001, Math.min(1 - y, height))
+  };
+}
+
+/* =====================================
+   APPLY CROP TO ACTUAL CANVAS
+===================================== */
+
+function mkPhotoApplyCropToCanvas(sourceCanvas) {
+  if (!sourceCanvas) return sourceCanvas;
+
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+
+  // Save the current selection if the crop overlay is visible.
+  if (overlay && !overlay.hidden) {
+    mkPhotoStoreCropSelection();
+  }
+
+  const crop = window.mkPhotoCropState || {
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1
+  };
+
+  const sx = Math.max(
+    0,
+    Math.min(sourceCanvas.width - 1, Math.round(crop.x * sourceCanvas.width))
+  );
+
+  const sy = Math.max(
+    0,
+    Math.min(sourceCanvas.height - 1, Math.round(crop.y * sourceCanvas.height))
+  );
+
+  const sw = Math.max(
+    1,
+    Math.min(
+      sourceCanvas.width - sx,
+      Math.round(crop.width * sourceCanvas.width)
+    )
+  );
+
+  const sh = Math.max(
+    1,
+    Math.min(
+      sourceCanvas.height - sy,
+      Math.round(crop.height * sourceCanvas.height)
+    )
+  );
+
+  // Full-image selection: no need to create another canvas.
+  if (
+    sx === 0 &&
+    sy === 0 &&
+    sw === sourceCanvas.width &&
+    sh === sourceCanvas.height
+  ) {
+    return sourceCanvas;
+  }
+
+  const output = document.createElement("canvas");
+
+  output.width = sw;
+  output.height = sh;
+
+  const ctx = output.getContext("2d");
+
+  if (!ctx) return sourceCanvas;
+
+  ctx.drawImage(
+    sourceCanvas,
+    sx, sy, sw, sh,
+    0, 0, sw, sh
+  );
+
+  return output;
+}
 function mkPhotoEnableCropInteraction() {
   const overlay = document.getElementById("mkPeMainCropOverlay");
   const frame = document.getElementById("mkTransformCropFrame");
@@ -45235,6 +45342,7 @@ function mkPhotoEnableCropInteraction() {
     if (!dragging) return;
 
     dragging = false;
+    mkPhotoStoreCropSelection();
 
     if (frame.hasPointerCapture(e.pointerId)) {
       frame.releasePointerCapture(e.pointerId);
@@ -45964,10 +46072,11 @@ mkPhotoApplyFilters(data, a);
   );
 
   ctx.putImageData(pixels, 0, 0);
+  /* Apply Transform first */
+const transformedCanvas = mkTransformApplyToCanvas(canvas);
 
-/* Apply Transform to the actual image pixels */
-return mkTransformApplyToCanvas(canvas);
-
+/* Apply actual crop to transformed image */
+return mkPhotoApplyCropToCanvas(transformedCanvas);
 }
 function mkPhotoOpenExport() {
   const existing = document.getElementById("mkPeExportOverlay");

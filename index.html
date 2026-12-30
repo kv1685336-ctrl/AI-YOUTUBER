@@ -43680,18 +43680,55 @@ function mkPhotoSelectTool(button, tool) {
         </div>
 
         <div class="mk-pe-aspect-ratios">
+  <button type="button" onclick="mkTransformSetRatio('original')" class="active">Original</button>
+  <button type="button" onclick="mkTransformSetRatio('free')">Free</button>
+  <button type="button" onclick="mkTransformSetRatio('custom')">Custom</button>
 
-          <button onclick="mkTransformSetRatio('original')" class="active">Original</button>
-          <button onclick="mkTransformSetRatio('free')">Free</button>
-          <button onclick="mkTransformSetRatio('1:1')">1:1</button>
-          <button onclick="mkTransformSetRatio('4:5')">4:5</button>
-          <button onclick="mkTransformSetRatio('3:4')">3:4</button>
-          <button onclick="mkTransformSetRatio('16:9')">16:9</button>
-          <button onclick="mkTransformSetRatio('9:16')">9:16</button>
+  <button type="button" onclick="mkTransformSetRatio('1:1')">1:1</button>
 
-        </div>
+  <button type="button" onclick="mkTransformSetRatio('5:4')">5:4</button>
+  <button type="button" onclick="mkTransformSetRatio('4:5')">4:5</button>
+
+  <button type="button" onclick="mkTransformSetRatio('4:3')">4:3</button>
+  <button type="button" onclick="mkTransformSetRatio('3:4')">3:4</button>
+
+  <button type="button" onclick="mkTransformSetRatio('7:5')">7:5</button>
+  <button type="button" onclick="mkTransformSetRatio('5:7')">5:7</button>
+
+  <button type="button" onclick="mkTransformSetRatio('3:2')">3:2</button>
+  <button type="button" onclick="mkTransformSetRatio('2:3')">2:3</button>
+
+  <button type="button" onclick="mkTransformSetRatio('16:9')">16:9</button>
+  <button type="button" onclick="mkTransformSetRatio('9:16')">9:16</button>
+</div>
 
       </div>
+      <div class="mk-pe-custom-ratio">
+  <input
+    type="number"
+    id="mkTransformCustomWidth"
+    placeholder="Width"
+    min="1"
+    value="7"
+  >
+
+  <span>:</span>
+
+  <input
+    type="number"
+    id="mkTransformCustomHeight"
+    placeholder="Height"
+    min="1"
+    value="3"
+  >
+
+  <button
+    type="button"
+    onclick="mkTransformApplyCustomRatio()"
+  >
+    Apply
+  </button>
+</div>
 
       <div class="mk-pe-transform-control-group">
 
@@ -44884,6 +44921,144 @@ function mkPhotoApplyFilters(data, adjustments) {
     );
 
   }
+}
+/* =====================================
+   MAKORA TRANSFORM — ASPECT RATIO
+===================================== */
+
+window.mkTransformCropRatio = {
+  mode: "original",
+  ratio: null
+};
+
+function mkTransformSetRatio(value) {
+  const overlay = document.getElementById(
+    "mkPeMainCropOverlay"
+  );
+
+  const frame = document.getElementById(
+    "mkTransformCropFrame"
+  );
+
+  const image = document.getElementById("mkPeImage");
+
+  if (!overlay || !frame || !image) return;
+
+  let ratio = null;
+
+  if (value === "original") {
+    ratio = image.naturalWidth / image.naturalHeight;
+
+    const rotation =
+      (
+        (Number(window.mkTransformValues?.rotation) || 0) +
+        (Number(window.mkTransformValues?.straighten) || 0)
+      ) % 180;
+
+    if (Math.abs(rotation) > 45 && Math.abs(rotation) < 135) {
+      ratio = 1 / ratio;
+    }
+  } else if (value !== "free" && value !== "custom") {
+    const parts = value.split(":");
+
+    ratio = Number(parts[0]) / Number(parts[1]);
+  }
+
+  window.mkTransformCropRatio = {
+    mode: value,
+    ratio: ratio
+  };
+
+  document.querySelectorAll(
+    ".mk-pe-aspect-ratios button"
+  ).forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.textContent.trim() ===
+        (value === "original" ? "Original" :
+         value === "free" ? "Free" : value)
+    );
+  });
+
+  if (value === "free") {
+    return;
+  }
+
+  if (!overlay.clientWidth || !overlay.clientHeight) {
+    requestAnimationFrame(() => {
+      mkTransformSetRatio(value);
+    });
+    return;
+  }
+
+  const maxWidth = overlay.clientWidth * 0.84;
+  const maxHeight = overlay.clientHeight * 0.84;
+
+  let width = maxWidth;
+  let height = width / ratio;
+
+  if (height > maxHeight) {
+    height = maxHeight;
+    width = height * ratio;
+  }
+
+  frame.style.inset = "auto";
+  frame.style.width = width + "px";
+  frame.style.height = height + "px";
+  frame.style.left =
+    (overlay.clientWidth - width) / 2 + "px";
+  frame.style.top =
+    (overlay.clientHeight - height) / 2 + "px";
+}
+function mkTransformApplyCustomRatio() {
+  const width = Number(
+    document.getElementById("mkTransformCustomWidth").value
+  );
+
+  const height = Number(
+    document.getElementById("mkTransformCustomHeight").value
+  );
+
+  if (
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width <= 0 ||
+    height <= 0
+  ) {
+    alert("Enter valid width and height values.");
+    return;
+  }
+
+  const ratio = width / height;
+
+  mkTransformSetRatio("custom");
+
+  window.mkTransformCropRatio = {
+    mode: "custom",
+    ratio: ratio
+  };
+
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  const frame = document.getElementById("mkTransformCropFrame");
+
+  if (!overlay || !frame) return;
+
+  const maxWidth = overlay.clientWidth * 0.84;
+  const maxHeight = overlay.clientHeight * 0.84;
+
+  let frameWidth = maxWidth;
+  let frameHeight = frameWidth / ratio;
+
+  if (frameHeight > maxHeight) {
+    frameHeight = maxHeight;
+    frameWidth = frameHeight * ratio;
+  }
+
+  frame.style.inset = "auto";
+  frame.style.width = frameWidth + "px";
+  frame.style.height = frameHeight + "px";
+  frame.style.left = (overlay.clientWidth - frameWidth) / 2 + "px";
+  frame.style.top = (overlay.clientHeight - frameHeight) / 2 + "px";
 }
 function mkPhotoEnableCropInteraction() {
   const overlay = document.getElementById("mkPeMainCropOverlay");

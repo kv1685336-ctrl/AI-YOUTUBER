@@ -45061,6 +45061,92 @@ function mkPhotoEnableCropInteraction() {
   frame.addEventListener("pointerup", stopDragging);
   frame.addEventListener("pointercancel", stopDragging);
 }
+/* =========================================
+   MAKORA TRANSFORM — SLIDER ENGINE
+========================================= */
+
+window.mkTransformValues = {
+  straighten: 0,
+  vertical: 0,
+  horizontal: 0
+};
+
+/* Update the main photo preview */
+function mkTransformRenderPreview() {
+  const image = document.getElementById("mkPeImage");
+  const canvas = document.getElementById("mkPeAdjustedPreview");
+
+  const preview =
+    canvas && canvas.style.display !== "none"
+      ? canvas
+      : image;
+
+  if (!preview) return;
+
+  const values = window.mkTransformValues;
+
+  preview.style.transform =
+    `perspective(900px)
+     rotate(${values.straighten}deg)
+     rotateX(${values.vertical * 0.25}deg)
+     rotateY(${-values.horizontal * 0.25}deg)`;
+
+  preview.style.transformOrigin = "center center";
+}
+
+/* Straighten */
+function mkTransformUpdateStraighten(value) {
+  const degrees = Number(value) || 0;
+
+  window.mkTransformValues.straighten = degrees;
+
+  const label = document.getElementById(
+    "mkTransformStraightenValue"
+  );
+
+  if (label) {
+    label.textContent = degrees.toFixed(1) + "°";
+  }
+
+  mkTransformRenderPreview();
+}
+
+/* Perspective */
+function mkTransformUpdatePerspective() {
+  const vertical = document.getElementById(
+    "mkTransformVertical"
+  );
+
+  const horizontal = document.getElementById(
+    "mkTransformHorizontal"
+  );
+
+  if (!vertical || !horizontal) return;
+
+  const v = Number(vertical.value) || 0;
+  const h = Number(horizontal.value) || 0;
+
+  window.mkTransformValues.vertical = v;
+  window.mkTransformValues.horizontal = h;
+
+  const verticalLabel = document.getElementById(
+    "mkTransformVerticalValue"
+  );
+
+  const horizontalLabel = document.getElementById(
+    "mkTransformHorizontalValue"
+  );
+
+  if (verticalLabel) {
+    verticalLabel.textContent = v;
+  }
+
+  if (horizontalLabel) {
+    horizontalLabel.textContent = h;
+  }
+
+  mkTransformRenderPreview();
+}
 /* =====================================
    MAKORA RGB COLOUR ENGINE
 ===================================== */

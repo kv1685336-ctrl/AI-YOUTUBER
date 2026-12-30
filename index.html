@@ -51992,10 +51992,10 @@ function openLegal() {
 }
 
 /* =========================================
-   MAKORA — LIVE PRECISION SLIDER ENGINE
+   MAKORA — GLOBAL PRECISION SLIDER ENGINE
 ========================================= */
 
-function mkTransformPaintSlider(slider) {
+function mkPaintGlobalSlider(slider) {
   if (!slider) return;
 
   const min = Number(slider.min || 0);
@@ -52014,47 +52014,44 @@ function mkTransformPaintSlider(slider) {
   );
 }
 
-/* Update continuously while dragging */
+/* Update every slider while moving */
 document.addEventListener("input", function(event) {
   const slider = event.target;
 
-  if (
-    !slider.matches(
-      "#mkTransformControls input[type='range']"
-    )
-  ) return;
+  if (!(slider instanceof HTMLInputElement)) return;
+  if (slider.type !== "range") return;
 
-  mkTransformPaintSlider(slider);
+  mkPaintGlobalSlider(slider);
 });
 
-/* Initialise sliders whenever Transform controls are rendered */
-const mkTransformSliderObserver = new MutationObserver(function() {
-  document.querySelectorAll(
-    "#mkTransformControls input[type='range']"
-  ).forEach(mkTransformPaintSlider);
-});
-
-const mkTransformSliderPanel =
-  document.getElementById("mkPeControlPanel");
-
-if (mkTransformSliderPanel) {
-  mkTransformSliderObserver.observe(
-    mkTransformSliderPanel,
-    {
-      childList: true,
-      subtree: true
-    }
-  );
-}
-
-/* Initialise any sliders already present */
+/* Initialise existing sliders */
 document.querySelectorAll(
-  "#mkTransformControls input[type='range']"
-).forEach(mkTransformPaintSlider);
+  "input[type='range']"
+).forEach(mkPaintGlobalSlider);
 
+/* Initialise sliders added dynamically */
+const mkGlobalSliderObserver = new MutationObserver(function(records) {
+  records.forEach(record => {
+    record.addedNodes.forEach(node => {
+      if (!(node instanceof Element)) return;
 
+      if (node.matches("input[type='range']")) {
+        mkPaintGlobalSlider(node);
+      }
 
+      node.querySelectorAll?.(
+        "input[type='range']"
+      ).forEach(mkPaintGlobalSlider);
+    });
+  });
+});
 
+if (document.body) {
+  mkGlobalSliderObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+}
 
 
 </script>

@@ -45477,27 +45477,25 @@ function mkTransformApplyToCanvas(sourceCanvas) {
   const values = window.mkTransformValues || {};
 
   const rotation =
-    (
-      (Number(values.rotation) || 0) +
-      (Number(values.straighten) || 0)
-    ) * Math.PI / 180;
+    ((Number(values.rotation) || 0) +
+     (Number(values.straighten) || 0)) * Math.PI / 180;
 
   const vertical =
-    Math.tan(
-      (Number(values.vertical) || 0) *
-      0.25 * Math.PI / 180
-    );
+    Math.tan((Number(values.vertical) || 0) * 0.25 * Math.PI / 180);
 
   const horizontal =
-    Math.tan(
-      -(Number(values.horizontal) || 0) *
-      0.25 * Math.PI / 180
-    );
+    Math.tan(-(Number(values.horizontal) || 0) * 0.25 * Math.PI / 180);
 
+  const flipHorizontal = !!values.flipHorizontal;
+  const flipVertical = !!values.flipVertical;
+
+  // Only skip when absolutely no transformation is active
   if (
     rotation === 0 &&
     vertical === 0 &&
-    horizontal === 0
+    horizontal === 0 &&
+    !flipHorizontal &&
+    !flipVertical
   ) {
     return sourceCanvas;
   }
@@ -45525,22 +45523,22 @@ function mkTransformApplyToCanvas(sourceCanvas) {
 
   const ctx = output.getContext("2d");
 
-  ctx.translate(
-    output.width / 2,
-    output.height / 2
-  );
-
+  ctx.translate(output.width / 2, output.height / 2);
   ctx.rotate(rotation);
 
   ctx.transform(
-    1, vertical,
-    horizontal, 1,
-    0, 0
+    1,
+    vertical,
+    horizontal,
+    1,
+    0,
+    0
   );
-  
+
+  // Apply horizontal and vertical flips
   ctx.scale(
-  values.flipHorizontal ? -1 : 1,
-  values.flipVertical ? -1 : 1
+    flipHorizontal ? -1 : 1,
+    flipVertical ? -1 : 1
   );
 
   ctx.drawImage(

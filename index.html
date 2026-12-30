@@ -42968,6 +42968,155 @@ body.light-theme .mk-photo-editor .mk-pe-aspect-ratios button.active {
   }
 }
 
+/* ==========================================
+   MAKORA — PRECISION SLIDER DESIGN
+========================================== */
+
+.mk-photo-editor .mk-pe-transform-controls input[type="range"] {
+  --mk-progress: 50%;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin: 25px 0 19px;
+  padding: 0;
+
+  border: 1px solid rgba(130,130,150,.18);
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #b91f37 0%,
+      #ff435d var(--mk-progress),
+      rgba(130,130,150,.20) var(--mk-progress),
+      rgba(130,130,150,.20) 100%
+    );
+
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+
+  transition:
+    box-shadow .25s ease,
+    background .12s linear;
+}
+
+/* Chrome, Safari and iOS thumb */
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 23px;
+  height: 23px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #ff6478,
+    #df1839
+  );
+
+  box-shadow:
+    0 0 0 3px rgba(240,68,85,.17),
+    0 3px 10px rgba(0,0,0,.25),
+    0 0 15px rgba(240,68,85,.35);
+
+  transition:
+    transform .18s ease,
+    box-shadow .2s ease;
+}
+
+/* Firefox thumb */
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+
+  background: #f04455;
+
+  box-shadow:
+    0 0 0 3px rgba(240,68,85,.17),
+    0 3px 10px rgba(0,0,0,.2);
+
+  transition: transform .18s ease;
+}
+
+/* Hover */
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]:hover {
+  box-shadow: 0 0 13px rgba(240,68,85,.16);
+}
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.17);
+}
+
+/* While dragging */
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.32);
+
+  box-shadow:
+    0 0 0 6px rgba(240,68,85,.16),
+    0 0 18px rgba(240,68,85,.55);
+}
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.2);
+}
+
+/* Keyboard accessibility */
+
+.mk-photo-editor .mk-pe-transform-controls
+input[type="range"]:focus-visible {
+  box-shadow: 0 0 0 4px rgba(240,68,85,.18);
+}
+
+/* Light theme */
+
+body.light-theme .mk-photo-editor
+.mk-pe-transform-controls input[type="range"] {
+  border-color: #dedee8;
+
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,.08);
+}
+
+body.light-theme .mk-photo-editor
+.mk-pe-transform-controls input[type="range"]::-webkit-slider-thumb {
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(220,40,65,.13),
+    0 3px 9px rgba(0,0,0,.16);
+}
+
+/* Smooth slider interaction */
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-photo-editor .mk-pe-transform-controls
+  input[type="range"],
+  .mk-photo-editor .mk-pe-transform-controls
+  input[type="range"]::-webkit-slider-thumb {
+    transition: none !important;
+  }
+}
+
   </style>
 
   <div class="mk-photo-editor">

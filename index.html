@@ -42629,6 +42629,345 @@ body.light-theme .mk-photo-editor
     0 0 0 3px rgba(240, 68, 85, 0.22),
     inset 0 0 0 1px #ffffff !important;
 }
+
+/* =========================================
+   MAKORA TRANSFORM — PREMIUM STUDIO UI
+========================================= */
+
+.mk-photo-editor .mk-pe-transform {
+  --tr-card: rgba(255,255,255,.045);
+  --tr-line: rgba(255,255,255,.09);
+  --tr-text: var(--pe-text);
+  --tr-muted: var(--pe-muted);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 4px 0 18px;
+  color: var(--tr-text);
+  animation: mkTransformEnter .35s ease both;
+}
+
+@keyframes mkTransformEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER */
+
+.mk-photo-editor .mk-pe-transform-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0 17px;
+  border-bottom: 1px solid var(--tr-line);
+}
+
+.mk-photo-editor .mk-pe-transform-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+}
+
+.mk-photo-editor .mk-pe-transform-header p {
+  margin: 7px 0 0;
+  color: var(--tr-muted);
+  font-size: 12px;
+}
+
+.mk-photo-editor .mk-pe-transform-reset {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid rgba(240,68,85,.3);
+  border-radius: 11px;
+  background: rgba(240,68,85,.09);
+  color: #f45b6c;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.mk-photo-editor .mk-pe-transform-reset:hover {
+  background: rgba(240,68,85,.18);
+  transform: translateY(-2px);
+}
+
+/* MODE NAVIGATION */
+
+.mk-photo-editor .mk-pe-transform-toolbar {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+  padding: 7px;
+  border: 1px solid var(--tr-line);
+  border-radius: 17px;
+  background: var(--tr-card);
+}
+
+.mk-photo-editor .mk-pe-transform-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 49px;
+  padding: 9px 5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tr-muted);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.mk-photo-editor .mk-pe-transform-toolbar button span {
+  font-size: 18px;
+}
+
+.mk-photo-editor .mk-pe-transform-toolbar button.active {
+  color: #ff6475;
+  border-color: rgba(240,68,85,.35);
+  background: linear-gradient(
+    135deg,
+    rgba(240,68,85,.19),
+    rgba(240,68,85,.07)
+  );
+  box-shadow: 0 5px 18px rgba(240,68,85,.09);
+}
+
+.mk-photo-editor .mk-pe-transform-toolbar button:active {
+  transform: scale(.96);
+}
+
+/* CONTROL CARDS */
+
+.mk-photo-editor .mk-pe-transform-controls {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.mk-photo-editor .mk-pe-transform-control-group {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--tr-line);
+  border-radius: 17px;
+  background: var(--tr-card);
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.mk-photo-editor .mk-pe-transform-control-group:hover {
+  border-color: rgba(240,68,85,.28);
+}
+
+.mk-photo-editor .mk-pe-transform-control-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--tr-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mk-photo-editor .mk-pe-transform-control-heading span:last-child {
+  color: #f45b6c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ASPECT RATIO */
+
+.mk-photo-editor .mk-pe-aspect-ratios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mk-photo-editor .mk-pe-aspect-ratios button {
+  min-height: 36px;
+  min-width: 48px;
+  padding: 7px 11px;
+  border: 1px solid var(--tr-line);
+  border-radius: 10px;
+  background: rgba(255,255,255,.035);
+  color: var(--tr-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.mk-photo-editor .mk-pe-aspect-ratios button.active {
+  border-color: rgba(240,68,85,.55);
+  background: rgba(240,68,85,.13);
+  color: #ff6475;
+}
+
+.mk-photo-editor .mk-pe-aspect-ratios button:hover {
+  border-color: rgba(240,68,85,.45);
+  color: var(--tr-text);
+}
+
+/* ROTATE AND FLIP */
+
+.mk-photo-editor .mk-pe-transform-buttons {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+
+.mk-photo-editor .mk-pe-transform-buttons button {
+  min-height: 43px;
+  padding: 9px 7px;
+  border: 1px solid var(--tr-line);
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+  color: var(--tr-text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.mk-photo-editor .mk-pe-transform-buttons button:hover {
+  border-color: rgba(240,68,85,.45);
+  background: rgba(240,68,85,.09);
+  color: #ff6475;
+}
+
+.mk-photo-editor .mk-pe-transform-buttons button:active {
+  transform: scale(.96);
+}
+
+/* PRECISION SLIDERS */
+
+.mk-photo-editor .mk-pe-transform-control-group input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 13px 0 5px;
+  border-radius: 20px;
+  accent-color: #f04455;
+  cursor: pointer;
+}
+
+/* APPLY / CANCEL */
+
+.mk-photo-editor .mk-pe-transform-footer {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 11px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tr-line);
+}
+
+.mk-photo-editor .mk-pe-transform-footer button {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.mk-photo-editor .mk-pe-transform-footer button:first-child {
+  border: 1px solid var(--tr-line);
+  background: var(--tr-card);
+  color: var(--tr-text);
+}
+
+.mk-photo-editor .mk-pe-transform-footer button:last-child {
+  border: 0;
+  background: linear-gradient(135deg,#ff596b,#d92c43);
+  color: white;
+  box-shadow: 0 7px 20px rgba(240,68,85,.2);
+}
+
+.mk-photo-editor .mk-pe-transform-footer button:hover {
+  transform: translateY(-2px);
+}
+
+/* LIGHT THEME */
+
+body.light-theme .mk-photo-editor .mk-pe-transform {
+  --tr-card: #ffffff;
+  --tr-line: #e7e7ee;
+  --tr-text: #20202a;
+  --tr-muted: #777786;
+}
+
+body.light-theme .mk-photo-editor .mk-pe-transform-control-group {
+  box-shadow: 0 5px 18px rgba(30,30,50,.035);
+}
+
+body.light-theme .mk-photo-editor .mk-pe-transform-toolbar {
+  box-shadow: 0 5px 18px rgba(30,30,50,.035);
+}
+
+body.light-theme .mk-photo-editor .mk-pe-aspect-ratios button,
+body.light-theme .mk-photo-editor .mk-pe-transform-buttons button {
+  background: #f7f7fa;
+}
+
+body.light-theme .mk-photo-editor .mk-pe-aspect-ratios button.active {
+  background: #fff0f2;
+  color: #d83248;
+}
+
+/* MOBILE */
+
+@media (max-width:600px) {
+  .mk-photo-editor .mk-pe-transform {
+    gap: 15px;
+    padding: 2px 0 14px;
+  }
+
+  .mk-photo-editor .mk-pe-transform-header h3 {
+    font-size: 21px;
+  }
+
+  .mk-photo-editor .mk-pe-transform-controls {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .mk-photo-editor .mk-pe-transform-control-group {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .mk-photo-editor .mk-pe-transform-toolbar button {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 57px;
+    font-size: 10px;
+  }
+
+  .mk-photo-editor .mk-pe-aspect-ratios button {
+    flex: 1 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-photo-editor .mk-pe-transform,
+  .mk-photo-editor .mk-pe-transform * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
   </style>
 
   <div class="mk-photo-editor">

@@ -14202,6 +14202,28 @@ body.light-theme .mk-photo-editor .mk-pe-control-panel {
 .mk-photo-editor #mkPeMainCropOverlay #mkTransformCropFrame {
   pointer-events: auto;
 }
+/* ======================================
+   FIX: REMOVE DUPLICATE PHOTO PREVIEW
+====================================== */
+
+/* When adjusted canvas exists, hide original image */
+.mk-photo-editor #mkPeStage:has(#mkPeAdjustedPreview)
+#mkPeImage {
+  display: none !important;
+}
+
+/* Show only the adjusted canvas */
+.mk-photo-editor #mkPeStage #mkPeAdjustedPreview {
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  margin: auto !important;
+}
   </style>
 
   <div class="mk-photo-editor">

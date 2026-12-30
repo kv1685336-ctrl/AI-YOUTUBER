@@ -51912,6 +51912,67 @@ function openLegal() {
   openPublicInfo("terms");
 }
 
+/* =========================================
+   MAKORA — LIVE PRECISION SLIDER ENGINE
+========================================= */
+
+function mkTransformPaintSlider(slider) {
+  if (!slider) return;
+
+  const min = Number(slider.min || 0);
+  const max = Number(slider.max || 100);
+  const value = Number(slider.value || 0);
+
+  const percent = max > min
+    ? Math.max(0, Math.min(100,
+        ((value - min) / (max - min)) * 100
+      ))
+    : 0;
+
+  slider.style.setProperty(
+    "--mk-fill",
+    percent + "%"
+  );
+}
+
+/* Update continuously while dragging */
+document.addEventListener("input", function(event) {
+  const slider = event.target;
+
+  if (
+    !slider.matches(
+      "#mkTransformControls input[type='range']"
+    )
+  ) return;
+
+  mkTransformPaintSlider(slider);
+});
+
+/* Initialise sliders whenever Transform controls are rendered */
+const mkTransformSliderObserver = new MutationObserver(function() {
+  document.querySelectorAll(
+    "#mkTransformControls input[type='range']"
+  ).forEach(mkTransformPaintSlider);
+});
+
+const mkTransformSliderPanel =
+  document.getElementById("mkPeControlPanel");
+
+if (mkTransformSliderPanel) {
+  mkTransformSliderObserver.observe(
+    mkTransformSliderPanel,
+    {
+      childList: true,
+      subtree: true
+    }
+  );
+}
+
+/* Initialise any sliders already present */
+document.querySelectorAll(
+  "#mkTransformControls input[type='range']"
+).forEach(mkTransformPaintSlider);
+
 
 
 

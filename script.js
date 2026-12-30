@@ -14224,6 +14224,24 @@ body.light-theme .mk-photo-editor .mk-pe-control-panel {
   object-fit: contain !important;
   margin: auto !important;
 }
+/* RGB white ball — light theme visibility fix */
+body.light-theme .mk-photo-editor .mk-rgb-channel.rgb-ball {
+  background: #ffffff !important;
+  border: 2px solid #55545c !important;
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.10),
+    inset 0 0 0 1px #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Keep the white ball visible when selected */
+body.light-theme .mk-photo-editor
+.mk-rgb-channel.rgb-ball.active {
+  border: 2px solid #292832 !important;
+  box-shadow:
+    0 0 0 3px rgba(240, 68, 85, 0.22),
+    inset 0 0 0 1px #ffffff !important;
+}
   </style>
 
   <div class="mk-photo-editor">

@@ -45100,7 +45100,22 @@ function mkPhotoStoreCropSelection() {
     height: Math.max(0.001, Math.min(1 - y, height))
   };
 }
+function mkPhotoRestoreCropSelection() {
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  const frame = document.getElementById("mkTransformCropFrame");
+  const crop = window.mkPhotoCropState;
 
+  if (!overlay || !frame || !crop) return;
+
+  const width = overlay.clientWidth * crop.width;
+  const height = overlay.clientHeight * crop.height;
+
+  frame.style.inset = "auto";
+  frame.style.left = (overlay.clientWidth * crop.x) + "px";
+  frame.style.top = (overlay.clientHeight * crop.y) + "px";
+  frame.style.width = width + "px";
+  frame.style.height = height + "px";
+}
 /* =====================================
    APPLY CROP TO ACTUAL CANVAS
 ===================================== */

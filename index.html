@@ -45072,7 +45072,9 @@ window.mkTransformValues = {
   rotation: 0,
   straighten: 0,
   vertical: 0,
-  horizontal: 0
+  horizontal: 0,
+  flipHorizontal: false,
+  flipVertical: false
 };
 
 /* Update the main photo preview */
@@ -45094,10 +45096,11 @@ function mkTransformRenderPreview() {
     (Number(values.straighten) || 0);
 
   preview.style.transform =
-    `rotate(${totalRotation}deg)
-     skewY(${values.vertical * 0.25}deg)
-     skewX(${-values.horizontal * 0.25}deg)`;
-
+  `rotate(${totalRotation}deg)
+   skewY(${values.vertical * 0.25}deg)
+   skewX(${-values.horizontal * 0.25}deg)
+   scaleX(${values.flipHorizontal ? -1 : 1})
+   scaleY(${values.flipVertical ? -1 : 1})`;
   preview.style.transformOrigin = "center center";
 
   requestAnimationFrame(() => {
@@ -45122,7 +45125,20 @@ function mkTransformRotate(degrees) {
 
   mkTransformRenderPreview();
 }
+/* Flip image horizontally or vertically */
+function mkTransformFlip(direction) {
+  const values = window.mkTransformValues;
 
+  if (direction === "horizontal") {
+    values.flipHorizontal = !values.flipHorizontal;
+  }
+
+  if (direction === "vertical") {
+    values.flipVertical = !values.flipVertical;
+  }
+
+  mkTransformRenderPreview();
+}
 /* Straighten */
 function mkTransformUpdateStraighten(value) {
   const degrees = Number(value) || 0;
@@ -45520,6 +45536,11 @@ function mkTransformApplyToCanvas(sourceCanvas) {
     1, vertical,
     horizontal, 1,
     0, 0
+  );
+  
+  ctx.scale(
+  values.flipHorizontal ? -1 : 1,
+  values.flipVertical ? -1 : 1
   );
 
   ctx.drawImage(

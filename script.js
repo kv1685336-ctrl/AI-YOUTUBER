@@ -14123,7 +14123,59 @@ body.light-theme .mk-photo-editor .mk-pe-control-panel {
     animation: none !important;
   }
 }
+/* ======================================
+   MAKORA PREVIEW — LAYOUT REPAIR
+====================================== */
 
+/* Hide the import screen after an image loads */
+.mk-photo-editor .mk-pe-stage.has-image .mk-pe-empty {
+  display: none !important;
+}
+
+/* Keep the canvas as a centred preview */
+.mk-photo-editor .mk-pe-stage {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+/* Display the actual image at its natural proportions */
+.mk-photo-editor .mk-pe-stage.has-image > #mkPeImage {
+  position: relative !important;
+  display: block !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  flex: 0 1 auto !important;
+  margin: auto !important;
+}
+
+/* The crop overlay must sit ON the image,
+   not become another flex item */
+.mk-photo-editor .mk-pe-stage > #mkPeMainCropOverlay {
+  position: absolute !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+  flex: none !important;
+}
+
+/* Keep canvas information in its corner */
+.mk-photo-editor .mk-pe-stage > #mkPeDimensions {
+  position: absolute !important;
+  z-index: 5 !important;
+  bottom: 14px !important;
+  left: 14px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  flex: none !important;
+  pointer-events: none !important;
+}
   </style>
 
   <div class="mk-photo-editor">

@@ -45086,10 +45086,9 @@ function mkTransformRenderPreview() {
   const values = window.mkTransformValues;
 
   preview.style.transform =
-    `perspective(900px)
-     rotate(${values.straighten}deg)
-     rotateX(${values.vertical * 0.25}deg)
-     rotateY(${-values.horizontal * 0.25}deg)`;
+    `rotate(${values.straighten}deg)
+     skewY(${values.vertical * 0.25}deg)
+     skewX(${-values.horizontal * 0.25}deg)`;
 
   preview.style.transformOrigin = "center center";
 }
@@ -45431,6 +45430,52 @@ function mkPhotoApplyRGB(data, adjustments) {
   document.addEventListener("pointercancel", finishDrag);
 
 })();
+function mkTransformApplyToCanvas(sourceCanvas) {
+  if (!sourceCanvas) return sourceCanvas;
+
+  const values = window.mkTransformValues || {};
+
+  const rotation =
+    (Number(values.straighten) || 0) * Math.PI / 180;
+
+  const vertical =
+    Math.tan((Number(values.vertical) || 0) * 0.25 * Math.PI / 180);
+
+  const horizontal =
+    Math.tan(-(Number(values.horizontal) || 0) * 0.25 * Math.PI / 180);
+
+  if (
+    rotation === 0 &&
+    vertical === 0 &&
+    horizontal === 0
+  ) {
+    return sourceCanvas;
+  }
+
+  const output = document.createElement("canvas");
+
+  output.width = sourceCanvas.width;
+  output.height = sourceCanvas.height;
+
+  const ctx = output.getContext("2d");
+
+  ctx.translate(output.width / 2, output.height / 2);
+  ctx.rotate(rotation);
+
+  ctx.transform(
+    1, vertical,
+    horizontal, 1,
+    0, 0
+  );
+
+  ctx.drawImage(
+    sourceCanvas,
+    -sourceCanvas.width / 2,
+    -sourceCanvas.height / 2
+  );
+
+  return output;
+}
 function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   const image = document.getElementById("mkPeImage");
 
@@ -45664,7 +45709,9 @@ mkPhotoApplyFilters(data, a);
 
   ctx.putImageData(pixels, 0, 0);
 
-  return canvas;
+/* Apply Transform to the actual image pixels */
+return mkTransformApplyToCanvas(canvas);
+}
 }
 function mkPhotoOpenExport() {
   const existing = document.getElementById("mkPeExportOverlay");

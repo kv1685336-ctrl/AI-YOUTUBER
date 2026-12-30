@@ -44123,9 +44123,12 @@ ${[
   });
 } else {
   const overlay = document.getElementById("mkPeMainCropOverlay");
-  if (overlay) overlay.hidden = true;
-}
 
+  if (overlay && !overlay.hidden) {
+    mkPhotoStoreCropSelection();
+    overlay.hidden = true;
+  }
+}
 
 
 // Generate filter previews when Filters is opened
@@ -44175,6 +44178,9 @@ function mkPhotoPositionTransformOverlay() {
   overlay.style.height = previewRect.height + "px";
 
   overlay.hidden = false;
+  mkPhotoRestoreCropSelection();
+
+
 
   mkPhotoEnableCropInteraction();
 }

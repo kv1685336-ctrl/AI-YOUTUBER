@@ -44142,14 +44142,13 @@ function mkPhotoPositionTransformOverlay() {
   const stage = document.getElementById("mkPeStage");
   const image = document.getElementById("mkPeImage");
   const overlay = document.getElementById("mkPeMainCropOverlay");
+  const canvas = document.getElementById("mkPeAdjustedPreview");
 
   if (!stage || !image || !overlay) return;
 
-  // Use the visible adjusted canvas when available.
-  const canvas = document.getElementById("mkPeAdjustedPreview");
-
   const preview =
-    canvas && canvas.style.display !== "none"
+    canvas && canvas.style.display !== "none" &&
+    canvas.getBoundingClientRect().width > 0
       ? canvas
       : image;
 
@@ -44167,10 +44166,10 @@ function mkPhotoPositionTransformOverlay() {
 
   overlay.style.position = "absolute";
   overlay.style.left =
-    (previewRect.left - stageRect.left) + "px";
+    (previewRect.left - stageRect.left - stage.clientLeft) + "px";
 
   overlay.style.top =
-    (previewRect.top - stageRect.top) + "px";
+    (previewRect.top - stageRect.top - stage.clientTop) + "px";
 
   overlay.style.width = previewRect.width + "px";
   overlay.style.height = previewRect.height + "px";

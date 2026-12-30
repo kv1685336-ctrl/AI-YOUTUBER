@@ -14176,6 +14176,32 @@ body.light-theme .mk-photo-editor .mk-pe-control-panel {
   flex: none !important;
   pointer-events: none !important;
 }
+/* Keep adjusted canvas centred */
+.mk-photo-editor #mkPeAdjustedPreview {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+  flex: 0 1 auto;
+}
+
+/* Crop frame follows the visible canvas */
+.mk-photo-editor #mkPeMainCropOverlay {
+  position: absolute !important;
+  z-index: 5 !important;
+  margin: 0 !important;
+  flex: none !important;
+  pointer-events: none;
+}
+
+.mk-photo-editor #mkPeMainCropOverlay #mkTransformCropFrame {
+  pointer-events: auto;
+}
   </style>
 
   <div class="mk-photo-editor">
@@ -14941,28 +14967,38 @@ function mkPhotoPositionTransformOverlay() {
 
   if (!stage || !image || !overlay) return;
 
+  // Use the visible adjusted canvas when available.
+  const canvas = document.getElementById("mkPeAdjustedPreview");
+
+  const preview =
+    canvas && canvas.style.display !== "none"
+      ? canvas
+      : image;
+
   if (
     !stage.classList.contains("has-image") ||
-    !image.complete ||
-    !image.naturalWidth
+    !preview ||
+    !preview.getBoundingClientRect().width
   ) {
     overlay.hidden = true;
     return;
   }
 
   const stageRect = stage.getBoundingClientRect();
-  const imageRect = image.getBoundingClientRect();
+  const previewRect = preview.getBoundingClientRect();
 
+  overlay.style.position = "absolute";
   overlay.style.left =
-    (imageRect.left - stageRect.left) + "px";
+    (previewRect.left - stageRect.left) + "px";
 
   overlay.style.top =
-    (imageRect.top - stageRect.top) + "px";
+    (previewRect.top - stageRect.top) + "px";
 
-  overlay.style.width = imageRect.width + "px";
-  overlay.style.height = imageRect.height + "px";
+  overlay.style.width = previewRect.width + "px";
+  overlay.style.height = previewRect.height + "px";
 
   overlay.hidden = false;
+
   mkPhotoEnableCropInteraction();
 }
 /* =====================================

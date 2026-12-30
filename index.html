@@ -44978,6 +44978,15 @@ function mkTransformSetRatio(value) {
          value === "free" ? "Free" : value)
     );
   });
+  // ORIGINAL: fit crop frame to all four photo boundaries
+if (value === "original") {
+  frame.style.inset = "0";
+  frame.style.left = "0";
+  frame.style.top = "0";
+  frame.style.width = "100%";
+  frame.style.height = "100%";
+  return;
+}
 
   if (value === "free") {
     return;

@@ -44324,6 +44324,10 @@ ${[
   }
 
   mkPhotoUpdateCroppedPreview();
+  requestAnimationFrame(() => {
+    mkPePositionTextOverlay();
+    mkPeUpdateTextLayer();
+  });
 }
 
 // Generate filter previews when Filters is opened
@@ -44482,6 +44486,53 @@ function mkPeEnableTextDragging(layer) {
   let originalY = 0;
   let dragging = false;
 
+  function move(ev) {
+    if (!dragging) return;
+
+    const overlay = document.getElementById(
+      "mkPeTextOverlay"
+    );
+
+    if (!overlay) return;
+
+    const rect = overlay.getBoundingClientRect();
+    const textRect = layer.getBoundingClientRect();
+
+    const halfWidth =
+      (textRect.width / 2 / rect.width) * 100;
+
+    const halfHeight =
+      (textRect.height / 2 / rect.height) * 100;
+
+    window.mkPeTextState.x =
+      originalX +
+      ((ev.clientX - startX) / rect.width) * 100;
+
+    window.mkPeTextState.y =
+      originalY +
+      ((ev.clientY - startY) / rect.height) * 100;
+
+    window.mkPeTextState.x = Math.max(
+      halfWidth,
+      Math.min(100 - halfWidth, window.mkPeTextState.x)
+    );
+
+    window.mkPeTextState.y = Math.max(
+      halfHeight,
+      Math.min(100 - halfHeight, window.mkPeTextState.y)
+    );
+
+    mkPeUpdateTextLayer();
+  }
+
+  function stop() {
+    dragging = false;
+
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", stop);
+    window.removeEventListener("pointercancel", stop);
+  }
+
   layer.addEventListener("pointerdown", function(e) {
     if (
       e.target.closest(".mk-pe-text-delete") ||
@@ -44492,14 +44543,6 @@ function mkPeEnableTextDragging(layer) {
 
     layer.classList.add("selected");
 
-    const overlay = document.getElementById(
-      "mkPeTextOverlay"
-    );
-
-    if (!overlay) return;
-
-    const rect = overlay.getBoundingClientRect();
-
     startX = e.clientX;
     startY = e.clientY;
 
@@ -44508,45 +44551,9 @@ function mkPeEnableTextDragging(layer) {
 
     dragging = true;
 
-    try {
-      layer.setPointerCapture(e.pointerId);
-    } catch (error) {}
-
-    function move(ev) {
-      if (!dragging) return;
-
-      window.mkPeTextState.x =
-        originalX +
-        ((ev.clientX - startX) / rect.width) * 100;
-
-      window.mkPeTextState.y =
-        originalY +
-        ((ev.clientY - startY) / rect.height) * 100;
-
-      window.mkPeTextState.x = Math.max(
-        2,
-        Math.min(98, window.mkPeTextState.x)
-      );
-
-      window.mkPeTextState.y = Math.max(
-        2,
-        Math.min(98, window.mkPeTextState.y)
-      );
-
-      mkPeUpdateTextLayer();
-    }
-
-    function stop() {
-      dragging = false;
-
-      layer.removeEventListener("pointermove", move);
-      layer.removeEventListener("pointerup", stop);
-      layer.removeEventListener("pointercancel", stop);
-    }
-
-    layer.addEventListener("pointermove", move);
-    layer.addEventListener("pointerup", stop);
-    layer.addEventListener("pointercancel", stop);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
   });
 }
 

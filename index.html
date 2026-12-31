@@ -45701,36 +45701,53 @@ window.mkTransformValues = {
 };
 
 /* Update the main photo preview */
+
 function mkTransformRenderPreview() {
+  const overlay = document.getElementById(
+    "mkPeMainCropOverlay"
+  );
+
   const image = document.getElementById("mkPeImage");
   const canvas = document.getElementById("mkPeAdjustedPreview");
 
-  const preview =
-    canvas && canvas.style.display !== "none"
-      ? canvas
-      : image;
+  if (!image && !canvas) return;
 
-  if (!preview) return;
+  // When Crop mode is active, keep the crop overlay
+  // and its existing positioning behaviour.
+  if (overlay && !overlay.hidden) {
+    const preview =
+      canvas && canvas.style.display !== "none"
+        ? canvas
+        : image;
 
-  const values = window.mkTransformValues;
+    if (!preview) return;
 
-  const totalRotation =
-    (Number(values.rotation) || 0) +
-    (Number(values.straighten) || 0);
+    const values = window.mkTransformValues || {};
 
-  preview.style.transform =
-  `rotate(${totalRotation}deg)
-   skewY(${values.vertical * 0.25}deg)
-   skewX(${-values.horizontal * 0.25}deg)
-   scaleX(${values.flipHorizontal ? -1 : 1})
-   scaleY(${values.flipVertical ? -1 : 1})`;
-  preview.style.transformOrigin = "center center";
+    const totalRotation =
+      (Number(values.rotation) || 0) +
+      (Number(values.straighten) || 0);
 
-  requestAnimationFrame(() => {
-    mkPhotoPositionTransformOverlay();
-  });
+    preview.style.transform =
+      `rotate(${totalRotation}deg)
+       scaleX(${values.flipHorizontal ? -1 : 1})
+       scaleY(${values.flipVertical ? -1 : 1})`;
+
+    preview.style.transformOrigin = "center center";
+
+    requestAnimationFrame(() => {
+      mkPhotoPositionTransformOverlay();
+    });
+
+    return;
+  }
+
+  // Straighten and Perspective modes:
+  // render the actual transformed and cropped canvas.
+  if (typeof mkPhotoUpdateCroppedPreview === "function") {
+    mkPhotoUpdateCroppedPreview();
+  }
 }
-
 /* Rotate left or right */
 function mkTransformRotate(degrees) {
   const values = window.mkTransformValues;
@@ -46099,78 +46116,307 @@ function mkTransformApplyToCanvas(sourceCanvas) {
 
   const values = window.mkTransformValues || {};
 
+  const width = sourceCanvas.width;
+  const height = sourceCanvas.height;
+
   const rotation =
-    ((Number(values.rotation) || 0) +
-     (Number(values.straighten) || 0)) * Math.PI / 180;
+    (
+      (Number(values.rotation) || 0) +
+      (Number(values.straighten) || 0)
+    ) * Math.PI / 180;
 
-  const vertical =
-    Math.tan((Number(values.vertical) || 0) * 0.25 * Math.PI / 180);
-
-  const horizontal =
-    Math.tan(-(Number(values.horizontal) || 0) * 0.25 * Math.PI / 180);
+  const horizontal = Number(values.horizontal) || 0;
+  const vertical = Number(values.vertical) || 0;
 
   const flipHorizontal = !!values.flipHorizontal;
   const flipVertical = !!values.flipVertical;
 
-  // Only skip when absolutely no transformation is active
-  if (
-    rotation === 0 &&
-    vertical === 0 &&
-    horizontal === 0 &&
-    !flipHorizontal &&
-    !flipVertical
-  ) {
-    return sourceCanvas;
+  let workingCanvas = sourceCanvas;
+
+  /*
+    REAL PERSPECTIVE CORRECTION
+    Maps a four-corner quadrilateral into a rectangle.
+  */
+
+  if (horizontal !== 0 || vertical !== 0) {
+    const perspectiveCanvas = document.createElement("canvas");
+
+    perspectiveCanvas.width = width;
+    perspectiveCanvas.height = height;
+
+    const ctx = perspectiveCanvas.getContext("2d");
+
+    if (!ctx) return sourceCanvas;
+
+    const horizontalInset =
+      Math.abs(horizontal) / 100 * width * 0.32;
+
+    const verticalInset =
+      Math.abs(vertical) / 100 * height * 0.32;
+
+    // Source quadrilateral corners.
+    // Positive horizontal narrows the top.
+    // Negative horizontal narrows the bottom.
+    // Positive vertical narrows the left side.
+    // Negative vertical narrows the right side.
+
+    const topInset = horizontal > 0 ? horizontalInset : 0;
+    const bottomInset = horizontal < 0 ? horizontalInset : 0;
+
+    const leftInset = vertical > 0 ? verticalInset : 0;
+    const rightInset = vertical < 0 ? verticalInset : 0;
+
+    const quad = [
+      {
+        x: topInset,
+        y: leftInset
+      },
+      {
+        x: width - topInset,
+        y: rightInset
+      },
+      {
+        x: width - bottomInset,
+        y: height - rightInset
+      },
+      {
+        x: bottomInset,
+        y: height - leftInset
+      }
+    ];
+
+    /*
+      Solve destination-to-source homography.
+      Destination rectangle corners map to the
+      four selected source corners.
+    */
+
+    const destination = [
+      { x: 0, y: 0 },
+      { x: width, y: 0 },
+      { x: width, y: height },
+      { x: 0, y: height }
+    ];
+
+    const matrix = [];
+
+    for (let i = 0; i < 4; i++) {
+      const x = destination[i].x;
+      const y = destination[i].y;
+      const u = quad[i].x;
+      const v = quad[i].y;
+
+      matrix.push([
+        x, y, 1, 0, 0, 0, -u * x, -u * y, u
+      ]);
+
+      matrix.push([
+        0, 0, 0, x, y, 1, -v * x, -v * y, v
+      ]);
+    }
+
+    // Gaussian elimination.
+    for (let i = 0; i < 8; i++) {
+      let maxRow = i;
+
+      for (let j = i + 1; j < 8; j++) {
+        if (
+          Math.abs(matrix[j][i]) >
+          Math.abs(matrix[maxRow][i])
+        ) {
+          maxRow = j;
+        }
+      }
+
+      [matrix[i], matrix[maxRow]] =
+        [matrix[maxRow], matrix[i]];
+
+      const pivot = matrix[i][i];
+
+      if (Math.abs(pivot) < 1e-10) {
+        return sourceCanvas;
+      }
+
+      for (let k = i; k < 9; k++) {
+        matrix[i][k] /= pivot;
+      }
+
+      for (let j = 0; j < 8; j++) {
+        if (j === i) continue;
+
+        const factor = matrix[j][i];
+
+        for (let k = i; k < 9; k++) {
+          matrix[j][k] -= factor * matrix[i][k];
+        }
+      }
+    }
+
+    const H = matrix.map(row => row[8]);
+
+    function mapPoint(x, y) {
+      const denominator =
+        H[6] * x +
+        H[7] * y +
+        1;
+
+      if (Math.abs(denominator) < 1e-10) {
+        return { x: 0, y: 0 };
+      }
+
+      return {
+        x: (
+          H[0] * x +
+          H[1] * y +
+          H[2]
+        ) / denominator,
+
+        y: (
+          H[3] * x +
+          H[4] * y +
+          H[5]
+        ) / denominator
+      };
+    }
+
+    /*
+      Draw a source triangle into a destination triangle.
+      This mesh approximates the projective mapping.
+    */
+
+    function drawTriangle(s0, s1, s2, d0, d1, d2) {
+      const sx1 = s1.x - s0.x;
+      const sy1 = s1.y - s0.y;
+      const sx2 = s2.x - s0.x;
+      const sy2 = s2.y - s0.y;
+
+      const dx1 = d1.x - d0.x;
+      const dy1 = d1.y - d0.y;
+      const dx2 = d2.x - d0.x;
+      const dy2 = d2.y - d0.y;
+
+      const determinant =
+        sx1 * sy2 - sx2 * sy1;
+
+      if (Math.abs(determinant) < 1e-8) return;
+
+      const a =
+        (dx1 * sy2 - dx2 * sy1) / determinant;
+
+      const c =
+        (dx2 * sx1 - dx1 * sx2) / determinant;
+
+      const b =
+        (dy1 * sy2 - dy2 * sy1) / determinant;
+
+      const d =
+        (dy2 * sx1 - dy1 * sx2) / determinant;
+
+      const e = d0.x - a * s0.x - c * s0.y;
+      const f = d0.y - b * s0.x - d * s0.y;
+
+      ctx.save();
+
+      ctx.beginPath();
+      ctx.moveTo(d0.x, d0.y);
+      ctx.lineTo(d1.x, d1.y);
+      ctx.lineTo(d2.x, d2.y);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.setTransform(a, b, c, d, e, f);
+      ctx.drawImage(sourceCanvas, 0, 0);
+
+      ctx.restore();
+    }
+
+    // More mesh divisions give a smoother perspective warp.
+    const divisions = 24;
+    const grid = [];
+
+    for (let row = 0; row <= divisions; row++) {
+      grid[row] = [];
+
+      for (let col = 0; col <= divisions; col++) {
+        const x = width * col / divisions;
+        const y = height * row / divisions;
+
+        grid[row][col] = mapPoint(x, y);
+      }
+    }
+
+    for (let row = 0; row < divisions; row++) {
+      for (let col = 0; col < divisions; col++) {
+        const x0 = width * col / divisions;
+        const x1 = width * (col + 1) / divisions;
+
+        const y0 = height * row / divisions;
+        const y1 = height * (row + 1) / divisions;
+
+        const s00 = grid[row][col];
+        const s10 = grid[row][col + 1];
+        const s01 = grid[row + 1][col];
+        const s11 = grid[row + 1][col + 1];
+
+        const d00 = { x: x0, y: y0 };
+        const d10 = { x: x1, y: y0 };
+        const d01 = { x: x0, y: y1 };
+        const d11 = { x: x1, y: y1 };
+
+        drawTriangle(s00, s10, s11, d00, d10, d11);
+        drawTriangle(s00, s11, s01, d00, d11, d01);
+      }
+    }
+
+    workingCanvas = perspectiveCanvas;
   }
 
-  const cos = Math.abs(Math.cos(rotation));
-  const sin = Math.abs(Math.sin(rotation));
+  /*
+    ROTATION + STRAIGHTEN + FLIP
+  */
 
-  const output = document.createElement("canvas");
+  if (
+    rotation !== 0 ||
+    flipHorizontal ||
+    flipVertical
+  ) {
+    const cos = Math.abs(Math.cos(rotation));
+    const sin = Math.abs(Math.sin(rotation));
 
-  output.width = Math.max(
-    1,
-    Math.round(
-      sourceCanvas.width * cos +
-      sourceCanvas.height * sin
-    )
-  );
+    const output = document.createElement("canvas");
 
-  output.height = Math.max(
-    1,
-    Math.round(
-      sourceCanvas.width * sin +
-      sourceCanvas.height * cos
-    )
-  );
+    output.width = Math.max(
+      1,
+      Math.round(width * cos + height * sin)
+    );
 
-  const ctx = output.getContext("2d");
+    output.height = Math.max(
+      1,
+      Math.round(width * sin + height * cos)
+    );
 
-  ctx.translate(output.width / 2, output.height / 2);
-  ctx.rotate(rotation);
+    const ctx = output.getContext("2d");
 
-  ctx.transform(
-    1,
-    vertical,
-    horizontal,
-    1,
-    0,
-    0
-  );
+    if (!ctx) return workingCanvas;
 
-  // Apply horizontal and vertical flips
-  ctx.scale(
-    flipHorizontal ? -1 : 1,
-    flipVertical ? -1 : 1
-  );
+    ctx.translate(output.width / 2, output.height / 2);
+    ctx.rotate(rotation);
 
-  ctx.drawImage(
-    sourceCanvas,
-    -sourceCanvas.width / 2,
-    -sourceCanvas.height / 2
-  );
+    ctx.scale(
+      flipHorizontal ? -1 : 1,
+      flipVertical ? -1 : 1
+    );
 
-  return output;
+    ctx.drawImage(
+      workingCanvas,
+      -width / 2,
+      -height / 2
+    );
+
+    workingCanvas = output;
+  }
+
+  return workingCanvas;
 }
 function mkPhotoCreateAdjustedCanvas(maxSide = 0) {
   const image = document.getElementById("mkPeImage");

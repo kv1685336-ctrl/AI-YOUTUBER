@@ -45292,6 +45292,104 @@ function mkPhotoRestoreCropSelection() {
   frame.style.height = height + "px";
 }
 /* =====================================
+   MAKORA TRANSFORM — TOOL MODE SWITCHER
+===================================== */
+
+window.mkTransformCurrentMode = "crop";
+
+function mkTransformSetMode(mode) {
+
+  const controls = document.getElementById("mkTransformControls");
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+
+  if (!controls || !overlay) return;
+
+  const groups = controls.querySelectorAll(
+    ":scope > .mk-pe-transform-control-group"
+  );
+
+  const customRatio = controls.querySelector(
+    ".mk-pe-custom-ratio"
+  );
+
+  // Save the crop selection before leaving Crop mode.
+  if (
+    window.mkTransformCurrentMode === "crop" &&
+    mode !== "crop" &&
+    !overlay.hidden
+  ) {
+    mkPhotoStoreCropSelection();
+  }
+
+  window.mkTransformCurrentMode = mode;
+
+  // Update selected toolbar button.
+  const buttons = {
+    crop: "mkTransformCropTab",
+    straighten: "mkTransformStraightenTab",
+    perspective: "mkTransformPerspectiveTab"
+  };
+
+  Object.entries(buttons).forEach(([name, id]) => {
+    const button = document.getElementById(id);
+
+    if (button) {
+      button.classList.toggle("active", name === mode);
+    }
+  });
+
+  // Hide all control groups first.
+  groups.forEach(group => {
+    group.style.display = "none";
+  });
+
+  if (customRatio) {
+    customRatio.style.display = "none";
+  }
+
+  // Crop mode.
+  if (mode === "crop") {
+
+    if (groups[0]) groups[0].style.display = "";
+    if (groups[1]) groups[1].style.display = "";
+
+    if (customRatio) {
+      customRatio.style.display = "";
+    }
+
+    overlay.hidden = false;
+
+    requestAnimationFrame(() => {
+      mkPhotoRestoreCropSelection();
+      mkPhotoEnableCropInteraction();
+      mkPhotoPositionTransformOverlay();
+    });
+
+  }
+
+  // Straighten mode.
+  else if (mode === "straighten") {
+
+    if (groups[2]) {
+      groups[2].style.display = "";
+    }
+
+    overlay.hidden = true;
+
+  }
+
+  // Perspective mode.
+  else if (mode === "perspective") {
+
+    if (groups[3]) groups[3].style.display = "";
+    if (groups[4]) groups[4].style.display = "";
+
+    overlay.hidden = true;
+
+  }
+
+}
+/* =====================================
    APPLY CROP TO ACTUAL CANVAS
 ===================================== */
 

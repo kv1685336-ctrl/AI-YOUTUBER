@@ -46459,7 +46459,7 @@ function mkPhotoApplyAdjustments() {
   "Magenta"
 ].forEach(channel => {
   mkPhotoApplyHSL(data, a, channel);
-mkPhotoUpdateFilterThumbnails();
+
 });
   /* Apply selected photo filter */
 mkPhotoApplyFilters(data, a);
@@ -46524,21 +46524,19 @@ mkPhotoApplyFilters(data, a);
   ctx.putImageData(pixels, 0, 0);
 
   /* Show processed preview instead of the original image */
-  image.style.display = "none";
+    image.style.display = "none";
   canvas.style.display = "block";
+
+  const cropOverlay = document.getElementById(
+    "mkPeMainCropOverlay"
+  );
+
   if (
-
-    stage.classList.contains("mk-crop-preview-active") &&
-
-    typeof mkPhotoUpdateCroppedPreview === "function"
-
+    typeof mkPhotoUpdateCroppedPreview === "function" &&
+    (!cropOverlay || cropOverlay.hidden)
   ) {
-
     mkPhotoUpdateCroppedPreview();
-
   }
-
-
 }
 
 /* MAKORA FILTER SELECTION */

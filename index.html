@@ -46382,24 +46382,7 @@ function mkPhotoApplyAdjustments() {
 
   const a = window.mkPhotoAdjustments;
 
-  /* Keep existing Basic Light and Colour Intensity working */
-  const brightness =
-    (1 + (Number(a.brightness) || 0) / 100) *
-    Math.pow(2, (Number(a.exposure) || 0) / 100);
-
-  const contrast = 1 + (Number(a.contrast) || 0) / 100;
-  const saturation = 1 + (Number(a.saturation) || 0) / 100;
-  const hue = Number(a.hue) || 0;
-
-  const filter = `
-    brightness(${Math.max(0.01, brightness)})
-    contrast(${Math.max(0.01, contrast)})
-    saturate(${Math.max(0, saturation)})
-    hue-rotate(${hue}deg)
-  `;
-
-  image.style.filter = filter;
-
+  image.style.filter = "none";
   /* Create the adjusted preview canvas */
   let canvas = document.getElementById("mkPeAdjustedPreview");
 
@@ -46429,10 +46412,8 @@ function mkPhotoApplyAdjustments() {
     willReadFrequently: true
   });
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.filter = filter;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  ctx.filter = "none";
 
   let pixels;
 
@@ -46464,10 +46445,25 @@ function mkPhotoApplyAdjustments() {
   /* Apply selected photo filter */
 mkPhotoApplyFilters(data, a);
 
+    // BASIC LIGHT AND COLOUR ADJUSTMENTS
+  const brightness =
+    (1 + (Number(a.brightness) || 0) / 100) *
+    Math.pow(2, (Number(a.exposure) || 0) / 100);
+
+  const contrast =
+    1 + (Number(a.contrast) || 0) / 100;
+
+  const saturation =
+    Math.max(0, 1 + (Number(a.saturation) || 0) / 100);
+
+  const hue = Number(a.hue) || 0;
+
+  // LIGHT DETAILS
   const highlights = (Number(a.highlights) || 0) / 100;
   const shadows = (Number(a.shadows) || 0) / 100;
   const whites = (Number(a.whites) || 0) / 100;
   const blacks = (Number(a.blacks) || 0) / 100;
+
   const temperature = Number(a.temperature) || 0;
   const tint = Number(a.tint) || 0;
 
@@ -46480,18 +46476,117 @@ mkPhotoApplyFilters(data, a);
     return t * t * (3 - 2 * t);
   }
 
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
+  function rgbToHsl(r, g, b) {
+    r /= 255;
+    g /= 255;
+    b /= 255;
 
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+
+    let h = 0;
+    let s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+
+      s = l > 0.5
+        ? d / (2 - max - min)
+        : d / (max + min);
+
+      if (max === r) {
+        h = (g - b) / d + (g < b ? 6 : 0);
+      } else if (max === g) {
+        h = (b - r) / d + 2;
+      } else {
+        h = (r - g) / d + 4;
+      }
+
+      h /= 6;
+    }
+
+    return [h, s, l];
+  }
+
+  function hueToRgb(p, q, t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) {
+      return p + (q - p) * 6 * (2 / 3 - t);
+    }
+
+    return p;
+  }
+
+  function hslToRgb(h, s, l) {
+    if (s === 0) {
+      const value = l * 255;
+      return [value, value, value];
+    }
+
+    const q = l < 0.5
+      ? l * (1 + s)
+      : l + s - l * s;
+
+    const p = 2 * l - q;
+
+    return [
+      hueToRgb(p, q, h + 1 / 3) * 255,
+      hueToRgb(p, q, h) * 255,
+      hueToRgb(p, q, h - 1 / 3) * 255
+    ];
+  }
+
+  for (let i = 0; i < data.length; i += 4) {
+
+    let r = data[i];
+    let g = data[i + 1];
+    let b = data[i + 2];
+
+    // Brightness and exposure
+    r *= brightness;
+    g *= brightness;
+    b *= brightness;
+
+    // Contrast
+    r = (r - 128) * contrast + 128;
+    g = (g - 128) * contrast + 128;
+    b = (b - 128) * contrast + 128;
+
+    // Saturation and hue
+    let hsl = rgbToHsl(r, g, b);
+
+    hsl[0] = (hsl[0] + hue / 360 + 1) % 1;
+    hsl[1] = Math.max(
+      0,
+      Math.min(1, hsl[1] * saturation)
+    );
+
+    [r, g, b] = hslToRgb(
+      hsl[0],
+      hsl[1],
+      hsl[2]
+    );
+
+    // Calculate luminance
     const luminance =
       (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
-    const highlightMask = smoothStep(0.35, 0.95, luminance);
-    const shadowMask = 1 - smoothStep(0.05, 0.65, luminance);
-    const whiteMask = smoothStep(0.65, 1, luminance);
-    const blackMask = 1 - smoothStep(0, 0.35, luminance);
+    const highlightMask =
+      smoothStep(0.35, 0.95, luminance);
+
+    const shadowMask =
+      1 - smoothStep(0.05, 0.65, luminance);
+
+    const whiteMask =
+      smoothStep(0.65, 1, luminance);
+
+    const blackMask =
+      1 - smoothStep(0, 0.35, luminance);
 
     const adjustment =
       highlights * highlightMask * 65 +
@@ -46499,18 +46594,23 @@ mkPhotoApplyFilters(data, a);
       whites * whiteMask * 45 +
       blacks * blackMask * 45;
 
-    data[i] = Math.max(0, Math.min(255, r + adjustment));
-    data[i + 1] = Math.max(0, Math.min(255, g + adjustment));
-    data[i + 2] = Math.max(0, Math.min(255, b + adjustment));
-        // Temperature: warm or cool
-    data[i] += temperature * 0.55;
-    data[i + 1] += temperature * 0.12;
-    data[i + 2] -= temperature * 0.55;
+    r += adjustment;
+    g += adjustment;
+    b += adjustment;
 
-    // Tint: magenta or green
-    data[i] += tint * 0.35;
-    data[i + 1] -= tint * 0.55;
-    data[i + 2] += tint * 0.35;
+    // Temperature
+    r += temperature * 0.55;
+    g += temperature * 0.12;
+    b -= temperature * 0.55;
+
+    // Tint
+    r += tint * 0.35;
+    g -= tint * 0.55;
+    b += tint * 0.35;
+
+    data[i] = Math.max(0, Math.min(255, r));
+    data[i + 1] = Math.max(0, Math.min(255, g));
+    data[i + 2] = Math.max(0, Math.min(255, b));
   }
   
 

@@ -32920,25 +32920,77 @@ async function mkPartnershipsSaveProfile(role) {
 ========================================== */
 
 async function mkPartnershipsCheckAdminAccess() {
+
+  const header = document.querySelector(
+    ".mk-partnerships-header"
+  );
+
+  const chatMessages = document.getElementById(
+    "chatMessages"
+  );
+
+  const statusBox = document.createElement("div");
+
+  statusBox.id = "mkAdminCheckStatus";
+  statusBox.style.cssText = `
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #dc2626;
+    border-radius:10px;
+    color:inherit;
+    font-size:13px;
+  `;
+
+  if (header) {
+    header.insertAdjacentElement("afterend", statusBox);
+  } else if (chatMessages) {
+    chatMessages.prepend(statusBox);
+  } else {
+    return;
+  }
+
+  statusBox.textContent =
+    "Checking administrator access...";
+
   try {
-    const session = await mkPartnershipsGetSession();
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      statusBox.textContent =
+        "Admin check: No active login session.";
+      return;
+    }
 
     const response = await fetch(
-      MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/brand-verifications",
       {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${session.access_token}`
+          Authorization:
+            `Bearer ${data.session.access_token}`
         },
         cache: "no-store"
       }
     );
 
-    if (!response.ok) return;
+    const result = await response.json();
 
-    const header = document.querySelector(
-      ".mk-partnerships-header"
-    );
+    if (!response.ok) {
+      statusBox.textContent =
+        "Admin check failed — HTTP " +
+        response.status +
+        ": " +
+        (result.error || "Unknown Worker error");
+
+      return;
+    }
+
+    statusBox.remove();
 
     if (!header) return;
 
@@ -32951,10 +33003,12 @@ async function mkPartnershipsCheckAdminAccess() {
     header.appendChild(button);
 
   } catch (error) {
-    // Ordinary users simply won't see the admin entry.
+
+    statusBox.textContent =
+      "Admin check error: " + error.message;
+
   }
 }
-
 
 async function mkPartnershipsOpenAdmin() {
   const chatMessages =

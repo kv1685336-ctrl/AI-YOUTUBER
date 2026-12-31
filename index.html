@@ -44116,20 +44116,40 @@ ${[
     </div>
     ${panels[tool] || ""}
   `;
+  const stage = document.getElementById("mkPeStage");
     mkPhotoRestoreControls();
-  if (tool === "Transform") {
+ if (tool === "Transform") {
+  const overlay = document.getElementById("mkPeMainCropOverlay");
+  const croppedPreview = document.getElementById("mkPeCroppedPreview");
+
+  stage?.classList.remove("mk-crop-preview-active");
+
+  if (croppedPreview) {
+    croppedPreview.style.display = "none";
+  }
+
+  if (overlay) {
+    overlay.hidden = false;
+  }
+
   requestAnimationFrame(() => {
     mkPhotoPositionTransformOverlay();
+    mkPhotoRestoreCropSelection();
   });
+
 } else {
   const overlay = document.getElementById("mkPeMainCropOverlay");
 
   if (overlay && !overlay.hidden) {
     mkPhotoStoreCropSelection();
+  }
+
+  if (overlay) {
     overlay.hidden = true;
   }
-}
 
+  mkPhotoUpdateCroppedPreview();
+}
 
 // Generate filter previews when Filters is opened
 if (tool === "Filters") {
@@ -45195,6 +45215,50 @@ function mkPhotoApplyCropToCanvas(sourceCanvas) {
   );
 
   return output;
+}
+/* =====================================
+   LIVE CROPPED WORKING PREVIEW
+===================================== */
+
+function mkPhotoUpdateCroppedPreview() {
+  const stage = document.getElementById("mkPeStage");
+  const base = document.getElementById("mkPeAdjustedPreview");
+
+  if (!stage || !base || !base.width || !base.height) return;
+
+  // Apply Transform to a fresh copy of the adjusted image.
+  const transformed = mkTransformApplyToCanvas(base);
+
+  // Apply the saved crop to that copy.
+  const cropped = mkPhotoApplyCropToCanvas(transformed);
+
+  let preview = document.getElementById("mkPeCroppedPreview");
+
+  if (!preview) {
+    preview = document.createElement("canvas");
+    preview.id = "mkPeCroppedPreview";
+    stage.appendChild(preview);
+  }
+
+  preview.width = cropped.width;
+  preview.height = cropped.height;
+
+  const ctx = preview.getContext("2d");
+  if (!ctx) return;
+
+  ctx.clearRect(0, 0, preview.width, preview.height);
+  ctx.drawImage(cropped, 0, 0);
+
+  preview.style.display = "block";
+  preview.style.width = "auto";
+  preview.style.height = "auto";
+  preview.style.maxWidth = "100%";
+  preview.style.maxHeight = "100%";
+  preview.style.objectFit = "contain";
+  preview.style.margin = "auto";
+  preview.style.transform = "none";
+
+  stage.classList.add("mk-crop-preview-active");
 }
 function mkPhotoEnableCropInteraction() {
   const overlay = document.getElementById("mkPeMainCropOverlay");

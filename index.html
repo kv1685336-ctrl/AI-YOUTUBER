@@ -32481,67 +32481,397 @@ function mkPartnershipsChooseRole() {
    TEMPORARY ROLE SELECTION
 ========================================== */
 
-function mkPartnershipsRoleSelected(role) {
+
+/* ==========================================
+   PARTNERSHIPS — PROFILE HELPERS
+========================================== */
+
+function mkPartnershipsEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function mkPartnershipsGetSession() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error || !data?.session) {
+    throw new Error("Please log in again.");
+  }
+
+  return data.session;
+}
+
+
+/* ==========================================
+   PARTNERSHIPS — PROFILE REGISTRATION
+========================================== */
+
+async function mkPartnershipsRoleSelected(role) {
+
+  if (!["creator", "brand"].includes(role)) return;
 
   const chatMessages =
     document.getElementById("chatMessages");
 
   if (!chatMessages) return;
 
-  const title =
-    role === "creator"
-      ? "Creator registration"
-      : "Brand registration";
+  showChatInput(false);
 
   chatMessages.innerHTML = `
-
     <div class="mk-partnerships">
-
-      <button
-        class="mk-partnerships-back"
-        onclick="mkPartnershipsChooseRole()">
-
-        <i data-lucide="arrow-left"></i>
-        Back
-
-      </button>
-
-      <div class="mk-partnerships-role-heading">
-
-        <span class="mk-partnerships-tag">
-          ${role.toUpperCase()} ACCOUNT
-        </span>
-
-        <h1>${title}</h1>
-
-        <p>
-          The registration and verification
-          system will be implemented in the
-          next development stage.
-        </p>
-
-      </div>
-
-      <div class="mk-partnerships-bottom-note">
-
-        <i data-lucide="construction"></i>
-
-        <p>
-          This is currently a user-interface
-          prototype. No account has been created
-          and no information has been submitted.
-        </p>
-
-      </div>
-
+      <p>Loading your ${role} profile...</p>
     </div>
-
   `;
 
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons();
+  try {
+
+    const session = await mkPartnershipsGetSession();
+
+    const endpoint =
+      MAKORA_WORKER_URL +
+      (role === "creator"
+        ? "/partnerships/creator-profile"
+        : "/partnerships/brand-profile");
+
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        "Authorization": `Bearer ${session.access_token}`
+      },
+      cache: "no-store"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Could not load profile.");
+    }
+
+    const profile = result.profile || {};
+
+    const creator = role === "creator";
+
+    chatMessages.innerHTML = `
+      <div class="mk-partnerships">
+
+        <button
+          class="mk-partnerships-back"
+          onclick="mkPartnershipsChooseRole()">
+
+          <i data-lucide="arrow-left"></i>
+          Back
+
+        </button>
+
+        <div class="mk-partnerships-role-heading">
+
+          <span class="mk-partnerships-tag">
+            ${role.toUpperCase()} ACCOUNT
+          </span>
+
+          <h1>
+            ${creator ? "Creator profile" : "Brand profile"}
+          </h1>
+
+          <p>
+            ${creator
+              ? "Tell Makora about your channel and content so we can find relevant opportunities."
+              : "Enter your organisation's profile information. Brand verification is handled separately."
+            }
+          </p>
+
+        </div>
+
+        <div class="mk-partnerships-profile-form">
+
+          ${creator ? `
+
+            <label>Creator / Channel name</label>
+            <input
+              id="mkPartCreatorName"
+              value="${mkPartnershipsEscape(profile.creator_name)}"
+              placeholder="Your channel name">
+
+            <label>Channel platform</label>
+            <select id="mkPartPlatform">
+              <option>YouTube</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Other</option>
+            </select>
+
+            <label>Channel URL</label>
+            <input
+              id="mkPartChannelUrl"
+              type="url"
+              value="${mkPartnershipsEscape(profile.channel_url)}"
+              placeholder="https://...">
+
+            <label>Your niche</label>
+            <input
+              id="mkPartNiche"
+              value="${mkPartnershipsEscape(profile.niche)}"
+              placeholder="Technology, gaming, education...">
+
+            <label>Primary language</label>
+            <input
+              id="mkPartLanguage"
+              value="${mkPartnershipsEscape(profile.language)}"
+              placeholder="English, Tamil...">
+
+            <label>Audience description</label>
+            <textarea
+              id="mkPartAudience"
+              placeholder="Describe your audience...">${mkPartnershipsEscape(profile.audience)}</textarea>
+
+            <label>Your personality / presentation style</label>
+            <textarea
+              id="mkPartPersonality"
+              placeholder="Describe your presentation style...">${mkPartnershipsEscape(profile.personality)}</textarea>
+
+            <label>Content style</label>
+            <textarea
+              id="mkPartContentStyle"
+              placeholder="Describe the content you create...">${mkPartnershipsEscape(profile.content_style)}</textarea>
+
+            <label>Content categories (comma separated)</label>
+            <input
+              id="mkPartCategories"
+              value="${mkPartnershipsEscape((profile.content_categories || []).join(", "))}"
+              placeholder="Reviews, tutorials, entertainment">
+
+            <label>
+              <input
+                type="checkbox"
+                id="mkPartDiscovery"
+                ${profile.allow_brand_discovery ? "checked" : ""}>
+              Allow my profile to be considered for brand discovery.
+            </label>
+
+          ` : `
+
+            <label>Company name</label>
+            <input
+              id="mkPartCompany"
+              value="${mkPartnershipsEscape(profile.company_name)}"
+              placeholder="Organisation name">
+
+            <label>Official website</label>
+            <input
+              id="mkPartWebsite"
+              type="url"
+              value="${mkPartnershipsEscape(profile.official_website)}"
+              placeholder="https://...">
+
+            <label>Business email</label>
+            <input
+              id="mkPartBusinessEmail"
+              type="email"
+              value="${mkPartnershipsEscape(profile.business_email)}"
+              placeholder="Official business email">
+
+            <label>Company description</label>
+            <textarea
+              id="mkPartDescription"
+              placeholder="Describe your organisation...">${mkPartnershipsEscape(profile.company_description)}</textarea>
+
+            <p>
+              Verification status:
+              <strong>${mkPartnershipsEscape(profile.verification_status || "Not submitted")}</strong>
+            </p>
+
+            <p>
+              Saving this profile does not verify a brand or approve campaigns.
+            </p>
+
+          `}
+
+          <button
+            class="mk-partnerships-primary"
+            onclick="mkPartnershipsSaveProfile('${role}')">
+
+            Save profile
+            <i data-lucide="arrow-right"></i>
+
+          </button>
+
+          <p id="mkPartnershipsSaveStatus"></p>
+
+        </div>
+
+      </div>
+    `;
+
+    if (creator) {
+      document.getElementById("mkPartPlatform").value =
+        profile.channel_platform || "YouTube";
+    }
+
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
+
+  } catch (error) {
+
+    chatMessages.innerHTML = `
+      <div class="mk-partnerships">
+        <button
+          class="mk-partnerships-back"
+          onclick="mkPartnershipsChooseRole()">
+          Back
+        </button>
+        <h2>Could not load profile</h2>
+        <p>${mkPartnershipsEscape(error.message)}</p>
+      </div>
+    `;
+
   }
 }
+
+
+/* ==========================================
+   PARTNERSHIPS — SAVE PROFILE
+========================================== */
+
+async function mkPartnershipsSaveProfile(role) {
+
+  const status =
+    document.getElementById("mkPartnershipsSaveStatus");
+
+  if (!status) return;
+
+  status.textContent = "Saving profile...";
+
+  try {
+
+    const session = await mkPartnershipsGetSession();
+
+    let profile;
+
+    if (role === "creator") {
+
+      const channelUrl =
+        document.getElementById("mkPartChannelUrl").value.trim();
+
+      if (
+        channelUrl &&
+        !/^https?:\/\/.+/i.test(channelUrl)
+      ) {
+        throw new Error("Enter a valid channel URL.");
+      }
+
+      profile = {
+        creator_name:
+          document.getElementById("mkPartCreatorName").value.trim(),
+
+        channel_platform:
+          document.getElementById("mkPartPlatform").value,
+
+        channel_url: channelUrl,
+
+        niche:
+          document.getElementById("mkPartNiche").value.trim(),
+
+        language:
+          document.getElementById("mkPartLanguage").value.trim(),
+
+        audience:
+          document.getElementById("mkPartAudience").value.trim(),
+
+        personality:
+          document.getElementById("mkPartPersonality").value.trim(),
+
+        content_style:
+          document.getElementById("mkPartContentStyle").value.trim(),
+
+        content_categories:
+          document.getElementById("mkPartCategories").value
+            .split(",")
+            .map(x => x.trim())
+            .filter(Boolean),
+
+        allow_brand_discovery:
+          document.getElementById("mkPartDiscovery").checked
+      };
+
+      if (!profile.creator_name) {
+        throw new Error("Enter your creator or channel name.");
+      }
+
+    } else if (role === "brand") {
+
+      const website =
+        document.getElementById("mkPartWebsite").value.trim();
+
+      if (
+        website &&
+        !/^https?:\/\/.+/i.test(website)
+      ) {
+        throw new Error("Enter a valid website URL.");
+      }
+
+      profile = {
+        company_name:
+          document.getElementById("mkPartCompany").value.trim(),
+
+        official_website: website,
+
+        business_email:
+          document.getElementById("mkPartBusinessEmail").value.trim(),
+
+        company_description:
+          document.getElementById("mkPartDescription").value.trim()
+      };
+
+      if (!profile.company_name) {
+        throw new Error("Enter a company name.");
+      }
+
+    } else {
+      throw new Error("Invalid profile type.");
+    }
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      (role === "creator"
+        ? "/partnerships/creator-profile"
+        : "/partnerships/brand-profile"),
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(profile)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Profile could not be saved."
+      );
+    }
+
+    status.textContent =
+      "Profile saved successfully.";
+
+  } catch (error) {
+
+    status.textContent =
+      "Error: " + error.message;
+
+  }
+}
+
 function showScriptGenerator() {
   const chatMessages = document.getElementById("chatMessages");
   if (!chatMessages) return;

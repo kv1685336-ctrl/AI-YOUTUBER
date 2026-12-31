@@ -33005,8 +33005,12 @@ async function mkPartnershipsCheckAdminAccess() {
   } catch (error) {
 
     statusBox.textContent =
-      "Admin check error: " + error.message;
-
+  "Admin check failed — HTTP " +
+  response.status +
+  ": " +
+  (result.error || "Unknown Worker error") +
+  " | Details: " +
+  (result.details || "No additional details returned.");
   }
 }
 

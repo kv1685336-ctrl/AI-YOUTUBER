@@ -32965,18 +32965,29 @@ async function mkPartnershipsCheckAdminAccess() {
       return;
     }
 
-    const response = await fetch(
-      MAKORA_WORKER_URL +
-      "/partnerships/admin/brand-verifications",
-      {
-        method: "GET",
-        headers: {
-          Authorization:
-            `Bearer ${data.session.access_token}`
-        },
-        cache: "no-store"
-      }
-    );
+    const controller = new AbortController();
+
+const timeout = setTimeout(() => {
+  controller.abort();
+}, 15000);
+
+let response;
+
+try {
+  response = await fetch(
+    MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${data.session.access_token}`
+      },
+      cache: "no-store",
+      signal: controller.signal
+    }
+  );
+} finally {
+  clearTimeout(timeout);
+}
 
     const result = await response.json();
 

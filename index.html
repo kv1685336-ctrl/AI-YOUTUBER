@@ -44969,6 +44969,134 @@ function mkPhotoApplyFilters(data, adjustments) {
   }
 }
 /* =====================================
+   MAKORA TRANSFORM — RESET ALL
+===================================== */
+
+function mkTransformReset() {
+
+  // 1. Reset transformation values
+  window.mkTransformValues = {
+    rotation: 0,
+    straighten: 0,
+    vertical: 0,
+    horizontal: 0,
+    flipHorizontal: false,
+    flipVertical: false
+  };
+
+  // 2. Reset crop selection
+  window.mkPhotoCropState = {
+    x: 0,
+    y: 0,
+    width: 1,
+    height: 1
+  };
+
+  // 3. Reset aspect ratio
+  window.mkTransformCropRatio = {
+    mode: "original",
+    ratio: null
+  };
+
+  // 4. Reset slider positions
+  const straighten = document.getElementById(
+    "mkTransformStraighten"
+  );
+
+  const vertical = document.getElementById(
+    "mkTransformVertical"
+  );
+
+  const horizontal = document.getElementById(
+    "mkTransformHorizontal"
+  );
+
+  if (straighten) straighten.value = 0;
+  if (vertical) vertical.value = 0;
+  if (horizontal) horizontal.value = 0;
+
+  // 5. Reset displayed values
+  const labels = {
+    mkTransformRotationValue: "0°",
+    mkTransformStraightenValue: "0.0°",
+    mkTransformVerticalValue: "0",
+    mkTransformHorizontalValue: "0"
+  };
+
+  Object.entries(labels).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  });
+
+  // 6. Reset custom ratio fields
+  const customWidth = document.getElementById(
+    "mkTransformCustomWidth"
+  );
+
+  const customHeight = document.getElementById(
+    "mkTransformCustomHeight"
+  );
+
+  if (customWidth) customWidth.value = 7;
+  if (customHeight) customHeight.value = 3;
+
+  // 7. Reset aspect-ratio selection
+  const overlay = document.getElementById(
+    "mkPeMainCropOverlay"
+  );
+
+  const frame = document.getElementById(
+    "mkTransformCropFrame"
+  );
+
+  if (overlay && frame) {
+    frame.style.inset = "0";
+    frame.style.left = "0";
+    frame.style.top = "0";
+    frame.style.width = "100%";
+    frame.style.height = "100%";
+  }
+
+  document.querySelectorAll(
+    ".mk-pe-aspect-ratios button"
+  ).forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.textContent.trim() === "Original"
+    );
+  });
+
+  // 8. Reset main preview transformation
+  const previewElements = [
+    document.getElementById("mkPeImage"),
+    document.getElementById("mkPeAdjustedPreview"),
+    document.getElementById("mkPeCroppedPreview")
+  ];
+
+  previewElements.forEach(element => {
+    if (!element) return;
+
+    element.style.transform = "none";
+    element.style.transformOrigin = "center center";
+  });
+
+  // 9. Refresh preview and crop positioning
+  mkTransformRenderPreview();
+
+  requestAnimationFrame(() => {
+
+    if (overlay && !overlay.hidden) {
+      mkPhotoRestoreCropSelection();
+    }
+
+    if (typeof mkPhotoUpdateCroppedPreview === "function") {
+      mkPhotoUpdateCroppedPreview();
+    }
+
+  });
+
+}
+/* =====================================
    MAKORA TRANSFORM — ASPECT RATIO
 ===================================== */
 

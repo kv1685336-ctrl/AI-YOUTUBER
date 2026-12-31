@@ -32244,6 +32244,10 @@ await loadCreditWallet();
    MAKORA PARTNERSHIPS
    Creator & Brand Marketplace
 ========================================== */
+  /* ==========================================
+   MAKORA PARTNERSHIPS
+   Creator & Brand Marketplace
+========================================== */
 
 function showMakoraPartnerships() {
 
@@ -32278,7 +32282,6 @@ function showMakoraPartnerships() {
         </div>
 
       </div>
-
 
       <div class="mk-partnerships-hero">
 
@@ -32321,7 +32324,6 @@ function showMakoraPartnerships() {
 
       </div>
 
-
       <div class="mk-partnerships-section-heading">
 
         <div>
@@ -32334,7 +32336,6 @@ function showMakoraPartnerships() {
         </div>
 
       </div>
-
 
       <div class="mk-partnerships-feature-grid">
 
@@ -32353,7 +32354,6 @@ function showMakoraPartnerships() {
 
         </div>
 
-
         <div class="mk-partnerships-card">
 
           <div class="mk-partnerships-card-icon">
@@ -32368,7 +32368,6 @@ function showMakoraPartnerships() {
           </p>
 
         </div>
-
 
         <div class="mk-partnerships-card">
 
@@ -32385,7 +32384,6 @@ function showMakoraPartnerships() {
 
         </div>
 
-
         <div class="mk-partnerships-card">
 
           <div class="mk-partnerships-card-icon">
@@ -32398,12 +32396,10 @@ function showMakoraPartnerships() {
             Manage applications, discussions
             and sponsorship agreements.
           </p>
-          
 
         </div>
 
       </div>
-
 
       <div class="mk-partnerships-bottom-note">
 
@@ -32418,7 +32414,6 @@ function showMakoraPartnerships() {
       </div>
 
     </div>
-    
 
   `;
 
@@ -32426,7 +32421,6 @@ function showMakoraPartnerships() {
     lucide.createIcons();
   }
 }
-
 
 /* ==========================================
    PARTNERSHIPS — ACCOUNT TYPE SELECTION
@@ -32467,7 +32461,6 @@ function mkPartnershipsChooseRole() {
 
       </div>
 
-
       <div class="mk-partnerships-role-grid">
 
         <div
@@ -32491,7 +32484,6 @@ function mkPartnershipsChooseRole() {
           </span>
 
         </div>
-
 
         <div
           class="mk-partnerships-role-card"
@@ -32524,8 +32516,8 @@ function mkPartnershipsChooseRole() {
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
   }
+  mkPartnershipsCheckAdminAccess();
 }
-
 
 /* ==========================================
    TEMPORARY ROLE SELECTION
@@ -32751,11 +32743,6 @@ async function mkPartnershipsRoleSelected(role) {
             <i data-lucide="arrow-right"></i>
 
           </button>
-          <button
-  class="mk-partnerships-primary"
-  onclick="testMakoraCreatorDiscovery()">
-  Test Creator Discovery
-</button>
 
           <p id="mkPartnershipsSaveStatus"></p>
 
@@ -32926,6 +32913,256 @@ async function mkPartnershipsSaveProfile(role) {
 
   }
 }
+
+/* ==========================================
+   PARTNERSHIPS — ADMIN VERIFICATION CENTRE
+========================================== */
+
+async function mkPartnershipsCheckAdminAccess() {
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        },
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) return;
+
+    const header = document.querySelector(
+      ".mk-partnerships-header"
+    );
+
+    if (!header) return;
+
+    const button = document.createElement("button");
+
+    button.className = "mk-partnerships-primary";
+    button.textContent = "Brand Verification Centre";
+    button.onclick = mkPartnershipsOpenAdmin;
+
+    header.appendChild(button);
+
+  } catch (error) {
+    // Ordinary users simply won't see the admin entry.
+  }
+}
+
+
+async function mkPartnershipsOpenAdmin() {
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div class="mk-partnerships">
+      <p>Loading brand verification requests...</p>
+    </div>
+  `;
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`
+        },
+        cache: "no-store"
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Administrator access denied."
+      );
+    }
+
+    const brands = result.brands || [];
+
+    chatMessages.innerHTML = `
+      <div class="mk-partnerships">
+
+        <button
+          class="mk-partnerships-back"
+          onclick="showMakoraPartnerships()">
+          <i data-lucide="arrow-left"></i>
+          Back to Partnerships
+        </button>
+
+        <div class="mk-partnerships-role-heading">
+          <span class="mk-partnerships-tag">
+            MAKORA ADMINISTRATION
+          </span>
+
+          <h1>Brand Verification Centre</h1>
+
+          <p>
+            Review submitted company profiles before
+            granting access to creator discovery.
+          </p>
+        </div>
+
+        <div class="mk-partnerships-profile-form">
+
+          <h2>Pending applications</h2>
+
+          <p>
+            ${brands.length} application(s) awaiting review.
+          </p>
+
+          <div id="mkAdminBrandList">
+
+            ${brands.length ? brands.map(brand => `
+              <div class="mk-partnerships-card">
+
+                <h3>
+                  ${mkPartnershipsEscape(brand.company_name)}
+                </h3>
+
+                <p>
+                  Website:
+                  ${mkPartnershipsEscape(brand.official_website)}
+                </p>
+
+                <p>
+                  Business email:
+                  ${mkPartnershipsEscape(brand.business_email)}
+                </p>
+
+                <p>
+                  Description:
+                  ${mkPartnershipsEscape(brand.company_description)}
+                </p>
+
+                <p>
+                  Submitted:
+                  ${mkPartnershipsEscape(brand.created_at)}
+                </p>
+
+                <p>
+                  Status:
+                  <strong>Pending</strong>
+                </p>
+
+                <div class="mk-partnerships-actions">
+
+                  <button
+                    class="mk-partnerships-primary"
+                    onclick="mkPartnershipsReviewBrand(
+                      '${mkPartnershipsEscape(brand.id)}',
+                      'approve'
+                    )">
+                    Approve brand
+                  </button>
+
+                  <button
+                    class="mk-partnerships-primary"
+                    onclick="mkPartnershipsReviewBrand(
+                      '${mkPartnershipsEscape(brand.id)}',
+                      'reject'
+                    )">
+                    Reject brand
+                  </button>
+
+                </div>
+
+              </div>
+            `).join("") : `
+              <p>
+                No pending brand applications.
+              </p>
+            `}
+
+          </div>
+
+          <p id="mkAdminVerificationStatus"></p>
+
+        </div>
+      </div>
+    `;
+
+    if (typeof lucide !== "undefined") {
+      lucide.createIcons();
+    }
+    
+
+  } catch (error) {
+    chatMessages.innerHTML = `
+      <div class="mk-partnerships">
+        <h2>Could not open verification centre</h2>
+        <p>${mkPartnershipsEscape(error.message)}</p>
+        <button
+          class="mk-partnerships-back"
+          onclick="showMakoraPartnerships()">
+          Back
+        </button>
+      </div>
+    `;
+  }
+}
+
+
+async function mkPartnershipsReviewBrand(brandId, decision) {
+  const status = document.getElementById(
+    "mkAdminVerificationStatus"
+  );
+
+  if (!status) return;
+
+  if (!["approve", "reject"].includes(decision)) return;
+
+  status.textContent = "Processing verification decision...";
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          brand_id: brandId,
+          decision: decision
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Could not update verification."
+      );
+    }
+
+    status.textContent =
+      "Brand " + decision + "d successfully.";
+
+    await mkPartnershipsOpenAdmin();
+
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
 
 function showScriptGenerator() {
   const chatMessages = document.getElementById("chatMessages");

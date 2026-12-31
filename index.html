@@ -43427,7 +43427,91 @@ input[type="range"]:focus-visible {
     transition: none;
   }
 }
+/* =================================
+   MAKORA TEXT — MAIN PREVIEW
+================================= */
 
+.mk-pe-text-overlay {
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mk-pe-text-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  max-width: 90%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: move;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.mk-pe-text-content {
+  display: block;
+  transform-origin: center center;
+}
+
+.mk-pe-text-layer.selected {
+  outline: 1.5px solid #ff3038;
+  outline-offset: 5px;
+}
+
+.mk-pe-text-delete {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #ff3038;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-pe-text-layer.selected .mk-pe-text-delete {
+  display: flex;
+}
+
+.mk-pe-text-resize {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  right: -15px;
+  bottom: -15px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ff3038;
+  box-shadow: 0 0 0 1px #ff3038;
+  display: none;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.mk-pe-text-layer.selected .mk-pe-text-resize {
+  display: block;
+}
   </style>
 
   <div class="mk-photo-editor">
@@ -43512,6 +43596,7 @@ input[type="range"]:focus-visible {
         id="mkPeDimensions">
         Canvas · No image
       </div>
+      <div id="mkPeTextOverlay" class="mk-pe-text-overlay"></div>
 
     </main>
 
@@ -44087,7 +44172,12 @@ ${[
     "Text": `
       ${section("Add Text", `
         <input class="mk-pe-text-input" type="text" placeholder="Enter your text">
-        ${action("Add Text")}
+        <button
+  type="button"
+  class="mk-pe-action"
+  onclick="mkPeAddText()">
+  Add Text
+</button>
       `)}
       ${section("Typography", `
         ${select("Font", ["Arial","Inter","Roboto","Georgia","Times New Roman","Courier New"])}
@@ -44246,6 +44336,285 @@ if (tool === "Filters") {
 document.getElementById("mkPeStatus").textContent =
   tool + " workspace";
 }
+
+/* =================================
+   MAKORA TEXT PREVIEW INTERACTION
+================================= */
+
+window.mkPeTextState = {
+  layer: null,
+  scale: 1,
+  x: 50,
+  y: 50
+};
+
+function mkPeAddText() {
+  const input = document.querySelector(
+    ".mk-pe-text-input"
+  );
+
+  const text = input ? input.value.trim() : "";
+
+  if (!text) {
+    alert("Enter some text first.");
+    return;
+  }
+
+  const overlay = document.getElementById(
+    "mkPeTextOverlay"
+  );
+
+  if (!overlay) return;
+
+  if (window.mkPeTextState.layer) {
+    window.mkPeTextState.layer.remove();
+  }
+
+  const layer = document.createElement("div");
+  layer.className = "mk-pe-text-layer selected";
+
+  const content = document.createElement("span");
+  content.className = "mk-pe-text-content";
+  content.textContent = text;
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "mk-pe-text-delete";
+  deleteButton.textContent = "×";
+
+  const resizeHandle = document.createElement("div");
+  resizeHandle.className = "mk-pe-text-resize";
+
+  layer.appendChild(content);
+  layer.appendChild(deleteButton);
+  layer.appendChild(resizeHandle);
+
+  overlay.appendChild(layer);
+
+  window.mkPeTextState = {
+    layer: layer,
+    scale: 1,
+    x: 50,
+    y: 50
+  };
+
+  mkPePositionTextOverlay();
+  mkPeUpdateTextLayer();
+
+  mkPeEnableTextDragging(layer);
+  mkPeEnableTextResizing(layer, resizeHandle);
+
+  deleteButton.addEventListener("pointerdown", function(e) {
+    e.stopPropagation();
+  });
+
+  deleteButton.addEventListener("click", function(e) {
+    e.stopPropagation();
+    layer.remove();
+
+    window.mkPeTextState.layer = null;
+  });
+
+  input.value = "";
+}
+
+function mkPePositionTextOverlay() {
+  const stage = document.getElementById("mkPeStage");
+  const overlay = document.getElementById("mkPeTextOverlay");
+
+  if (!stage || !overlay) return;
+
+  const candidates = [
+    document.getElementById("mkPeCroppedPreview"),
+    document.getElementById("mkPeAdjustedPreview"),
+    document.getElementById("mkPeImage")
+  ];
+
+  const preview = candidates.find(function(element) {
+    return element &&
+      getComputedStyle(element).display !== "none" &&
+      element.getBoundingClientRect().width > 0;
+  });
+
+  if (!preview) {
+    overlay.style.display = "none";
+    return;
+  }
+
+  const stageRect = stage.getBoundingClientRect();
+  const previewRect = preview.getBoundingClientRect();
+
+  overlay.style.display = "block";
+
+  overlay.style.left =
+    (previewRect.left - stageRect.left) + "px";
+
+  overlay.style.top =
+    (previewRect.top - stageRect.top) + "px";
+
+  overlay.style.width = previewRect.width + "px";
+  overlay.style.height = previewRect.height + "px";
+}
+
+function mkPeUpdateTextLayer() {
+  const state = window.mkPeTextState;
+  const layer = state.layer;
+
+  if (!layer) return;
+
+  layer.style.left = state.x + "%";
+  layer.style.top = state.y + "%";
+
+  const content = layer.querySelector(
+    ".mk-pe-text-content"
+  );
+
+  if (content) {
+    content.style.transform =
+      "scale(" + state.scale + ")";
+  }
+}
+
+function mkPeEnableTextDragging(layer) {
+  let startX = 0;
+  let startY = 0;
+  let originalX = 0;
+  let originalY = 0;
+  let dragging = false;
+
+  layer.addEventListener("pointerdown", function(e) {
+    if (
+      e.target.closest(".mk-pe-text-delete") ||
+      e.target.closest(".mk-pe-text-resize")
+    ) return;
+
+    e.preventDefault();
+
+    layer.classList.add("selected");
+
+    const overlay = document.getElementById(
+      "mkPeTextOverlay"
+    );
+
+    if (!overlay) return;
+
+    const rect = overlay.getBoundingClientRect();
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    originalX = window.mkPeTextState.x;
+    originalY = window.mkPeTextState.y;
+
+    dragging = true;
+
+    try {
+      layer.setPointerCapture(e.pointerId);
+    } catch (error) {}
+
+    function move(ev) {
+      if (!dragging) return;
+
+      window.mkPeTextState.x =
+        originalX +
+        ((ev.clientX - startX) / rect.width) * 100;
+
+      window.mkPeTextState.y =
+        originalY +
+        ((ev.clientY - startY) / rect.height) * 100;
+
+      window.mkPeTextState.x = Math.max(
+        2,
+        Math.min(98, window.mkPeTextState.x)
+      );
+
+      window.mkPeTextState.y = Math.max(
+        2,
+        Math.min(98, window.mkPeTextState.y)
+      );
+
+      mkPeUpdateTextLayer();
+    }
+
+    function stop() {
+      dragging = false;
+
+      layer.removeEventListener("pointermove", move);
+      layer.removeEventListener("pointerup", stop);
+      layer.removeEventListener("pointercancel", stop);
+    }
+
+    layer.addEventListener("pointermove", move);
+    layer.addEventListener("pointerup", stop);
+    layer.addEventListener("pointercancel", stop);
+  });
+}
+
+function mkPeEnableTextResizing(layer, handle) {
+  handle.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+
+    const initialScale = window.mkPeTextState.scale;
+
+    const rect = layer.getBoundingClientRect();
+
+    const referenceSize = Math.max(
+      rect.width,
+      rect.height,
+      40
+    );
+
+    const pointerDistance = Math.hypot(
+      startX - rect.left,
+      startY - rect.top
+    );
+
+    const startDistance = Math.max(
+      pointerDistance,
+      referenceSize * 0.25
+    );
+
+    try {
+      handle.setPointerCapture(e.pointerId);
+    } catch (error) {}
+
+    function move(ev) {
+      const currentDistance = Math.hypot(
+        ev.clientX - rect.left,
+        ev.clientY - rect.top
+      );
+
+      const ratio =
+        currentDistance / startDistance;
+
+      window.mkPeTextState.scale = Math.max(
+        0.25,
+        Math.min(5, initialScale * ratio)
+      );
+
+      mkPeUpdateTextLayer();
+    }
+
+    function stop() {
+      handle.removeEventListener("pointermove", move);
+      handle.removeEventListener("pointerup", stop);
+      handle.removeEventListener("pointercancel", stop);
+    }
+
+    handle.addEventListener("pointermove", move);
+    handle.addEventListener("pointerup", stop);
+    handle.addEventListener("pointercancel", stop);
+  });
+}
+
+window.addEventListener("resize", function() {
+  requestAnimationFrame(mkPePositionTextOverlay);
+});
+
 function mkPhotoPositionTransformOverlay() {
   const stage = document.getElementById("mkPeStage");
   const image = document.getElementById("mkPeImage");

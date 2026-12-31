@@ -43427,33 +43427,34 @@ input[type="range"]:focus-visible {
     transition: none;
   }
 }
-/* =================================
-   MAKORA TEXT — MAIN PREVIEW
-================================= */
+/* MAKORA TEXT — MAIN PREVIEW */
 
-.mk-pe-text-overlay {
-  position: absolute;
-  z-index: 30;
-  pointer-events: none;
-  overflow: visible;
+.mk-photo-editor #mkPeStage {
+  position: relative !important;
 }
 
-.mk-pe-text-layer {
-  position: absolute;
+.mk-photo-editor #mkPeTextOverlay {
+  position: absolute !important;
+  z-index: 100 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+.mk-photo-editor #mkPeTextOverlay .mk-pe-text-layer {
+  position: absolute !important;
   left: 50%;
   top: 50%;
   width: max-content;
   max-width: none;
-  transform: translate(-50%, -50%);
-  transform-origin: center center;
-  pointer-events: auto;
-  touch-action: none;
+  z-index: 101 !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
   user-select: none;
   -webkit-user-select: none;
-  cursor: move;
   white-space: nowrap;
-  text-align: center;
-  color: #ffffff;
+  transform-origin: center center;
+  cursor: move;
+  color: white;
   font-family: Arial, sans-serif;
   font-size: 40px;
   font-weight: 700;
@@ -43466,75 +43467,13 @@ input[type="range"]:focus-visible {
 }
 
 .mk-pe-text-layer.selected {
-  outline: 1.5px solid #ff3038;
+  outline: 2px solid #ff3038;
   outline-offset: 5px;
 }
 
-.mk-pe-text-delete {
-  position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 28px;
-  height: 28px;
-  border: none;
-  border-radius: 50%;
-  background: #ff3038;
-  color: white;
-  font-size: 20px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 35;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.mk-pe-text-layer.selected .mk-pe-text-delete {
-  display: flex;
-}
-
+.mk-pe-text-delete,
 .mk-pe-text-resize {
-  position: absolute;
-  width: 21px;
-  height: 21px;
-  right: -15px;
-  bottom: -15px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #ff3038;
-  box-shadow: 0 0 0 1px #ff3038;
-  display: none;
-  cursor: nwse-resize;
-  touch-action: none;
-  z-index: 35;
-}
-
-.mk-pe-text-layer.selected .mk-pe-text-resize {
-  display: block;
-}
-
-.mk-pe-text-rotate {
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  left: 50%;
-  top: -39px;
-  transform: translateX(-50%);
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #ff3038;
-  color: white;
-  font-size: 16px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 35;
-  cursor: grab;
-  touch-action: none;
-}
-
-.mk-pe-text-layer.selected .mk-pe-text-rotate {
-  display: flex;
+  z-index: 105 !important;
 }
   </style>
 
@@ -44461,7 +44400,8 @@ function mkPePositionTextOverlay() {
   const preview = candidates.find(function(element) {
     return element &&
       getComputedStyle(element).display !== "none" &&
-      element.getBoundingClientRect().width > 0;
+      element.getBoundingClientRect().width > 0 &&
+      element.getBoundingClientRect().height > 0;
   });
 
   if (!preview) {
@@ -44473,12 +44413,13 @@ function mkPePositionTextOverlay() {
   const previewRect = preview.getBoundingClientRect();
 
   overlay.style.display = "block";
+  overlay.style.position = "absolute";
 
   overlay.style.left =
-    (previewRect.left - stageRect.left) + "px";
+    (previewRect.left - stageRect.left - stage.clientLeft) + "px";
 
   overlay.style.top =
-    (previewRect.top - stageRect.top) + "px";
+    (previewRect.top - stageRect.top - stage.clientTop) + "px";
 
   overlay.style.width = previewRect.width + "px";
   overlay.style.height = previewRect.height + "px";
@@ -44486,81 +44427,63 @@ function mkPePositionTextOverlay() {
 
 function mkPeUpdateTextLayer() {
   const state = window.mkPeTextState;
-  const layer = state.layer;
 
-  if (!layer) return;
+  if (!state || !state.layer) return;
+
+  const layer = state.layer;
 
   layer.style.left = state.x + "%";
   layer.style.top = state.y + "%";
 
-  const content = layer.querySelector(
-    ".mk-pe-text-content"
-  );
-
-  if (content) {
-    content.style.transform =
-      "scale(" + state.scale + ")";
-  }
+  layer.style.transform =
+    "translate(-50%, -50%) rotate(" +
+    (state.rotation || 0) +
+    "deg) scale(" +
+    state.scale +
+    ")";
 }
-
 function mkPeEnableTextDragging(layer) {
-  const pointers = new Map();
+  let dragging = false;
 
   let startX = 0;
   let startY = 0;
+
   let originalX = 50;
   let originalY = 50;
 
-  let startDistance = 0;
-  let startAngle = 0;
-  let originalScale = 1;
-  let originalRotation = 0;
+  function move(e) {
+    if (!dragging) return;
 
-  function getGesture() {
-    const points = Array.from(pointers.values());
+    const overlay = document.getElementById(
+      "mkPeTextOverlay"
+    );
 
-    const centerX = points.reduce(
-      (sum, p) => sum + p.x, 0
-    ) / points.length;
+    if (!overlay) return;
 
-    const centerY = points.reduce(
-      (sum, p) => sum + p.y, 0
-    ) / points.length;
+    const rect = overlay.getBoundingClientRect();
 
-    if (points.length < 2) {
-      return { centerX, centerY };
-    }
+    if (!rect.width || !rect.height) return;
 
-    const dx = points[1].x - points[0].x;
-    const dy = points[1].y - points[0].y;
+    window.mkPeTextState.x =
+      originalX +
+      ((e.clientX - startX) / rect.width) * 100;
 
-    return {
-      centerX,
-      centerY,
-      distance: Math.hypot(dx, dy),
-      angle: Math.atan2(dy, dx) * 180 / Math.PI
-    };
+    window.mkPeTextState.y =
+      originalY +
+      ((e.clientY - startY) / rect.height) * 100;
+
+    mkPeUpdateTextLayer();
   }
 
-  function resetGesture() {
-    const gesture = getGesture();
+  function stop() {
+    dragging = false;
 
-    startX = gesture.centerX;
-    startY = gesture.centerY;
-
-    originalX = window.mkPeTextState.x;
-    originalY = window.mkPeTextState.y;
-
-    originalScale = window.mkPeTextState.scale;
-    originalRotation = window.mkPeTextState.rotation;
-
-    if (pointers.size >= 2) {
-      startDistance = gesture.distance;
-      startAngle = gesture.angle;
-    }
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", stop);
+    window.removeEventListener("pointercancel", stop);
   }
 
-  function down(e) {
+  layer.addEventListener("pointerdown", function(e) {
     if (
       e.target.closest(".mk-pe-text-delete") ||
       e.target.closest(".mk-pe-text-resize")
@@ -44570,80 +44493,22 @@ function mkPeEnableTextDragging(layer) {
 
     layer.classList.add("selected");
 
-    pointers.set(e.pointerId, {
-      x: e.clientX,
-      y: e.clientY
+    startX = e.clientX;
+    startY = e.clientY;
+
+    originalX = window.mkPeTextState.x;
+    originalY = window.mkPeTextState.y;
+
+    dragging = true;
+
+    window.addEventListener("pointermove", move, {
+      passive: false
     });
 
-    resetGesture();
-  }
-
-  function move(e) {
-    if (!pointers.has(e.pointerId)) return;
-
-    e.preventDefault();
-
-    pointers.set(e.pointerId, {
-      x: e.clientX,
-      y: e.clientY
-    });
-
-    const gesture = getGesture();
-
-    if (pointers.size === 1) {
-      const overlay = document.getElementById(
-        "mkPeTextOverlay"
-      );
-
-      if (!overlay) return;
-
-      const rect = overlay.getBoundingClientRect();
-
-      window.mkPeTextState.x =
-        originalX +
-        ((gesture.centerX - startX) / rect.width) * 100;
-
-      window.mkPeTextState.y =
-        originalY +
-        ((gesture.centerY - startY) / rect.height) * 100;
-
-    } else if (pointers.size === 2) {
-
-      const ratio =
-        gesture.distance / Math.max(startDistance, 1);
-
-      window.mkPeTextState.scale = Math.max(
-        0.25,
-        Math.min(5, originalScale * ratio)
-      );
-
-      window.mkPeTextState.rotation =
-        originalRotation + gesture.angle - startAngle;
-    }
-
-    mkPeUpdateTextLayer();
-  }
-
-  function up(e) {
-    if (!pointers.has(e.pointerId)) return;
-
-    pointers.delete(e.pointerId);
-
-    if (pointers.size > 0) {
-      resetGesture();
-    }
-  }
-
-  layer.addEventListener("pointerdown", down);
-
-  window.addEventListener("pointermove", move, {
-    passive: false
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
   });
-
-  window.addEventListener("pointerup", up);
-  window.addEventListener("pointercancel", up);
 }
-  
 
 function mkPeEnableTextResizing(layer, handle) {
   handle.addEventListener("pointerdown", function(e) {

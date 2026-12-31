@@ -43427,31 +43427,31 @@ input[type="range"]:focus-visible {
     transition: none;
   }
 }
-/* =================================
-   MAKORA TEXT — MAIN PREVIEW
-================================= */
+/* MAKORA TEXT — MAIN PREVIEW */
 
-.mk-pe-text-overlay {
-  position: absolute;
-  z-index: 8;
+.mk-photo-editor #mkPeTextOverlay {
+  position: absolute !important;
+  z-index: 30 !important;
   pointer-events: none;
-  overflow: visible;
+  overflow: visible !important;
 }
 
-.mk-pe-text-layer {
+.mk-photo-editor .mk-pe-text-layer {
   position: absolute;
   left: 50%;
   top: 50%;
   width: max-content;
-  max-width: 90%;
+  max-width: none;
   transform: translate(-50%, -50%);
+  z-index: 31;
   pointer-events: auto;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: move;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
   text-align: center;
   color: #ffffff;
   font-family: Arial, sans-serif;
@@ -43479,13 +43479,12 @@ input[type="range"]:focus-visible {
   border: none;
   border-radius: 50%;
   background: #ff3038;
-  color: #fff;
+  color: white;
   font-size: 20px;
-  line-height: 1;
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 3;
+  z-index: 32;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -43500,13 +43499,14 @@ input[type="range"]:focus-visible {
   height: 19px;
   right: -15px;
   bottom: -15px;
-  border: 2px solid #fff;
+  border: 2px solid white;
   border-radius: 50%;
   background: #ff3038;
   box-shadow: 0 0 0 1px #ff3038;
   display: none;
   cursor: nwse-resize;
   touch-action: none;
+  z-index: 32;
 }
 
 .mk-pe-text-layer.selected .mk-pe-text-resize {

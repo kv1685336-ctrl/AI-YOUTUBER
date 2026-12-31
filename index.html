@@ -32011,6 +32011,54 @@ async function signOutOtherSessions() {
   }
 }
 
+async function testMakoraCreatorDiscovery() {
+
+  const status = document.getElementById(
+    "mkPartnershipsSaveStatus"
+  );
+
+  if (!status) return;
+
+  status.textContent = "Testing creator discovery...";
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+      throw new Error("Please log in first.");
+    }
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/creator-discovery",
+      {
+        method: "GET",
+        headers: {
+          Authorization:
+            `Bearer ${data.session.access_token}`
+        },
+        cache: "no-store"
+      }
+    );
+
+    const result = await response.json();
+
+    status.textContent =
+      "HTTP " + response.status +
+      " — " + (result.error ||
+      "Creator discovery connected. Profiles found: " +
+      result.count);
+
+  } catch (error) {
+
+    status.textContent =
+      "Test failed: " + error.message;
+
+  }
+}
+
 function showSettingsHome() {
   document.getElementById("settingsHome").classList.remove("hidden");
 

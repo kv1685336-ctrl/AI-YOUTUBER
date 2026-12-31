@@ -46526,6 +46526,19 @@ mkPhotoApplyFilters(data, a);
   /* Show processed preview instead of the original image */
   image.style.display = "none";
   canvas.style.display = "block";
+  if (
+
+    stage.classList.contains("mk-crop-preview-active") &&
+
+    typeof mkPhotoUpdateCroppedPreview === "function"
+
+  ) {
+
+    mkPhotoUpdateCroppedPreview();
+
+  }
+
+}
 }
 
 /* MAKORA FILTER SELECTION */

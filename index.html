@@ -24431,6 +24431,70 @@ input[type="range"]::-moz-range-thumb {
   object-fit: contain !important;
   margin: auto !important;
 }
+/* MAKORA — CUSTOM ASPECT RATIO */
+
+.mk-photo-editor .mk-pe-custom-ratio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--tr-line);
+  border-radius: 16px;
+  background: var(--tr-card);
+}
+
+.mk-photo-editor .mk-pe-custom-ratio input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--tr-line);
+  border-radius: 11px;
+  outline: none;
+  background: rgba(255,255,255,.045);
+  color: var(--tr-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mk-photo-editor .mk-pe-custom-ratio input:focus {
+  border-color: #e53945;
+  box-shadow: 0 0 0 3px rgba(229,57,69,.12);
+}
+
+.mk-photo-editor .mk-pe-custom-ratio > span {
+  color: var(--tr-muted);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mk-photo-editor .mk-pe-custom-ratio button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 13px;
+  background: #e53945;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(229,57,69,.22);
+  transition: background .2s ease, transform .2s ease;
+}
+
+.mk-photo-editor .mk-pe-custom-ratio button:active {
+  transform: scale(.98);
+  background: #c92d39;
+}
 </style>
 </head>
 <body>

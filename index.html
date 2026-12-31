@@ -24410,6 +24410,27 @@ input[type="range"]::-moz-range-thumb {
   border: 2px solid white;
   box-shadow: 0 0 0 4px #ff315522;
 }
+/* =====================================
+   MAKORA — LIVE CROP PREVIEW
+===================================== */
+
+.mk-photo-editor #mkPeStage.mk-crop-preview-active
+#mkPeAdjustedPreview {
+  display: none !important;
+}
+
+.mk-photo-editor #mkPeStage.mk-crop-preview-active
+#mkPeCroppedPreview {
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  margin: auto !important;
+}
 </style>
 </head>
 <body>

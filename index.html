@@ -32920,26 +32920,13 @@ async function mkPartnershipsSaveProfile(role) {
 ========================================== */
 
 async function mkPartnershipsCheckAdminAccess() {
-
-  const header = document.querySelector(
-    ".mk-partnerships-header"
-  );
-
-  const chatMessages = document.getElementById(
-    "chatMessages"
-  );
+  const header = document.querySelector(".mk-partnerships-header");
+  const chatMessages = document.getElementById("chatMessages");
 
   const statusBox = document.createElement("div");
-
   statusBox.id = "mkAdminCheckStatus";
-  statusBox.style.cssText = `
-    padding:12px;
-    margin:12px 0;
-    border:1px solid #dc2626;
-    border-radius:10px;
-    color:inherit;
-    font-size:13px;
-  `;
+  statusBox.style.cssText =
+    "padding:12px;margin:12px 0;border:1px solid #dc2626;border-radius:10px;color:inherit;font-size:13px;";
 
   if (header) {
     header.insertAdjacentElement("afterend", statusBox);
@@ -32949,82 +32936,68 @@ async function mkPartnershipsCheckAdminAccess() {
     return;
   }
 
-  statusBox.textContent =
-    "Checking administrator access...";
+  statusBox.textContent = "Checking administrator access...";
+
+  const withTimeout = (promise, label) =>
+    Promise.race([
+      promise,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error(label + " timed out.")), 12000)
+      )
+    ]);
 
   try {
+    statusBox.textContent = "Checking Makora login session...";
 
-    const { data, error } =
-      await supabaseClient.auth.getSession();
+    const sessionResult = await withTimeout(
+      supabaseClient.auth.getSession(),
+      "Supabase session check"
+    );
 
-    if (error) throw error;
-
-    if (!data.session) {
-      statusBox.textContent =
-        "Admin check: No active login session.";
-      return;
+    if (!sessionResult.data.session) {
+      throw new Error("No active Makora login session.");
     }
 
-    const controller = new AbortController();
+    statusBox.textContent = "Contacting Makora Worker...";
 
-const timeout = setTimeout(() => {
-  controller.abort();
-}, 600);
-
-let response;
-
-try {
-  response = await fetch(
-    MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
-    {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${data.session.access_token}`
-      },
-      cache: "no-store",
-      signal: controller.signal
-    }
-  );
-} finally {
-  clearTimeout(timeout);
-}
+    const response = await withTimeout(
+      fetch(
+        MAKORA_WORKER_URL + "/partnerships/admin/brand-verifications",
+        {
+          method: "GET",
+          headers: {
+            Authorization:
+              "Bearer " + sessionResult.data.session.access_token
+          },
+          cache: "no-store"
+        }
+      ),
+      "Worker request"
+    );
 
     const result = await response.json();
 
     if (!response.ok) {
-      statusBox.textContent =
-        "Admin check failed — HTTP " +
-        response.status +
-        ": " +
-        (result.error || "Unknown Worker error");
-
-      return;
+      throw new Error(
+        "HTTP " + response.status + ": " +
+        (result.details || result.error || "Unknown error")
+      );
     }
 
     statusBox.remove();
 
-    if (!header) return;
-
-    const button = document.createElement("button");
-
-    button.className = "mk-partnerships-primary";
-    button.textContent = "Brand Verification Centre";
-    button.onclick = mkPartnershipsOpenAdmin;
-
-    header.appendChild(button);
+    if (header) {
+      const button = document.createElement("button");
+      button.className = "mk-partnerships-primary";
+      button.textContent = "Brand Verification Centre";
+      button.onclick = mkPartnershipsOpenAdmin;
+      header.appendChild(button);
+    }
 
   } catch (error) {
-
-    statusBox.textContent =
-  "Admin check failed — HTTP " +
-  response.status +
-  ": " +
-  (result.error || "Unknown Worker error") +
-  " | Details: " +
-  (result.details || "No additional details returned.");
+    statusBox.textContent = "Admin check failed: " + error.message;
   }
 }
-
 async function mkPartnershipsOpenAdmin() {
   const chatMessages =
     document.getElementById("chatMessages");

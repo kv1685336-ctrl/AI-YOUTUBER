@@ -32733,6 +32733,14 @@ async function mkPartnershipsRoleSelected(role) {
             <p>
               Saving this profile does not verify a brand or approve campaigns.
             </p>
+            <button
+  class="mk-partnerships-primary"
+  onclick="mkPartnershipsSaveProfile('brand', 'submit_for_verification')">
+
+  <i data-lucide="shield-check"></i>
+  Submit for Verification
+
+</button>
 
           `}
 
@@ -32783,14 +32791,17 @@ async function mkPartnershipsRoleSelected(role) {
    PARTNERSHIPS — SAVE PROFILE
 ========================================== */
 
-async function mkPartnershipsSaveProfile(role) {
+async function mkPartnershipsSaveProfile(role, action = "save") {
 
   const status =
     document.getElementById("mkPartnershipsSaveStatus");
 
   if (!status) return;
 
-  status.textContent = "Saving profile...";
+  status.textContent =
+    action === "submit_for_verification"
+      ? "Submitting for verification..."
+      : "Saving profile...";
 
   try {
 
@@ -32870,7 +32881,9 @@ async function mkPartnershipsSaveProfile(role) {
           document.getElementById("mkPartBusinessEmail").value.trim(),
 
         company_description:
-          document.getElementById("mkPartDescription").value.trim()
+          document.getElementById("mkPartDescription").value.trim(),
+
+        action: action
       };
 
       if (!profile.company_name) {
@@ -32905,7 +32918,9 @@ async function mkPartnershipsSaveProfile(role) {
     }
 
     status.textContent =
-      "Profile saved successfully.";
+      action === "submit_for_verification"
+        ? "Application submitted for verification!"
+        : "Profile saved successfully.";
 
   } catch (error) {
 
@@ -32914,7 +32929,6 @@ async function mkPartnershipsSaveProfile(role) {
 
   }
 }
-
 /* ==========================================
    PARTNERSHIPS — ADMIN VERIFICATION CENTRE
 ========================================== */

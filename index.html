@@ -32697,6 +32697,13 @@ async function mkPartnershipsRoleSelected(role) {
                 ${profile.allow_brand_discovery ? "checked" : ""}>
               Allow my profile to be considered for brand discovery.
             </label>
+            <label>
+  <input
+    type="checkbox"
+    id="mkPartCreatorWanted"
+    ${profile.collaboration_wanted === true ? "checked" : ""}>
+  I'm looking for brand collaborations (Show Wanted status).
+</label>
 
           ` : `
 
@@ -32724,7 +32731,13 @@ async function mkPartnershipsRoleSelected(role) {
             <textarea
               id="mkPartDescription"
               placeholder="Describe your organisation...">${mkPartnershipsEscape(profile.company_description)}</textarea>
-
+            <label>
+  <input
+    type="checkbox"
+    id="mkPartBrandWanted"
+    ${profile.collaboration_wanted === true ? "checked" : ""}>
+  We're looking for creators (Show Wanted status).
+</label>
             <p>
               Verification status:
               <strong>${mkPartnershipsEscape(profile.verification_status || "Not submitted")}</strong>
@@ -32852,7 +32865,9 @@ async function mkPartnershipsSaveProfile(role, action = "save") {
             .filter(Boolean),
 
         allow_brand_discovery:
-          document.getElementById("mkPartDiscovery").checked
+          document.getElementById("mkPartDiscovery").checked,
+        collaboration_wanted:
+          document.getElementById("mkPartCreatorWanted").checked
       };
 
       if (!profile.creator_name) {
@@ -32882,6 +32897,9 @@ async function mkPartnershipsSaveProfile(role, action = "save") {
 
         company_description:
           document.getElementById("mkPartDescription").value.trim(),
+        
+        collaboration_wanted:
+          document.getElementById("mkPartBrandWanted").checked,
 
         action: action
       };

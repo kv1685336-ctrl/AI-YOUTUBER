@@ -33087,11 +33087,7 @@ async function mkPartnershipsSaveProfile(role, action = "save") {
 }
 async function mkTestPublicDirectories() {
   try {
-    const sessionResult =
-  await window.supabaseClient.auth.getSession();
-
-const session = sessionResult.data.session;
-    
+    const session = await mkPartnershipsGetSession();
 
     if (!session) {
       alert("Please log in first.");

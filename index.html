@@ -32683,7 +32683,13 @@ async function mkPartnershipsRoleSelected(role) {
             <textarea
               id="mkPartContentStyle"
               placeholder="Describe the content you create...">${mkPartnershipsEscape(profile.content_style)}</textarea>
-
+            <button
+  class="mk-partnerships-primary"
+  onclick="mkPartnershipsSaveProfile('creator', 'submit_for_verification')"
+>
+  <i data-lucide="shield-check"></i>
+  Submit for Verification
+</button>
             <label>Content categories (comma separated)</label>
             <input
               id="mkPartCategories"
@@ -32866,8 +32872,11 @@ async function mkPartnershipsSaveProfile(role, action = "save") {
 
         allow_brand_discovery:
           document.getElementById("mkPartDiscovery").checked,
+        
         collaboration_wanted:
-          document.getElementById("mkPartCreatorWanted").checked
+          document.getElementById("mkPartCreatorWanted").checked,
+        
+        action: action
       };
 
       if (!profile.creator_name) {

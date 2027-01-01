@@ -33051,307 +33051,454 @@ async function mkPartnershipsOpenAdmin() {
 
   chatMessages.innerHTML = `
     <div class="mk-partnerships">
-      <p>Loading verification requests...</p>
+
+      <div class="mk-partnerships-role-heading">
+
+        <span class="mk-partnerships-tag">
+          MAKORA ADMINISTRATION
+        </span>
+
+        <h1>Administration Centre</h1>
+
+        <p>
+          Manage creator and brand accounts independently.
+        </p>
+
+      </div>
+
+      <div class="mk-partnerships-profile-form">
+
+        <div class="mk-partnerships-card">
+
+          <h2>Creator Management</h2>
+
+          <p>
+            Review creator applications, manage verification
+            and control creator account access.
+          </p>
+
+          <button
+            class="mk-partnerships-primary"
+            onclick="mkPartnershipsOpenProfileManagement('creator')">
+
+            <i data-lucide="users"></i>
+            Open Creator Management
+
+          </button>
+
+        </div>
+
+        <div class="mk-partnerships-card">
+
+          <h2>Brand Management</h2>
+
+          <p>
+            Review company applications, manage verification
+            and control brand account access.
+          </p>
+
+          <button
+            class="mk-partnerships-primary"
+            onclick="mkPartnershipsOpenProfileManagement('brand')">
+
+            <i data-lucide="building-2"></i>
+            Open Brand Management
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <button
+        class="mk-partnerships-back"
+        onclick="showMakoraPartnerships()">
+
+        <i data-lucide="arrow-left"></i>
+        Back to Partnerships
+
+      </button>
+
     </div>
   `;
+
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+  }
+
+}
+async function mkPartnershipsOpenProfileManagement(type) {
+
+  if (!["creator", "brand"].includes(type)) return;
+
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  const title =
+    type === "creator"
+      ? "Creator Management"
+      : "Brand Management";
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div class="mk-partnerships">
+
+      <button
+        class="mk-partnerships-back"
+        onclick="mkPartnershipsOpenAdmin()">
+
+        <i data-lucide="arrow-left"></i>
+        Administration Centre
+
+      </button>
+
+      <div class="mk-partnerships-role-heading">
+
+        <span class="mk-partnerships-tag">
+          MAKORA ADMINISTRATION
+        </span>
+
+        <h1>${title}</h1>
+
+        <p>
+          Search, filter and manage ${type} profiles.
+        </p>
+
+      </div>
+
+      <div class="mk-partnerships-profile-form">
+
+        <input
+          id="mkAdminSearch"
+          type="search"
+          placeholder="Search by name, website, channel or email..."
+        >
+
+        <div class="mk-partnerships-card">
+
+          <label>Verification status</label>
+
+          <select id="mkAdminVerificationFilter">
+
+            <option value="all">All verification statuses</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="rejected">Rejected</option>
+            <option value="revoked">Revoked</option>
+            <option value="not_submitted">Not submitted</option>
+
+          </select>
+
+          <label>Account status</label>
+
+          <select id="mkAdminAccountFilter">
+
+            <option value="all">All accounts</option>
+            <option value="active">Active</option>
+            <option value="banned">Banned</option>
+
+          </select>
+
+          <button
+            class="mk-partnerships-primary"
+            onclick="mkPartnershipsLoadAdminProfiles('${type}')">
+
+            <i data-lucide="search"></i>
+            Search and Filter
+
+          </button>
+
+        </div>
+
+        <p id="mkAdminProfileCount">
+          Loading profiles...
+        </p>
+
+        <div id="mkAdminProfileList"></div>
+
+        <p id="mkAdminManagementStatus"></p>
+
+      </div>
+
+    </div>
+  `;
+
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+  }
+
+  await mkPartnershipsLoadAdminProfiles(type);
+
+}
+async function mkPartnershipsLoadAdminProfiles(type) {
+
+  if (!["creator", "brand"].includes(type)) return;
+
+  const list =
+    document.getElementById("mkAdminProfileList");
+
+  const count =
+    document.getElementById("mkAdminProfileCount");
+
+  if (!list || !count) return;
+
+  list.innerHTML = "<p>Loading profiles...</p>";
 
   try {
 
     const session =
       await mkPartnershipsGetSession();
 
-    const headers = {
-      Authorization: `Bearer ${session.access_token}`
-    };
+    const search =
+      document.getElementById("mkAdminSearch")
+        ?.value.trim() || "";
 
-    const [brandResponse, creatorResponse] =
-      await Promise.all([
+    const verification =
+      document.getElementById("mkAdminVerificationFilter")
+        ?.value || "all";
 
-        fetch(
-          MAKORA_WORKER_URL +
-          "/partnerships/admin/brand-verifications",
-          {
-            method: "GET",
-            headers,
-            cache: "no-store"
-          }
-        ),
+    const account =
+      document.getElementById("mkAdminAccountFilter")
+        ?.value || "all";
 
-        fetch(
-          MAKORA_WORKER_URL +
-          "/partnerships/admin/creator-verifications",
-          {
-            method: "GET",
-            headers,
-            cache: "no-store"
-          }
+    const params = new URLSearchParams({
+      search,
+      verification,
+      account,
+      limit: "100",
+      offset: "0"
+    });
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/" +
+      (type === "creator" ? "creators" : "brands") +
+      "?" + params.toString(),
+      {
+        method: "GET",
+        headers: {
+          Authorization:
+            `Bearer ${session.access_token}`
+        },
+        cache: "no-store"
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Could not load profiles."
+      );
+    }
+
+    const profiles = result.profiles || [];
+
+    count.textContent =
+      profiles.length +
+      " profile(s) displayed.";
+
+    if (!profiles.length) {
+
+      list.innerHTML = `
+        <div class="mk-partnerships-card">
+          <p>No matching profiles found.</p>
+        </div>
+      `;
+
+      return;
+    }
+
+    list.innerHTML = profiles.map(profile => {
+
+      const name =
+        type === "creator"
+          ? profile.creator_name
+          : profile.company_name;
+
+      const verificationStatus =
+        profile.verification_status || "not_submitted";
+
+      const accountStatus =
+        profile.account_status || "active";
+
+      const details =
+        type === "creator"
+          ? `
+            <p>
+              Platform:
+              ${mkPartnershipsEscape(profile.channel_platform)}
+            </p>
+
+            <p>
+              Channel:
+              ${mkPartnershipsEscape(profile.channel_url)}
+            </p>
+
+            <p>
+              Niche:
+              ${mkPartnershipsEscape(profile.niche)}
+            </p>
+
+            <p>
+              Language:
+              ${mkPartnershipsEscape(profile.language)}
+            </p>
+
+            <p>
+              Audience:
+              ${mkPartnershipsEscape(profile.audience)}
+            </p>
+          `
+          : `
+            <p>
+              Website:
+              ${mkPartnershipsEscape(profile.official_website)}
+            </p>
+
+            <p>
+              Business email:
+              ${mkPartnershipsEscape(profile.business_email)}
+            </p>
+
+            <p>
+              Description:
+              ${mkPartnershipsEscape(profile.company_description)}
+            </p>
+          `;
+
+      const approveButton =
+        verificationStatus !== "verified"
+          ? `
+            <button
+              class="mk-partnerships-primary"
+              onclick="mkPartnershipsAdminAction(
+                '${type}',
+                '${profile.id}',
+                'approve'
+              )">
+
+              Approve
+
+            </button>
+          `
+          : "";
+
+      const rejectButton =
+        ["pending", "not_submitted"].includes(
+          verificationStatus
         )
+          ? `
+            <button
+              class="mk-partnerships-primary"
+              onclick="mkPartnershipsAdminAction(
+                '${type}',
+                '${profile.id}',
+                'reject'
+              )">
 
-      ]);
+              Reject
 
-    const brandResult =
-      await brandResponse.json();
+            </button>
+          `
+          : "";
 
-    const creatorResult =
-      await creatorResponse.json();
+      const revokeButton =
+        verificationStatus === "verified"
+          ? `
+            <button
+              class="mk-partnerships-primary"
+              onclick="mkPartnershipsAdminAction(
+                '${type}',
+                '${profile.id}',
+                'revoke_verification'
+              )">
 
-    if (!brandResponse.ok) {
-      throw new Error(
-        brandResult.error ||
-        "Could not load brand applications."
-      );
-    }
+              Revoke Verification
 
-    if (!creatorResponse.ok) {
-      throw new Error(
-        creatorResult.error ||
-        "Could not load creator applications."
-      );
-    }
+            </button>
+          `
+          : "";
 
-    const brands =
-      brandResult.brands || [];
+      const banButton =
+        accountStatus === "active"
+          ? `
+            <button
+              class="mk-partnerships-primary"
+              onclick="mkPartnershipsAdminAction(
+                '${type}',
+                '${profile.id}',
+                'ban'
+              )">
 
-    const creators =
-      creatorResult.creators || [];
+              Ban Profile
 
-    chatMessages.innerHTML = `
+            </button>
+          `
+          : `
+            <button
+              class="mk-partnerships-primary"
+              onclick="mkPartnershipsAdminAction(
+                '${type}',
+                '${profile.id}',
+                'unban'
+              )">
 
-      <div class="mk-partnerships">
+              Unban Profile
 
-        <button
-          class="mk-partnerships-back"
-          onclick="showMakoraPartnerships()">
+            </button>
+          `;
 
-          <i data-lucide="arrow-left"></i>
-          Back to Partnerships
+      return `
+        <div class="mk-partnerships-card">
 
-        </button>
+          <h3>
+            ${mkPartnershipsEscape(name)}
+          </h3>
 
-        <div class="mk-partnerships-role-heading">
-
-          <span class="mk-partnerships-tag">
-            MAKORA ADMINISTRATION
-          </span>
-
-          <h1>Verification Centre</h1>
+          ${details}
 
           <p>
-            Review and manage creator and brand
-            verification applications.
+            Verification:
+            <strong>
+              ${mkPartnershipsEscape(verificationStatus)}
+            </strong>
           </p>
 
-        </div>
+          <p>
+            Account:
+            <strong>
+              ${mkPartnershipsEscape(accountStatus)}
+            </strong>
+          </p>
 
-        <div class="mk-partnerships-profile-form">
+          ${
+            accountStatus === "banned"
+              ? `
+                <p>
+                  Ban reason:
+                  ${mkPartnershipsEscape(profile.ban_reason)}
+                </p>
+              `
+              : ""
+          }
 
-          <h2>Verification Overview</h2>
+          <div class="mk-partnerships-actions">
 
-          <div class="mk-partnerships-card">
-
-            <h3>Brand Applications</h3>
-
-            <p>
-              ${brands.length}
-              pending application(s)
-            </p>
-
-          </div>
-
-          <div class="mk-partnerships-card">
-
-            <h3>Creator Applications</h3>
-
-            <p>
-              ${creators.length}
-              pending application(s)
-            </p>
-
-          </div>
-
-          <div class="mk-partnerships-card">
-
-            <h2>Brand Verification</h2>
-
-            <div id="mkAdminBrandList">
-
-              ${
-                brands.length
-                  ? brands.map(brand => `
-
-                    <div class="mk-partnerships-card">
-
-                      <h3>
-                        ${mkPartnershipsEscape(brand.company_name)}
-                      </h3>
-
-                      <p>
-                        Website:
-                        ${mkPartnershipsEscape(brand.official_website)}
-                      </p>
-
-                      <p>
-                        Business email:
-                        ${mkPartnershipsEscape(brand.business_email)}
-                      </p>
-
-                      <p>
-                        Description:
-                        ${mkPartnershipsEscape(brand.company_description)}
-                      </p>
-
-                      <p>
-                        Submitted:
-                        ${mkPartnershipsEscape(brand.created_at)}
-                      </p>
-
-                      <p>
-                        Status:
-                        <strong>Pending</strong>
-                      </p>
-
-                      <div class="mk-partnerships-actions">
-
-                        <button
-                          class="mk-partnerships-primary"
-                          onclick="mkPartnershipsReviewBrand(
-                            '${brand.id}',
-                            'approve'
-                          )">
-
-                          Approve brand
-
-                        </button>
-
-                        <button
-                          class="mk-partnerships-primary"
-                          onclick="mkPartnershipsReviewBrand(
-                            '${brand.id}',
-                            'reject'
-                          )">
-
-                          Reject brand
-
-                        </button>
-
-                      </div>
-
-                    </div>
-
-                  `).join("")
-                  : "<p>No pending brand applications.</p>"
-              }
-
-            </div>
+            ${approveButton}
+            ${rejectButton}
+            ${revokeButton}
+            ${banButton}
 
           </div>
-
-          <div class="mk-partnerships-card">
-
-            <h2>Creator Verification</h2>
-
-            <div id="mkAdminCreatorList">
-
-              ${
-                creators.length
-                  ? creators.map(creator => `
-
-                    <div class="mk-partnerships-card">
-
-                      <h3>
-                        ${mkPartnershipsEscape(creator.creator_name)}
-                      </h3>
-
-                      <p>
-                        Platform:
-                        ${mkPartnershipsEscape(creator.channel_platform)}
-                      </p>
-
-                      <p>
-                        Channel:
-                        ${mkPartnershipsEscape(creator.channel_url)}
-                      </p>
-
-                      <p>
-                        Niche:
-                        ${mkPartnershipsEscape(creator.niche)}
-                      </p>
-
-                      <p>
-                        Language:
-                        ${mkPartnershipsEscape(creator.language)}
-                      </p>
-
-                      <p>
-                        Audience:
-                        ${mkPartnershipsEscape(creator.audience)}
-                      </p>
-
-                      <p>
-                        Content style:
-                        ${mkPartnershipsEscape(creator.content_style)}
-                      </p>
-
-                      <p>
-                        Categories:
-                        ${mkPartnershipsEscape(
-                          (creator.content_categories || []).join(", ")
-                        )}
-                      </p>
-
-                      <p>
-                        Submitted:
-                        ${mkPartnershipsEscape(creator.created_at)}
-                      </p>
-
-                      <p>
-                        Status:
-                        <strong>Pending</strong>
-                      </p>
-
-                      <div class="mk-partnerships-actions">
-
-                        <button
-                          class="mk-partnerships-primary"
-                          onclick="mkPartnershipsReviewCreator(
-                            '${creator.id}',
-                            'approve'
-                          )">
-
-                          Approve creator
-
-                        </button>
-
-                        <button
-                          class="mk-partnerships-primary"
-                          onclick="mkPartnershipsReviewCreator(
-                            '${creator.id}',
-                            'reject'
-                          )">
-
-                          Reject creator
-
-                        </button>
-
-                      </div>
-
-                    </div>
-
-                  `).join("")
-                  : "<p>No pending creator applications.</p>"
-              }
-
-            </div>
-
-          </div>
-
-          <p id="mkAdminVerificationStatus"></p>
 
         </div>
+      `;
 
-      </div>
-
-    `;
+    }).join("");
 
     if (typeof lucide !== "undefined") {
       lucide.createIcons();
@@ -33359,27 +33506,115 @@ async function mkPartnershipsOpenAdmin() {
 
   } catch (error) {
 
-    chatMessages.innerHTML = `
-
-      <div class="mk-partnerships">
-
-        <h2>Could not open verification centre</h2>
-
+    list.innerHTML = `
+      <div class="mk-partnerships-card">
         <p>
           ${mkPartnershipsEscape(error.message)}
         </p>
-
-        <button
-          class="mk-partnerships-back"
-          onclick="showMakoraPartnerships()">
-
-          Back
-
-        </button>
-
       </div>
-
     `;
+
+  }
+
+}
+async function mkPartnershipsAdminAction(
+  type,
+  profileId,
+  action
+) {
+
+  if (!["creator", "brand"].includes(type)) return;
+
+  const status =
+    document.getElementById(
+      "mkAdminManagementStatus"
+    );
+
+  let reason = "";
+
+  if (action === "ban") {
+
+    reason = prompt(
+      "Enter the reason for banning this profile:"
+    );
+
+    if (reason === null) return;
+
+    reason = reason.trim();
+
+    if (!reason) {
+      if (status) {
+        status.textContent =
+          "A ban reason is required.";
+      }
+      return;
+    }
+
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to " +
+    action.replaceAll("_", " ") +
+    " this " + type + " profile?"
+  );
+
+  if (!confirmed) return;
+
+  if (status) {
+    status.textContent = "Processing action...";
+  }
+
+  try {
+
+    const session =
+      await mkPartnershipsGetSession();
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/" +
+      (type === "creator" ? "creators" : "brands"),
+      {
+        method: "POST",
+
+        headers: {
+          Authorization:
+            `Bearer ${session.access_token}`,
+
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          profile_id: profileId,
+          action,
+          reason
+        })
+      }
+    );
+
+    const result =
+      await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error ||
+        "Administrator action failed."
+      );
+    }
+
+    if (status) {
+      status.textContent =
+        result.message ||
+        "Action completed successfully.";
+    }
+
+    await mkPartnershipsLoadAdminProfiles(type);
+
+  } catch (error) {
+
+    if (status) {
+      status.textContent =
+        "Error: " + error.message;
+    }
 
   }
 

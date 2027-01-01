@@ -32761,6 +32761,23 @@ async function mkPartnershipsRoleSelected(role) {
               <option>Facebook</option>
               <option>Other</option>
             </select>
+            <button
+  type="button"
+  onclick="mkTestPublicDirectories()"
+  style="
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:1px solid #dc2626;
+    border-radius:12px;
+    background:#fff;
+    color:#dc2626;
+    font-weight:700;
+    cursor:pointer;
+  "
+>
+  Test Public Directories
+</button>
 
             <label>Channel URL</label>
             <input
@@ -33066,6 +33083,51 @@ async function mkPartnershipsSaveProfile(role, action = "save") {
     status.textContent =
       "Error: " + error.message;
 
+  }
+}
+async function mkTestPublicDirectories() {
+  try {
+    const { data: { session } } =
+      await supabase.auth.getSession();
+
+    if (!session) {
+      alert("Please log in first.");
+      return;
+    }
+
+    const endpoints = [
+      "public-creators",
+      "public-brands"
+    ];
+
+    let report = "";
+
+    for (const endpoint of endpoints) {
+      const response = await fetch(
+        MAKORA_WORKER_URL +
+        "/partnerships/admin/" + endpoint,
+        {
+          headers: {
+            Authorization:
+              "Bearer " + session.access_token
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      report +=
+        endpoint +
+        "\nHTTP: " + response.status +
+        "\nSuccess: " + result.success +
+        "\nProfiles: " + (result.count ?? "N/A") +
+        "\n\n";
+    }
+
+    alert(report);
+
+  } catch (error) {
+    alert("Test failed: " + error.message);
   }
 }
 /* ==========================================

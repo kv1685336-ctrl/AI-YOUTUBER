@@ -33289,6 +33289,39 @@ async function mkPartnershipsOpenAdmin() {
 </button>
 
       </div>
+      <button
+  onclick="mkPartnershipsOpenPublicDirectory('creator')"
+  style="
+    width:100%;
+    padding:15px;
+    margin-top:12px;
+    border:1px solid #dc2626;
+    border-radius:12px;
+    background:#fff;
+    color:#dc2626;
+    font-weight:700;
+    cursor:pointer;
+  "
+>
+  Public Creator Directory
+</button>
+
+<button
+  onclick="mkPartnershipsOpenPublicDirectory('brand')"
+  style="
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:1px solid #dc2626;
+    border-radius:12px;
+    background:#fff;
+    color:#dc2626;
+    font-weight:700;
+    cursor:pointer;
+  "
+>
+  Public Brand Directory
+</button>
 
       <button
         class="mk-partnerships-back"
@@ -33306,6 +33339,300 @@ async function mkPartnershipsOpenAdmin() {
     lucide.createIcons();
   }
 
+}
+async function mkPartnershipsOpenPublicDirectory(type) {
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  if (!["creator", "brand"].includes(type)) return;
+
+  showChatInput(false);
+
+  const title =
+    type === "creator"
+      ? "Public Creator Directory"
+      : "Public Brand Directory";
+
+  chatMessages.innerHTML = `
+    <div class="mk-partnerships" style="padding:16px;">
+
+      <button
+        onclick="mkPartnershipsOpenAdmin()"
+        style="
+          border:0;
+          background:transparent;
+          color:#dc2626;
+          font-weight:700;
+          padding:8px 0;
+          cursor:pointer;
+        "
+      >
+        ← Back to Admin
+      </button>
+
+      <h2 style="margin:18px 0 6px;">
+        ${title}
+      </h2>
+
+      <p style="color:#888;margin-bottom:20px;">
+        Manage publicly discovered profiles that are not registered on Makora.
+      </p>
+
+      <button
+        onclick="mkPartnershipsPublicDirectoryAdd('${type}')"
+        style="
+          width:100%;
+          padding:14px;
+          background:#dc2626;
+          color:white;
+          border:0;
+          border-radius:10px;
+          font-weight:700;
+        "
+      >
+        + Add Public Profile
+      </button>
+
+      <div style="margin-top:20px;">
+        <input
+          id="mkPublicDirectorySearch"
+          type="search"
+          placeholder="Search profiles..."
+          style="
+            width:100%;
+            box-sizing:border-box;
+            padding:13px;
+            border:1px solid #ddd;
+            border-radius:9px;
+            margin-bottom:10px;
+          "
+          oninput="mkPartnershipsLoadPublicDirectory('${type}')"
+        >
+
+        <select
+          id="mkPublicDirectoryStatus"
+          onchange="mkPartnershipsLoadPublicDirectory('${type}')"
+          style="
+            width:100%;
+            padding:13px;
+            border:1px solid #ddd;
+            border-radius:9px;
+            background:white;
+          "
+        >
+          <option value="all">All listings</option>
+          <option value="active">Active</option>
+          <option value="hidden">Hidden</option>
+          <option value="removed">Removed</option>
+        </select>
+      </div>
+
+      <div
+        id="mkPublicDirectoryResults"
+        style="margin-top:20px;"
+      >
+        Loading public profiles...
+      </div>
+
+    </div>
+  `;
+
+  await mkPartnershipsLoadPublicDirectory(type);
+}
+async function mkPartnershipsLoadPublicDirectory(type) {
+
+  const results =
+    document.getElementById("mkPublicDirectoryResults");
+
+  if (!results) return;
+
+  results.innerHTML = "Loading profiles...";
+
+  try {
+
+    const session =
+      await mkPartnershipsGetSession();
+
+    if (!session) {
+      results.innerHTML = "Please log in again.";
+      return;
+    }
+
+    const search =
+      document.getElementById("mkPublicDirectorySearch")
+        ?.value.trim() || "";
+
+    const status =
+      document.getElementById("mkPublicDirectoryStatus")
+        ?.value || "all";
+
+    const endpoint =
+      type === "creator"
+        ? "public-creators"
+        : "public-brands";
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/" +
+      endpoint +
+      "?search=" + encodeURIComponent(search) +
+      "&status=" + encodeURIComponent(status),
+      {
+        headers: {
+          Authorization:
+            "Bearer " + session.access_token
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Could not load profiles."
+      );
+    }
+
+    if (!data.profiles.length) {
+      results.innerHTML = `
+        <div style="
+          padding:25px;
+          text-align:center;
+          border:1px solid #ddd;
+          border-radius:12px;
+        ">
+          <h3>No profiles found</h3>
+          <p style="color:#888;">
+            Add a publicly discovered profile to get started.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    results.innerHTML = data.profiles.map(profile => {
+
+      const name =
+        type === "creator"
+          ? profile.creator_name
+          : profile.company_name;
+
+      const safeName =
+        mkPdEscape(name || "Unnamed profile");
+
+      const safeId =
+        mkPdEscape(profile.id);
+
+      const statusColor =
+        profile.listing_status === "active"
+          ? "#16a34a"
+          : profile.listing_status === "hidden"
+            ? "#d97706"
+            : "#dc2626";
+
+      return `
+        <div style="
+          padding:16px;
+          margin-bottom:12px;
+          border:1px solid #ddd;
+          border-radius:12px;
+          background:white;
+        ">
+
+          <div style="
+            display:flex;
+            justify-content:space-between;
+            gap:10px;
+            flex-wrap:wrap;
+          ">
+            <strong>${safeName}</strong>
+
+            <span style="
+              color:${statusColor};
+              font-size:12px;
+              font-weight:700;
+            ">
+              ${mkPdEscape(profile.listing_status)}
+            </span>
+          </div>
+
+          <p style="font-size:13px;color:#888;">
+            ${type === "creator"
+              ? mkPdEscape(profile.niche || "No niche specified")
+              : mkPdEscape(profile.industry || "No industry specified")}
+          </p>
+
+          <p style="font-size:12px;color:#888;">
+            Publicly discovered — Not registered on Makora
+          </p>
+
+          <div style="
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:14px;
+          ">
+
+            <button
+              onclick="mkPartnershipsPublicDirectoryEdit('${type}','${safeId}')"
+              style="padding:9px 13px;border:1px solid #ddd;border-radius:8px;background:white;"
+            >
+              Edit
+            </button>
+
+            ${profile.listing_status === "active" ? `
+              <button
+                onclick="mkPartnershipsPublicDirectoryAction('${type}','${safeId}','hide')"
+                style="padding:9px 13px;border:1px solid #ddd;border-radius:8px;background:white;"
+              >
+                Hide
+              </button>
+            ` : ""}
+
+            ${profile.listing_status === "hidden" ? `
+              <button
+                onclick="mkPartnershipsPublicDirectoryAction('${type}','${safeId}','restore')"
+                style="padding:9px 13px;border:1px solid #ddd;border-radius:8px;background:white;"
+              >
+                Restore
+              </button>
+            ` : ""}
+
+            ${profile.listing_status !== "removed" ? `
+              <button
+                onclick="mkPartnershipsPublicDirectoryAction('${type}','${safeId}','remove')"
+                style="padding:9px 13px;border:1px solid #dc2626;border-radius:8px;background:white;color:#dc2626;"
+              >
+                Remove
+              </button>
+            ` : ""}
+
+          </div>
+        </div>
+      `;
+
+    }).join("");
+
+  } catch (error) {
+
+    results.innerHTML =
+      "Error: " + mkPdEscape(error.message);
+
+  }
+}
+function mkPdEscape(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]
+  );
 }
 async function mkPartnershipsOpenProfileManagement(type) {
 

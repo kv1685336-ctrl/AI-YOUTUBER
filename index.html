@@ -33107,6 +33107,13 @@ async function mkPartnershipsOpenAdmin() {
           </button>
 
         </div>
+        <button onclick="mkPartnershipsOpenAuditHistory('creator')">
+  Creator Audit History
+</button>
+
+<button onclick="mkPartnershipsOpenAuditHistory('brand')">
+  Brand Audit History
+</button>
 
       </div>
 
@@ -33232,6 +33239,193 @@ async function mkPartnershipsOpenProfileManagement(type) {
 
   await mkPartnershipsLoadAdminProfiles(type);
 
+}
+function mkPartnershipsEscapeHtml(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]
+  );
+}
+
+
+async function mkPartnershipsOpenAuditHistory(type) {
+
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  const isCreator = type === "creator";
+
+  const title = isCreator
+    ? "Creator Audit History"
+    : "Brand Audit History";
+
+  chatMessages.innerHTML = `
+    <div class="mk-partnerships">
+
+      <button onclick="mkPartnershipsOpenAdmin()">
+        ← Back to Admin Centre
+      </button>
+
+      <h2>${title}</h2>
+
+      <p>Loading administrative records...</p>
+
+      <div id="mkPartnershipsAuditResults"></div>
+
+      <button
+        onclick="mkPartnershipsLoadAuditHistory('${type}')"
+      >
+        Refresh History
+      </button>
+
+    </div>
+  `;
+
+  await mkPartnershipsLoadAuditHistory(type);
+}
+
+
+async function mkPartnershipsLoadAuditHistory(type) {
+
+  const results =
+    document.getElementById(
+      "mkPartnershipsAuditResults"
+    );
+
+  if (!results) return;
+
+  results.innerHTML = "Loading records...";
+
+  try {
+
+    const session =
+      await mkPartnershipsGetSession();
+
+    if (!session?.access_token) {
+      throw new Error("Please sign in again.");
+    }
+
+    const endpoint =
+      type === "creator"
+        ? "/partnerships/admin/creator-audit"
+        : "/partnerships/admin/brand-audit";
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + endpoint,
+      {
+        method: "GET",
+        headers: {
+          Authorization:
+            "Bearer " + session.access_token
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Could not load audit history."
+      );
+    }
+
+    if (!data.records || data.records.length === 0) {
+
+      results.innerHTML = `
+        <p>No audit records found yet.</p>
+      `;
+
+      return;
+    }
+
+    results.innerHTML = data.records.map(record => {
+
+      const action =
+        mkPartnershipsEscapeHtml(record.action);
+
+      const profileId =
+        mkPartnershipsEscapeHtml(record.profile_id);
+
+      const adminId =
+        mkPartnershipsEscapeHtml(
+          record.admin_user_id || "Unavailable"
+        );
+
+      const previousStatus =
+        mkPartnershipsEscapeHtml(
+          record.previous_status || "N/A"
+        );
+
+      const newStatus =
+        mkPartnershipsEscapeHtml(
+          record.new_status || "N/A"
+        );
+
+      const reason =
+        mkPartnershipsEscapeHtml(
+          record.reason || "No reason provided."
+        );
+
+      const date = record.created_at
+        ? new Date(record.created_at).toLocaleString()
+        : "Unavailable";
+
+      return `
+        <div class="mk-partnerships-audit-card"
+          style="
+            padding:16px;
+            margin:12px 0;
+            border:1px solid #ddd;
+            border-radius:12px;
+          "
+        >
+
+          <h3>${action.replace(/_/g, " ")}</h3>
+
+          <p><strong>Profile ID:</strong> ${profileId}</p>
+
+          <p><strong>Admin ID:</strong> ${adminId}</p>
+
+          <p>
+            <strong>Previous status:</strong>
+            ${previousStatus}
+          </p>
+
+          <p>
+            <strong>New status:</strong>
+            ${newStatus}
+          </p>
+
+          <p><strong>Reason:</strong> ${reason}</p>
+
+          <p><strong>Date:</strong> ${
+            mkPartnershipsEscapeHtml(date)
+          }</p>
+
+        </div>
+      `;
+
+    }).join("");
+
+  } catch (error) {
+
+    results.innerHTML = `
+      <p style="color:red;">
+        ${mkPartnershipsEscapeHtml(error.message)}
+      </p>
+    `;
+
+  }
 }
 async function mkPartnershipsLoadAdminProfiles(type) {
 

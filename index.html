@@ -33486,6 +33486,11 @@ async function mkPartnershipsLoadPublicDirectory(type) {
         }
       }
     );
+    window.mkPublicDirectoryCache =
+  window.mkPublicDirectoryCache || {};
+
+window.mkPublicDirectoryCache[type] =
+  data.profiles || [];
 
     const data = await response.json();
 
@@ -33633,6 +33638,281 @@ function mkPdEscape(value) {
       "'": "&#39;"
     })[character]
   );
+}
+function mkPartnershipsPublicDirectoryAdd(type) {
+  mkPartnershipsPublicDirectoryForm(type, "add", null);
+}
+
+function mkPartnershipsPublicDirectoryEdit(type, id) {
+  const profiles =
+    window.mkPublicDirectoryCache?.[type] || [];
+
+  const profile = profiles.find(item => item.id === id);
+
+  if (!profile) {
+    alert("Profile not found. Reload the directory.");
+    return;
+  }
+
+  mkPartnershipsPublicDirectoryForm(type, "update", profile);
+}
+
+function mkPartnershipsPublicDirectoryForm(type, mode, profile) {
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  const p = profile || {};
+  const creator = type === "creator";
+
+  const fields = creator
+    ? [
+        ["creator_name", "Creator name"],
+        ["channel_platform", "Platform"],
+        ["channel_url", "Channel URL"],
+        ["official_website", "Official website"],
+        ["niche", "Niche"],
+        ["language", "Language"],
+        ["audience", "Audience"],
+        ["content_style", "Content style"],
+        ["content_categories", "Content categories (comma separated)"]
+      ]
+    : [
+        ["company_name", "Company name"],
+        ["official_website", "Official website"],
+        ["industry", "Industry"],
+        ["company_description", "Company description"]
+      ];
+
+  const input = (key, label) => `
+    <label>${label}</label>
+    <input
+      id="mkPd_${key}"
+      value="${mkPdEscape(
+        Array.isArray(p[key])
+          ? p[key].join(", ")
+          : p[key] || ""
+      )}"
+      style="width:100%;padding:12px;margin:6px 0 14px;
+      border:1px solid #ccc;border-radius:9px;
+      box-sizing:border-box;"
+    >
+  `;
+
+  chatMessages.innerHTML = `
+    <div style="max-width:650px;margin:auto;padding:18px;">
+
+      <h2>${mode === "add" ? "Add" : "Edit"}
+        Public ${creator ? "Creator" : "Brand"}</h2>
+
+      ${fields.map(([key, label]) => input(key, label)).join("")}
+
+      <label>Public business email</label>
+      <input id="mkPd_public_business_email"
+        type="email"
+        value="${mkPdEscape(p.public_business_email || "")}"
+        style="width:100%;padding:12px;margin:6px 0 14px;
+        border:1px solid #ccc;border-radius:9px;box-sizing:border-box;">
+
+      <label>Public contact URL</label>
+      <input id="mkPd_public_contact_url"
+        value="${mkPdEscape(p.public_contact_url || "")}"
+        style="width:100%;padding:12px;margin:6px 0 14px;
+        border:1px solid #ccc;border-radius:9px;box-sizing:border-box;">
+
+      <label>
+        <input type="checkbox" id="mkPd_public_email_is_public"
+          ${p.public_email_is_public ? "checked" : ""}>
+        This email is publicly displayed by its owner/company
+      </label>
+
+      <hr style="margin:20px 0;">
+
+      <label>
+        <input type="checkbox" id="mkPd_collaboration_wanted"
+          ${p.collaboration_wanted ? "checked" : ""}>
+        Publicly confirmed collaboration wanted
+      </label>
+
+      <label>Source URL proving collaboration interest</label>
+      <input id="mkPd_wanted_source_url"
+        value="${mkPdEscape(p.wanted_source_url || "")}"
+        placeholder="Required when collaboration wanted is checked"
+        style="width:100%;padding:12px;margin:6px 0 14px;
+        border:1px solid #ccc;border-radius:9px;box-sizing:border-box;">
+
+      <label>Profile source URL</label>
+      <input id="mkPd_source_url"
+        value="${mkPdEscape(p.source_url || "")}"
+        placeholder="Required"
+        style="width:100%;padding:12px;margin:6px 0 14px;
+        border:1px solid #ccc;border-radius:9px;box-sizing:border-box;">
+
+      <button onclick="mkPartnershipsPublicDirectorySave('${type}','${mode}','${p.id || ""}')"
+        style="padding:13px 20px;background:#dc2626;color:white;
+        border:0;border-radius:9px;">
+        Save Profile
+      </button>
+
+      <button onclick="mkPartnershipsOpenPublicDirectory('${type}')"
+        style="padding:13px 20px;margin-left:8px;border-radius:9px;">
+        Cancel
+      </button>
+
+    </div>
+  `;
+}
+async function mkPartnershipsPublicDirectoryAction(type, id, action) {
+  const labels = {
+    hide: "hide this profile",
+    restore: "restore this profile",
+    remove: "remove this profile"
+  };
+
+  if (!labels[action]) return;
+
+  if (!confirm("Are you sure you want to " + labels[action] + "?")) {
+    return;
+  }
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) {
+      alert("Please log in again.");
+      return;
+    }
+
+    const endpoint = type === "creator"
+      ? "public-creators"
+      : "public-brands";
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + "/partnerships/admin/" + endpoint,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + session.access_token
+        },
+        body: JSON.stringify({
+          action,
+          profile_id: id
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Action failed.");
+    }
+
+    alert("Profile updated successfully.");
+
+    await mkPartnershipsLoadPublicDirectory(type);
+
+  } catch (error) {
+    alert("Action failed: " + error.message);
+  }
+}
+async function mkPartnershipsPublicDirectorySave(type, action, id) {
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) {
+      alert("Please log in again.");
+      return;
+    }
+
+    const get = key =>
+      document.getElementById("mkPd_" + key)?.value.trim() || "";
+
+    const wanted =
+      document.getElementById("mkPd_collaboration_wanted").checked;
+
+    const emailPublic =
+      document.getElementById("mkPd_public_email_is_public").checked;
+
+    const email = get("public_business_email");
+
+    if (!get("source_url")) {
+      alert("A profile source URL is required.");
+      return;
+    }
+
+    if (emailPublic && !email) {
+      alert("Enter the public business email first.");
+      return;
+    }
+
+    if (wanted && !get("wanted_source_url")) {
+      alert("A source proving collaboration interest is required.");
+      return;
+    }
+
+    const data = {
+      action,
+      profile_id: id || undefined,
+      public_business_email: email,
+      public_contact_url: get("public_contact_url"),
+      public_email_is_public: emailPublic,
+      collaboration_wanted: wanted,
+      wanted_source_url: wanted ? get("wanted_source_url") : "",
+      source_url: get("source_url")
+    };
+
+    const fields = type === "creator"
+      ? [
+          "creator_name", "channel_platform", "channel_url",
+          "official_website", "niche", "language",
+          "audience", "content_style"
+        ]
+      : [
+          "company_name", "official_website",
+          "industry", "company_description"
+        ];
+
+    fields.forEach(key => data[key] = get(key));
+
+    if (type === "creator") {
+      data.content_categories =
+        get("content_categories")
+          .split(",")
+          .map(item => item.trim())
+          .filter(Boolean);
+    }
+
+    const endpoint = type === "creator"
+      ? "public-creators"
+      : "public-brands";
+
+    const response = await fetch(
+      MAKORA_WORKER_URL + "/partnerships/admin/" + endpoint,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + session.access_token
+        },
+        body: JSON.stringify(data)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Unable to save profile.");
+    }
+
+    alert("Public profile saved successfully.");
+
+    mkPartnershipsOpenPublicDirectory(type);
+
+  } catch (error) {
+    alert("Save failed: " + error.message);
+  }
 }
 async function mkPartnershipsOpenProfileManagement(type) {
 

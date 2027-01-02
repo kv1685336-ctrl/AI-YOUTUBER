@@ -24942,6 +24942,87 @@ input[type="range"]::-moz-range-thumb {
   }
 
 }
+/* =====================================
+   MAKORA MOBILE RESPONSIVE OVERRIDE
+   Discovery Search + Result Cards
+===================================== */
+
+.mk-partnerships,
+.mk-partnerships *,
+.mk-discovery,
+.mk-discovery *,
+.mk-discovery-search,
+.mk-discovery-search * {
+    box-sizing: border-box;
+}
+
+.mk-partnerships,
+.mk-discovery,
+.mk-discovery-search {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.mk-partnerships-search-results,
+.mk-discovery-results,
+.mk-discovery-search-results {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.mk-partnerships-search-results > *,
+.mk-discovery-results > *,
+.mk-discovery-search-results > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.mk-partnerships-search-results *,
+.mk-discovery-results *,
+.mk-discovery-search-results * {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+@media (max-width: 600px) {
+
+    .mk-partnerships,
+    .mk-discovery,
+    .mk-discovery-search {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .mk-partnerships-search-results > *,
+    .mk-discovery-results > *,
+    .mk-discovery-search-results > * {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .mk-partnerships button,
+    .mk-discovery button,
+    .mk-discovery-search button {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .mk-partnerships img,
+    .mk-discovery img,
+    .mk-discovery-search img {
+        max-width: 100%;
+        height: auto;
+    }
+}
 </style>
 </head>
 <body>

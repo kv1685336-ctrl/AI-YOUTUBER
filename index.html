@@ -33322,6 +33322,13 @@ async function mkPartnershipsOpenAdmin() {
 >
   Public Brand Directory
 </button>
+<button onclick="mkPartnershipsOpenDiscovery('creator')">
+  Creator Discovery Review
+</button>
+
+<button onclick="mkPartnershipsOpenDiscovery('brand')">
+  Brand Discovery Review
+</button>
 
       <button
         class="mk-partnerships-back"
@@ -33331,6 +33338,7 @@ async function mkPartnershipsOpenAdmin() {
         Back to Partnerships
 
       </button>
+      
 
     </div>
   `;
@@ -33340,6 +33348,184 @@ async function mkPartnershipsOpenAdmin() {
   }
 
 }
+async function mkPartnershipsOpenDiscovery(type) {
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  if (!["creator", "brand"].includes(type)) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div style="max-width:850px;margin:auto;padding:18px;">
+
+      <h2>${type === "creator" ? "Creator" : "Brand"} Discovery Review</h2>
+
+      <button onclick="mkPartnershipsOpenAdmin()">
+        ← Back to Admin
+      </button>
+
+      <select id="mkDiscoveryStatus"
+        onchange="mkPartnershipsLoadDiscovery('${type}')"
+        style="padding:10px;margin:15px 0;width:100%;">
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="duplicate">Duplicate</option>
+        <option value="all">All</option>
+      </select>
+
+      <div id="mkDiscoveryResults">
+        Loading candidates...
+      </div>
+
+    </div>
+  `;
+
+  await mkPartnershipsLoadDiscovery(type);
+}
+
+
+async function mkPartnershipsLoadDiscovery(type) {
+  const container =
+    document.getElementById("mkDiscoveryResults");
+
+  if (!container) return;
+
+  container.innerHTML = "Loading candidates...";
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) throw new Error("Please log in again.");
+
+    const status =
+      document.getElementById("mkDiscoveryStatus")?.value || "pending";
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/discovery-candidates?role=" +
+      encodeURIComponent(type) +
+      "&status=" +
+      encodeURIComponent(status),
+      {
+        headers: {
+          Authorization: "Bearer " + session.access_token
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Unable to load candidates.");
+    }
+
+    if (!result.candidates.length) {
+      container.innerHTML = "<p>No candidates found.</p>";
+      return;
+    }
+
+    container.innerHTML = result.candidates.map(candidate => {
+      const data = candidate.profile_data || {};
+
+      const name = type === "creator"
+        ? data.creator_name
+        : data.company_name;
+
+      const safeId = mkPdEscape(candidate.id);
+
+      return `
+        <div style="padding:16px;margin:12px 0;
+          border:1px solid #ddd;border-radius:12px;">
+
+          <h3>${mkPdEscape(name || "Unnamed profile")}</h3>
+
+          <p>Status: ${mkPdEscape(candidate.review_status)}</p>
+
+          <p>Source:
+            <a href="${mkPdEscape(candidate.source_url)}"
+              target="_blank" rel="noopener noreferrer">
+              View source
+            </a>
+          </p>
+
+          <p>${mkPdEscape(
+            data.niche || data.industry || ""
+          )}</p>
+
+          ${
+            candidate.review_status === "pending"
+            ? `
+              <button onclick="mkPartnershipsReviewCandidate('${safeId}','approve','${type}')">
+                Approve
+              </button>
+
+              <button onclick="mkPartnershipsReviewCandidate('${safeId}','reject','${type}')">
+                Reject
+              </button>
+
+              <button onclick="mkPartnershipsReviewCandidate('${safeId}','duplicate','${type}')">
+                Mark Duplicate
+              </button>
+            `
+            : ""
+          }
+
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    container.innerHTML =
+      "Error: " + mkPdEscape(error.message);
+  }
+}
+
+
+async function mkPartnershipsReviewCandidate(id, action, type) {
+  if (!confirm("Confirm " + action + " for this candidate?")) {
+    return;
+  }
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) throw new Error("Please log in again.");
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/discovery-candidates",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + session.access_token
+        },
+        body: JSON.stringify({
+          candidate_id: id,
+          action
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Review action failed.");
+    }
+
+    alert(result.message || "Candidate reviewed.");
+
+    await mkPartnershipsLoadDiscovery(type);
+
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+}
+
 async function mkPartnershipsOpenPublicDirectory(type) {
   const chatMessages =
     document.getElementById("chatMessages");

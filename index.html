@@ -33486,13 +33486,15 @@ async function mkPartnershipsLoadPublicDirectory(type) {
         }
       }
     );
-    window.mkPublicDirectoryCache =
-  window.mkPublicDirectoryCache || {};
-
-window.mkPublicDirectoryCache[type] =
-  data.profiles || [];
+    
 
     const data = await response.json();
+    
+    window.mkPublicDirectoryCache =
+      window.mkPublicDirectoryCache || {};
+
+    window.mkPublicDirectoryCache[type] =
+      data.profiles || [];
 
     if (!response.ok || !data.success) {
       throw new Error(

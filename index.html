@@ -33737,31 +33737,135 @@ async function mkPartnershipsRunDiscoverySearch(role) {
       return;
     }
 
-    resultsBox.innerHTML = data.results.map((item, index) => `
-      <div style="padding:16px;margin-bottom:12px;
-        border:1px solid #ddd;border-radius:12px;">
+    resultsBox.innerHTML = data.results.map((item, index) => {
+  const score = Number(item.relevance_score);
 
-        <h3>${mkPdEscape(item.title)}</h3>
+  const scoreLabel = Number.isFinite(score)
+    ? score + "/10"
+    : "Not scored";
 
-        <p>${mkPdEscape(item.description)}</p>
+  const resultType =
+    item.result_type || "uncertain";
 
-        <p>
-          <a href="${mkPdEscape(item.url)}"
-            target="_blank"
-            rel="noopener noreferrer">
-            Inspect original source ↗
-          </a>
-        </p>
+  const priority =
+    item.review_priority || "low";
 
-        <button
-          onclick="mkPartnershipsSaveDiscoveryResult('${role}',${index})"
-          style="background:#dc2626;color:white;
-          border:0;border-radius:8px;padding:11px 16px;">
-          Add to Review Queue
-        </button>
+  const reasons = Array.isArray(item.relevance_reasons)
+    ? item.relevance_reasons
+    : [];
+
+  const priorityColor = {
+    high: "#16a34a",
+    medium: "#d97706",
+    low: "#64748b"
+  }[priority] || "#64748b";
+
+  return `
+    <div style="
+      padding:16px;
+      margin-bottom:14px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      box-sizing:border-box;
+      overflow-wrap:anywhere;
+    ">
+
+      <h3 style="margin-top:0;">
+        ${mkPdEscape(item.title)}
+      </h3>
+
+      <div style="
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin:12px 0;
+      ">
+
+        <span style="
+          padding:6px 10px;
+          border-radius:20px;
+          background:#fee2e2;
+          color:#991b1b;
+          font-size:12px;
+        ">
+          Score: ${mkPdEscape(scoreLabel)}
+        </span>
+
+        <span style="
+          padding:6px 10px;
+          border-radius:20px;
+          background:#e0e7ff;
+          color:#3730a3;
+          font-size:12px;
+        ">
+          ${mkPdEscape(resultType.replace(/_/g, " "))}
+        </span>
+
+        <span style="
+          padding:6px 10px;
+          border-radius:20px;
+          background:#f1f5f9;
+          color:${priorityColor};
+          font-size:12px;
+          font-weight:600;
+        ">
+          ${mkPdEscape(priority.toUpperCase())} PRIORITY
+        </span>
 
       </div>
-    `).join("");
+
+      <p style="overflow-wrap:anywhere;">
+        ${mkPdEscape(item.description)}
+      </p>
+
+      ${
+        reasons.length
+          ? `
+            <div style="
+              margin:12px 0;
+              padding:12px;
+              background:#f8fafc;
+              border-radius:8px;
+            ">
+              <strong>Why this result matched:</strong>
+              <ul style="padding-left:20px;margin-bottom:0;">
+                ${reasons.map(reason => `
+                  <li>${mkPdEscape(reason)}</li>
+                `).join("")}
+              </ul>
+            </div>
+          `
+          : ""
+      }
+
+      <p>
+        <a href="${mkPdEscape(item.url)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          Inspect original source ↗
+        </a>
+      </p>
+
+      <button
+        onclick="mkPartnershipsSaveDiscoveryResult('${role}',${index})"
+        style="
+          background:#dc2626;
+          color:white;
+          border:0;
+          border-radius:8px;
+          padding:11px 16px;
+          max-width:100%;
+          white-space:normal;
+        ">
+        Add to Review Queue
+      </button>
+
+    </div>
+  `;
+}).join("");
 
   } catch (error) {
     status.textContent = "Search failed: " + error.message;

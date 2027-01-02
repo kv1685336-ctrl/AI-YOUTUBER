@@ -33693,12 +33693,12 @@ async function mkPartnershipsSaveDiscoveryResult(role, index) {
     window.mkDiscoverySearchResults[role]?.[index];
 
   if (!item) {
-    alert("Search result not found. Search again.");
+    alert("Search result not found.");
     return;
   }
 
   if (!confirm(
-    "Add this search result to the pending discovery review queue?"
+    "Extract this page and add its profile to the pending review queue?"
   )) {
     return;
   }
@@ -33712,7 +33712,7 @@ async function mkPartnershipsSaveDiscoveryResult(role, index) {
 
     const response = await fetch(
       MAKORA_WORKER_URL +
-      "/partnerships/admin/discovery-candidates/add",
+      "/partnerships/admin/discover-extract",
       {
         method: "POST",
         headers: {
@@ -33721,23 +33721,23 @@ async function mkPartnershipsSaveDiscoveryResult(role, index) {
         },
         body: JSON.stringify({
           role,
-          title: item.title,
-          description: item.description,
           source_url: item.url
         })
       }
     );
 
-    const data = await response.json();
+    const result = await response.json();
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || "Unable to save candidate.");
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Extraction failed.");
     }
 
-    alert("Added to the Discovery Review Queue.");
+    alert(
+      "Profile extracted successfully and added to pending review."
+    );
 
   } catch (error) {
-    alert("Save failed: " + error.message);
+    alert("Extraction failed: " + error.message);
   }
 }
 async function mkPartnershipsOpenPublicDirectory(type) {

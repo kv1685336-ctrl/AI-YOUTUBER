@@ -33015,7 +33015,187 @@ async function mkPartnershipsRoleSelected(role) {
   }
 }
 
+async function mkPartnershipsLoadMarketplace(role) {
+  const container = document.getElementById(
+    "mkMarketplaceResults"
+  );
 
+  if (!container) {
+    console.error("Marketplace results container not found.");
+    return;
+  }
+
+  if (!["creator", "brand"].includes(role)) {
+    container.textContent = "Invalid marketplace role.";
+    return;
+  }
+
+  container.innerHTML = "Loading marketplace profiles...";
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session?.access_token) {
+      throw new Error("Please log in again.");
+    }
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/marketplace?role=" +
+      encodeURIComponent(role),
+      {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer " + session.access_token
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.success !== true) {
+      throw new Error(
+        data.error || "Unable to load marketplace."
+      );
+    }
+
+    const recommendations = Array.isArray(
+      data.recommendations
+    ) ? data.recommendations : [];
+
+    const profiles = Array.isArray(
+      data.profiles
+    ) ? data.profiles : [];
+
+    const recommendedIds = new Set(
+      recommendations.map(profile => profile.id)
+    );
+
+    function renderProfile(profile, recommended) {
+      const name = mkPdEscape(profile.name || "Unnamed profile");
+      const niche = mkPdEscape(profile.niche || "Niche not stated");
+      const description = mkPdEscape(
+        profile.description || "No description available."
+      );
+
+      const website = profile.website || "";
+      const contact = profile.contact_url || "";
+      const email = profile.public_email || "";
+
+      let websiteHtml = "";
+
+      try {
+        const parsed = new URL(website);
+
+        if (parsed.protocol === "https:") {
+          websiteHtml =
+            `<a href="${mkPdEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`;
+        }
+      } catch (_) {}
+
+      let contactHtml = "";
+
+      try {
+        const parsed = new URL(contact);
+
+        if (parsed.protocol === "https:") {
+          contactHtml =
+            `<a href="${mkPdEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Public contact ↗</a>`;
+        }
+      } catch (_) {}
+
+      const emailHtml = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ? `<a href="mailto:${mkPdEscape(email)}">${mkPdEscape(email)}</a>`
+        : "";
+
+      const sourceLabel =
+        profile.listing_type === "public_discovered"
+          ? "Publicly discovered — Not registered on Makora"
+          : "Registered on Makora";
+
+      return `
+        <article class="mk-marketplace-card">
+          <div class="mk-marketplace-card-top">
+            <h3>${name}</h3>
+            ${
+              recommended
+                ? '<span class="mk-marketplace-recommended">Recommended</span>'
+                : ''
+            }
+          </div>
+
+          <p>${niche}</p>
+          <p>${description}</p>
+
+          <small>${sourceLabel}</small>
+
+          <div class="mk-marketplace-links">
+            ${websiteHtml}
+            ${contactHtml}
+            ${emailHtml}
+          </div>
+
+          ${
+            profile.collaboration_wanted
+              ? '<p class="mk-marketplace-status">Collaboration interest stated</p>'
+              : '<p class="mk-marketplace-status">Collaboration interest not stated</p>'
+          }
+        </article>
+      `;
+    }
+
+    if (!profiles.length) {
+      container.innerHTML =
+        "<p>No marketplace profiles are available yet.</p>";
+      return;
+    }
+
+    const recommendedHtml = recommendations.length
+      ? `
+        <section class="mk-marketplace-section">
+          <h2>Recommended</h2>
+          <div class="mk-marketplace-grid">
+            ${recommendations.map(profile =>
+              renderProfile(profile, true)
+            ).join("")}
+          </div>
+        </section>
+      `
+      : "";
+
+    const remaining = profiles.filter(
+      profile => !recommendedIds.has(profile.id)
+    );
+
+    const remainingHtml = remaining.length
+      ? `
+        <section class="mk-marketplace-section">
+          <h2>All available profiles</h2>
+          <div class="mk-marketplace-grid">
+            ${remaining.map(profile =>
+              renderProfile(profile, false)
+            ).join("")}
+          </div>
+        </section>
+      `
+      : "";
+
+    container.innerHTML = `
+      <p>${data.total} available profiles</p>
+      ${recommendedHtml}
+      ${remainingHtml}
+    `;
+
+  } catch (error) {
+    console.error("Marketplace loading error:", error);
+
+    container.innerHTML =
+      `<p>${mkPdEscape(error.message || "Marketplace loading failed.")}</p>`;
+  }
+}
+
+window.mkPartnershipsLoadMarketplace =
+  mkPartnershipsLoadMarketplace;
 /* ==========================================
    PARTNERSHIPS — SAVE PROFILE
 ========================================== */

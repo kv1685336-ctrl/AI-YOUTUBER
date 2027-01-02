@@ -32981,6 +32981,22 @@ async function mkPartnershipsRoleSelected(role) {
             <i data-lucide="arrow-right"></i>
 
           </button>
+          ${profile?.verification_status === "verified" &&
+  profile?.account_status === "active"
+  ? `
+    <button
+      class="mk-partnerships-primary"
+      onclick="mkPartnershipsOpenMarketplace('${role}')">
+      <i data-lucide="compass"></i>
+      Open Marketplace
+    </button>
+  `
+  : `
+    <p class="mk-partnerships-status">
+      Marketplace access will be available after your profile is approved.
+    </p>
+  `
+}
 
           <p id="mkPartnershipsSaveStatus"></p>
 
@@ -33014,7 +33030,47 @@ async function mkPartnershipsRoleSelected(role) {
 
   }
 }
+function mkPartnershipsOpenMarketplace(role) {
+  if (!["creator", "brand"].includes(role)) return;
 
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div class="mk-partnerships">
+
+      <button
+        class="mk-partnerships-back"
+        onclick="mkPartnershipsRoleSelected('${role}')">
+        <i data-lucide="arrow-left"></i>
+        Back to Profile
+      </button>
+
+      <h1>
+        ${role === "creator"
+          ? "Discover Brands"
+          : "Discover Creators"}
+      </h1>
+
+      <p>Explore recommended and available profiles.</p>
+
+      <div id="mkMarketplaceResults">
+        Loading marketplace...
+      </div>
+
+    </div>
+  `;
+
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+  }
+
+  mkPartnershipsLoadMarketplace(role);
+}
 async function mkPartnershipsLoadMarketplace(role) {
   const container = document.getElementById(
     "mkMarketplaceResults"
@@ -33072,9 +33128,9 @@ async function mkPartnershipsLoadMarketplace(role) {
     );
 
     function renderProfile(profile, recommended) {
-      const name = mkPdEscape(profile.name || "Unnamed profile");
-      const niche = mkPdEscape(profile.niche || "Niche not stated");
-      const description = mkPdEscape(
+      const name = mkPartnershipsEscape(profile.name || "Unnamed profile");
+      const niche = mkPartnershipsEscape(profile.niche || "Niche not stated");
+      const description = mkPartnershipsEscape(
         profile.description || "No description available."
       );
 
@@ -33089,7 +33145,7 @@ async function mkPartnershipsLoadMarketplace(role) {
 
         if (parsed.protocol === "https:") {
           websiteHtml =
-            `<a href="${mkPdEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`;
+            `<a href="${mkPartnershipsEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`;
         }
       } catch (_) {}
 
@@ -33100,12 +33156,12 @@ async function mkPartnershipsLoadMarketplace(role) {
 
         if (parsed.protocol === "https:") {
           contactHtml =
-            `<a href="${mkPdEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Public contact ↗</a>`;
+            `<a href="${mkPartnershipsEscape(parsed.href)}" target="_blank" rel="noopener noreferrer">Public contact ↗</a>`;
         }
       } catch (_) {}
 
       const emailHtml = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-        ? `<a href="mailto:${mkPdEscape(email)}">${mkPdEscape(email)}</a>`
+        ? `<a href="mailto:${mkPartnershipsEscape(email)}">${mkPdEscape(email)}</a>`
         : "";
 
       const sourceLabel =
@@ -33190,7 +33246,7 @@ async function mkPartnershipsLoadMarketplace(role) {
     console.error("Marketplace loading error:", error);
 
     container.innerHTML =
-      `<p>${mkPdEscape(error.message || "Marketplace loading failed.")}</p>`;
+      `<p>${mkPartnershipsEscape(error.message || "Marketplace loading failed.")}</p>`;
   }
 }
 

@@ -33482,15 +33482,35 @@ async function mkPartnershipsLoadDiscovery(type) {
 
   if (!container) return;
 
+  if (!["creator", "brand"].includes(type)) {
+    container.innerHTML = "Invalid discovery type.";
+    return;
+  }
+
   container.innerHTML = "Loading candidates...";
 
   try {
     const session = await mkPartnershipsGetSession();
 
-    if (!session) throw new Error("Please log in again.");
+    if (!session || !session.access_token) {
+      throw new Error("Please log in again.");
+    }
 
     const status =
-      document.getElementById("mkDiscoveryStatus")?.value || "pending";
+      document.getElementById("mkDiscoveryStatus")?.value ||
+      "pending";
+
+    const allowedStatuses = [
+      "pending",
+      "approved",
+      "rejected",
+      "duplicate",
+      "all"
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      throw new Error("Invalid review status.");
+    }
 
     const response = await fetch(
       MAKORA_WORKER_URL +
@@ -33499,81 +33519,194 @@ async function mkPartnershipsLoadDiscovery(type) {
       "&status=" +
       encodeURIComponent(status),
       {
+        method: "GET",
         headers: {
           Authorization: "Bearer " + session.access_token
         }
       }
     );
 
-    const result = await response.json();
+    let result;
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Unable to load candidates.");
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        "The server returned an invalid response. HTTP " +
+        response.status
+      );
     }
 
-    if (!result.candidates.length) {
-      container.innerHTML = "<p>No candidates found.</p>";
+    if (
+      !response.ok ||
+      !result ||
+      result.success !== true
+    ) {
+      throw new Error(
+        result?.error ||
+        "Unable to load candidates. HTTP " +
+        response.status
+      );
+    }
+
+    if (!Array.isArray(result.candidates)) {
+      throw new Error("Invalid candidate data received.");
+    }
+
+    if (result.candidates.length === 0) {
+      container.innerHTML =
+        "<p>No candidates found for this status.</p>";
       return;
     }
 
     container.innerHTML = result.candidates.map(candidate => {
-      const data = candidate.profile_data || {};
+      const data =
+        candidate.profile_data &&
+        typeof candidate.profile_data === "object"
+          ? candidate.profile_data
+          : {};
 
       const name = type === "creator"
         ? data.creator_name
         : data.company_name;
 
-      const safeId = mkPdEscape(candidate.id);
+      // Only accept standard UUIDs in button handlers.
+      const safeId = String(candidate.id || "");
 
-      return `
-        <div style="padding:16px;margin:12px 0;
-          border:1px solid #ddd;border-radius:12px;">
+      const validId =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+          .test(safeId);
 
-          <h3>${mkPdEscape(name || "Unnamed profile")}</h3>
+      // Only display HTTPS source links.
+      let sourceLink = "";
 
-          <p>Status: ${mkPdEscape(candidate.review_status)}</p>
+      try {
+        const parsedUrl = new URL(candidate.source_url);
 
-          <p>Source:
-            <a href="${mkPdEscape(candidate.source_url)}"
-              target="_blank" rel="noopener noreferrer">
+        if (
+          parsedUrl.protocol === "https:" &&
+          !parsedUrl.username &&
+          !parsedUrl.password
+        ) {
+          sourceLink = `
+            <a
+              href="${mkPdEscape(parsedUrl.href)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View source
             </a>
-          </p>
+          `;
+        }
+      } catch {
+        sourceLink = "";
+      }
 
-          <p>${mkPdEscape(
-            data.niche || data.industry || ""
-          )}</p>
+      const reviewStatus =
+        mkPdEscape(candidate.review_status || "unknown");
 
-          ${
-            candidate.review_status === "pending"
-            ? `
-              <button onclick="mkPartnershipsReviewCandidate('${safeId}','approve','${type}')">
+      const description =
+        mkPdEscape(data.niche || data.industry || "");
+
+      const buttons =
+        candidate.review_status === "pending" && validId
+          ? `
+            <div style="
+              display:flex;
+              flex-wrap:wrap;
+              gap:8px;
+              margin-top:14px;
+            ">
+              <button
+                onclick="mkPartnershipsReviewCandidate('${safeId}','approve','${type}')"
+              >
                 Approve
               </button>
 
-              <button onclick="mkPartnershipsReviewCandidate('${safeId}','reject','${type}')">
+              <button
+                onclick="mkPartnershipsReviewCandidate('${safeId}','reject','${type}')"
+              >
                 Reject
               </button>
 
-              <button onclick="mkPartnershipsReviewCandidate('${safeId}','duplicate','${type}')">
+              <button
+                onclick="mkPartnershipsReviewCandidate('${safeId}','duplicate','${type}')"
+              >
                 Mark Duplicate
               </button>
-            `
-            : ""
+            </div>
+          `
+          : "";
+
+      return `
+        <div style="
+          padding:16px;
+          margin:12px 0;
+          border:1px solid #ddd;
+          border-radius:12px;
+          overflow-wrap:anywhere;
+        ">
+
+          <h3>
+            ${mkPdEscape(name || "Unnamed profile")}
+          </h3>
+
+          <p>
+            <strong>Status:</strong>
+            ${reviewStatus}
+          </p>
+
+          <p>
+            <strong>Source:</strong>
+            ${sourceLink || "No valid source link"}
+          </p>
+
+          ${
+            description
+              ? `<p>${description}</p>`
+              : ""
           }
+
+          ${buttons}
 
         </div>
       `;
     }).join("");
 
   } catch (error) {
+    console.error(
+      "Discovery queue loading error:",
+      error
+    );
+
     container.innerHTML =
-      "Error: " + mkPdEscape(error.message);
+      "<p>Error: " +
+      mkPdEscape(
+        error?.message || "Unable to load candidates."
+      ) +
+      "</p>";
   }
 }
 
-
 async function mkPartnershipsReviewCandidate(id, action, type) {
+  const allowedActions = ["approve", "reject", "duplicate"];
+  const allowedTypes = ["creator", "brand"];
+
+  if (!id || typeof id !== "string") {
+    alert("Invalid candidate ID.");
+    return;
+  }
+
+  if (!allowedActions.includes(action)) {
+    alert("Invalid review action.");
+    return;
+  }
+
+  if (!allowedTypes.includes(type)) {
+    alert("Invalid candidate type.");
+    return;
+  }
+
   if (!confirm("Confirm " + action + " for this candidate?")) {
     return;
   }
@@ -33581,7 +33714,9 @@ async function mkPartnershipsReviewCandidate(id, action, type) {
   try {
     const session = await mkPartnershipsGetSession();
 
-    if (!session) throw new Error("Please log in again.");
+    if (!session || !session.access_token) {
+      throw new Error("Your session has expired. Please log in again.");
+    }
 
     const response = await fetch(
       MAKORA_WORKER_URL +
@@ -33599,25 +33734,58 @@ async function mkPartnershipsReviewCandidate(id, action, type) {
       }
     );
 
-    const result = await response.json();
+    let result;
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Review action failed.");
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error(
+        "The server returned an invalid response. HTTP " +
+        response.status
+      );
     }
 
-    alert(result.message || "Candidate reviewed.");
+    if (!response.ok || !result || result.success !== true) {
+      throw new Error(
+        result?.error ||
+        result?.message ||
+        "Review action failed. HTTP " + response.status
+      );
+    }
 
-    await mkPartnershipsLoadDiscovery(type);
+    alert(
+      result.message ||
+      "Candidate " + action + " completed successfully."
+    );
+
+    try {
+      await mkPartnershipsLoadDiscovery(type);
+    } catch (refreshError) {
+      console.error(
+        "Candidate review succeeded, but the queue refresh failed:",
+        refreshError
+      );
+
+      alert(
+        "The review was successful, but the queue could not refresh. " +
+        "Reopen the discovery queue to see the updated status."
+      );
+    }
 
   } catch (error) {
-    alert("Error: " + error.message);
+    console.error("Discovery candidate review error:", error);
+
+    alert(
+      "Error: " +
+      (error?.message || "An unexpected error occurred.")
+    );
   }
 }
+
 window.mkDiscoverySearchResults = {
   creator: [],
   brand: []
 };
-
 function mkPartnershipsOpenDiscoverySearch(role) {
   if (!["creator", "brand"].includes(role)) return;
 

@@ -33329,6 +33329,13 @@ async function mkPartnershipsOpenAdmin() {
 <button onclick="mkPartnershipsOpenDiscovery('brand')">
   Brand Discovery Review
 </button>
+<button onclick="mkPartnershipsOpenDiscoverySearch('creator')">
+  Discover Creators
+</button>
+
+<button onclick="mkPartnershipsOpenDiscoverySearch('brand')">
+  Discover Brands
+</button>
 
       <button
         class="mk-partnerships-back"
@@ -33525,7 +33532,214 @@ async function mkPartnershipsReviewCandidate(id, action, type) {
     alert("Error: " + error.message);
   }
 }
+window.mkDiscoverySearchResults = {
+  creator: [],
+  brand: []
+};
 
+function mkPartnershipsOpenDiscoverySearch(role) {
+  if (!["creator", "brand"].includes(role)) return;
+
+  const chatMessages =
+    document.getElementById("chatMessages");
+
+  if (!chatMessages) return;
+
+  showChatInput(false);
+
+  chatMessages.innerHTML = `
+    <div style="max-width:850px;margin:auto;padding:18px;">
+
+      <h2>
+        ${role === "creator"
+          ? "Creator Discovery"
+          : "Brand Discovery"}
+      </h2>
+
+      <button onclick="mkPartnershipsOpenAdmin()">
+        ← Back to Admin
+      </button>
+
+      <div style="margin-top:22px;">
+
+        <label>What are you looking for?</label>
+
+        <input
+          id="mkDiscoverySearchQuery"
+          placeholder="${role === "creator"
+            ? "Example: Indian technology YouTube creators"
+            : "Example: Indian technology brands"}"
+          style="width:100%;padding:14px;margin:10px 0;
+          border:1px solid #ccc;border-radius:10px;
+          box-sizing:border-box;"
+        >
+
+        <button
+          onclick="mkPartnershipsRunDiscoverySearch('${role}')"
+          style="background:#dc2626;color:white;
+          border:0;border-radius:9px;padding:13px 20px;">
+          Search Public Web
+        </button>
+
+      </div>
+
+      <p id="mkDiscoverySearchStatus"
+        style="margin-top:18px;"></p>
+
+      <div id="mkDiscoverySearchResults"
+        style="margin-top:15px;">
+      </div>
+
+    </div>
+  `;
+}
+
+
+async function mkPartnershipsRunDiscoverySearch(role) {
+  const query =
+    document.getElementById("mkDiscoverySearchQuery")
+      ?.value.trim();
+
+  const status =
+    document.getElementById("mkDiscoverySearchStatus");
+
+  const resultsBox =
+    document.getElementById("mkDiscoverySearchResults");
+
+  if (!query || query.length < 3) {
+    alert("Enter a search query with at least 3 characters.");
+    return;
+  }
+
+  status.textContent = "Searching public websites...";
+
+  resultsBox.innerHTML = "";
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) {
+      throw new Error("Please log in again.");
+    }
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/discover-search",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + session.access_token
+        },
+        body: JSON.stringify({
+          role,
+          query
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Search failed.");
+    }
+
+    window.mkDiscoverySearchResults[role] =
+      data.results || [];
+
+    status.textContent =
+      data.count + " public search results found.";
+
+    if (!data.results.length) {
+      resultsBox.innerHTML =
+        "<p>No results found. Try another search.</p>";
+      return;
+    }
+
+    resultsBox.innerHTML = data.results.map((item, index) => `
+      <div style="padding:16px;margin-bottom:12px;
+        border:1px solid #ddd;border-radius:12px;">
+
+        <h3>${mkPdEscape(item.title)}</h3>
+
+        <p>${mkPdEscape(item.description)}</p>
+
+        <p>
+          <a href="${mkPdEscape(item.url)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Inspect original source ↗
+          </a>
+        </p>
+
+        <button
+          onclick="mkPartnershipsSaveDiscoveryResult('${role}',${index})"
+          style="background:#dc2626;color:white;
+          border:0;border-radius:8px;padding:11px 16px;">
+          Add to Review Queue
+        </button>
+
+      </div>
+    `).join("");
+
+  } catch (error) {
+    status.textContent = "Search failed: " + error.message;
+  }
+}
+
+
+async function mkPartnershipsSaveDiscoveryResult(role, index) {
+  const item =
+    window.mkDiscoverySearchResults[role]?.[index];
+
+  if (!item) {
+    alert("Search result not found. Search again.");
+    return;
+  }
+
+  if (!confirm(
+    "Add this search result to the pending discovery review queue?"
+  )) {
+    return;
+  }
+
+  try {
+    const session = await mkPartnershipsGetSession();
+
+    if (!session) {
+      throw new Error("Please log in again.");
+    }
+
+    const response = await fetch(
+      MAKORA_WORKER_URL +
+      "/partnerships/admin/discovery-candidates/add",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + session.access_token
+        },
+        body: JSON.stringify({
+          role,
+          title: item.title,
+          description: item.description,
+          source_url: item.url
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Unable to save candidate.");
+    }
+
+    alert("Added to the Discovery Review Queue.");
+
+  } catch (error) {
+    alert("Save failed: " + error.message);
+  }
+}
 async function mkPartnershipsOpenPublicDirectory(type) {
   const chatMessages =
     document.getElementById("chatMessages");
